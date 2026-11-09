@@ -5,7 +5,7 @@ import { splitFrontmatter } from "@/shared/lib/splitFrontmatter";
 
 import { type SeriesMeta, SeriesMetaSchema } from "../model/seriesMeta";
 
-const SERIES_DIR = join(process.cwd(), "contents", "series");
+const SERIES_DIR = join(process.cwd(), "..", "..", "contents", "series");
 
 export function getAllSeriesMeta() {
 	const files = readdirSync(SERIES_DIR, { withFileTypes: true })

@@ -1,0 +1,37 @@
+{
+	"$schema": "https://turborepo.dev/schema.json",
+	"extends": ["//"],
+	"tasks": {
+		"dev": {
+			"passThroughEnv": ["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"]
+		},
+		"copy:images": {
+			"cache": false
+		},
+		"build": {
+			"dependsOn": ["^build", "copy:images"],
+			"inputs": [
+				"$TURBO_DEFAULT$",
+				".env*",
+				"$TURBO_ROOT$/contents/posts/**",
+				"$TURBO_ROOT$/contents/series/**",
+				"$TURBO_ROOT$/contents/about/**"
+			],
+			"outputs": [".next/**", "!.next/cache/**", "!.next/dev/**", "next-env.d.ts"],
+			"env": [
+				"STRICT_FRONTMATTER",
+				"VERCEL",
+				"VERCEL_ENV",
+				"VERCEL_URL",
+				"UPSTASH_REDIS_REST_URL",
+				"UPSTASH_REDIS_REST_TOKEN"
+			]
+		},
+		"test": {
+			"inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/contents/posts/**", "$TURBO_ROOT$/contents/series/**"]
+		},
+		"test:e2e": {
+			"passThroughEnv": ["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"]
+		}
+	}
+}

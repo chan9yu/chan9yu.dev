@@ -1,4 +1,8 @@
+import path from "node:path";
+
 import type { NextConfig } from "next";
+
+const WORKSPACE_ROOT = path.join(__dirname, "..", "..");
 
 const nextConfig: NextConfig = {
 	cacheComponents: false,
@@ -8,8 +12,9 @@ const nextConfig: NextConfig = {
 		formats: ["image/avif", "image/webp"],
 		remotePatterns: [{ protocol: "https", hostname: "avatars.githubusercontent.com" }]
 	},
+	outputFileTracingRoot: WORKSPACE_ROOT,
 	outputFileTracingExcludes: {
-		"*": ["contents/**/images/**"]
+		"*": ["../../contents/**/images/**"]
 	},
 	async headers() {
 		return [
@@ -25,6 +30,7 @@ const nextConfig: NextConfig = {
 		];
 	},
 	turbopack: {
+		root: WORKSPACE_ROOT,
 		rules: {
 			"*.svg": {
 				loaders: ["@svgr/webpack"],

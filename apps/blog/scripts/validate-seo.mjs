@@ -4,8 +4,8 @@ import { join } from "node:path";
 import { VFile } from "vfile";
 import { matter } from "vfile-matter";
 
-const POSTS_DIR = "contents/posts";
-const SERIES_DIR = "contents/series";
+const POSTS_DIR = "../../contents/posts";
+const SERIES_DIR = "../../contents/series";
 const TITLE_MAX = 60;
 const DESC_MIN = 120;
 const DESC_MAX = 160;

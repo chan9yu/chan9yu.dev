@@ -30,7 +30,7 @@ jobs:
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
-        # 버전은 package.json `packageManager` 필드(`pnpm@11.22.0`)에서 자동 읽음.
+        # 버전은 루트 package.json의 `packageManager` 필드에서 자동으로 읽는다.
         # `with: version: 11` 명시 시 ERR_PNPM_BAD_PM_VERSION으로 fail.
 
       - name: Setup Node.js
@@ -43,11 +43,11 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Generate next-env.d.ts (gitignore된 Next.js 자동 생성 파일)
-        # navigation-types/compat 참조는 루트 pages/ 폴더가 있는 프로젝트에서 next가 생성하는 줄.
+        # navigation-types/compat 참조는 앱 루트에 pages/ 폴더가 있는 프로젝트에서 next가 생성하는 줄.
         # 이것이 빠지면 usePathname이 CI에서만 non-null로 좁혀져 로컬보다 느슨하게 검사된다.
         # 실제 생성물에 있는 .next/types import 두 줄은 빌드 산출물이 필요해 스텁에 넣지 않는다.
         run: |
-          cat > next-env.d.ts <<'EOF'
+          cat > apps/blog/next-env.d.ts <<'EOF'
           /// <reference types="next" />
           /// <reference types="next/image-types/global" />
           /// <reference types="next/navigation-types/compat/navigation" />
@@ -98,9 +98,9 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Install Chromium
-        run: pnpm exec playwright install --with-deps chromium
+        run: pnpm --filter @dev-blog/blog exec playwright install --with-deps chromium
 
-      # webServer가 프로덕션 빌드를 만들고 띄운다. playwright.config.ts를 본다
+      # webServer가 프로덕션 빌드를 만들고 띄운다. apps/blog/playwright.config.ts를 본다
       - name: Playwright
         run: pnpm test:e2e
 
@@ -110,6 +110,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: playwright-test-results
-          path: test-results/
+          path: apps/blog/test-results/
           retention-days: 7
           if-no-files-found: ignore

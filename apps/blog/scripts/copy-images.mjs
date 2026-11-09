@@ -3,7 +3,7 @@
 import { cpSync, mkdirSync, readdirSync, rmSync, statSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 
-const CONTENTS_DIR = join(process.cwd(), "contents", "posts");
+const CONTENTS_DIR = join(process.cwd(), "..", "..", "contents", "posts");
 const PUBLIC_DIR = join(process.cwd(), "public", "posts");
 
 function collectFiles(dir) {
