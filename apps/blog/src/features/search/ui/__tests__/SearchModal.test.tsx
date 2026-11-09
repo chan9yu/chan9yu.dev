@@ -49,7 +49,7 @@ const posts: PostSummary[] = [
 ];
 
 describe("SearchModal", () => {
-	it("open=true이면 dialog가 렌더되고 input에 autoFocus가 걸린다", async () => {
+	it("열면 검색 입력창에 포커스가 간다", async () => {
 		render(<SearchModal open={true} onOpenChange={vi.fn()} posts={posts} />);
 		const input = await screen.findByLabelText("검색어");
 		expect(input).toHaveFocus();
