@@ -1,4 +1,4 @@
-import { http, HttpResponse } from "msw";
+import { http, HttpResponse } from "msw/http";
 
 import { validateSlug } from "@/shared/lib/slug/slug";
 

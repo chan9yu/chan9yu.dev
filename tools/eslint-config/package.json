@@ -12,8 +12,8 @@
 		"lint": "eslint ."
 	},
 	"dependencies": {
-		"eslint-config-next": "^16.3.3",
-		"eslint-config-prettier": "^10.1.8",
+		"eslint-config-next": "^16.5.1",
+		"eslint-config-prettier": "^10.2.0",
 		"eslint-plugin-simple-import-sort": "^14.0.0"
 	},
 	"devDependencies": {

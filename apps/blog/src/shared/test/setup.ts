@@ -10,7 +10,7 @@ import { server } from "./msw/server";
 installDialogPolyfill();
 
 beforeAll(() => {
-	server.listen({ onUnhandledRequest: "error" });
+	server.listen({ onUnhandledFrame: "error" });
 });
 
 afterEach(() => {
