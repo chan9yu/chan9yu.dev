@@ -19,9 +19,13 @@ afterEach(() => {
 });
 
 describe("ViewCounter", () => {
-	it("초기 렌더는 로딩 placeholder 표시", () => {
+	it("로딩 표시를 보인 뒤 응답이 오면 걷는다", async () => {
 		render(<ViewCounter slug="react-19-use" />);
 		expect(screen.getByText("조회수 불러오는 중")).toBeInTheDocument();
+
+		await waitFor(() => {
+			expect(screen.queryByText("조회수 불러오는 중")).not.toBeInTheDocument();
+		});
 	});
 
 	it("마운트 후 POST +1 + GET으로 실 숫자 표시 (seeded 1233 → toLocaleString ko-KR로 1,234)", async () => {
