@@ -27,6 +27,9 @@
 				"UPSTASH_REDIS_REST_TOKEN"
 			]
 		},
+		"type:check": {
+			"inputs": ["$TURBO_DEFAULT$", "next-env.d.ts", ".next/types/**", ".next/dev/types/**"]
+		},
 		"test": {
 			"inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/contents/posts/**", "$TURBO_ROOT$/contents/series/**"]
 		},

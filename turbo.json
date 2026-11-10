@@ -17,7 +17,9 @@
 			"dependsOn": ["^lint"]
 		},
 		"lint:arch": {},
-		"test": {},
+		"test": {
+			"dependsOn": ["^build"]
+		},
 		"test:e2e": {
 			"cache": false
 		}
