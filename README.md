@@ -22,10 +22,11 @@ Next.js 16 App Router와 MDX로 만든 개인 개발 블로그입니다. 글은 
 | 테스트     | Vitest, React Testing Library, MSW, Playwright        |
 | 런타임 API | Upstash Redis (조회수)                                |
 | 품질 도구  | ESLint 9, Prettier 3, Lefthook 2                      |
+| 저장소     | pnpm 워크스페이스, Turborepo 2                        |
 
 ## 구조
 
-Next.js 라우팅은 루트 `app/`이 맡고 라우트 파일은 `src/`의 구현을 재노출만 합니다. `src/`는 FSD(Feature-Sliced Design) 여섯 레이어로 나뉩니다. 위에서부터 `app`과 `pages`, `widgets`, `features`, `entities`, `shared` 순이고 위 레이어가 아래 레이어만 참조합니다. 슬라이스 밖과는 public API(`index.ts`)로만 연결합니다.
+저장소는 pnpm 워크스페이스와 Turborepo로 묶여 있고 블로그 앱은 `apps/blog`에 있습니다. 앱 안에서 Next.js 라우팅은 `app/`이 맡고 라우트 파일은 `src/`의 구현을 재노출만 합니다. `src/`는 FSD(Feature-Sliced Design) 여섯 레이어로 나뉩니다. 위에서부터 `app`과 `pages`, `widgets`, `features`, `entities`, `shared` 순이고 위 레이어가 아래 레이어만 참조합니다. 슬라이스 밖과는 public API(`index.ts`)로만 연결합니다.
 
 자세한 규칙과 디렉토리 구성은 [CONTRIBUTING.md](./CONTRIBUTING.md)에 있습니다.
 
@@ -58,7 +59,7 @@ Next.js 라우팅은 루트 `app/`이 맡고 라우트 파일은 `src/`의 구�
 
 Vercel에 자동으로 배포됩니다. `main`에 머지하면 프로덕션에 올라가고, `develop`으로 PR을 열면 Preview가 만들어집니다.
 
-배포 빌드는 `pnpm build:vercel`로 돌고 결과물은 `.next/`에 나옵니다. 로컬에서 같은 조건으로 확인하려면 `pnpm build:strict`를 씁니다. 그냥 `pnpm build`는 frontmatter를 어긴 글을 건너뛰기만 합니다. 조회수를 쓰려면 `UPSTASH_REDIS_REST_URL`과 `UPSTASH_REDIS_REST_TOKEN`을 환경 변수로 넣습니다. 넣지 않아도 빌드와 렌더는 정상 동작합니다.
+배포 빌드는 `apps/blog`에서 `pnpm build:vercel`로 돌고 결과물은 `apps/blog/.next/`에 나옵니다. 로컬에서 같은 조건으로 확인하려면 `pnpm build:strict`를 씁니다. 그냥 `pnpm build`는 frontmatter를 어긴 글을 건너뛰기만 합니다. 조회수를 쓰려면 `UPSTASH_REDIS_REST_URL`과 `UPSTASH_REDIS_REST_TOKEN`을 환경 변수로 넣습니다. 넣지 않아도 빌드와 렌더는 정상 동작합니다.
 
 ## 개발 참여
 

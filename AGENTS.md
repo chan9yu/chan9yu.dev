@@ -4,7 +4,21 @@
 
 ## 구조
 
-Next.js 라우팅은 루트 `app/`이 맡고 라우트 파일은 `src/`의 구현을 재노출만 한다. 예외는 route segment config(`dynamicParams` 등) 하나다. 재노출하면 빌드가 거부하므로 라우트 파일에 직접 선언한다. `src/`는 FSD 레이어 여섯으로 나뉜다. 위에서부터 `app`과 `pages`, `widgets`, `features`, `entities`, `shared` 순이고 위 레이어가 아래 레이어만 참조한다. 슬라이스 밖에서는 public API(`index.ts`)로만 가져오고 서버 전용 수출은 `index.server.ts`로 분리한다. entities끼리는 import 대신 구조적 타입으로 경계를 지킨다. 레이어 경계는 도구 둘이 막는다. eslint 내장 no-restricted-imports가 위 레이어 참조와 깊은 import를 에디터에서 잡고, Steiger가 CI에서 같은 레이어 슬라이스끼리의 크로스 임포트까지 잡는다. glob 패턴만으로는 자기 슬라이스를 구분할 수 없어 크로스 임포트가 eslint를 통과한다.
+pnpm 워크스페이스와 Turborepo로 묶은 저장소다. 블로그 앱은 `apps/blog`에 있다. ESLint와 TypeScript 설정은 `tools/`의 패키지로 나눠 앱이 가져다 쓰고, Prettier 설정과 lefthook은 저장소 루트에 둔다.
+
+```
+apps/blog/       블로그 앱. Next.js 16
+tools/           eslint-config와 typescript-config. 앱이 함께 쓰는 설정 패키지
+contents/        MDX 콘텐츠 (별도 저장소, Git 서브모듈)
+scripts/         저장소 공통 스크립트. 서브모듈 받기와 커밋 템플릿
+docs/            문서. product, design, operations, prompts
+```
+
+이 문서와 룰, 스킬에서 `app/`과 `pages/`, `src/`, `public/`, `e2e/`, `scripts/validate-seo.mjs`처럼 앱 안을 가리키는 경로는 `apps/blog/`를 기준으로 읽는다. 룰의 grep 명령도 `apps/blog`에서 돌린다.
+
+### 블로그 앱
+
+Next.js 라우팅은 `app/`이 맡고 라우트 파일은 `src/`의 구현을 재노출만 한다. 예외는 route segment config(`dynamicParams` 등) 하나다. 재노출하면 빌드가 거부하므로 라우트 파일에 직접 선언한다. `src/`는 FSD 레이어 여섯으로 나뉜다. 위에서부터 `app`과 `pages`, `widgets`, `features`, `entities`, `shared` 순이고 위 레이어가 아래 레이어만 참조한다. 슬라이스 밖에서는 public API(`index.ts`)로만 가져오고 서버 전용 수출은 `index.server.ts`로 분리한다. entities끼리는 import 대신 구조적 타입으로 경계를 지킨다. 레이어 경계는 도구 둘이 막는다. eslint 내장 no-restricted-imports가 위 레이어 참조와 깊은 import를 에디터에서 잡고, Steiger가 CI에서 같은 레이어 슬라이스끼리의 크로스 임포트까지 잡는다. glob 패턴만으로는 자기 슬라이스를 구분할 수 없어 크로스 임포트가 eslint를 통과한다.
 
 ```
 app/             Next.js App Router. 재노출만 한다
@@ -15,13 +29,13 @@ src/widgets/     header, footer, mobile-menu, post-list, toc, mdx-content
 src/features/    search, views, comments, theme, lightbox
 src/entities/    post, tag, series
 src/shared/      assets, config, lib, seo, test, ui
-contents/        MDX 콘텐츠 (별도 저장소, Git 서브모듈)
-docs/            문서. product, design, operations, prompts
 ```
 
-루트 `pages/`는 지우지 않는다. 없으면 Next.js가 `src/pages`를 Pages Router로 잡아 빌드가 E801로 멈춘다. 여기에 라우트 파일을 만들지도 않는다. 이 폴더가 있으면 `usePathname`의 반환 타입이 `string | null`이 되므로 `null`을 활성 상태 아님으로 다룬다.
+`apps/blog/pages/`는 지우지 않는다. 없으면 Next.js가 `src/pages`를 Pages Router로 잡아 빌드가 E801로 멈춘다. 여기에 라우트 파일을 만들지도 않는다. 이 폴더가 있으면 `usePathname`의 반환 타입이 `string | null`이 되므로 `null`을 활성 상태 아님으로 다룬다.
 
 ## 명령어
+
+저장소 루트에서 돌린다. `format`만 Prettier를 직접 부르고 나머지는 turbo가 패키지마다 실행한다.
 
 ```bash
 pnpm dev             # 개발 서버 (port 3100)
@@ -34,6 +48,8 @@ pnpm type:check      # 타입 검사
 pnpm test            # Vitest
 pnpm test:e2e        # Playwright. dev 서버(3100)를 자동 기동, 로컬 전용
 ```
+
+루트에 없는 스크립트는 앱을 지정해 돌린다. `pnpm --filter @dev-blog/blog test:watch`처럼 쓴다. 릴리스 버전은 `apps/blog/package.json`의 `version`에 있다.
 
 ## 늘 지킬 것
 
@@ -104,13 +120,3 @@ pnpm test:e2e        # Playwright. dev 서버(3100)를 자동 기동, 로컬 전
 | 2026-08-27 | `fsd-nextjs` 스킬 삭제             | skills/fsd-nextjs                              | 일반 FSD 교과서 986줄이고, 레이어 이름에 밑줄을 붙이라며 이 저장소의 결정과 반대를 지시했다 |
 | 2026-08-27 | 터치 대상 기준을 44px에서 24px로   | agents/a11y-verifier, skills/a11y-dialog-check | 44px은 AAA(2.5.5)다. AA(2.5.8)는 24px이고 예외가 넷 있다                                    |
 | 2026-08-27 | 대화상자 검증 항목을 한 곳으로     | agents 둘, skills 둘                           | 같은 목록이 네 곳에 있어 네이티브 dialog 전환 뒤 서로 어긋났다                              |
-
-<!-- BEGIN:nextjs-agent-rules -->
-
-# This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->

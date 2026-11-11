@@ -15,7 +15,7 @@
 nvm use
 ```
 
-pnpm은 corepack으로 받는 편이 편합니다. `package.json`의 `packageManager` 필드를 읽어 정확한 버전을 씁니다.
+pnpm은 corepack으로 받는 편이 편합니다. 루트 `package.json`의 `packageManager` 필드를 읽어 정확한 버전을 씁니다.
 
 ```bash
 corepack enable
@@ -42,44 +42,63 @@ git submodule update --init --recursive
 
 ## 명령어
 
-| 명령어               | 설명                                          |
-| -------------------- | --------------------------------------------- |
-| `pnpm dev`           | 개발 서버 (포트 3100)                         |
-| `pnpm build`         | 프로덕션 빌드                                 |
-| `pnpm build:strict`  | frontmatter SEO 게이트 포함. 배포와 같은 조건 |
-| `pnpm start`         | 빌드 결과 실행                                |
-| `pnpm type:check`    | 타입 검사                                     |
-| `pnpm lint`          | ESLint                                        |
-| `pnpm lint:arch`     | Steiger. FSD 레이어와 슬라이스 경계 검사      |
-| `pnpm format`        | Prettier로 포매팅                             |
-| `pnpm format:check`  | Prettier 검사만. 파일을 고치지 않는다         |
-| `pnpm test`          | Vitest 단위 테스트와 통합 테스트              |
-| `pnpm test:watch`    | Vitest 감시 모드                              |
-| `pnpm test:coverage` | 커버리지 리포트                               |
-| `pnpm test:e2e`      | Playwright 브라우저 테스트                    |
-| `pnpm validate:seo`  | 빌드 없이 frontmatter SEO 규칙만 검사         |
-| `pnpm link:agents`   | `.agents/` 본문을 도구 디렉토리에 링크        |
+저장소 루트에서 돌립니다. 검사와 빌드는 turbo가 패키지마다 실행하고 결과를 캐시합니다.
+
+| 명령어              | 설명                                          |
+| ------------------- | --------------------------------------------- |
+| `pnpm dev`          | 개발 서버 (포트 3100)                         |
+| `pnpm build`        | 프로덕션 빌드                                 |
+| `pnpm build:strict` | frontmatter SEO 게이트 포함. 배포와 같은 조건 |
+| `pnpm type:check`   | 타입 검사                                     |
+| `pnpm lint`         | ESLint                                        |
+| `pnpm lint:arch`    | Steiger. FSD 레이어와 슬라이스 경계 검사      |
+| `pnpm format`       | Prettier로 포매팅                             |
+| `pnpm format:check` | Prettier 검사만. 파일을 고치지 않는다         |
+| `pnpm test`         | Vitest 단위 테스트와 통합 테스트              |
+| `pnpm test:e2e`     | Playwright 브라우저 테스트                    |
+| `pnpm link:agents`  | `.agents/` 본문을 도구 디렉토리에 링크        |
+
+블로그 앱에만 있는 스크립트는 `pnpm --filter @dev-blog/blog`를 앞에 붙여 돌립니다.
+
+| 스크립트        | 설명                                  |
+| --------------- | ------------------------------------- |
+| `start`         | 빌드 결과 실행                        |
+| `test:watch`    | Vitest 감시 모드                      |
+| `test:coverage` | 커버리지 리포트                       |
+| `test:e2e:ui`   | Playwright UI 모드                    |
+| `validate:seo`  | 빌드 없이 frontmatter SEO 규칙만 검사 |
 
 ## 프로젝트 구조
 
-Next.js 라우팅은 루트 `app/`이 맡고 라우트 파일은 `src/`의 구현을 재노출만 합니다. 루트 `pages/`는 README 하나만 두는 폴더입니다. 지우면 Next.js가 `src/pages`를 Pages Router로 잡아 빌드가 멈추므로 그대로 둡니다.
+pnpm 워크스페이스와 Turborepo로 묶은 저장소입니다. 블로그 앱은 `apps/blog`에 있고, ESLint와 TypeScript 설정은 `tools/`의 패키지를 앱이 가져다 씁니다. Prettier 설정은 저장소 루트에 하나만 둡니다.
+
+```
+apps/blog/       블로그 앱 (Next.js)
+tools/
+├── eslint-config/       앱이 함께 쓰는 ESLint flat config
+└── typescript-config/   앱이 함께 쓰는 tsconfig
+contents/        MDX 콘텐츠 (Git 서브모듈, 저장소 루트)
+docs/            문서 (product, design, operations, prompts)
+scripts/         서브모듈 받기와 커밋 템플릿
+```
+
+블로그 앱 안에서는 Next.js 라우팅을 `app/`이 맡고 라우트 파일은 `src/`의 구현을 재노출만 합니다. `pages/`는 README 하나만 두는 폴더입니다. 지우면 Next.js가 `src/pages`를 Pages Router로 잡아 빌드가 멈추므로 그대로 둡니다.
 
 `src/`는 FSD(Feature-Sliced Design) 여섯 레이어로 나뉩니다.
 
 ```
-app/             Next.js App Router. src/의 구현을 재노출만 한다
-pages/           README 하나만 둔다. 라우팅하지 않는다
-src/
-├── app/         providers, styles, api-routes 구현, 루트 UI
-├── pages/       home, posts, post, tags, tag, series, series-detail, about
-├── widgets/     header, footer, mobile-menu, post-list, toc, mdx-content
-├── features/    search, views, comments, theme, lightbox
-├── entities/    post, tag, series
-└── shared/      assets, config, lib, seo, test, ui
-
-contents/        MDX 콘텐츠 (Git 서브모듈, 저장소 루트)
-docs/            문서 (product, design, operations, prompts)
-scripts/         빌드 전 검사와 이미지 복사, 커밋 템플릿
+apps/blog/
+├── app/             Next.js App Router. src/의 구현을 재노출만 한다
+├── pages/           README 하나만 둔다. 라우팅하지 않는다
+├── src/
+│   ├── app/         providers, styles, api-routes 구현, 루트 UI
+│   ├── pages/       home, posts, post, tags, tag, series, series-detail, about
+│   ├── widgets/     header, footer, mobile-menu, post-list, toc, mdx-content
+│   ├── features/    search, views, comments, theme, lightbox
+│   ├── entities/    post, tag, series
+│   └── shared/      assets, config, lib, seo, test, ui
+├── e2e/             Playwright 테스트
+└── scripts/         빌드 전 검사와 이미지 복사
 ```
 
 지켜야 할 규칙은 세 가지입니다.
@@ -101,7 +120,7 @@ scripts/         빌드 전 검사와 이미지 복사, 커밋 템플릿
 - 식별자는 영어로, 주석과 커밋 메시지, 문서는 한국어로 씁니다.
 - 주석은 기본적으로 쓰지 않습니다. 코드가 무엇을 하는지는 이름과 타입으로 드러내고, 코드만 봐서는 알 수 없는 제약이나 회귀를 막는 이유가 있을 때만 남깁니다.
 - UI 컴포넌트는 직접 만듭니다. shadcn/ui와 Radix를 쓰지 않습니다. 컴포넌트 목록은 [DESIGN.md](./docs/design/DESIGN.md)에 정리돼 있습니다.
-- 아이콘은 lucide-react로 통일합니다. 브랜드 마크처럼 lucide에 없는 것만 `src/shared/assets/icons/`에 SVG로 둡니다.
+- 아이콘은 lucide-react로 통일합니다. 브랜드 마크처럼 lucide에 없는 것만 `apps/blog/src/shared/assets/icons/`에 SVG로 둡니다.
 - 실패를 감추는 코드를 넣지 않습니다. try/catch로 빈 값을 돌려주거나 임시 플래그, 의미 없는 setTimeout으로 우회하는 대신 원인을 고칩니다.
 
 ## 커밋 전 확인
@@ -175,7 +194,7 @@ private: false # true면 공개 목록에서 제외
 ---
 ```
 
-`title` 길이와 `description` 길이, `slug` 형식, `slug`와 디렉토리명 일치는 빌드 단계에서 검사합니다. 어긋나면 `pnpm build`가 실패합니다. 빌드 없이 확인하려면 `pnpm validate:seo`를 쓰세요. `description`을 120자 아래로 쓰면 검색 엔진이 본문에서 아무 문장이나 뽑아 쓰고, 160자를 넘기면 뒤가 잘립니다.
+`title` 길이와 `description` 길이, `slug` 형식, `slug`와 디렉토리명 일치는 빌드 단계에서 검사합니다. 어긋나면 `pnpm build`가 실패합니다. 빌드 없이 확인하려면 `pnpm --filter @dev-blog/blog validate:seo`를 쓰세요. `description`을 120자 아래로 쓰면 검색 엔진이 본문에서 아무 문장이나 뽑아 쓰고, 160자를 넘기면 뒤가 잘립니다.
 
 `series`와 `seriesOrder`는 둘 다 있거나 둘 다 없어야 합니다. 하나만 있으면 스키마 검증에서 걸립니다.
 
@@ -185,7 +204,7 @@ private: false # true면 공개 목록에서 제외
 
 ## 환경 변수
 
-조회수 기능을 로컬에서 켜려면 `.env.local`에 다음을 넣습니다.
+조회수 기능을 로컬에서 켜려면 `apps/blog/.env.local`에 다음을 넣습니다.
 
 ```
 UPSTASH_REDIS_REST_URL=
@@ -194,4 +213,4 @@ UPSTASH_REDIS_REST_TOKEN=
 
 없어도 빌드와 렌더는 정상 동작하고 조회수만 0으로 표시됩니다. 조회수를 확인할 일이 없다면 설정하지 않아도 됩니다.
 
-검색 엔진 소유 확인 변수 `NEXT_PUBLIC_NAVER_SITE_VERIFICATION`은 배포 환경에서만 뜻이 있어 로컬에는 넣지 않아도 됩니다. 구글은 DNS TXT 레코드로 확인돼 있어 변수가 필요 없습니다. 전체 변수 목록은 `.env.example`에 있습니다.
+검색 엔진 소유 확인 변수 `NEXT_PUBLIC_NAVER_SITE_VERIFICATION`은 배포 환경에서만 뜻이 있어 로컬에는 넣지 않아도 됩니다. 구글은 DNS TXT 레코드로 확인돼 있어 변수가 필요 없습니다. 전체 변수 목록은 `apps/blog/.env.example`에 있습니다.
