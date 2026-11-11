@@ -1,10 +1,10 @@
 ---
-description: 메타데이터와 JSON-LD, sitemap, RSS, OG 이미지를 코드에서 다룰 때 지키는 규약. 운영 절차는 docs/operations/SEO.md가 맡는다
+description: 메타데이터와 JSON-LD, sitemap, RSS, OG 이미지를 코드에서 다룰 때 지키는 규약. 운영 절차는 docs/release/SEO.md가 맡는다
 ---
 
 # SEO 규약
 
-코드를 고칠 때 지키는 규약이다. 서치 콘솔 같은 운영 절차는 `docs/operations/SEO.md`가 맡는다.
+코드를 고칠 때 지키는 규약이다. 서치 콘솔 같은 운영 절차는 `docs/release/SEO.md`가 맡는다.
 
 ## 메타데이터
 
@@ -143,6 +143,6 @@ BlogPosting의 author와 About의 Person은 같은 `@id`(`{siteUrl}/about#person
 
 `pnpm build:strict`(배포 `build:vercel`과 같은 조건)는 여기에 `STRICT_FRONTMATTER=1`을 더한다. `getAllPosts`가 frontmatter 파싱에 실패한 글을 건너뛰지 않고 던져서 빌드를 멈춘다. 일반 빌드에서는 경고 로그를 남기고 건너뛴다.
 
-기준 숫자를 바꾸려면 스크립트와 이 문서에 더해 `CONTRIBUTING.md`의 frontmatter 예시와 `docs/operations/SEO.md`의 코드가 이미 하는 것 절까지 함께 고친다. 스크립트의 실패 메시지가 이 문서를 가리킨다.
+기준 숫자를 바꾸려면 스크립트와 이 문서에 더해 `CONTRIBUTING.md`의 frontmatter 예시와 `docs/release/SEO.md`의 코드가 이미 하는 것 절까지 함께 고친다. 스크립트의 실패 메시지가 이 문서를 가리킨다.
 
 title 60자는 frontmatter 기준이고 렌더된 `<title>`에는 ` | chan9yu` 10자가 더 붙는다. 접미사를 포함하면 60자를 넘는 글이 이미 있어(2026-08-26 기준 6편) 기준을 조이려면 그 글들의 제목 수정이 먼저다.

@@ -2,7 +2,7 @@
 
 무엇을 어떤 순서로 만드는지 적는다. PRD.md의 범위를 작업 순서로 자른 것이다.
 
-버전별로 무엇이 바뀌었는지는 CHANGELOG.md가 정본이고 배포와 태그 절차는 operations/RUNBOOK.md가 맡는다. 여기는 아직 하지 않은 것과 하지 않기로 한 것만 남긴다.
+버전별로 무엇이 바뀌었는지는 CHANGELOG.md가 정본이고 배포 절차는 release/RUNBOOK.md, 태그와 브랜치는 release/BRANCHING.md가 맡는다. 여기는 아직 하지 않은 것과 하지 않기로 한 것만 남긴다.
 
 ## 하지 않기로 한 것
 

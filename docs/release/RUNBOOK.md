@@ -35,7 +35,7 @@ IndexNow는 네이버와 빙이 받는다. 구글은 지원하지 않으므로 �
 | `UPSTASH_REDIS_REST_URL`과 `UPSTASH_REDIS_REST_TOKEN`                                                                     | 둘 중 하나만 있어도 조회수가 0으로 보이고 인기 글이 최신순이 된다 |
 | `NEXT_PUBLIC_NAVER_SITE_VERIFICATION`                                                                                     | 네이버 소유 확인 meta가 나가지 않아 소유 확인이 풀릴 수 있다      |
 
-소유 확인 키는 검색 엔진 등록에만 쓰이고 없어도 사이트 동작은 그대로다. 구글은 DNS TXT 레코드로 확인돼 있어 환경변수가 필요 없다. 등록 절차는 operations/SEO.md에 있다.
+소유 확인 키는 검색 엔진 등록에만 쓰이고 없어도 사이트 동작은 그대로다. 구글은 DNS TXT 레코드로 확인돼 있어 환경변수가 필요 없다. 등록 절차는 SEO.md에 있다.
 
 토큰은 권한을 최소로 발급한다. 서브모듈 토큰은 읽기 전용이면 충분하다.
 
@@ -52,7 +52,7 @@ IndexNow는 네이버와 빙이 받는다. 구글은 지원하지 않으므로 �
 1. `develop`에서 `git fetch origin main`으로 받아온 뒤 `git merge origin/main`으로 충돌을 미리 푼다. 이 단계를 건너뛰면 PR 생성 시점에 충돌이 뜬다
 2. `gh pr create --base main --head develop`로 PR을 만든다
 3. CI(`.github/workflows/ci.yaml`)가 초록인지 확인한다
-4. **merge commit 또는 rebase merge로 머지한다. squash는 쓰지 않는다.** squash로 압축하면 `main`이 `develop`의 조상 관계를 잃어 다음 PR마다 충돌이 반복된다
+4. **merge commit 또는 rebase merge로 머지한다. squash는 쓰지 않는다.** 이유는 BRANCHING.md의 병합 절에 있다
 5. 머지 후 `v1.2.3` 형식의 주석 있는 태그를 push한다. `.github/workflows/release.yaml`이 CHANGELOG에서 해당 절을 뽑아 GitHub Release를 만든다
 
 커밋과 PR, 태그 push는 사용자가 그때그때 요청할 때만 한다.

@@ -65,7 +65,7 @@ AI 크롤러는 robots.txt에서 전부 허용한다. 검색 노출용 봇(OAI-S
 
 ### 성능
 
-PageSpeed Insights로 모바일 지표를 잰다. 기준과 절차는 operations/RUNBOOK.md의 릴리스 전 검증에 있다.
+PageSpeed Insights로 모바일 지표를 잰다. 기준과 절차는 RUNBOOK.md의 릴리스 전 검증에 있다.
 
 ## 외부 링크 쌓기
 

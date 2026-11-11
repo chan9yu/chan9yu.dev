@@ -78,7 +78,7 @@ tools/
 ├── eslint-config/       앱이 함께 쓰는 ESLint flat config
 └── typescript-config/   앱이 함께 쓰는 tsconfig
 contents/        MDX 콘텐츠 (Git 서브모듈, 저장소 루트)
-docs/            문서 (product, design, operations, prompts)
+docs/            문서 (product, ui, release)
 scripts/         서브모듈 받기와 커밋 템플릿
 ```
 
@@ -119,7 +119,7 @@ apps/blog/
 
 - 식별자는 영어로, 주석과 커밋 메시지, 문서는 한국어로 씁니다.
 - 주석은 기본적으로 쓰지 않습니다. 코드가 무엇을 하는지는 이름과 타입으로 드러내고, 코드만 봐서는 알 수 없는 제약이나 회귀를 막는 이유가 있을 때만 남깁니다.
-- UI 컴포넌트는 직접 만듭니다. shadcn/ui와 Radix를 쓰지 않습니다. 컴포넌트 목록은 [DESIGN.md](./docs/design/DESIGN.md)에 정리돼 있습니다.
+- UI 컴포넌트는 직접 만듭니다. shadcn/ui와 Radix를 쓰지 않습니다. 컴포넌트 목록은 [DESIGN.md](./docs/ui/DESIGN.md)에 정리돼 있습니다.
 - 아이콘은 lucide-react로 통일합니다. 브랜드 마크처럼 lucide에 없는 것만 `apps/blog/src/shared/assets/icons/`에 SVG로 둡니다.
 - 실패를 감추는 코드를 넣지 않습니다. try/catch로 빈 값을 돌려주거나 임시 플래그, 의미 없는 setTimeout으로 우회하는 대신 원인을 고칩니다.
 
@@ -143,35 +143,7 @@ pnpm lint
 
 ## Git 워크플로우
 
-`main`은 프로덕션 릴리스 전용이고 기본 통합 브랜치는 `develop`입니다. 기본 브랜치에 직접 커밋하지 않습니다.
-
-작업은 `develop`에서 딴 브랜치 위에서 합니다. 리모트 최신 상태에서 시작해야 나중에 충돌이 쌓이지 않습니다.
-
-```bash
-git checkout develop
-git pull origin develop
-git checkout -b feature/{슬러그}
-```
-
-### 커밋 메시지
-
-`<type>: <요약>` 형식을 씁니다. 괄호로 감싼 scope는 쓰지 않습니다.
-
-type은 `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore` 중에서 고릅니다.
-
-```
-feat: 검색 모달에 최근 포스트 추천 추가
-```
-
-본문에는 무엇을 바꿨는지가 아니라 왜 바꿨는지를 적습니다. 무엇을 바꿨는지는 diff에 이미 있습니다. 한 커밋은 하나의 작업만 담고, 각 커밋에서 빌드와 테스트가 통과해야 합니다. 리팩토링과 기능 추가는 섞지 않습니다.
-
-### Pull Request
-
-PR의 base는 `develop`입니다. `develop`을 `main`으로 올릴 때는 PR을 만들기 전에 `origin/main`을 `develop`에 먼저 merge해서 충돌을 해소합니다. 이 순서를 건너뛰면 PR마다 충돌을 만나게 됩니다.
-
-머지는 merge commit이나 rebase merge로 합니다. **squash merge는 쓰지 않습니다.** 이유는 PR 템플릿에 있습니다.
-
-`--force` 푸시는 하지 않습니다. 리베이스가 필요하면 `--force-with-lease`만 씁니다.
+`develop`에서 `feature/{슬러그}` 브랜치를 따서 작업하고 `develop`으로 PR을 엽니다. 커밋 메시지는 `<타입>: <제목>` 형식이고 squash 병합은 쓰지 않습니다. 브랜치와 커밋, 병합, `main`으로 올리는 순서는 [docs/release/BRANCHING.md](./docs/release/BRANCHING.md)에 있습니다.
 
 ## 콘텐츠 작성
 

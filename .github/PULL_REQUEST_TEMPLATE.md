@@ -11,10 +11,10 @@
 - 제품: `docs/product/PRD.md` 범위 또는 성공 기준
 - 기능 명세: `docs/product/SPEC.md` 기능 또는 기술 결정
 - 로드맵: `docs/product/ROADMAP.md` 작업 순서 또는 하지 않기로 한 것
-- 디자인 방향: `docs/design/DESIGN.md` 토큰 또는 디자인 시스템
-- 화면 명세: `docs/design/DESIGN-SPEC.md` 화면 또는 공통 컴포넌트
-- 운영: `docs/operations/RUNBOOK.md` 배포와 장애 대응
-- 검색 유입: `docs/operations/SEO.md` 코드 밖 SEO 작업
+- 디자인 방향: `docs/ui/DESIGN.md` 토큰 또는 디자인 시스템
+- 화면 명세: `docs/ui/DESIGN-SPEC.md` 화면 또는 공통 컴포넌트
+- 운영: `docs/release/RUNBOOK.md` 배포와 장애 대응
+- 검색 유입: `docs/release/SEO.md` 코드 밖 SEO 작업
 
 공개 계약이나 동작 규칙을 바꿨다면 해당 문서를 이 PR에서 함께 고친다.
 

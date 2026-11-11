@@ -11,7 +11,7 @@ apps/blog/       블로그 앱. Next.js 16
 tools/           eslint-config와 typescript-config. 앱이 함께 쓰는 설정 패키지
 contents/        MDX 콘텐츠 (별도 저장소, Git 서브모듈)
 scripts/         저장소 공통 스크립트. 서브모듈 받기와 커밋 템플릿
-docs/            문서. product, design, operations, prompts
+docs/            문서. product, ui, release
 ```
 
 이 문서와 룰, 스킬에서 `app/`과 `pages/`, `src/`, `public/`, `e2e/`, `scripts/validate-seo.mjs`처럼 앱 안을 가리키는 경로는 `apps/blog/`를 기준으로 읽는다. 룰의 grep 명령도 `apps/blog`에서 돌린다.
@@ -55,7 +55,7 @@ pnpm test:e2e        # Playwright. dev 서버(3100)를 자동 기동, 로컬 전
 
 **언어.** 응답과 주석, 커밋 메시지, 문서를 한국어로 쓴다. 코드 식별자는 영어로 쓴다. 가운뎃점과 화살표, em dash, 이모지, 한자를 쓰지 않는다. 나열은 조사와 쉼표로 풀고 흐름은 문장으로 쓴다.
 
-**Git 쓰기.** `git commit`과 `git push`, `gh pr create`, 브랜치 생성은 사용자가 그때 명시적으로 요청할 때만 한다. 지난번 승인이 이번 작업까지 이어지지 않는다. 자세한 규약은 `.agents/rules/git-workflow.md`에 있다.
+**Git 쓰기.** `git commit`과 `git push`, `gh pr create`, 브랜치 생성은 사용자가 그때 명시적으로 요청할 때만 한다. 지난번 승인이 이번 작업까지 이어지지 않는다. 자세한 규약은 `docs/release/BRANCHING.md`에 있다.
 
 **UI는 직접 만든다.** shadcn/ui와 Radix를 쓰지 않는다. 새 UI 요소를 shadcn CLI로 가져오지 않는다.
 
@@ -75,32 +75,31 @@ pnpm test:e2e        # Playwright. dev 서버(3100)를 자동 기동, 로컬 전
 
 필요한 것만 찾아 읽는다. 전부 읽지 않는다.
 
-| 문서                         | 언제 읽는가                        |
-| ---------------------------- | ---------------------------------- |
-| `docs/product/PRD.md`        | 무엇을 왜 만드는지, 범위를 정할 때 |
-| `docs/product/SPEC.md`       | 기능 동작과 지난 기술 결정을 볼 때 |
-| `docs/product/ROADMAP.md`    | 작업 순서와 하지 않기로 한 것      |
-| `docs/design/DESIGN.md`      | 색과 타이포, 모션, 디자인 시스템   |
-| `docs/design/DESIGN-SPEC.md` | 화면 배치와 반응형, 접근성 요구    |
-| `docs/operations/RUNBOOK.md` | 배포하거나 무언가 깨졌을 때        |
-| `docs/operations/SEO.md`     | 코드 밖 검색 유입 작업             |
-| `docs/README.md`             | 문서를 어디에 둘지 정할 때         |
-| `CONTRIBUTING.md`            | 환경 설정과 명령어, 콘텐츠 작성법  |
+| 문서                      | 언제 읽는가                        |
+| ------------------------- | ---------------------------------- |
+| `docs/product/PRD.md`     | 무엇을 왜 만드는지, 범위를 정할 때 |
+| `docs/product/SPEC.md`    | 기능 동작과 지난 기술 결정을 볼 때 |
+| `docs/product/ROADMAP.md` | 작업 순서와 하지 않기로 한 것      |
+| `docs/ui/DESIGN.md`       | 색과 타이포, 모션, 디자인 시스템   |
+| `docs/ui/DESIGN-SPEC.md`  | 화면 배치와 반응형, 접근성 요구    |
+| `docs/release/RUNBOOK.md` | 배포하거나 무언가 깨졌을 때        |
+| `docs/release/SEO.md`     | 코드 밖 검색 유입 작업             |
+| `docs/README.md`          | 문서를 어디에 둘지 정할 때         |
+| `CONTRIBUTING.md`         | 환경 설정과 명령어, 콘텐츠 작성법  |
 
 ## 룰
 
 룰 본문은 `.agents/rules/`에 있다. Claude Code는 링크로 자동으로 읽고, 자동으로 읽지 않는 도구에서는 작업 전에 직접 연다. 링크 규약과 추가 방법은 `.agents/README.md`가 정본이다.
 
-룰은 여섯이다.
+룰은 다섯이다.
 
-| 룰                | 무엇을 다루는가                                                        |
-| ----------------- | ---------------------------------------------------------------------- |
-| `git-workflow.md` | 브랜치 전략과 커밋 메시지 형식, 머지 방식, 금지 패턴                   |
-| `no-fallback.md`  | 오류를 감싸 빈 값을 돌려주는 코드 금지. 허용되는 축소 동작의 조건      |
-| `comments.md`     | 주석을 쓰는 네 가지 경우. 지우면 동작이 깨지는 지시문 주석             |
-| `seo.md`          | 메타데이터와 JSON-LD 배치, sitemap, RSS, OG 이미지, frontmatter 게이트 |
-| `tailwind.md`     | `X-[value]` 임의값 금지. 토큰과 `@utility`로 옮기는 네 갈래            |
-| `testing.md`      | 테스팅 트로피. 기본 동작은 삭제. 층마다 소유하는 것과 지우는 기준      |
+| 룰               | 무엇을 다루는가                                                        |
+| ---------------- | ---------------------------------------------------------------------- |
+| `no-fallback.md` | 오류를 감싸 빈 값을 돌려주는 코드 금지. 허용되는 축소 동작의 조건      |
+| `comments.md`    | 주석을 쓰는 네 가지 경우. 지우면 동작이 깨지는 지시문 주석             |
+| `seo.md`         | 메타데이터와 JSON-LD 배치, sitemap, RSS, OG 이미지, frontmatter 게이트 |
+| `tailwind.md`    | `X-[value]` 임의값 금지. 토큰과 `@utility`로 옮기는 네 갈래            |
+| `testing.md`     | 테스팅 트로피. 기본 동작은 삭제. 층마다 소유하는 것과 지우는 기준      |
 
 ## 하네스
 

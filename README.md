@@ -44,16 +44,16 @@ Next.js 16 App Router와 MDX로 만든 개인 개발 블로그입니다. 글은 
 
 ## 문서
 
-| 문서                                                  | 내용                            |
-| ----------------------------------------------------- | ------------------------------- |
-| [product/PRD.md](./docs/product/PRD.md)               | 무엇을 왜 만드는지, 범위와 목표 |
-| [product/SPEC.md](./docs/product/SPEC.md)             | 기능이 정확히 어떻게 동작하는지 |
-| [product/ROADMAP.md](./docs/product/ROADMAP.md)       | 아직 하지 않은 것과 뺀 것       |
-| [design/DESIGN.md](./docs/design/DESIGN.md)           | 디자인 방향, 톤과 색            |
-| [design/DESIGN-SPEC.md](./docs/design/DESIGN-SPEC.md) | 화면별 배치와 상태              |
-| [operations/RUNBOOK.md](./docs/operations/RUNBOOK.md) | 배포 절차와 장애 대응           |
-| [operations/SEO.md](./docs/operations/SEO.md)         | 코드 밖에서 하는 검색 유입 작업 |
-| [CHANGELOG.md](./CHANGELOG.md)                        | 버전별 변경 내역                |
+| 문서                                            | 내용                            |
+| ----------------------------------------------- | ------------------------------- |
+| [product/PRD.md](./docs/product/PRD.md)         | 무엇을 왜 만드는지, 범위와 목표 |
+| [product/SPEC.md](./docs/product/SPEC.md)       | 기능이 정확히 어떻게 동작하는지 |
+| [product/ROADMAP.md](./docs/product/ROADMAP.md) | 아직 하지 않은 것과 뺀 것       |
+| [ui/DESIGN.md](./docs/ui/DESIGN.md)             | 디자인 방향, 톤과 색            |
+| [ui/DESIGN-SPEC.md](./docs/ui/DESIGN-SPEC.md)   | 화면별 배치와 상태              |
+| [release/RUNBOOK.md](./docs/release/RUNBOOK.md) | 배포 절차와 장애 대응           |
+| [release/SEO.md](./docs/release/SEO.md)         | 코드 밖에서 하는 검색 유입 작업 |
+| [CHANGELOG.md](./CHANGELOG.md)                  | 버전별 변경 내역                |
 
 ## 배포
 
