@@ -56,7 +56,8 @@ git submodule update --init --recursive
 | `pnpm format:check` | Prettier 검사만. 파일을 고치지 않는다         |
 | `pnpm test`         | Vitest 단위 테스트와 통합 테스트              |
 | `pnpm test:e2e`     | Playwright 브라우저 테스트                    |
-| `pnpm link:agents`  | `.agents/` 본문을 도구 디렉토리에 링크        |
+| `pnpm check`        | 아래 커밋 전 확인을 한 번에 돌린다            |
+| `pnpm harness:sync` | `.agents/` 원본을 도구 폴더로 복사한다        |
 
 블로그 앱에만 있는 스크립트는 `pnpm --filter @dev-blog/blog`를 앞에 붙여 돌립니다.
 
@@ -111,9 +112,9 @@ apps/blog/
 
 ## AI 협업 설정
 
-저장소 루트의 `.agents/`와 `.claude/`는 AI 코딩 도구가 읽는 파일입니다. 사람이 쓰는 코드는 여기 없습니다.
+저장소 루트의 `AGENTS.md`와 `.agents/`, `.claude/`, `.codex/`는 AI 코딩 도구가 읽는 파일입니다. 사람이 쓰는 코드는 여기 없습니다.
 
-본문은 `.agents/`에 한 벌만 두고 도구 디렉토리에는 링크만 둡니다. 규칙이나 스킬을 더했으면 `pnpm link:agents`로 링크를 겁니다. 자세한 규약은 [.agents/README.md](./.agents/README.md)에 있습니다.
+원본은 `.agents/`에 두고 `.claude/`와 `.codex/`에는 생성기가 만든 복사본을 둡니다. 룰이나 스킬을 고쳤으면 `pnpm harness:sync`로 복사본을 맞추고 같은 커밋에 넣습니다. 커밋할 때 lefthook이 원본과 복사본이 같은지 봅니다. 자세한 규약은 [.agents/README.md](./.agents/README.md)에 있습니다.
 
 ## 코드 규약
 
@@ -125,19 +126,15 @@ apps/blog/
 
 ## 커밋 전 확인
 
-커밋하기 전에 다섯 가지를 통과시킵니다. 타입 검사가 가장 빠르고 lint가 가장 느리므로 이 순서가 실패를 빨리 드러냅니다.
+커밋하기 전에 `pnpm check`를 통과시킵니다. 타입 검사와 ESLint, Steiger, Prettier 검사, 테스트, 빌드, 하네스 대조를 차례로 돌리고 하나라도 실패하면 거기서 멈춥니다. UI를 바꿨으면 `pnpm test:e2e`도 돌립니다.
 
 ```bash
-pnpm type:check
-pnpm lint:arch
-pnpm test
-pnpm build
-pnpm lint
+pnpm check
 ```
 
 하나라도 실패하면 커밋하지 않습니다. 테스트를 건너뛰거나 lint 규칙을 끄는 방식으로 통과시키지 않습니다. 그것은 통과가 아니라 검사를 치운 것입니다.
 
-`pnpm install`을 하면 lefthook이 훅을 겁니다. 커밋할 때 ESLint와 Prettier 검사가 돌고, 푸시할 때 타입 검사가 돕니다. 검사는 바뀐 파일만이 아니라 저장소 전체를 봅니다. 다른 데서 넘어온 오류로 커밋이 막히면 그쪽을 먼저 고쳐야 합니다.
+`pnpm install`을 하면 lefthook이 훅을 겁니다. 커밋할 때 ESLint와 Prettier 검사, 하네스 대조가 돌고, 푸시할 때 타입 검사가 돕니다. 검사는 바뀐 파일만이 아니라 저장소 전체를 봅니다. 다른 데서 넘어온 오류로 커밋이 막히면 그쪽을 먼저 고쳐야 합니다.
 
 한 파일에 스테이징된 변경과 스테이징되지 않은 변경이 섞여 있으면(`git status --short`에서 `MM`) 훅이 고친 내용이 유실될 수 있으니 커밋 전에 정리하세요.
 

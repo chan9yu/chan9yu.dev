@@ -1,5 +1,12 @@
 ---
-description: 메타데이터와 JSON-LD, sitemap, RSS, OG 이미지를 코드에서 다룰 때 지키는 규약. 운영 절차는 docs/release/SEO.md가 맡는다
+description: 메타데이터와 JSON-LD, sitemap, RSS, OG 이미지, frontmatter 게이트를 코드에서 다룰 때 지키는 것. 운영 절차는 docs/release/SEO.md
+paths:
+  - "apps/blog/app/**"
+  - "apps/blog/src/shared/seo/**"
+  - "apps/blog/src/shared/config/**"
+  - "apps/blog/src/pages/**"
+  - "apps/blog/src/app/**"
+  - "apps/blog/scripts/**"
 ---
 
 # SEO 규약

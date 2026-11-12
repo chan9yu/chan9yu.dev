@@ -70,6 +70,9 @@ jobs:
       - name: Prettier
         run: pnpm format:check
 
+      - name: 하네스 대조
+        run: pnpm harness:check
+
       - name: Vitest
         run: pnpm test
 

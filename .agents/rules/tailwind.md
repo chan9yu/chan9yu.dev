@@ -1,5 +1,7 @@
 ---
-description: X-[value] 임의값을 쓰지 않는다. 값은 토큰과 @utility에서 온다. 어긋난 값을 옮기는 네 갈래
+description: X-[value] 임의값을 쓰지 않는다. 값은 토큰과 @utility에서 온다. 어긋난 값을 옮기는 네 갈래와 글자 크기 토큰의 함정
+paths:
+  - "apps/**/*.{tsx,css}"
 ---
 
 # Tailwind 클래스

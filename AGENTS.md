@@ -1,121 +1,77 @@
-# chan9yu 개발 블로그
+# AGENTS.md
 
-한국어권 프론트엔드 엔지니어를 위한 1인 저자 기술 블로그.
+chan9yu 개발 블로그. 한국어권 프론트엔드 엔지니어를 위한 1인 저자 기술 블로그(chan9yu.dev)다. 블로그 앱과 함께 쓰는 설정 패키지를 pnpm 워크스페이스와 Turborepo로 묶는다.
+
+## 규칙
+
+- 문서와 주석, 커밋 메시지, 응답은 한국어. 코드 식별자는 영어. 가운뎃점과 화살표, em dash, 이모지, 한자를 쓰지 않는다
+- 주석을 쓰지 않는다. 코드만 읽어서는 알 수 없는 넷(외부 제약, 호출 순서 가정, 우회 코드의 근거, 회귀를 막는 이유)만 예외다
+- 고친 뒤 `pnpm check`가 통과해야 끝난 것이다. UI를 바꿨으면 `pnpm test:e2e`도 통과해야 한다
+- 커밋과 푸시, 브랜치 생성, PR은 사용자가 그때 요청할 때만 한다. 지난번 승인이 이번 작업까지 이어지지 않는다. 규약은 `docs/release/BRANCHING.md`에 있다
+- 버전 번호를 올리지 않는다. `apps/blog/package.json`의 `version`과 `CHANGELOG.md`의 새 절, 태그 이름은 사용자에게 묻고 쓴다
+- 근거가 있다는 것과 승인을 받았다는 것은 다르다. 화면에 보이는 동작(애니메이션, 레이아웃, 색)이나 저장소 밖으로 나가는 것(버전, 태그, 배포)을 바꾸거나 무언가를 지울 때는 문서에 있거나 규칙에 맞아도 먼저 묻는다
+- 의존성 추가와 삭제, 아키텍처, 빌드와 CI 설정, 공개 타입, 룰을 바꾸기 전에 묻는다
+- UI는 직접 만든다. shadcn/ui와 Radix를 쓰지 않는다
+- 오류를 감싸 빈 값을 돌려주지 않는다. 의미 없는 `setTimeout`과 임시 플래그, 재시도로 넘기지 않고 원인을 고친다
+- `contents/`는 별도 저장소다. 글 본문을 승인 없이 고치지 않는다. 블로그는 빌드할 때만 읽는다
+- 인증키와 토큰, 비밀번호는 저장소에 넣지 않는다
+- Next.js 16은 학습한 내용과 다르다. 코드를 쓰기 전에 `apps/blog/node_modules/next/dist/docs/`의 안내를 읽는다
 
 ## 구조
 
-pnpm 워크스페이스와 Turborepo로 묶은 저장소다. 블로그 앱은 `apps/blog`에 있다. ESLint와 TypeScript 설정은 `tools/`의 패키지로 나눠 앱이 가져다 쓰고, Prettier 설정과 lefthook은 저장소 루트에 둔다.
+| 자리                      | 무엇                                                                                 |
+| ------------------------- | ------------------------------------------------------------------------------------ |
+| `apps/blog`               | 블로그. Next.js 16 App Router와 FSD. 폴더 구조는 `.agents/rules/architecture.md`     |
+| `tools/eslint-config`     | 함께 쓰는 ESLint 설정                                                                |
+| `tools/typescript-config` | 함께 쓰는 TypeScript 설정                                                            |
+| `contents`                | 글 저장소 `chan9yu/dev-blog-archive`의 서브모듈. private이라 받을 때 토큰이 필요하다 |
+| `scripts`                 | 서브모듈 받기와 커밋 템플릿                                                          |
+| `docs/`                   | 기준 문서. 어느 문서가 무엇을 답하는지는 `docs/README.md`                            |
+| `.agents/`                | 룰과 스킬, 서브에이전트의 원본. 고치는 법은 `.agents/README.md`                      |
 
-```
-apps/blog/       블로그 앱. Next.js 16
-tools/           eslint-config와 typescript-config. 앱이 함께 쓰는 설정 패키지
-contents/        MDX 콘텐츠 (별도 저장소, Git 서브모듈)
-scripts/         저장소 공통 스크립트. 서브모듈 받기와 커밋 템플릿
-docs/            문서. product, ui, release
-```
-
-이 문서와 룰, 스킬에서 `app/`과 `pages/`, `src/`, `public/`, `e2e/`, `scripts/validate-seo.mjs`처럼 앱 안을 가리키는 경로는 `apps/blog/`를 기준으로 읽는다. 룰의 grep 명령도 `apps/blog`에서 돌린다.
-
-### 블로그 앱
-
-Next.js 라우팅은 `app/`이 맡고 라우트 파일은 `src/`의 구현을 재노출만 한다. 예외는 route segment config(`dynamicParams` 등) 하나다. 재노출하면 빌드가 거부하므로 라우트 파일에 직접 선언한다. `src/`는 FSD 레이어 여섯으로 나뉜다. 위에서부터 `app`과 `pages`, `widgets`, `features`, `entities`, `shared` 순이고 위 레이어가 아래 레이어만 참조한다. 슬라이스 밖에서는 public API(`index.ts`)로만 가져오고 서버 전용 수출은 `index.server.ts`로 분리한다. entities끼리는 import 대신 구조적 타입으로 경계를 지킨다. 레이어 경계는 도구 둘이 막는다. eslint 내장 no-restricted-imports가 위 레이어 참조와 깊은 import를 에디터에서 잡고, Steiger가 CI에서 같은 레이어 슬라이스끼리의 크로스 임포트까지 잡는다. glob 패턴만으로는 자기 슬라이스를 구분할 수 없어 크로스 임포트가 eslint를 통과한다.
-
-```
-app/             Next.js App Router. 재노출만 한다
-pages/           README 하나만 둔다. 라우팅하지 않는다
-src/app/         providers, styles, api-routes 구현, 루트 UI
-src/pages/       home, posts, post, tags, tag, series, series-detail, about
-src/widgets/     header, footer, mobile-menu, post-list, toc, mdx-content
-src/features/    search, views, comments, theme, lightbox
-src/entities/    post, tag, series
-src/shared/      assets, config, lib, seo, test, ui
-```
-
-`apps/blog/pages/`는 지우지 않는다. 없으면 Next.js가 `src/pages`를 Pages Router로 잡아 빌드가 E801로 멈춘다. 여기에 라우트 파일을 만들지도 않는다. 이 폴더가 있으면 `usePathname`의 반환 타입이 `string | null`이 되므로 `null`을 활성 상태 아님으로 다룬다.
-
-## 명령어
-
-저장소 루트에서 돌린다. `format`만 Prettier를 직접 부르고 나머지는 turbo가 패키지마다 실행한다.
-
-```bash
-pnpm dev             # 개발 서버 (port 3100)
-pnpm build           # 프로덕션 빌드
-pnpm build:strict    # frontmatter SEO 게이트 포함. 배포와 같은 조건
-pnpm lint            # ESLint
-pnpm lint:arch       # Steiger. FSD 레이어와 슬라이스 경계 검사
-pnpm format          # Prettier
-pnpm type:check      # 타입 검사
-pnpm test            # Vitest
-pnpm test:e2e        # Playwright. dev 서버(3100)를 자동 기동, 로컬 전용
-```
-
-루트에 없는 스크립트는 앱을 지정해 돌린다. `pnpm --filter @dev-blog/blog test:watch`처럼 쓴다. 릴리스 버전은 `apps/blog/package.json`의 `version`에 있다.
-
-## 늘 지킬 것
-
-**언어.** 응답과 주석, 커밋 메시지, 문서를 한국어로 쓴다. 코드 식별자는 영어로 쓴다. 가운뎃점과 화살표, em dash, 이모지, 한자를 쓰지 않는다. 나열은 조사와 쉼표로 풀고 흐름은 문장으로 쓴다.
-
-**Git 쓰기.** `git commit`과 `git push`, `gh pr create`, 브랜치 생성은 사용자가 그때 명시적으로 요청할 때만 한다. 지난번 승인이 이번 작업까지 이어지지 않는다. 자세한 규약은 `docs/release/BRANCHING.md`에 있다.
-
-**UI는 직접 만든다.** shadcn/ui와 Radix를 쓰지 않는다. 새 UI 요소를 shadcn CLI로 가져오지 않는다.
-
-**근본 원인.** 문제를 우회하지 않고 원인을 고친다. 의미 없는 `setTimeout`과 임시 플래그 변수, 재시도로 넘기지 않는다.
-
-**오류를 감추지 않는다.** 파일 읽기나 네트워크 호출을 감싸 빈 값을 돌려주는 코드를 만들지 않는다. 오류가 안 나는 것처럼 보이게 하는 대신 오류가 날 수 없는 설계로 바꾼다. 이 규칙이 생긴 사고 이력은 `.agents/rules/no-fallback.md`에 있다.
-
-**SSG를 먼저 생각한다.** 콘텐츠 페이지는 빌드 타임에 만든다. 런타임에 `contents/`를 읽는 코드를 새로 넣지 않는다.
-
-**contents 서브모듈.** 별도 저장소다. 글 본문을 사용자 승인 없이 고치지 않는다. 렌더링에 문제가 있으면 렌더링 쪽에서 푼다.
-
-**승인이 필요한 것.** 의존성 추가와 삭제, 아키텍처 변경, 빌드 설정 변경, 공개 타입 변경, 규칙 파일 수정. 확신이 없으면 묻는다.
-
-**주석.** 기본은 주석을 쓰지 않는 것이다. 코드가 표현하지 못하는 것만 적는다. 외부 제약, 호출 순서 가정, 우회 코드의 근거, 회귀를 막는 이유 넷이다.
-
-## 문서
-
-필요한 것만 찾아 읽는다. 전부 읽지 않는다.
-
-| 문서                      | 언제 읽는가                        |
-| ------------------------- | ---------------------------------- |
-| `docs/product/PRD.md`     | 무엇을 왜 만드는지, 범위를 정할 때 |
-| `docs/product/SPEC.md`    | 기능 동작과 지난 기술 결정을 볼 때 |
-| `docs/product/ROADMAP.md` | 작업 순서와 하지 않기로 한 것      |
-| `docs/ui/DESIGN.md`       | 색과 타이포, 모션, 디자인 시스템   |
-| `docs/ui/DESIGN-SPEC.md`  | 화면 배치와 반응형, 접근성 요구    |
-| `docs/release/RUNBOOK.md` | 배포하거나 무언가 깨졌을 때        |
-| `docs/release/SEO.md`     | 코드 밖 검색 유입 작업             |
-| `docs/README.md`          | 문서를 어디에 둘지 정할 때         |
-| `CONTRIBUTING.md`         | 환경 설정과 명령어, 콘텐츠 작성법  |
+룰과 문서에서 `src/`와 `app/`, `public/`, `e2e/`처럼 앱 안을 가리키는 경로는 `apps/blog/` 기준이다.
 
 ## 룰
 
-룰 본문은 `.agents/rules/`에 있다. Claude Code는 링크로 자동으로 읽고, 자동으로 읽지 않는 도구에서는 작업 전에 직접 연다. 링크 규약과 추가 방법은 `.agents/README.md`가 정본이다.
+`.agents/rules/`가 본문이다. 룰마다 `paths`가 있고 그 패턴의 파일을 만질 때 읽는다. 룰을 스스로 읽지 않는 도구는 작업 전에 해당 파일을 직접 연다.
 
-룰은 다섯이다.
+<!-- agents-sync:rules:begin -->
 
-| 룰               | 무엇을 다루는가                                                        |
-| ---------------- | ---------------------------------------------------------------------- |
-| `no-fallback.md` | 오류를 감싸 빈 값을 돌려주는 코드 금지. 허용되는 축소 동작의 조건      |
-| `comments.md`    | 주석을 쓰는 네 가지 경우. 지우면 동작이 깨지는 지시문 주석             |
-| `seo.md`         | 메타데이터와 JSON-LD 배치, sitemap, RSS, OG 이미지, frontmatter 게이트 |
-| `tailwind.md`    | `X-[value]` 임의값 금지. 토큰과 `@utility`로 옮기는 네 갈래            |
-| `testing.md`     | 테스팅 트로피. 기본 동작은 삭제. 층마다 소유하는 것과 지우는 기준      |
+<!-- 이 표식 사이는 .agents/scripts/agents-sync.mjs가 .agents/rules의 description에서 만든다. 손으로 고치지 않는다 -->
+
+- `architecture.md`. 블로그 앱의 폴더와 FSD 레이어, 라우트 파일, 슬라이스 경계. 새 파일을 어디에 둘지 정할 때
+- `comments.md`. 주석을 쓰는 네 경우(외부 제약, 호출 순서 가정, 우회 코드의 근거, 회귀를 막는 이유)와 쓰지 않는 주석, 지우면 동작이 깨지는 지시문 주석
+- `documentation.md`. 문서를 어디에 쓰는지와 정해지지 않은 것을 다루는 법, 쓰는 법이 적힌 곳
+- `no-fallback.md`. 오류를 감싸 빈 값을 돌려주는 코드를 쓰지 않는다. 실패를 드러내거나 실패할 수 없는 설계로 바꾸고, 허용되는 축소 동작의 세 조건
+- `seo.md`. 메타데이터와 JSON-LD, sitemap, RSS, OG 이미지, frontmatter 게이트를 코드에서 다룰 때 지키는 것. 운영 절차는 docs/release/SEO.md
+- `tailwind.md`. X-[value] 임의값을 쓰지 않는다. 값은 토큰과 @utility에서 온다. 어긋난 값을 옮기는 네 갈래와 글자 크기 토큰의 함정
+- `testing.md`. 테스트를 쓰거나 지울 때 지킬 것. 테스팅 트로피와 층마다 맡는 것, 지우는 기준과 지우면 안 되는 것
+- `ui.md`. UI를 직접 만들 때 지킬 것. 토큰과 프리미티브, 대화상자 계열을 Dialog 위에 얹는 법, WCAG 2.2 AA로 확인할 것
+
+<!-- agents-sync:rules:end -->
 
 ## 하네스
 
-**목표.** 이 저장소에서 실제로 깨지는 자리를 지킨다. 레이어 경계와 직접 만든 UI, 접근성, 저장소 규칙 위반 넷이다.
+`.claude/`와 `.codex/`의 룰과 스킬, 서브에이전트는 `.agents/`에서 만든 복사본이다. 복사본을 고치지 않고 원본을 고친 뒤 `pnpm harness:sync`를 돌린다.
 
-**진입점은 `main-harness` 스킬 하나다.** 코드를 만들거나 고치는 요청이면 종류를 가리지 않고 여기서 시작한다. 범위 판정과 에이전트 배분, 게이트 순서를 그 스킬이 정한다. 단순 질문과 문서 조회, 커밋과 배포만 하는 요청은 직접 답한다.
+- 스킬 `dev-blog-dev`. 기능을 만들거나 동작을 바꾸기 전에 읽는다
+- 서브에이전트 `dev-blog-reviewer`. 구현을 끝내고 커밋하기 전에 부르는 읽기 전용 리뷰어다
 
-**에이전트 넷.** fsd-architect가 레이어 배치와 경계를 정하고, ui-builder가 토큰 위에 컴포넌트를 만들고, a11y-verifier가 접근성을 판정하고, code-reviewer가 규칙 위반을 잡는다. **만든 사람이 판정하지 않는다.** 이 분리가 하네스의 전부다.
+## 명령
 
-**스킬 셋.** `main-harness`가 진입점이고, `primitive-build`가 프리미티브 구현 절차를, `a11y-dialog-check`가 대화상자 접근성 검증을 맡는다.
+저장소 루트에서 돌린다. 검사와 빌드는 turbo가 패키지마다 실행한다.
 
-**변경 이력.**
+```bash
+pnpm dev             # 개발 서버 (port 3100)
+pnpm check           # 타입 검사, lint, Steiger, 포맷 검사, 테스트, 빌드, 하네스 대조
+pnpm build:strict    # frontmatter SEO 게이트 포함. 배포와 같은 조건
+pnpm test:e2e        # Playwright. 로컬에서는 dev 서버(3100)를 띄워 쓴다
+pnpm format          # Prettier로 고쳐 쓴다
+pnpm harness:sync    # .agents 원본을 도구 자리로 복사한다
+```
 
-| 날짜       | 변경 내용                          | 대상                                           | 사유                                                                                        |
-| ---------- | ---------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| 2026-08-27 | `main-harness` 오케스트레이터 추가 | skills/main-harness                            | 기능 요청에 자동으로 붙는 진입점이 없었다                                                   |
-| 2026-08-27 | `fsd-nextjs` 스킬 삭제             | skills/fsd-nextjs                              | 일반 FSD 교과서 986줄이고, 레이어 이름에 밑줄을 붙이라며 이 저장소의 결정과 반대를 지시했다 |
-| 2026-08-27 | 터치 대상 기준을 44px에서 24px로   | agents/a11y-verifier, skills/a11y-dialog-check | 44px은 AAA(2.5.5)다. AA(2.5.8)는 24px이고 예외가 넷 있다                                    |
-| 2026-08-27 | 대화상자 검증 항목을 한 곳으로     | agents 둘, skills 둘                           | 같은 목록이 네 곳에 있어 네이티브 dialog 전환 뒤 서로 어긋났다                              |
+루트에 없는 스크립트는 `pnpm --filter @dev-blog/blog <스크립트>`로 돌린다. 태스크 이름은 `type:check`다. `typecheck`가 아니다.
+
+## 기준 문서
+
+무엇을 만드는지는 `docs/product/PRD.md`, 어떻게 동작하는지는 `docs/product/SPEC.md`, 화면은 `docs/ui/DESIGN-SPEC.md`, 색과 글자, 모션 값은 `docs/ui/DESIGN.md`, 배포와 장애 대응은 `docs/release/RUNBOOK.md`가 답한다. 문서와 코드가 어긋나면 고치기 전에 어긋난 곳을 보여주고 묻는다.
