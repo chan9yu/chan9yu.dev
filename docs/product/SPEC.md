@@ -42,7 +42,7 @@
 
 **동작 규칙.** 저자가 contents 서브모듈(비공개 저장소 dev-blog-archive)의 `posts/{slug}/index.mdx`에 글을 쓰고 커밋, 푸시하면 배포 빌드가 발행을 끝낸다. 빌드 전에 두 스크립트가 돈다. `validate-seo.mjs`는 title 60자 이내, description 120~160자, slug 형식과 디렉토리명 일치를 검사해 위반 시 빌드를 중단한다. `copy-images.mjs`는 `contents/posts/{slug}/images/`를 `public/posts/{slug}/images/`로 복사한다. 변경된 파일만 복사하고 원본이 사라진 디렉토리는 정리한다.
 
-**frontmatter.** zod 스키마 `PostFrontmatterSchema`가 단일 진실 공급원이다.
+**frontmatter.** zod 스키마 `PostFrontmatterSchema`가 정본이다.
 
 | 필드                | 필수 | 규칙                                          |
 | ------------------- | ---- | --------------------------------------------- |
@@ -56,7 +56,7 @@
 | thumbnail           | 선택 | `/posts/{slug}/images/` 경로                  |
 | series, seriesOrder | 선택 | 함께 설정하거나 함께 생략                     |
 
-**경계 조건.** `@`로 시작하는 디렉토리(`@template`)는 스캔에서 제외된다. Vercel 빌드는 `STRICT_FRONTMATTER=1`이라 frontmatter 위반이 빌드 실패가 되고, 로컬 일반 빌드는 경고 후 해당 글만 건너뛴다.
+**경계 조건.** `@`로 시작하는 디렉토리(`@template`)는 스캔에서 제외된다. Vercel 빌드는 `STRICT_FRONTMATTER=1`이라 frontmatter 위반이 빌드 실패가 되고, 로컬 일반 빌드는 경고를 남기고 그 글만 건너뛴다.
 
 **데이터.** 빌드 타임에 파일시스템에서 읽는다. `getPublicPosts()`는 React cache로 감싸 렌더 트리당 한 번만 스캔한다. 런타임에는 contents를 읽지 않는다. v1.1.2 프로덕션 장애 이후의 원칙이다.
 
@@ -92,7 +92,7 @@
 
 ### 태그
 
-**동작 규칙.** 허브는 태그 카드 그리드(태그명과 글 수), 상세는 해당 태그의 글 목록이다. 목록은 포스트 목록의 무한 스크롤을 재사용한다. 태그는 한글을 허용하고 slug의 하이픈은 표시할 때 공백으로 되돌린다.
+**동작 규칙.** 허브는 태그 카드 그리드(태그명과 글 수), 상세는 그 태그의 글 목록이다. 목록은 포스트 목록의 무한 스크롤을 재사용한다. 태그는 한글을 허용하고 slug의 하이픈은 표시할 때 공백으로 되돌린다.
 
 **화면 흐름.** `/tags`에서 `/tags/{tag}`로. 글 상세의 태그 칩에서도 진입한다. 한글 태그는 URL에서 percent 인코딩된다.
 
@@ -166,7 +166,7 @@
 
 **화면 흐름.** `/about`.
 
-**경계 조건.** about 파일이 없으면 빌드가 실패한다. 무음 대체는 없다.
+**경계 조건.** about 파일이 없으면 빌드가 실패한다. 다른 내용으로 대신 채우지 않는다.
 
 **데이터.** 빌드 타임에 파일을 읽는다.
 
@@ -188,7 +188,7 @@ sitemap은 공개 글과 시리즈 전부, 글이 2편 이상인 태그를 담�
 
 **동작 규칙.** `/badge/recent/{index}`(0부터 5)는 N번째 최신 공개 글로 302 리다이렉트한다. `/badge/recent/{index}/{theme}`(dark 또는 light)는 480x440 PNG 카드를 돌려준다. 카드는 썸네일(16:9)과 제목 2줄, 날짜로 구성되고 썸네일이 없으면 브랜드 표시로 대체한다. GitHub README에는 picture 태그와 prefers-color-scheme으로 라이트와 다크를 자동 교체해 넣는다.
 
-**화면 흐름.** 블로그 화면이 아니라 GitHub 프로필 README에서 소비된다.
+**화면 흐름.** 블로그 화면에는 나오지 않는다. GitHub 프로필 README가 이 이미지를 불러 쓴다.
 
 **경계 조건.** 범위 밖 index나 잘못된 theme은 404다. GitHub 이미지 캐시(Camo) 특성상 새 글 반영까지 몇 시간 걸릴 수 있다.
 
@@ -204,7 +204,7 @@ sitemap은 공개 글과 시리즈 전부, 글이 2편 이상인 태그를 담�
 | `NEXT_PUBLIC_GISCUS_REPO`, `_REPO_ID`, `_CATEGORY`, `_CATEGORY_ID`            | 댓글 자리에 안내 문구                                                                                        |
 | `UPSTASH_REDIS_REST_URL`, `_TOKEN`                                            | 조회수 0 표시, 인기 포스트는 최신순                                                                          |
 | `GITHUB_REPO_CLONE_TOKEN`                                                     | Vercel에서 서브모듈 clone 실패                                                                               |
-| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_NAVER_SITE_VERIFICATION` | 해당 소유 확인 meta를 내지 않음                                                                              |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_NAVER_SITE_VERIFICATION` | 그 검색 엔진의 소유 확인 meta를 내지 않음                                                                    |
 
 품질 게이트는 세 겹이다. lefthook이 커밋할 때 eslint와 prettier를, 푸시할 때 `tsc --noEmit`을 돌린다. CI는 Steiger FSD 경계 검사와 타입 검사, Vitest를 돌린다. Playwright e2e는 로컬 전용이다.
 

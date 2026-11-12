@@ -54,9 +54,9 @@ private 글은 `buildMetadata`의 `noIndex` 옵션으로 noindex 처리한다. �
 2. 슬라이스의 `index.ts` 배럴이 그것을 다시 내보낸다
 3. `app/`의 라우트 파일이 배럴에서 다시 내보낸다
 
-한 곳이라도 빠지면 그 페이지는 루트 기본 title로 배포된다. 타입 검사와 빌드는 그대로 통과한다. export가 세 곳을 지나는지는 `src/app/__tests__/metadata-reexport.test.ts`가 검사하므로 재노출 누락은 CI에서 잡힌다. 다만 이 테스트는 export 존재만 보므로, 페이지를 추가하거나 옮기면 dev 서버(포트 3100)나 빌드 산출물에서 해당 라우트를 실제로 렌더해 head의 title과 canonical, og:title이 그 페이지의 값인지 확인한다.
+한 곳이라도 빠지면 그 페이지는 루트 기본 title로 배포된다. 타입 검사와 빌드는 그대로 통과한다. export가 세 곳을 지나는지는 `src/app/__tests__/metadata-reexport.test.ts`가 검사하므로 재노출 누락은 CI에서 잡힌다. 다만 이 테스트는 export 존재만 보므로, 페이지를 추가하거나 옮기면 dev 서버(포트 3100)나 빌드 산출물에서 그 라우트를 실제로 렌더해 head의 title과 canonical, og:title이 그 페이지의 값인지 확인한다.
 
-**route segment config는 재노출하면 안 된다.** `dynamicParams` 같은 segment config는 Next.js가 라우트 파일 자체에서 정적으로 읽는 설정이다. 슬라이스에서 내보내고 배럴로 다시 내보냈더니 dev와 빌드가 "Next.js can't recognize the exported `dynamicParams` field in route. It mustn't be reexported" 오류로 거부했고 해당 라우트 셋이 전부 500이 났다(2026-08-26). metadata와 반대로 `app/`의 라우트 파일에 직접 적어야 한다.
+**route segment config는 재노출하면 안 된다.** `dynamicParams` 같은 segment config는 Next.js가 라우트 파일 자체에서 정적으로 읽는 설정이다. 슬라이스에서 내보내고 배럴로 다시 내보냈더니 dev와 빌드가 "Next.js can't recognize the exported `dynamicParams` field in route. It mustn't be reexported" 오류로 거부했고 그 라우트 셋이 전부 500이 났다(2026-08-26). metadata와 반대로 `app/`의 라우트 파일에 직접 적어야 한다.
 
 ```ts
 // app/posts/[slug]/page.tsx
@@ -65,7 +65,7 @@ export const dynamicParams = false;
 export { PostDetailPage as default, generateMetadata, generateStaticParams } from "@/pages/post";
 ```
 
-지금 이 선언이 걸린 라우트는 다섯이다. 페이지 셋(`app/posts/[slug]`, `app/tags/[tag]`, `app/series/[slug]`)과 뱃지 라우트 둘(`app/badge/recent/[index]`, `app/badge/recent/[index]/[theme]`)이다. 전부 `generateStaticParams`가 낸 목록 밖의 파라미터를 정적 404로 돌려보내 런타임에 `contents/`를 읽을 자리를 없앤다. 글 상세의 `generateStaticParams`는 private 글까지 포함해 프리렌더한다. 빼면 private 글의 직접 URL 200 동작(SPEC의 경계 조건)이 404로 바뀐다. 페이지 셋의 선언이 빠졌는지는 `src/app/__tests__/metadata-reexport.test.ts`의 "동적 라우트의 dynamicParams"가 검사한다.
+지금 이 선언이 걸린 라우트는 다섯이다. 페이지 셋(`app/posts/[slug]`, `app/tags/[tag]`, `app/series/[slug]`)과 뱃지 라우트 둘(`app/badge/recent/[index]`, `app/badge/recent/[index]/[theme]`)이다. 전부 `generateStaticParams`가 낸 목록 밖의 파라미터를 정적 404로 돌려보내 런타임에 `contents/`를 읽지 않게 한다. 글 상세의 `generateStaticParams`는 private 글까지 포함해 프리렌더한다. 빼면 private 글의 직접 URL 200 동작(SPEC의 경계 조건)이 404로 바뀐다. 페이지 셋의 선언이 빠졌는지는 `src/app/__tests__/metadata-reexport.test.ts`의 "동적 라우트의 dynamicParams"가 검사한다.
 
 ## JSON-LD 4종
 
