@@ -206,7 +206,7 @@ sitemap은 공개 글과 시리즈 전부, 글이 2편 이상인 태그를 담�
 | `GITHUB_REPO_CLONE_TOKEN`                                                     | Vercel에서 서브모듈 clone 실패                                                                               |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_NAVER_SITE_VERIFICATION` | 그 검색 엔진의 소유 확인 meta를 내지 않음                                                                    |
 
-품질 게이트는 세 겹이다. lefthook이 커밋할 때 eslint와 prettier를, 푸시할 때 `tsc --noEmit`을 돌린다. CI는 Steiger FSD 경계 검사와 타입 검사, Vitest를 돌린다. Playwright e2e는 로컬 전용이다.
+검사는 두 곳에서 돈다. lefthook이 커밋할 때 ESLint와 Prettier, 하네스 대조를, 푸시할 때 타입 검사를 돌린다. CI는 Steiger FSD 경계 검사와 타입 검사, ESLint, Prettier, 하네스 대조, Vitest, Playwright e2e를 돌린다.
 
 ## 기술 결정
 
