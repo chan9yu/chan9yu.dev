@@ -299,8 +299,8 @@ WCAG 2.2의 AA를 기준으로 삼는다. WCAG 3.0은 2030년 이후 완료 전�
 
 ## 브랜드
 
-로고는 텍스트 `<chan9yu />`다. 이미지 자산을 만들지 않는다. 코드 문법을 이름에 쓰는 것이 이 블로그의 성격을 그대로 드러낸다.
+헤더 로고는 텍스트 `<chan9yu />`다. 글자를 넣을 수 없는 404 화면과 OG 이미지에는 심볼 마크 이미지(`public/images/logo-mark-indigo.png`, `logo-mark-white.png`)를 쓴다.
 
-테마 색은 `#4f46e5`다. 파비콘과 OG 이미지, GitHub 뱃지가 이 색을 공유한다.
+테마 색은 `#4f46e5`다.
 
 뱃지 카드 팔레트는 `src/shared/config/badge.ts`가 `tokens.css`의 값을 옮겨 적어 화면과 색을 공유한다. OG 이미지 라우트는 Pretendard Regular와 Bold를 읽어 한글을 렌더한다.
