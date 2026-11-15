@@ -5,16 +5,22 @@
 	"description": "워크스페이스가 함께 쓰는 ESLint flat config",
 	"exports": {
 		"./base": "./eslint.base.mts",
-		"./next": "./eslint.next.mts"
+		"./next": "./eslint.next.mts",
+		"./react": "./eslint.react.mts"
 	},
 	"scripts": {
 		"type:check": "tsc --noEmit",
 		"lint": "eslint ."
 	},
 	"dependencies": {
+		"@eslint/js": "^9.39.5",
 		"eslint-config-next": "^16.5.1",
 		"eslint-config-prettier": "^10.2.0",
-		"eslint-plugin-simple-import-sort": "^14.0.0"
+		"eslint-plugin-react-hooks": "^7.1.1",
+		"eslint-plugin-react-refresh": "^0.5.8",
+		"eslint-plugin-simple-import-sort": "^14.0.0",
+		"globals": "^17.15.0",
+		"typescript-eslint": "^8.75.0"
 	},
 	"devDependencies": {
 		"@dev-blog/typescript-config": "workspace:*",
