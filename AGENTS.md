@@ -22,6 +22,7 @@ chan9yu 개발 블로그. 한국어권 프론트엔드 엔지니어를 위한 1�
 | 자리                      | 무엇                                                                                 |
 | ------------------------- | ------------------------------------------------------------------------------------ |
 | `apps/blog`               | 블로그. Next.js 16 App Router와 FSD. 폴더 구조는 `.agents/rules/architecture.md`     |
+| `packages/ui`             | 블로그와 포트폴리오가 함께 쓰는 디자인 시스템. 파운데이션 토큰과 Button, Input       |
 | `tools/eslint-config`     | 함께 쓰는 ESLint 설정                                                                |
 | `tools/typescript-config` | 함께 쓰는 TypeScript 설정                                                            |
 | `contents`                | 글 저장소 `chan9yu/dev-blog-archive`의 서브모듈. private이라 받을 때 토큰이 필요하다 |

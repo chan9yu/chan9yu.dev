@@ -1,0 +1,8 @@
+@import "./theme.css";
+
+@source "../components";
+@source not "../**/*.test.tsx";
+
+@utility border-1.5 {
+	border-width: 1.5px;
+}
