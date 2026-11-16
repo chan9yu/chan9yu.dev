@@ -8,7 +8,8 @@
 		},
 		"build": {
 			"dependsOn": ["^build"],
-			"inputs": ["$TURBO_DEFAULT$", ".env*"]
+			"inputs": ["$TURBO_DEFAULT$", ".env*"],
+			"outputs": ["dist/**"]
 		},
 		"type:check": {
 			"dependsOn": ["^type:check"]

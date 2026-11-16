@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>개발자 여찬규</title>
+	</head>
+	<body>
+		<main>
+			<h1>개발자 여찬규</h1>
+			<form id="lock-form">
+				<label for="lock-password">비밀번호</label>
+				<input
+					id="lock-password"
+					name="password"
+					type="password"
+					autocomplete="current-password"
+					required
+					aria-describedby="lock-message"
+				/>
+				<button id="lock-submit" type="submit">확인</button>
+			</form>
+			<p id="lock-message" role="status">이력 정보가 담겨 있어 비공개로 운영합니다.</p>
+		</main>
+
+		<script type="module">
+			const PASSWORD_PARAM = "password";
+			const MESSAGES = {
+				wrong: "비밀번호가 맞지 않습니다. 다시 입력해 주세요.",
+				linkRejected: "이 링크는 더 이상 열리지 않습니다. 비밀번호를 입력하거나 링크를 다시 요청해 주세요.",
+				blocked: "5번 틀려서 10분 동안 입력이 막힙니다.",
+				failed: "비밀번호를 확인하지 못했습니다. 잠시 후 다시 시도해 주세요."
+			};
+
+			const form = document.getElementById("lock-form");
+			const input = document.getElementById("lock-password");
+			const submit = document.getElementById("lock-submit");
+			const message = document.getElementById("lock-message");
+
+			async function requestUnlock(password) {
+				let response;
+
+				try {
+					response = await fetch(window.location.pathname, {
+						method: "POST",
+						headers: { "content-type": "application/json" },
+						body: JSON.stringify({ password })
+					});
+				} catch {
+					return "failed";
+				}
+
+				if (response.ok) return "unlocked";
+				if (response.status === 401) return "wrong";
+				if (response.status === 429) return "blocked";
+
+				return "failed";
+			}
+
+			function takePasswordFromUrl() {
+				const url = new URL(window.location.href);
+				const password = url.searchParams.get(PASSWORD_PARAM);
+				if (password === null) return null;
+
+				url.searchParams.delete(PASSWORD_PARAM);
+				window.history.replaceState(null, "", url);
+				return password;
+			}
+
+			function setInputEnabled(enabled) {
+				input.disabled = !enabled;
+				submit.disabled = !enabled;
+			}
+
+			function showMessage(lockMessage) {
+				message.textContent = MESSAGES[lockMessage];
+				lockMessage === "wrong" || lockMessage === "linkRejected"
+					? input.setAttribute("aria-invalid", "true")
+					: input.removeAttribute("aria-invalid");
+				setInputEnabled(lockMessage !== "blocked");
+			}
+
+			async function unlock(password, source) {
+				setInputEnabled(false);
+				const result = await requestUnlock(password);
+				if (result === "unlocked") {
+					window.location.reload();
+					return;
+				}
+
+				showMessage(result === "wrong" && source === "link" ? "linkRejected" : result);
+			}
+
+			form.addEventListener("submit", (event) => {
+				event.preventDefault();
+				if (input.value === "") return;
+				void unlock(input.value, "typed");
+			});
+
+			const linkPassword = takePasswordFromUrl();
+			if (linkPassword !== null) {
+				void unlock(linkPassword, "link");
+			}
+		</script>
+	</body>
+</html>
