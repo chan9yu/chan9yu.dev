@@ -3,7 +3,8 @@
 	"extends": ["//"],
 	"tasks": {
 		"dev": {
-			"passThroughEnv": ["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"]
+			"dependsOn": ["^build"],
+			"passThroughEnv": ["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN", "PORTFOLIO_PASSWORD"]
 		},
 		"copy:images": {
 			"cache": false

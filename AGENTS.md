@@ -19,16 +19,17 @@ chan9yu 개발 블로그. 한국어권 프론트엔드 엔지니어를 위한 1�
 
 ## 구조
 
-| 자리                      | 무엇                                                                                 |
-| ------------------------- | ------------------------------------------------------------------------------------ |
-| `apps/blog`               | 블로그. Next.js 16 App Router와 FSD. 폴더 구조는 `.agents/rules/architecture.md`     |
-| `packages/ui`             | 블로그와 포트폴리오가 함께 쓰는 디자인 시스템. 파운데이션 토큰과 Button, Input       |
-| `tools/eslint-config`     | 함께 쓰는 ESLint 설정                                                                |
-| `tools/typescript-config` | 함께 쓰는 TypeScript 설정                                                            |
-| `contents`                | 글 저장소 `chan9yu/dev-blog-archive`의 서브모듈. private이라 받을 때 토큰이 필요하다 |
-| `scripts`                 | 서브모듈 받기와 커밋 템플릿                                                          |
-| `docs/`                   | 기준 문서. 어느 문서가 무엇을 답하는지는 `docs/README.md`                            |
-| `.agents/`                | 룰과 스킬, 서브에이전트의 원본. 고치는 법은 `.agents/README.md`                      |
+| 자리                      | 무엇                                                                                                                                                                                            |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/blog`               | 블로그. Next.js 16 App Router와 FSD. 폴더 구조는 `.agents/rules/architecture.md`                                                                                                                |
+| `apps/portfolio`          | 포트폴리오. Vite와 React. 폴더 구조는 `.agents/rules/portfolio-architecture.md`. 앱과 잠금 화면을 따로 빌드하고 블로그의 `/portfolio` 라우트가 내준다. 화면은 아직 create-vite 보일러플레이트다 |
+| `packages/ui`             | 블로그와 포트폴리오가 함께 쓰는 디자인 시스템. 파운데이션 토큰과 Button, Input                                                                                                                  |
+| `tools/eslint-config`     | 함께 쓰는 ESLint 설정                                                                                                                                                                           |
+| `tools/typescript-config` | 함께 쓰는 TypeScript 설정                                                                                                                                                                       |
+| `contents`                | 글 저장소 `chan9yu/dev-blog-archive`의 서브모듈. private이라 받을 때 토큰이 필요하다                                                                                                            |
+| `scripts`                 | 서브모듈 받기와 커밋 템플릿                                                                                                                                                                     |
+| `docs/`                   | 기준 문서. 어느 문서가 무엇을 답하는지는 `docs/README.md`                                                                                                                                       |
+| `.agents/`                | 룰과 스킬, 서브에이전트의 원본. 고치는 법은 `.agents/README.md`                                                                                                                                 |
 
 룰과 문서에서 `src/`와 `app/`, `public/`, `e2e/`처럼 앱 안을 가리키는 경로는 `apps/blog/` 기준이다.
 

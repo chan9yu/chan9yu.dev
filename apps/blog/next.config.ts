@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
 		remotePatterns: [{ protocol: "https", hostname: "avatars.githubusercontent.com" }]
 	},
 	outputFileTracingRoot: WORKSPACE_ROOT,
+	outputFileTracingIncludes: {
+		"/portfolio/*": ["../portfolio/dist/**/*"]
+	},
 	outputFileTracingExcludes: {
 		"*": ["../../contents/**/images/**"]
 	},
