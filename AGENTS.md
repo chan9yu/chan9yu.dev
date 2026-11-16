@@ -44,6 +44,7 @@ chan9yu 개발 블로그. 한국어권 프론트엔드 엔지니어를 위한 1�
 - `comments.md`. 주석을 쓰는 네 경우(외부 제약, 호출 순서 가정, 우회 코드의 근거, 회귀를 막는 이유)와 쓰지 않는 주석, 지우면 동작이 깨지는 지시문 주석
 - `documentation.md`. 문서를 어디에 쓰는지와 정해지지 않은 것을 다루는 법, 쓰는 법이 적힌 곳
 - `no-fallback.md`. 오류를 감싸 빈 값을 돌려주는 코드를 쓰지 않는다. 실패를 드러내거나 실패할 수 없는 설계로 바꾸고, 허용되는 축소 동작의 세 조건
+- `portfolio-architecture.md`. 포트폴리오 앱의 폴더와 import 방향, 잠금 화면을 lock.html 한 파일로 쓰는 법. 새 파일을 어디에 둘지 정할 때
 - `seo.md`. 메타데이터와 JSON-LD, sitemap, RSS, OG 이미지, frontmatter 게이트를 코드에서 다룰 때 지키는 것. 운영 절차는 docs/release/SEO.md
 - `tailwind.md`. X-[value] 임의값을 쓰지 않는다. 값은 토큰과 @utility에서 온다. 임의값을 토큰이나 @utility로 옮기는 순서와 글자 크기 토큰의 함정
 - `testing.md`. 테스트를 쓰거나 지울 때 지킬 것. 테스팅 트로피와 층마다 맡는 것, 지우는 기준과 지우면 안 되는 것
