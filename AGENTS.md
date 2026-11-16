@@ -66,13 +66,12 @@ chan9yu 개발 블로그. 한국어권 프론트엔드 엔지니어를 위한 1�
 ```bash
 pnpm dev             # 개발 서버 (port 3100)
 pnpm check           # 타입 검사, lint, Steiger, 포맷 검사, 테스트, 빌드, 하네스 대조
-pnpm build:strict    # frontmatter SEO 게이트 포함. 배포와 같은 조건
 pnpm test:e2e        # Playwright. 로컬에서는 dev 서버(3100)를 띄워 쓴다
 pnpm format          # Prettier로 고쳐 쓴다
 pnpm harness:sync    # .agents 원본을 도구 자리로 복사한다
 ```
 
-루트에 없는 스크립트는 `pnpm --filter @dev-blog/blog <스크립트>`로 돌린다. 태스크 이름은 `type:check`다. `typecheck`가 아니다.
+루트에 없는 스크립트는 `pnpm --filter <패키지 이름> <스크립트>`로 돌린다. 배포와 같은 조건(frontmatter SEO 게이트 포함)의 블로그 빌드는 `pnpm --filter @dev-blog/blog build:strict`다. 태스크 이름은 `type:check`다. `typecheck`가 아니다.
 
 ## 기준 문서
 

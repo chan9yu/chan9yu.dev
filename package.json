@@ -17,7 +17,6 @@
 	"scripts": {
 		"dev": "turbo run dev",
 		"build": "turbo run build",
-		"build:strict": "STRICT_FRONTMATTER=1 turbo run build",
 		"type:check": "turbo run type:check",
 		"lint": "turbo run lint",
 		"lint:arch": "turbo run lint:arch",

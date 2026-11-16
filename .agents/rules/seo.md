@@ -148,7 +148,7 @@ BlogPosting의 author와 About의 Person은 같은 `@id`(`{siteUrl}/about#person
 | slug        | 필수, 영문 소문자와 숫자, 하이픈만, 디렉토리명과 일치       |
 | series 참조 | `contents/series/{이름}.md`가 있고 title과 description 필수 |
 
-`pnpm build:strict`(배포 `build:vercel`과 같은 조건)는 여기에 `STRICT_FRONTMATTER=1`을 더한다. `getAllPosts`가 frontmatter 파싱에 실패한 글을 건너뛰지 않고 던져서 빌드를 멈춘다. 일반 빌드에서는 경고 로그를 남기고 건너뛴다.
+`pnpm --filter @dev-blog/blog build:strict`(배포 `build:vercel`과 같은 조건)는 여기에 `STRICT_FRONTMATTER=1`을 더한다. `getAllPosts`가 frontmatter 파싱에 실패한 글을 건너뛰지 않고 던져서 빌드를 멈춘다. 일반 빌드에서는 경고 로그를 남기고 건너뛴다.
 
 기준 숫자를 바꾸려면 스크립트와 이 문서에 더해 `CONTRIBUTING.md`의 frontmatter 예시와 `docs/release/SEO.md`의 코드가 이미 하는 것 절까지 함께 고친다. 스크립트의 실패 메시지가 이 문서를 가리킨다.
 
