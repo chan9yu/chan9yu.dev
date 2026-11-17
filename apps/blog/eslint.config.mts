@@ -32,6 +32,7 @@ function layerRule(files: string[], forbiddenLayers: string[]): Linter.Config {
 const config: Linter.Config[] = defineConfig([
 	...createNextConfig(),
 	...createBaseConfig(),
+	{ languageOptions: { parserOptions: { tsconfigRootDir: import.meta.dirname } } },
 	layerRule(["src/shared/**/*.{ts,tsx}"], ["app", "pages", "widgets", "features", "entities"]),
 	layerRule(["src/entities/**/*.{ts,tsx}"], ["app", "pages", "widgets", "features"]),
 	layerRule(["src/features/**/*.{ts,tsx}"], ["app", "pages", "widgets"]),

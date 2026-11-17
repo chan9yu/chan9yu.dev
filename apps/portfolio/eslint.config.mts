@@ -6,6 +6,7 @@ import { defineConfig, globalIgnores } from "eslint/config";
 const config: Linter.Config[] = defineConfig([
 	...createReactConfig(),
 	...createBaseConfig(),
+	{ languageOptions: { parserOptions: { tsconfigRootDir: import.meta.dirname } } },
 	globalIgnores(["dist/**"])
 ]);
 
