@@ -44,19 +44,20 @@ git submodule update --init --recursive
 
 저장소 루트에서 돌립니다. 검사와 빌드는 turbo가 패키지마다 실행하고 결과를 캐시합니다.
 
-| 명령어              | 설명                                     |
-| ------------------- | ---------------------------------------- |
-| `pnpm dev`          | 개발 서버 (포트 3100)                    |
-| `pnpm build`        | 프로덕션 빌드                            |
-| `pnpm type:check`   | 타입 검사                                |
-| `pnpm lint`         | ESLint                                   |
-| `pnpm lint:arch`    | Steiger. FSD 레이어와 슬라이스 경계 검사 |
-| `pnpm format`       | Prettier로 포매팅                        |
-| `pnpm format:check` | Prettier 검사만. 파일을 고치지 않는다    |
-| `pnpm test`         | Vitest 단위 테스트와 통합 테스트         |
-| `pnpm test:e2e`     | Playwright 브라우저 테스트               |
-| `pnpm check`        | 아래 커밋 전 확인을 한 번에 돌린다       |
-| `pnpm harness:sync` | `.agents/` 원본을 도구 폴더로 복사한다   |
+| 명령어               | 설명                                               |
+| -------------------- | -------------------------------------------------- |
+| `pnpm dev`           | 블로그 개발 서버 (포트 3100)                       |
+| `pnpm dev:portfolio` | 포트폴리오 개발 서버 (`localhost:3200/portfolio/`) |
+| `pnpm build`         | 프로덕션 빌드                                      |
+| `pnpm type:check`    | 타입 검사                                          |
+| `pnpm lint`          | ESLint                                             |
+| `pnpm lint:arch`     | Steiger. FSD 레이어와 슬라이스 경계 검사           |
+| `pnpm format`        | Prettier로 포매팅                                  |
+| `pnpm format:check`  | Prettier 검사만. 파일을 고치지 않는다              |
+| `pnpm test`          | Vitest 단위 테스트와 통합 테스트                   |
+| `pnpm test:e2e`      | Playwright 브라우저 테스트                         |
+| `pnpm check`         | 아래 커밋 전 확인을 한 번에 돌린다                 |
+| `pnpm harness:sync`  | `.agents/` 원본을 도구 폴더로 복사한다             |
 
 블로그 앱에만 있는 스크립트는 `pnpm --filter @dev-blog/blog`를 앞에 붙여 돌립니다.
 

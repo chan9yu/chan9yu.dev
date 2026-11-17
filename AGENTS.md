@@ -66,7 +66,8 @@ chan9yu 개발 블로그. 한국어권 프론트엔드 엔지니어를 위한 1�
 저장소 루트에서 돌린다. 검사와 빌드는 turbo가 패키지마다 실행한다.
 
 ```bash
-pnpm dev             # 개발 서버 (port 3100)
+pnpm dev             # 포트폴리오를 빌드하고 블로그 개발 서버를 띄운다 (port 3100)
+pnpm dev:portfolio   # 포트폴리오 개발 서버를 띄운다 (localhost:3200/portfolio/)
 pnpm check           # 타입 검사, lint, Steiger, 포맷 검사, 테스트, 빌드, 하네스 대조
 pnpm test:e2e        # Playwright. 로컬에서는 dev 서버(3100)를 띄워 쓴다
 pnpm format          # Prettier로 고쳐 쓴다

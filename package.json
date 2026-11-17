@@ -15,7 +15,8 @@
 		"pnpm": "12"
 	},
 	"scripts": {
-		"dev": "turbo run dev",
+		"dev": "turbo run dev --filter=@dev-blog/blog",
+		"dev:portfolio": "turbo run dev --filter=@dev-blog/portfolio",
 		"build": "turbo run build",
 		"type:check": "turbo run type:check",
 		"lint": "turbo run lint",
