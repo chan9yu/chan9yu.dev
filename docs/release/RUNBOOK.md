@@ -14,7 +14,7 @@ Vercel 프로젝트의 Root Directory는 `apps/blog`다. Install Command와 Buil
 
 1. `pnpm install:vercel`이 저장소 루트의 `scripts/clone-contents.sh`를 불러 `.gitmodules`의 주소를 토큰이 붙은 형태로 바꿔 contents 서브모듈을 받고 워크스페이스 전체의 의존성을 설치한다
 2. `prebuild`가 frontmatter의 SEO 규칙을 검사하고 콘텐츠 이미지를 `public/`으로 복사한다
-3. `pnpm build:vercel`이 `STRICT_FRONTMATTER=1`로 Next.js 빌드를 돌린다
+3. `pnpm build:vercel`이 포트폴리오(`apps/portfolio`)를 빌드한 뒤 `STRICT_FRONTMATTER=1`로 Next.js 빌드를 돌린다. Next.js가 포트폴리오 빌드 결과를 `/portfolio` 라우트 함수에 함께 싣는다
 4. 빌드가 성공하면 `scripts/notify-indexnow.mjs`가 최근 7일 안에 발행하거나 고친 공개 글을 IndexNow로 알린다
 
 IndexNow는 네이버와 빙이 받는다. 구글은 지원하지 않으므로 구글 색인은 sitemap과 서치 콘솔이 맡는다. 알림은 색인의 보조 수단이라 실패해도 종료 코드가 0이고 배포가 멈추지 않는다. 네이버가 안 받아도 sitemap을 보고 크롤러가 찾아온다. 성공과 실패 모두 `[indexnow]` 접두사를 달고 빌드 로그에 남으므로 색인이 안 걸리는 것 같으면 그 줄부터 본다.
@@ -23,21 +23,31 @@ IndexNow는 네이버와 빙이 받는다. 구글은 지원하지 않으므로 �
 
 `VERCEL_ENV`가 `production`이 아니면 알림을 건너뛴다. 미리보기 배포와 로컬 실행이 여기 해당한다. 대상 URL을 세는 것까지는 그대로 하므로 `apps/blog`에서 `node scripts/notify-indexnow.mjs`를 돌려 무엇이 나갈지 미리 볼 수 있다.
 
-`STRICT_FRONTMATTER`가 켜져 있어 frontmatter를 어긴 글이 하나라도 있으면 배포가 실패한다. 로컬 `pnpm build`는 경고만 내고 그 글을 건너뛰므로, 발행 전 확인은 `pnpm build:strict`로 한다.
+`STRICT_FRONTMATTER`가 켜져 있어 frontmatter를 어긴 글이 하나라도 있으면 배포가 실패한다. 로컬 `pnpm build`는 경고만 내고 그 글을 건너뛰므로, 발행 전 확인은 `pnpm --filter @dev-blog/blog build:strict`로 한다.
 
 ## 환경변수
 
-| 키                                                                                                                        | 없을 때 벌어지는 일                                               |
-| ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`                                                                                                    | 절대 URL이 어긋나 OG와 sitemap이 깨진다                           |
-| `GITHUB_REPO_CLONE_TOKEN`                                                                                                 | 서브모듈을 받지 못해 빌드가 멈춘다                                |
-| `NEXT_PUBLIC_GISCUS_REPO`와 `NEXT_PUBLIC_GISCUS_REPO_ID`, `NEXT_PUBLIC_GISCUS_CATEGORY`, `NEXT_PUBLIC_GISCUS_CATEGORY_ID` | 넷 중 하나라도 빠지면 댓글 자리에 안내 문구만 뜬다                |
-| `UPSTASH_REDIS_REST_URL`과 `UPSTASH_REDIS_REST_TOKEN`                                                                     | 둘 중 하나만 있어도 조회수가 0으로 보이고 인기 글이 최신순이 된다 |
-| `NEXT_PUBLIC_NAVER_SITE_VERIFICATION`                                                                                     | 네이버 소유 확인 meta가 나가지 않아 소유 확인이 풀릴 수 있다      |
+| 키                                                                                                                        | 없을 때 벌어지는 일                                                                                            |
+| ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`                                                                                                    | 절대 URL이 어긋나 OG와 sitemap이 깨진다                                                                        |
+| `GITHUB_REPO_CLONE_TOKEN`                                                                                                 | 서브모듈을 받지 못해 빌드가 멈춘다                                                                             |
+| `NEXT_PUBLIC_GISCUS_REPO`와 `NEXT_PUBLIC_GISCUS_REPO_ID`, `NEXT_PUBLIC_GISCUS_CATEGORY`, `NEXT_PUBLIC_GISCUS_CATEGORY_ID` | 넷 중 하나라도 빠지면 댓글 자리에 안내 문구만 뜬다                                                             |
+| `UPSTASH_REDIS_REST_URL`과 `UPSTASH_REDIS_REST_TOKEN`                                                                     | 둘 중 하나만 있어도 조회수가 0으로 보이고 인기 글이 최신순이 된다. 포트폴리오 비밀번호 확인은 500으로 실패한다 |
+| `PORTFOLIO_PASSWORD`                                                                                                      | 포트폴리오 잠금 화면은 뜨지만 비밀번호 확인이 500으로 실패해 아무도 열 수 없다                                 |
+| `NEXT_PUBLIC_NAVER_SITE_VERIFICATION`                                                                                     | 네이버 소유 확인 meta가 나가지 않아 소유 확인이 풀릴 수 있다                                                   |
 
 소유 확인 키는 검색 엔진 등록에만 쓰이고 없어도 사이트 동작은 그대로다. 구글은 DNS TXT 레코드로 확인돼 있어 환경변수가 필요 없다. 등록 절차는 SEO.md에 있다.
 
 토큰은 권한을 최소로 발급한다. 서브모듈 토큰은 읽기 전용이면 충분하다.
+
+## 포트폴리오 잠금
+
+`/portfolio` 아래 요청은 블로그의 `app/portfolio/[[...path]]/route.ts`가 모두 받는다. 쿠키가 없으면 잠금 화면(`apps/portfolio/dist/lock`)만 내주고, 비밀번호가 맞으면 쿠키를 설정해 포트폴리오(`apps/portfolio/dist/app`)를 내준다. 쿠키는 브라우저를 닫으면 사라진다.
+
+- 회사에 주는 링크는 `https://chan9yu.dev/portfolio?password=<비밀번호>`다. 잠금 화면이 주소에서 비밀번호를 지우고 직접 입력한 것과 같은 방법으로 확인한다
+- 비밀번호를 바꾸려면 Vercel에서 `PORTFOLIO_PASSWORD`를 고치고 다시 배포한다. 예전 링크와 이미 잠금을 푼 브라우저가 모두 다시 잠긴다
+- 같은 IP에서 5번 틀리면 10분 동안 맞는 비밀번호도 받지 않는다. 먼저 풀어야 하면 Upstash에서 `portfolio:unlock:failed:<IP>` 키를 지운다
+- `/portfolio`가 500이면 함수 로그를 본다. `[portfolio]`로 시작하는 줄은 환경 변수나 요청 헤더가 빠진 경우다. `dist/lock/lock.html`이나 `dist/app/index.html`을 열지 못했다는 `ENOENT`면 배포 빌드에서 포트폴리오 빌드가 빠진 것이다
 
 ## IndexNow 키
 

@@ -183,4 +183,6 @@ UPSTASH_REDIS_REST_TOKEN=
 
 없어도 빌드와 렌더는 정상 동작하고 조회수만 0으로 표시됩니다. 조회수를 확인할 일이 없다면 설정하지 않아도 됩니다.
 
+블로그 개발 서버에서 포트폴리오(`localhost:3100/portfolio`)의 잠금을 풀어 보려면 `PORTFOLIO_PASSWORD`도 넣습니다. 틀린 횟수를 Upstash에 세므로 위의 Upstash 두 변수도 있어야 합니다. 하나라도 없으면 비밀번호 확인이 500으로 실패합니다. 포트폴리오 화면만 만들 때는 `pnpm dev:portfolio`를 쓰고 변수는 필요 없습니다.
+
 검색 엔진 소유 확인 변수 `NEXT_PUBLIC_NAVER_SITE_VERIFICATION`은 배포 환경에서만 뜻이 있어 로컬에는 넣지 않아도 됩니다. 구글은 DNS TXT 레코드로 확인돼 있어 변수가 필요 없습니다. 전체 변수 목록은 `apps/blog/.env.example`에 있습니다.
