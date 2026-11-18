@@ -1,4 +1,4 @@
-import { cn } from "../../lib/cn";
+import { cn } from "../../utils/cn";
 
 const BUTTON_BASE_CLASS =
 	"inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring active:opacity-70 disabled:pointer-events-none disabled:opacity-35";

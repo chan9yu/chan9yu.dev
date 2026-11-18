@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 import { useId } from "react";
 
-import { cn } from "../../lib/cn";
+import { cn } from "../../utils/cn";
 import { buttonStyles } from "../button/buttonStyles";
 
 const ROOT_CLASS = "flex w-full flex-col gap-1.5";
