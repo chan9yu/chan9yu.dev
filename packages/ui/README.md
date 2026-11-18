@@ -23,7 +23,7 @@
 
 어두운 화면은 조상 요소에 `dark` 클래스를 붙여 켠다. 색 변수가 바뀌고 `dark:` 변형도 같은 클래스를 따른다.
 
-글꼴 파일은 앱이 불러온다. 테마는 이름만 가리킨다. 본문은 `Pretendard Variable`, 코드는 `JetBrains Mono`다.
+본문 글꼴 `Pretendard Variable`은 이 CSS가 `pretendard` 패키지에서 불러온다. 코드 글꼴 `JetBrains Mono`는 테마가 이름만 가리키니 쓰는 앱이 불러온다.
 
 ## 파운데이션
 
