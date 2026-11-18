@@ -16,8 +16,7 @@
 	"scripts": {
 		"type:check": "tsc --noEmit",
 		"lint": "eslint .",
-		"test": "vitest run",
-		"theme": "vitest run src/styles/theme.test.ts --update"
+		"test": "vitest run"
 	},
 	"dependencies": {
 		"clsx": "^2.1.1",

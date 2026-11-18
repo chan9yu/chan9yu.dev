@@ -82,11 +82,7 @@
 
 ## 토큰을 고칠 때
 
-`src/tokens/`의 TS 파일이 원본이다. 고친 뒤 아래 명령으로 `src/styles/theme.css`를 다시 만든다. 다시 만들지 않으면 `pnpm test`가 실패한다.
-
-```bash
-pnpm --filter @dev-blog/ui theme
-```
+같은 값이 `src/tokens/`의 TS 파일과 `src/styles/theme.css`에 함께 있다. Tailwind 클래스는 `theme.css`를 읽고 `cn`과 `@dev-blog/ui/tokens`는 TS 파일을 읽는다. 토큰을 고치면 두 곳을 함께 고친다. 어긋나도 잡는 검사가 없다.
 
 ## 피그마와 다른 곳
 
