@@ -9,7 +9,7 @@
 | 가져오는 곳                 | 들어 있는 것                                                                         |
 | --------------------------- | ------------------------------------------------------------------------------------ |
 | `@dev-blog/ui/styles.css`   | 토큰을 CSS 변수와 Tailwind 테마로 내보낸 스타일. 컴포넌트 클래스 탐지                |
-| `@dev-blog/ui/tokens`       | 토큰 값 객체. CSS를 쓸 수 없는 곳(OG 이미지, canvas)에서 쓴다                        |
+| `@dev-blog/ui/tokens`       | 토큰 값 객체. CSS를 쓸 수 없는 곳(OG 이미지, canvas, `element.animate`)에서 쓴다     |
 | `@dev-blog/ui`              | `Button`, `buttonStyles`, `Input`, `cn`, `useColorScheme`                            |
 | `@dev-blog/ui/color-scheme` | 화면 모드 저장 키와 `<head>`에 넣는 첫 화면 스크립트. React와 DOM 타입 없이 불러온다 |
 
@@ -21,6 +21,8 @@
 @import "tailwindcss";
 @import "@dev-blog/ui/styles.css";
 ```
+
+코드에서 토큰 값이 필요하면 CSS 변수를 `getComputedStyle`로 읽지 말고 `@dev-blog/ui/tokens`에서 가져온다. 배포 빌드가 CSS를 줄이면서 `--duration-slow: 400ms`를 `.4s`로 바꿔 써서, `parseFloat`로 읽으면 400이 아니라 0.4가 나온다.
 
 어두운 화면은 조상 요소에 `dark` 클래스를 붙여 켠다. 색 변수가 바뀌고 `dark:` 변형도 같은 클래스를 따른다.
 
@@ -88,7 +90,7 @@
 - `size`(pill만): `lg`(기본, 48), `md`(40), `sm`(32). 네이티브 `size` 속성은 받지 않는다
 - pill은 화면에 이름표가 없다. `aria-label`이나 `<label htmlFor>`로 이름을 준다
 - `invalid`가 참이면 테두리가 오류 색이 되고 `aria-invalid`가 붙는다. `errorMessage`는 그때만 칸 아래에 나오고 입력 칸의 설명(`aria-describedby`)에 더해진다
-- `leadingIcon`: 앞 아이콘. 크기와 색은 칸이 정한다. 아이콘은 패키지에 없고 앱이 넣는다. 피그마 아이콘은 크기와 상관없이 선 굵기가 2px이라 Lucide라면 `absoluteStrokeWidth`를 준다
+- `leadingIcon`: 앞 아이콘. 크기와 색은 칸이 정한다. 아이콘은 패키지에 없고 앱이 넣는다. 피그마 아이콘은 크기와 상관없이 선 굵기가 2px이라 Lucide라면 `nonScalingStroke`를 준다
 - `shortcut`: 단축키 표시(`⌘K`). 보조 기술에는 숨긴다. 단축키를 알리려면 `aria-keyshortcuts`를 함께 준다
 - `submitLabel`과 `submitIcon`: 둘을 함께 주면 칸 끝에 제출 버튼을 둔다. `submitLabel`이 버튼의 이름이 되고 버튼은 감싼 폼을 제출한다. 아이콘 크기와 색은 버튼이 정한다
 - `className`은 칸을 감싼 바깥 요소에 들어간다. 나머지 네이티브 속성은 `<input>`에 들어간다
@@ -96,11 +98,3 @@
 ## 토큰을 고칠 때
 
 같은 값이 `src/tokens/`의 TS 파일과 `src/styles/theme.css`에 함께 있다. Tailwind 클래스는 `theme.css`를 읽고 `cn`과 `@dev-blog/ui/tokens`는 TS 파일을 읽는다. 토큰을 고치면 두 곳을 함께 고친다. 어긋나도 잡는 검사가 없다.
-
-## 피그마와 다른 곳
-
-아래 셋은 일부러 피그마와 다르게 만들었다. 피그마는 아직 고치지 않았다.
-
-- 버튼의 초점은 Button 세트의 번짐 대신 States 보드의 방식(강조색 2px 테두리를 2px 띄움)을 쓴다. 번짐은 바탕과 대비가 1.5:1이라 WCAG 2.2 AA(1.4.11)에 못 미친다
-- 입력 칸 기본 테두리는 border/default 대신 border/control이다. Foundations 보드가 border/control을 입력 칸 테두리로 적어 두었고 대비가 3:1을 넘는다
-- 색 `accent-subtle-hover`를 더했다. tinted 버튼 hover 색이고 밝은 화면은 purple/100, 어두운 화면은 purple/900이다. 피그마는 purple/100을 직접 써서 어두운 화면 값이 없었다
