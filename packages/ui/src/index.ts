@@ -1,3 +1,5 @@
+export type { ColorScheme } from "./color-scheme/colorScheme";
+export { useColorScheme } from "./color-scheme/useColorScheme";
 export type { ButtonProps } from "./components/button/Button";
 export { Button } from "./components/button/Button";
 export type { ButtonKind, ButtonSize } from "./components/button/buttonStyles";

@@ -6,11 +6,12 @@
 
 ## 진입점
 
-| 가져오는 곳               | 들어 있는 것                                                          |
-| ------------------------- | --------------------------------------------------------------------- |
-| `@dev-blog/ui/styles.css` | 토큰을 CSS 변수와 Tailwind 테마로 내보낸 스타일. 컴포넌트 클래스 탐지 |
-| `@dev-blog/ui/tokens`     | 토큰 값 객체. CSS를 쓸 수 없는 곳(OG 이미지, canvas)에서 쓴다         |
-| `@dev-blog/ui`            | `Button`, `buttonStyles`, `Input`, `cn`                               |
+| 가져오는 곳                 | 들어 있는 것                                                                         |
+| --------------------------- | ------------------------------------------------------------------------------------ |
+| `@dev-blog/ui/styles.css`   | 토큰을 CSS 변수와 Tailwind 테마로 내보낸 스타일. 컴포넌트 클래스 탐지                |
+| `@dev-blog/ui/tokens`       | 토큰 값 객체. CSS를 쓸 수 없는 곳(OG 이미지, canvas)에서 쓴다                        |
+| `@dev-blog/ui`              | `Button`, `buttonStyles`, `Input`, `cn`, `useColorScheme`                            |
+| `@dev-blog/ui/color-scheme` | 화면 모드 저장 키와 `<head>`에 넣는 첫 화면 스크립트. React와 DOM 타입 없이 불러온다 |
 
 ## 앱에 연결하기
 
@@ -22,6 +23,18 @@
 ```
 
 어두운 화면은 조상 요소에 `dark` 클래스를 붙여 켠다. 색 변수가 바뀌고 `dark:` 변형도 같은 클래스를 따른다.
+
+## 화면 모드
+
+`useColorScheme()`이 `<html>`의 `dark` 클래스를 읽고 바꾼다. 돌려주는 `colorScheme`은 `"light"`, `"dark"`이고 서버에서 그릴 때는 `null`이다. 서버 렌더링과 hydration이 같은 값으로 그려진 뒤에 실제 값으로 다시 그린다.
+
+- 고른 값은 localStorage `theme`에 `"light"`나 `"dark"`로 저장한다. 블로그가 쓰는 next-themes의 기본 키와 같아서 블로그와 포트폴리오가 같은 화면 모드를 쓴다. 값이 없거나 next-themes가 저장한 `"system"`이면 운영체제 설정을 따르고, 설정이 바뀌면 함께 바뀐다
+- 화면 모드를 바꾸는 동안 CSS transition을 끈다. next-themes의 `disableTransitionOnChange`와 같다
+- 다른 탭에서 바꾸면 `storage` 이벤트로 따라 바꾼다
+- 첫 화면이 깜박이지 않게 `@dev-blog/ui/color-scheme`의 `colorSchemeScript`를 `<head>`에서 그리기 전에 실행한다. Vite 앱은 `vite.config.ts`의 `transformIndexHtml`로 넣고, Next 앱은 루트 layout의 `<head>`에 `<script>`로 넣는다
+- next-themes와 다른 점이 하나 있다. `light` 클래스는 붙이지 않는다. 블로그 CSS는 `.dark`만 본다
+
+블로그는 이 브랜치에서 next-themes를 그대로 쓴다. 블로그를 옮길 때 테마 전환 애니메이션(`document.startViewTransition`)은 블로그의 토글 쪽에 남긴다.
 
 본문 글꼴 `Pretendard Variable`은 이 CSS가 `pretendard` 패키지에서 불러온다. 코드 글꼴 `JetBrains Mono`는 테마가 이름만 가리키니 쓰는 앱이 불러온다.
 
