@@ -7,3 +7,9 @@
 @utility border-1.5 {
 	border-width: 1.5px;
 }
+
+:root[data-color-scheme-transition]::view-transition-old(root),
+:root[data-color-scheme-transition]::view-transition-new(root) {
+	animation-duration: var(--duration-slow);
+	animation-timing-function: var(--ease-move);
+}

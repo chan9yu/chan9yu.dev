@@ -6,6 +6,7 @@ import type { ColorScheme } from "./colorScheme";
 import { COLOR_SCHEME_STORAGE_KEY, SYSTEM_DARK_QUERY } from "./colorScheme";
 
 const DISABLE_TRANSITIONS_CSS = "*,*::before,*::after{transition:none!important}";
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
 function readStoredColorScheme(): ColorScheme | null {
 	const stored = localStorage.getItem(COLOR_SCHEME_STORAGE_KEY);
@@ -61,7 +62,22 @@ function getServerSnapshot() {
 
 function setColorScheme(scheme: ColorScheme) {
 	localStorage.setItem(COLOR_SCHEME_STORAGE_KEY, scheme);
-	applyColorScheme(scheme);
+
+	const canAnimate =
+		typeof document.startViewTransition === "function" && !window.matchMedia(REDUCED_MOTION_QUERY).matches;
+	if (!canAnimate) {
+		applyColorScheme(scheme);
+		return;
+	}
+
+	const root = document.documentElement;
+	root.dataset.colorSchemeTransition = "";
+	const transition = document.startViewTransition(() => {
+		applyColorScheme(scheme);
+	});
+	void transition.finished.finally(() => {
+		delete root.dataset.colorSchemeTransition;
+	});
 }
 
 export function useColorScheme() {

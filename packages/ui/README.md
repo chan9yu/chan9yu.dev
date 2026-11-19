@@ -32,11 +32,13 @@
 
 - 고른 값은 localStorage `theme`에 `"light"`나 `"dark"`로 저장한다. 블로그가 쓰는 next-themes의 기본 키와 같아서 블로그와 포트폴리오가 같은 화면 모드를 쓴다. 값이 없거나 next-themes가 저장한 `"system"`이면 운영체제 설정을 따르고, 설정이 바뀌면 함께 바뀐다
 - 화면 모드를 바꾸는 동안 CSS transition을 끈다. next-themes의 `disableTransitionOnChange`와 같다
+- `setColorScheme`으로 바꿀 때는 View Transitions로 화면 전체를 크로스페이드한다. 시간은 `@dev-blog/ui/styles.css`가 `--duration-slow`(400ms)로 정하고, 이 CSS를 읽지 않는 앱은 브라우저 기본값으로 바뀐다. 전환하는 400ms 동안은 화면이 클릭을 받지 않는다
+- 브라우저가 View Transitions를 지원하지 않거나 모션 줄이기 설정이면 바로 바뀐다. 다른 탭이나 운영체제 설정을 따라 바뀔 때도 크로스페이드하지 않는다
 - 다른 탭에서 바꾸면 `storage` 이벤트로 따라 바꾼다
 - 첫 화면이 깜박이지 않게 `@dev-blog/ui/color-scheme`의 `colorSchemeScript`를 `<head>`에서 그리기 전에 실행한다. Vite 앱은 `vite.config.ts`의 `transformIndexHtml`로 넣고, Next 앱은 루트 layout의 `<head>`에 `<script>`로 넣는다
 - next-themes와 다른 점이 하나 있다. `light` 클래스는 붙이지 않는다. 블로그 CSS는 `.dark`만 본다
 
-블로그는 이 브랜치에서 next-themes를 그대로 쓴다. 블로그를 옮길 때 테마 전환 애니메이션(`document.startViewTransition`)은 블로그의 토글 쪽에 남긴다.
+블로그는 이 브랜치에서 next-themes를 그대로 쓰고, 토글에서 직접 300ms 크로스페이드를 한다.
 
 본문 글꼴 `Pretendard Variable`은 이 CSS가 `pretendard` 패키지에서 불러온다. 코드 글꼴 `JetBrains Mono`는 테마가 이름만 가리키니 쓰는 앱이 불러온다.
 
