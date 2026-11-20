@@ -19,17 +19,18 @@ chan9yu 개발 블로그. 한국어권 프론트엔드 엔지니어를 위한 1�
 
 ## 구조
 
-| 자리                      | 무엇                                                                                                                                                                                            |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `apps/blog`               | 블로그. Next.js 16 App Router와 FSD. 폴더 구조는 `.agents/rules/architecture.md`                                                                                                                |
-| `apps/portfolio`          | 포트폴리오. Vite와 React. 폴더 구조는 `.agents/rules/portfolio-architecture.md`. 앱과 잠금 화면을 따로 빌드하고 블로그의 `/portfolio` 라우트가 내준다. 화면은 아직 create-vite 보일러플레이트다 |
-| `packages/ui`             | 블로그와 포트폴리오가 함께 쓰는 디자인 시스템. 파운데이션 토큰과 Button, Input                                                                                                                  |
-| `tools/eslint-config`     | 함께 쓰는 ESLint 설정                                                                                                                                                                           |
-| `tools/typescript-config` | 함께 쓰는 TypeScript 설정                                                                                                                                                                       |
-| `contents`                | 글 저장소 `chan9yu/dev-blog-archive`의 서브모듈. private이라 받을 때 토큰이 필요하다                                                                                                            |
-| `scripts`                 | 서브모듈 받기와 커밋 템플릿                                                                                                                                                                     |
-| `docs/`                   | 기준 문서. 어느 문서가 무엇을 답하는지는 `docs/README.md`                                                                                                                                       |
-| `.agents/`                | 룰과 스킬, 서브에이전트의 원본. 고치는 법은 `.agents/README.md`                                                                                                                                 |
+| 자리                      | 무엇                                                                                                                                                                                                   |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `apps/blog`               | 블로그. Next.js 16 App Router와 FSD. 폴더 구조는 `.agents/rules/architecture.md`                                                                                                                       |
+| `apps/portfolio`          | 포트폴리오. Vite와 React. 폴더 구조는 `.agents/rules/portfolio-architecture.md`. 블로그의 `/portfolio` 라우트가 잠금을 푼 사람에게 내준다. 화면은 피그마대로 껍데기를 만들었고 문서 본문은 하나만 있다 |
+| `apps/portfolio-lock`     | 포트폴리오 잠금 화면. Vite와 React. 블로그의 `/portfolio` 라우트가 잠금을 풀지 않은 요청에 내준다                                                                                                      |
+| `packages/ui`             | 블로그와 포트폴리오가 함께 쓰는 디자인 시스템. 파운데이션 토큰과 본문 글꼴(Pretendard), 화면 모드 훅, Button, Input                                                                                    |
+| `tools/eslint-config`     | 함께 쓰는 ESLint 설정                                                                                                                                                                                  |
+| `tools/typescript-config` | 함께 쓰는 TypeScript 설정                                                                                                                                                                              |
+| `contents`                | 글 저장소 `chan9yu/dev-blog-archive`의 서브모듈. private이라 받을 때 토큰이 필요하다                                                                                                                   |
+| `scripts`                 | 서브모듈 받기와 커밋 템플릿                                                                                                                                                                            |
+| `docs/`                   | 기준 문서. 어느 문서가 무엇을 답하는지는 `docs/README.md`                                                                                                                                              |
+| `.agents/`                | 룰과 스킬, 서브에이전트의 원본. 고치는 법은 `.agents/README.md`                                                                                                                                        |
 
 룰과 문서에서 `src/`와 `app/`, `public/`, `e2e/`처럼 앱 안을 가리키는 경로는 `apps/blog/` 기준이다.
 
@@ -45,7 +46,7 @@ chan9yu 개발 블로그. 한국어권 프론트엔드 엔지니어를 위한 1�
 - `comments.md`. 주석을 쓰는 네 경우(외부 제약, 호출 순서 가정, 우회 코드의 근거, 회귀를 막는 이유)와 쓰지 않는 주석, 지우면 동작이 깨지는 지시문 주석
 - `documentation.md`. 문서를 어디에 쓰는지와 정해지지 않은 것을 다루는 법, 쓰는 법이 적힌 곳
 - `no-fallback.md`. 오류를 감싸 빈 값을 돌려주는 코드를 쓰지 않는다. 실패를 드러내거나 실패할 수 없는 설계로 바꾸고, 허용되는 축소 동작의 세 조건
-- `portfolio-architecture.md`. 포트폴리오 앱의 폴더와 import 방향, 잠금 화면을 lock.html 한 파일로 쓰는 법. 새 파일을 어디에 둘지 정할 때
+- `portfolio-architecture.md`. 포트폴리오 앱의 폴더와 import 방향, 잠금 화면 앱과 나누는 것. 새 파일을 어디에 둘지 정할 때
 - `seo.md`. 메타데이터와 JSON-LD, sitemap, RSS, OG 이미지, frontmatter 게이트를 코드에서 다룰 때 지키는 것. 운영 절차는 docs/release/SEO.md
 - `tailwind.md`. X-[value] 임의값을 쓰지 않는다. 값은 토큰과 @utility에서 온다. 임의값을 토큰이나 @utility로 옮기는 순서와 글자 크기 토큰의 함정
 - `testing.md`. 테스트를 쓰거나 지울 때 지킬 것. 테스팅 트로피와 층마다 맡는 것, 지우는 기준과 지우면 안 되는 것
@@ -66,7 +67,7 @@ chan9yu 개발 블로그. 한국어권 프론트엔드 엔지니어를 위한 1�
 저장소 루트에서 돌린다. 검사와 빌드는 turbo가 패키지마다 실행한다.
 
 ```bash
-pnpm dev             # 포트폴리오를 빌드하고 블로그 개발 서버를 띄운다 (port 3100)
+pnpm dev             # 포트폴리오와 잠금 화면을 빌드하고 블로그 개발 서버를 띄운다 (port 3100)
 pnpm dev:portfolio   # 포트폴리오 개발 서버를 띄운다 (localhost:3200/portfolio/)
 pnpm check           # 타입 검사, lint, Steiger, 포맷 검사, 테스트, 빌드, 하네스 대조
 pnpm test:e2e        # Playwright. 로컬에서는 dev 서버(3100)를 띄워 쓴다
