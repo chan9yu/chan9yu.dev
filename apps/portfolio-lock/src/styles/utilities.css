@@ -1,0 +1,9 @@
+@utility lock-wallpaper {
+	top: 2.9375rem;
+	width: 100%;
+	height: calc(100dvh - 2.9375rem);
+	background-color: var(--color-desktop-cell);
+	mask-image: url("../assets/wallpaper-cell.svg");
+	mask-size: 2.5rem 2.5rem;
+	mask-repeat: round;
+}
