@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
 	},
 	outputFileTracingRoot: WORKSPACE_ROOT,
 	outputFileTracingIncludes: {
-		"/portfolio/*": ["../portfolio/dist/**/*"]
+		"/portfolio/*": ["../portfolio/dist/**/*", "../portfolio-lock/dist/**/*"]
 	},
 	outputFileTracingExcludes: {
 		"*": ["../../contents/**/images/**"]

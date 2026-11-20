@@ -203,6 +203,9 @@ importers:
       '@dev-blog/portfolio':
         specifier: workspace:*
         version: link:../portfolio
+      '@dev-blog/portfolio-lock':
+        specifier: workspace:*
+        version: link:../portfolio-lock
       '@shikijs/rehype':
         specifier: ^4.6.1
         version: 4.6.1

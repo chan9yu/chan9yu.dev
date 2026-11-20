@@ -10,7 +10,7 @@
 		"prebuild": "pnpm validate:seo && node scripts/copy-images.mjs",
 		"build": "next build",
 		"build:strict": "STRICT_FRONTMATTER=1 pnpm build",
-		"build:vercel": "pnpm --filter @dev-blog/portfolio build && pnpm build:strict && node scripts/notify-indexnow.mjs",
+		"build:vercel": "pnpm --filter @dev-blog/portfolio --filter @dev-blog/portfolio-lock build && pnpm build:strict && node scripts/notify-indexnow.mjs",
 		"validate:seo": "node scripts/validate-seo.mjs",
 		"copy:images": "node scripts/copy-images.mjs",
 		"type:check": "tsc --noEmit",
@@ -25,6 +25,7 @@
 	},
 	"dependencies": {
 		"@dev-blog/portfolio": "workspace:*",
+		"@dev-blog/portfolio-lock": "workspace:*",
 		"@shikijs/rehype": "^4.6.1",
 		"@upstash/redis": "^1.41.1",
 		"@vercel/analytics": "^2.0.1",

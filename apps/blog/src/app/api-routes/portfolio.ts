@@ -38,6 +38,10 @@ function portfolioDist(...segments: string[]) {
 	return path.join(process.cwd(), "..", "portfolio", "dist", ...segments);
 }
 
+function lockDist(...segments: string[]) {
+	return path.join(process.cwd(), "..", "portfolio-lock", "dist", ...segments);
+}
+
 function readPassword() {
 	const password = process.env.PORTFOLIO_PASSWORD;
 	if (!password) {
@@ -146,7 +150,7 @@ export async function getPortfolio(request: NextRequest, { params }: PortfolioRo
 	}
 
 	if (segments[0] === LOCK_SEGMENT) {
-		return serveFile(request, portfolioDist("lock"), segments.slice(1));
+		return serveFile(request, lockDist(), segments.slice(1));
 	}
 
 	const fileRequest = isFileRequest(segments);
@@ -154,11 +158,11 @@ export async function getPortfolio(request: NextRequest, { params }: PortfolioRo
 	if (!isUnlocked(request)) {
 		return fileRequest
 			? new Response(null, { status: 401, headers: NO_STORE_HEADERS })
-			: serveHtml(request, portfolioDist("lock", "lock.html"), 401);
+			: serveHtml(request, lockDist("index.html"), 401);
 	}
 
 	if (fileRequest) {
-		return serveFile(request, portfolioDist("app"), segments);
+		return serveFile(request, portfolioDist(), segments);
 	}
 
 	if (request.nextUrl.searchParams.has(PASSWORD_PARAM)) {
@@ -167,7 +171,7 @@ export async function getPortfolio(request: NextRequest, { params }: PortfolioRo
 		return NextResponse.redirect(withoutPassword, { status: 303, headers: NO_STORE_HEADERS });
 	}
 
-	return serveHtml(request, portfolioDist("app", "index.html"), 200);
+	return serveHtml(request, portfolioDist("index.html"), 200);
 }
 
 function failedAttemptsKey(request: NextRequest) {

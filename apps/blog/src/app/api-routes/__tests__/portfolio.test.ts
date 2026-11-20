@@ -44,14 +44,15 @@ let workspace: string;
 
 beforeAll(async () => {
 	workspace = await mkdtemp(path.join(tmpdir(), "portfolio-route-"));
-	const dist = path.join(workspace, "portfolio", "dist");
+	const appDist = path.join(workspace, "portfolio", "dist");
+	const lockDist = path.join(workspace, "portfolio-lock", "dist");
 	await mkdir(path.join(workspace, "blog"));
-	await mkdir(path.join(dist, "app", "assets"), { recursive: true });
-	await mkdir(path.join(dist, "lock", "assets"), { recursive: true });
-	await writeFile(path.join(dist, "app", "index.html"), "app-page");
-	await writeFile(path.join(dist, "app", "assets", "index-hash.js"), "app-bundle");
-	await writeFile(path.join(dist, "lock", "lock.html"), "lock-page");
-	await writeFile(path.join(dist, "lock", "assets", "lock-hash.js"), "lock-bundle");
+	await mkdir(path.join(appDist, "assets"), { recursive: true });
+	await mkdir(path.join(lockDist, "assets"), { recursive: true });
+	await writeFile(path.join(appDist, "index.html"), "app-page");
+	await writeFile(path.join(appDist, "assets", "index-hash.js"), "app-bundle");
+	await writeFile(path.join(lockDist, "index.html"), "lock-page");
+	await writeFile(path.join(lockDist, "assets", "lock-hash.js"), "lock-bundle");
 	await writeFile(path.join(workspace, "portfolio", "outside.txt"), "outside");
 });
 
