@@ -75,13 +75,13 @@ git submodule update --init --recursive
 pnpm 워크스페이스와 Turborepo로 묶은 저장소입니다. 블로그 앱은 `apps/blog`에 있고, ESLint와 TypeScript 설정은 `tools/`의 패키지를 앱이 가져다 씁니다. Prettier 설정은 저장소 루트에 하나만 둡니다.
 
 ```
-apps/blog/       블로그 앱 (Next.js)
+apps/blog/               블로그 앱 (Next.js)
 tools/
 ├── eslint-config/       앱이 함께 쓰는 ESLint flat config
 └── typescript-config/   앱이 함께 쓰는 tsconfig
-contents/        MDX 콘텐츠 (Git 서브모듈, 저장소 루트)
-docs/            문서 (product, ui, release)
-scripts/         서브모듈 받기와 커밋 템플릿
+contents/                MDX 콘텐츠 (Git 서브모듈, 저장소 루트)
+docs/                    문서 (product, ui, release)
+scripts/                 서브모듈 받기와 커밋 템플릿
 ```
 
 블로그 앱 안에서는 Next.js 라우팅을 `app/`이 맡고 라우트 파일은 `src/`의 구현을 재노출만 합니다. `pages/`는 README 하나만 두는 폴더입니다. 지우면 Next.js가 `src/pages`를 Pages Router로 잡아 빌드가 멈추므로 그대로 둡니다.
@@ -183,6 +183,6 @@ UPSTASH_REDIS_REST_TOKEN=
 
 없어도 빌드와 렌더는 정상 동작하고 조회수만 0으로 표시됩니다. 조회수를 확인할 일이 없다면 설정하지 않아도 됩니다.
 
-블로그 개발 서버에서 포트폴리오(`localhost:3100/portfolio`)의 잠금을 풀어 보려면 `PORTFOLIO_PASSWORD`도 넣습니다. 틀린 횟수를 Upstash에 세므로 위의 Upstash 두 변수도 있어야 합니다. 하나라도 없으면 비밀번호 확인이 500으로 실패합니다. 포트폴리오 화면만 만들 때는 `pnpm dev:portfolio`를 쓰고 변수는 필요 없습니다.
+블로그 개발 서버에서 포트폴리오(`localhost:3100/portfolio`)의 잠금을 풀어 보려면 `PORTFOLIO_PASSWORD`도 넣습니다. 틀린 횟수를 Upstash에 세므로 위의 Upstash 두 변수도 있어야 합니다. 하나라도 없으면 비밀번호 확인이 500으로 실패합니다. 포트폴리오 화면만 만들 때는 `pnpm dev:portfolio`를 쓰고 변수는 필요 없습니다. 잠금 화면의 모양은 `pnpm --filter @dev-blog/portfolio-lock dev`(`localhost:3201/portfolio/_lock/`)로 봅니다. 이 서버에는 비밀번호를 확인하는 라우트가 없어 비밀번호를 넣으면 늘 확인하지 못했다는 문구가 뜹니다.
 
 검색 엔진 소유 확인 변수 `NEXT_PUBLIC_NAVER_SITE_VERIFICATION`은 배포 환경에서만 뜻이 있어 로컬에는 넣지 않아도 됩니다. 구글은 DNS TXT 레코드로 확인돼 있어 변수가 필요 없습니다. 전체 변수 목록은 `apps/blog/.env.example`에 있습니다.

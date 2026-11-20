@@ -14,7 +14,7 @@ Vercel 프로젝트의 Root Directory는 `apps/blog`다. Install Command와 Buil
 
 1. `pnpm install:vercel`이 저장소 루트의 `scripts/clone-contents.sh`를 불러 `.gitmodules`의 주소를 토큰이 붙은 형태로 바꿔 contents 서브모듈을 받고 워크스페이스 전체의 의존성을 설치한다
 2. `prebuild`가 frontmatter의 SEO 규칙을 검사하고 콘텐츠 이미지를 `public/`으로 복사한다
-3. `pnpm build:vercel`이 포트폴리오(`apps/portfolio`)를 빌드한 뒤 `STRICT_FRONTMATTER=1`로 Next.js 빌드를 돌린다. Next.js가 포트폴리오 빌드 결과를 `/portfolio` 라우트 함수에 함께 싣는다
+3. `pnpm build:vercel`이 포트폴리오(`apps/portfolio`)와 잠금 화면(`apps/portfolio-lock`)을 빌드한 뒤 `STRICT_FRONTMATTER=1`로 Next.js 빌드를 돌린다. Next.js가 두 빌드 결과를 `/portfolio` 라우트 함수에 함께 싣는다
 4. 빌드가 성공하면 `scripts/notify-indexnow.mjs`가 최근 7일 안에 발행하거나 고친 공개 글을 IndexNow로 알린다
 
 IndexNow는 네이버와 빙이 받는다. 구글은 지원하지 않으므로 구글 색인은 sitemap과 서치 콘솔이 맡는다. 알림은 색인의 보조 수단이라 실패해도 종료 코드가 0이고 배포가 멈추지 않는다. 네이버가 안 받아도 sitemap을 보고 크롤러가 찾아온다. 성공과 실패 모두 `[indexnow]` 접두사를 달고 빌드 로그에 남으므로 색인이 안 걸리는 것 같으면 그 줄부터 본다.
@@ -42,12 +42,12 @@ IndexNow는 네이버와 빙이 받는다. 구글은 지원하지 않으므로 �
 
 ## 포트폴리오 잠금
 
-`/portfolio` 아래 요청은 블로그의 `app/portfolio/[[...path]]/route.ts`가 모두 받는다. 쿠키가 없으면 잠금 화면(`apps/portfolio/dist/lock`)만 내주고, 비밀번호가 맞으면 쿠키를 설정해 포트폴리오(`apps/portfolio/dist/app`)를 내준다. 쿠키는 브라우저를 닫으면 사라진다.
+`/portfolio` 아래 요청은 블로그의 `app/portfolio/[[...path]]/route.ts`가 모두 받는다. 쿠키가 없으면 잠금 화면(`apps/portfolio-lock/dist`)만 내주고, 비밀번호가 맞으면 쿠키를 설정해 포트폴리오(`apps/portfolio/dist`)를 내준다. 쿠키는 브라우저를 닫으면 사라진다.
 
 - 회사에 주는 링크는 `https://chan9yu.dev/portfolio?password=<비밀번호>`다. 잠금 화면이 주소에서 비밀번호를 지우고 직접 입력한 것과 같은 방법으로 확인한다
 - 비밀번호를 바꾸려면 Vercel에서 `PORTFOLIO_PASSWORD`를 고치고 다시 배포한다. 예전 링크와 이미 잠금을 푼 브라우저가 모두 다시 잠긴다
 - 같은 IP에서 5번 틀리면 10분 동안 맞는 비밀번호도 받지 않는다. 먼저 풀어야 하면 Upstash에서 `portfolio:unlock:failed:<IP>` 키를 지운다
-- `/portfolio`가 500이면 함수 로그를 본다. `[portfolio]`로 시작하는 줄은 환경 변수나 요청 헤더가 빠진 경우다. `dist/lock/lock.html`이나 `dist/app/index.html`을 열지 못했다는 `ENOENT`면 배포 빌드에서 포트폴리오 빌드가 빠진 것이다
+- `/portfolio`가 500이면 함수 로그를 본다. `[portfolio]`로 시작하는 줄은 환경 변수나 요청 헤더가 빠진 경우다. `portfolio-lock/dist/index.html`이나 `portfolio/dist/index.html`을 열지 못했다는 `ENOENT`면 배포 빌드에서 잠금 화면이나 포트폴리오 빌드가 빠진 것이다
 
 ## IndexNow 키
 
