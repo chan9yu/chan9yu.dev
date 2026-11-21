@@ -1,7 +1,7 @@
 import { cn } from "../../utils/cn";
 import { buttonStyles } from "../button/button-styles";
 
-const INPUT_CLASS = {
+const INPUT_CLASSES = {
 	root: "flex w-full flex-col gap-1.5",
 	control: "bg-transparent text-text-primary caret-accent-default outline-none",
 	outline: [
@@ -12,7 +12,7 @@ const INPUT_CLASS = {
 	error: "text-caption-md text-danger"
 };
 
-const PILL_CLASS = {
+const PILL_CLASSES = {
 	field: "relative flex items-center rounded-full bg-bg-default",
 	icon: "flex shrink-0 text-text-tertiary",
 	control: "peer h-full min-w-0 flex-1 placeholder:text-text-tertiary",
@@ -49,7 +49,7 @@ const PILL_CLASS = {
 	}
 };
 
-const INSET_CLASS = {
+const INSET_CLASSES = {
 	field: "relative flex h-14.5 cursor-text flex-col justify-center gap-px rounded-16 bg-bg-default px-4",
 	control: "peer order-last h-6 w-full text-small-md",
 	label: [
@@ -63,30 +63,30 @@ const INSET_CLASS = {
 	error: "pl-4"
 };
 
-export type InputSize = keyof typeof PILL_CLASS.size;
+export type InputSize = keyof typeof PILL_CLASSES.size;
 
 export function pillInputStyles(size: InputSize, className?: string) {
-	const sizeClass = PILL_CLASS.size[size];
+	const sizeClasses = PILL_CLASSES.size[size];
 
 	return {
-		root: cn(INPUT_CLASS.root, className),
-		field: cn(PILL_CLASS.field, sizeClass.field),
-		icon: cn(PILL_CLASS.icon, sizeClass.icon),
-		control: cn(PILL_CLASS.control, INPUT_CLASS.control, sizeClass.text),
-		outline: cn(INPUT_CLASS.outline, PILL_CLASS.outline),
-		shortcut: cn(PILL_CLASS.shortcut, sizeClass.shortcut),
-		submit: buttonStyles({ kind: "filled", className: sizeClass.submit }),
-		error: cn(INPUT_CLASS.error, sizeClass.error)
+		root: cn(INPUT_CLASSES.root, className),
+		field: cn(PILL_CLASSES.field, sizeClasses.field),
+		icon: cn(PILL_CLASSES.icon, sizeClasses.icon),
+		control: cn(PILL_CLASSES.control, INPUT_CLASSES.control, sizeClasses.text),
+		outline: cn(INPUT_CLASSES.outline, PILL_CLASSES.outline),
+		shortcut: cn(PILL_CLASSES.shortcut, sizeClasses.shortcut),
+		submit: buttonStyles({ kind: "filled", className: sizeClasses.submit }),
+		error: cn(INPUT_CLASSES.error, sizeClasses.error)
 	};
 }
 
 export function insetInputStyles(className?: string) {
 	return {
-		root: cn(INPUT_CLASS.root, className),
-		field: INSET_CLASS.field,
-		control: cn(INSET_CLASS.control, INPUT_CLASS.control),
-		label: cn(INSET_CLASS.label),
-		outline: cn(INPUT_CLASS.outline, INSET_CLASS.outline),
-		error: cn(INPUT_CLASS.error, INSET_CLASS.error)
+		root: cn(INPUT_CLASSES.root, className),
+		field: INSET_CLASSES.field,
+		control: cn(INSET_CLASSES.control, INPUT_CLASSES.control),
+		label: cn(INSET_CLASSES.label),
+		outline: cn(INPUT_CLASSES.outline, INSET_CLASSES.outline),
+		error: cn(INPUT_CLASSES.error, INSET_CLASSES.error)
 	};
 }

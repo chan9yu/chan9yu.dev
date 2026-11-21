@@ -33,7 +33,7 @@ export type InputProps = PillInputProps | InsetInputProps;
 
 function useInputField(
 	{ id, invalid, errorMessage, "aria-describedby": describedBy, ...props }: NativeInputProps & InputStateProps,
-	errorClass: string
+	errorClassName: string
 ) {
 	const generatedId = useId();
 	const inputId = id ?? generatedId;
@@ -48,7 +48,7 @@ function useInputField(
 			"aria-describedby": [describedBy, error && errorId].filter(Boolean).join(" ") || undefined
 		},
 		error: error && (
-			<p id={errorId} data-slot="input-error" className={errorClass}>
+			<p id={errorId} data-slot="input-error" className={errorClassName}>
 				{error}
 			</p>
 		)

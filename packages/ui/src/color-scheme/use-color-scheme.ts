@@ -16,39 +16,39 @@ function readStoredColorScheme(): ColorScheme | null {
 function applyColorScheme(scheme: ColorScheme) {
 	if (getSnapshot() === scheme) return;
 
-	const style = document.createElement("style");
-	style.textContent = DISABLE_TRANSITIONS_CSS;
-	document.head.append(style);
+	const transitionStyle = document.createElement("style");
+	transitionStyle.textContent = DISABLE_TRANSITIONS_CSS;
+	document.head.append(transitionStyle);
 
 	document.documentElement.classList.toggle("dark", scheme === "dark");
 
 	// 전환을 끈 채로 스타일을 계산해야 색이 바로 바뀐다. 이 읽기를 빼면 style을 지운 뒤에 계산해 transition이 돈다
 	window.getComputedStyle(document.body).getPropertyValue("color");
-	style.remove();
+	transitionStyle.remove();
 }
 
 function subscribe(onChange: () => void) {
-	const observer = new MutationObserver(onChange);
-	observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+	const classObserver = new MutationObserver(onChange);
+	classObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
-	const systemDark = window.matchMedia(SYSTEM_DARK_QUERY);
+	const systemDarkQuery = window.matchMedia(SYSTEM_DARK_QUERY);
 
-	const followSystem = () => {
-		if (readStoredColorScheme() === null) applyColorScheme(systemDark.matches ? "dark" : "light");
+	const handleSystemSchemeChange = () => {
+		if (readStoredColorScheme() === null) applyColorScheme(systemDarkQuery.matches ? "dark" : "light");
 	};
 
-	const followOtherTab = (event: StorageEvent) => {
+	const handleStorageChange = (event: StorageEvent) => {
 		if (event.key !== COLOR_SCHEME_STORAGE_KEY) return;
-		applyColorScheme(readStoredColorScheme() ?? (systemDark.matches ? "dark" : "light"));
+		applyColorScheme(readStoredColorScheme() ?? (systemDarkQuery.matches ? "dark" : "light"));
 	};
 
-	systemDark.addEventListener("change", followSystem);
-	window.addEventListener("storage", followOtherTab);
+	systemDarkQuery.addEventListener("change", handleSystemSchemeChange);
+	window.addEventListener("storage", handleStorageChange);
 
 	return () => {
-		observer.disconnect();
-		systemDark.removeEventListener("change", followSystem);
-		window.removeEventListener("storage", followOtherTab);
+		classObserver.disconnect();
+		systemDarkQuery.removeEventListener("change", handleSystemSchemeChange);
+		window.removeEventListener("storage", handleStorageChange);
 	};
 }
 
@@ -63,9 +63,9 @@ function getServerSnapshot() {
 function setColorScheme(scheme: ColorScheme) {
 	localStorage.setItem(COLOR_SCHEME_STORAGE_KEY, scheme);
 
-	const canAnimate =
+	const canAnimateTransition =
 		typeof document.startViewTransition === "function" && !window.matchMedia(REDUCED_MOTION_QUERY).matches;
-	if (!canAnimate) {
+	if (!canAnimateTransition) {
 		applyColorScheme(scheme);
 		return;
 	}

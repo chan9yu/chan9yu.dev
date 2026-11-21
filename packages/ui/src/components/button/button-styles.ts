@@ -1,6 +1,6 @@
 import { cn } from "../../utils/cn";
 
-const BUTTON_CLASS = {
+const BUTTON_CLASSES = {
 	base: [
 		"inline-flex shrink-0 items-center justify-center rounded-full whitespace-nowrap",
 		"cursor-pointer transition-colors active:opacity-70",
@@ -20,8 +20,8 @@ const BUTTON_CLASS = {
 	}
 };
 
-export type ButtonKind = keyof typeof BUTTON_CLASS.kind;
-export type ButtonSize = keyof typeof BUTTON_CLASS.size;
+export type ButtonKind = keyof typeof BUTTON_CLASSES.kind;
+export type ButtonSize = keyof typeof BUTTON_CLASSES.size;
 
 type ButtonStyleOptions = {
 	kind?: ButtonKind;
@@ -30,5 +30,5 @@ type ButtonStyleOptions = {
 };
 
 export function buttonStyles({ kind = "filled", size = "lg", className }: ButtonStyleOptions = {}) {
-	return cn(BUTTON_CLASS.base, BUTTON_CLASS.kind[kind], BUTTON_CLASS.size[size], className);
+	return cn(BUTTON_CLASSES.base, BUTTON_CLASSES.kind[kind], BUTTON_CLASSES.size[size], className);
 }

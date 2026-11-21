@@ -11,11 +11,11 @@ afterEach(() => {
 });
 
 test("같은 화면 모드를 여러 곳에서 구독해도 다른 탭의 변경은 한 번만 적용한다", async () => {
-	const media = Object.assign(new EventTarget(), { matches: false });
-	vi.stubGlobal("matchMedia", () => media);
+	const systemDarkQuery = Object.assign(new EventTarget(), { matches: false });
+	vi.stubGlobal("matchMedia", () => systemDarkQuery);
 	const first = renderHook(useColorScheme);
 	const second = renderHook(useColorScheme);
-	const append = vi.spyOn(document.head, "append");
+	const appendSpy = vi.spyOn(document.head, "append");
 
 	localStorage.setItem("theme", "dark");
 	await act(async () => {
@@ -24,5 +24,5 @@ test("같은 화면 모드를 여러 곳에서 구독해도 다른 탭의 변경
 
 	expect(first.result.current.colorScheme).toBe("dark");
 	expect(second.result.current.colorScheme).toBe("dark");
-	expect(append).toHaveBeenCalledTimes(1);
+	expect(appendSpy).toHaveBeenCalledTimes(1);
 });
