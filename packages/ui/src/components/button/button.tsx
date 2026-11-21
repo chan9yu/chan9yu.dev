@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
 
-import type { ButtonKind, ButtonSize } from "./buttonStyles";
-import { buttonStyles } from "./buttonStyles";
+import type { ButtonKind, ButtonSize } from "./button-styles";
+import { buttonStyles } from "./button-styles";
 
 export type ButtonProps = ComponentProps<"button"> & {
 	kind?: ButtonKind;

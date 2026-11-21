@@ -12,7 +12,7 @@
 		".": "./src/index.ts",
 		"./tokens": "./src/tokens/index.ts",
 		"./styles.css": "./src/styles/index.css",
-		"./color-scheme": "./src/color-scheme/colorScheme.ts"
+		"./color-scheme": "./src/color-scheme/color-scheme.ts"
 	},
 	"scripts": {
 		"type:check": "tsc --noEmit",

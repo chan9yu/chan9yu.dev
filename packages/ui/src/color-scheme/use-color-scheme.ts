@@ -2,8 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 
-import type { ColorScheme } from "./colorScheme";
-import { COLOR_SCHEME_STORAGE_KEY, SYSTEM_DARK_QUERY } from "./colorScheme";
+import type { ColorScheme } from "./color-scheme";
+import { COLOR_SCHEME_STORAGE_KEY, SYSTEM_DARK_QUERY } from "./color-scheme";
 
 const DISABLE_TRANSITIONS_CSS = "*,*::before,*::after{transition:none!important}";
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";

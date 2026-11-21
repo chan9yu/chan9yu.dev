@@ -1,8 +1,8 @@
 import type { ComponentProps, ReactNode } from "react";
 import { useId } from "react";
 
-import type { InputSize } from "./inputStyles";
-import { insetInputStyles, pillInputStyles } from "./inputStyles";
+import type { InputSize } from "./input-styles";
+import { insetInputStyles, pillInputStyles } from "./input-styles";
 
 type NativeInputProps = Omit<ComponentProps<"input">, "size" | "className" | "aria-invalid">;
 

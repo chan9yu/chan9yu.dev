@@ -1,7 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 
-import { useColorScheme } from "./useColorScheme";
+import { useColorScheme } from "./use-color-scheme";
 
 afterEach(() => {
 	vi.restoreAllMocks();

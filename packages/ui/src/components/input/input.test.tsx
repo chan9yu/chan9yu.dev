@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import type { SubmitEvent } from "react";
 import { expect, test, vi } from "vitest";
 
-import { Input } from "./Input";
+import { Input } from "./input";
 
 test("오류 상태면 오류 문구를 입력 칸의 설명에 더한다", () => {
 	render(

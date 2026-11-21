@@ -1,5 +1,5 @@
 import { cn } from "../../utils/cn";
-import { buttonStyles } from "../button/buttonStyles";
+import { buttonStyles } from "../button/button-styles";
 
 const INPUT_CLASS = {
 	root: "flex w-full flex-col gap-1.5",

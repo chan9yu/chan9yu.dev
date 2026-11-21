@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import type { SubmitEvent } from "react";
 import { expect, test, vi } from "vitest";
 
-import { Button } from "./Button";
+import { Button } from "./button";
 
 test("type을 생략한 버튼은 폼을 제출하지 않고 submit 버튼만 제출한다", async () => {
 	const handleSubmit = vi.fn((event: SubmitEvent<HTMLFormElement>) => event.preventDefault());
