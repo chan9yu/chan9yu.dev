@@ -1,7 +1,7 @@
 import blogFavicon from "../assets/blog-favicon.png";
-import { useClock } from "../hooks/useClock";
+import { useClock } from "../hooks/use-clock";
 import { formatDateTime } from "../utils/time";
-import { ThemeButton } from "./ThemeButton";
+import { ThemeButton } from "./theme-button";
 
 export function MenuBar() {
 	const { now } = useClock();

@@ -1,6 +1,6 @@
-import { useClock } from "../hooks/useClock";
+import { useClock } from "../hooks/use-clock";
 import { formatTime } from "../utils/time";
-import { ThemeButton } from "./ThemeButton";
+import { ThemeButton } from "./theme-button";
 
 export function StatusBar() {
 	const { now } = useClock();

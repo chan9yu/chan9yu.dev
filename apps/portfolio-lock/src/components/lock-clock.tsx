@@ -1,4 +1,4 @@
-import { useClock } from "../hooks/useClock";
+import { useClock } from "../hooks/use-clock";
 import { formatHourMinute, formatLongDate } from "../utils/time";
 
 export function LockClock() {

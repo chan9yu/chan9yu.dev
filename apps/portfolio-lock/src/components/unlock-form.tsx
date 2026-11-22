@@ -7,8 +7,8 @@ import { flushSync } from "react-dom";
 import { shake } from "../utils/shake";
 import type { UnlockResult } from "../utils/unlock";
 import { requestUnlock } from "../utils/unlock";
-import type { LockMessage } from "./UnlockMessage";
-import { UnlockMessage } from "./UnlockMessage";
+import type { LockMessage } from "./unlock-message";
+import { UnlockMessage } from "./unlock-message";
 
 type PasswordSource = "typed" | "link";
 

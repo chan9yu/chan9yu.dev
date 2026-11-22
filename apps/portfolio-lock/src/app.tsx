@@ -3,11 +3,11 @@ import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
 import blogFavicon from "./assets/blog-favicon.png";
-import { HomeIndicator } from "./components/HomeIndicator";
-import { LockClock } from "./components/LockClock";
-import { MenuBar } from "./components/MenuBar";
-import { StatusBar } from "./components/StatusBar";
-import { UnlockForm } from "./components/UnlockForm";
+import { HomeIndicator } from "./components/home-indicator";
+import { LockClock } from "./components/lock-clock";
+import { MenuBar } from "./components/menu-bar";
+import { StatusBar } from "./components/status-bar";
+import { UnlockForm } from "./components/unlock-form";
 import type { UnlockResult } from "./utils/unlock";
 
 type AppProps = {
