@@ -1,8 +1,9 @@
+import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
 
 import { findPostWhere, gotoAndWaitForHydration } from "./helpers";
 
-async function denyClipboard(page: import("@playwright/test").Page) {
+async function denyClipboard(page: Page) {
 	await page.addInitScript(() => {
 		Object.defineProperty(navigator, "clipboard", {
 			get: () => ({
@@ -10,6 +11,13 @@ async function denyClipboard(page: import("@playwright/test").Page) {
 			}),
 			configurable: true
 		});
+	});
+}
+
+function colorAfterTransition(button: Locator) {
+	return button.evaluate(async (element) => {
+		await Promise.all(element.getAnimations().map((animation) => animation.finished));
+		return getComputedStyle(element).color;
 	});
 }
 
@@ -24,24 +32,17 @@ test.describe("코드 복사 실패 표시", () => {
 		);
 		await gotoAndWaitForHydration(page, path);
 
-		const pre = page.locator("pre").first();
-		await pre.scrollIntoViewIfNeeded();
-		await pre.hover();
-
 		const copyButton = page.locator("button[aria-label*='복사']").first();
 		await expect(copyButton).toHaveAttribute("aria-label", "코드 복사");
+		await copyButton.hover();
+		const idleColor = await colorAfterTransition(copyButton);
 
 		await copyButton.click();
 
 		await expect(copyButton).toHaveAttribute("aria-label", "복사 실패");
 		await expect(page.getByText("복사에 실패했습니다")).toBeAttached();
 
-		const failedColor = await copyButton.evaluate((el) => getComputedStyle(el).color);
-		const idleColor = await page
-			.locator("button[aria-label='코드 복사']")
-			.first()
-			.evaluate((el) => getComputedStyle(el).color)
-			.catch(() => null);
+		const failedColor = await colorAfterTransition(copyButton);
 		expect(failedColor, "실패 상태가 평상시와 같은 색이면 눈으로 구분되지 않는다").not.toBe(idleColor);
 
 		await expect(copyButton).toHaveAttribute("aria-label", "코드 복사", { timeout: 5_000 });
