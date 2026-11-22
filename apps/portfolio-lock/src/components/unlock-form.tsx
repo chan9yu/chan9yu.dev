@@ -7,17 +7,9 @@ import { flushSync } from "react-dom";
 import { shake } from "../utils/shake";
 import type { UnlockResult } from "../utils/unlock";
 import { requestUnlock } from "../utils/unlock";
-import type { LockMessage } from "./unlock-message";
+import type { LockMessage, PasswordSource } from "../utils/unlock-form";
+import { MESSAGE_ID, PASSWORD_INPUT_ID, toLockMessage } from "../utils/unlock-form";
 import { UnlockMessage } from "./unlock-message";
-
-type PasswordSource = "typed" | "link";
-
-const PASSWORD_INPUT_ID = "lock-password";
-const MESSAGE_ID = "lock-message";
-
-function toLockMessage(result: Exclude<UnlockResult, "unlocked">, source: PasswordSource): LockMessage {
-	return result === "wrong" && source === "link" ? "linkRejected" : result;
-}
 
 type UnlockFormProps = {
 	linkUnlockRequest: Promise<UnlockResult> | null;

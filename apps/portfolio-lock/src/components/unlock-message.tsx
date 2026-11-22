@@ -1,8 +1,6 @@
 import { cn } from "@dev-blog/ui";
 
-import type { UnlockResult } from "../utils/unlock";
-
-export type LockMessage = Exclude<UnlockResult, "unlocked"> | "linkRejected";
+import type { LockMessage } from "../utils/unlock-form";
 
 const INTRO_TEXT = "이력 정보가 담겨 있어 비공개로 운영합니다.";
 const MESSAGE_TEXTS: Record<LockMessage, string> = {
