@@ -11,15 +11,15 @@ import { UnlockForm } from "./components/unlock-form";
 import type { UnlockResult } from "./utils/unlock";
 
 type AppProps = {
-	linkUnlock: Promise<UnlockResult> | null;
+	linkUnlockRequest: Promise<UnlockResult> | null;
 };
 
-export function App({ linkUnlock }: AppProps) {
+export function App({ linkUnlockRequest }: AppProps) {
 	const mainRef = useRef<HTMLElement>(null);
-	const [isLeaving, setIsLeaving] = useState(false);
+	const [isFadingOut, setIsFadingOut] = useState(false);
 
 	const handleUnlock = async () => {
-		flushSync(() => setIsLeaving(true));
+		flushSync(() => setIsFadingOut(true));
 		const main = mainRef.current;
 		if (main === null) {
 			throw new Error("잠금 화면의 main 요소가 그려지지 않았다");
@@ -39,7 +39,7 @@ export function App({ linkUnlock }: AppProps) {
 				ref={mainRef}
 				className={cn(
 					"desktop:justify-center desktop:pb-17 motion-safe:duration-base flex flex-1 flex-col items-center motion-safe:transition-opacity motion-safe:ease-in",
-					isLeaving && "opacity-0"
+					isFadingOut && "opacity-0"
 				)}
 			>
 				<LockClock />
@@ -48,7 +48,7 @@ export function App({ linkUnlock }: AppProps) {
 						<img src={blogFavicon} alt="" className="rounded-20 size-18 border border-white/16" />
 						<h1 className="text-h3-md text-desktop-text">개발자 여찬규</h1>
 					</div>
-					<UnlockForm linkUnlock={linkUnlock} onUnlock={handleUnlock} />
+					<UnlockForm linkUnlockRequest={linkUnlockRequest} onUnlock={handleUnlock} />
 				</div>
 			</main>
 

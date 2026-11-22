@@ -20,63 +20,63 @@ function toLockMessage(result: Exclude<UnlockResult, "unlocked">, source: Passwo
 }
 
 type UnlockFormProps = {
-	linkUnlock: Promise<UnlockResult> | null;
+	linkUnlockRequest: Promise<UnlockResult> | null;
 	onUnlock: () => Promise<void>;
 };
 
-export function UnlockForm({ linkUnlock, onUnlock }: UnlockFormProps) {
-	const fieldRef = useRef<HTMLDivElement>(null);
-	const inputRef = useRef<HTMLInputElement>(null);
+export function UnlockForm({ linkUnlockRequest, onUnlock }: UnlockFormProps) {
+	const passwordFieldRef = useRef<HTMLDivElement>(null);
+	const passwordInputRef = useRef<HTMLInputElement>(null);
 
 	const [password, setPassword] = useState("");
 	const [message, setMessage] = useState<LockMessage | null>(null);
-	const [isChecking, setIsChecking] = useState(linkUnlock !== null);
+	const [isCheckingPassword, setIsCheckingPassword] = useState(linkUnlockRequest !== null);
 
 	const isBlocked = message === "blocked";
 	const isInvalid = message === "wrong" || message === "linkRejected";
 
-	const showResult = (result: UnlockResult, source: PasswordSource) => {
+	const handleUnlockResult = (result: UnlockResult, source: PasswordSource) => {
 		if (result === "unlocked") {
 			onUnlock();
 			return;
 		}
 
-		const next = toLockMessage(result, source);
+		const nextMessage = toLockMessage(result, source);
 		flushSync(() => {
-			setIsChecking(false);
-			setMessage(next);
-			if (next === "wrong" || next === "blocked") {
+			setIsCheckingPassword(false);
+			setMessage(nextMessage);
+			if (nextMessage === "wrong" || nextMessage === "blocked") {
 				setPassword("");
 			}
 		});
 
-		if (next === "wrong" && fieldRef.current) {
-			shake(fieldRef.current);
+		if (nextMessage === "wrong" && passwordFieldRef.current) {
+			shake(passwordFieldRef.current);
 		}
 
-		if (next !== "blocked") {
-			inputRef.current?.focus();
+		if (nextMessage !== "blocked") {
+			passwordInputRef.current?.focus();
 		}
 	};
 
-	const showLinkResult = useEffectEvent((result: UnlockResult) => showResult(result, "link"));
+	const handleLinkUnlockResult = useEffectEvent((result: UnlockResult) => handleUnlockResult(result, "link"));
 
 	useEffect(() => {
-		if (linkUnlock === null) {
+		if (linkUnlockRequest === null) {
 			return;
 		}
 
 		let isCurrent = true;
-		linkUnlock.then((result) => {
+		linkUnlockRequest.then((result) => {
 			if (isCurrent) {
-				showLinkResult(result);
+				handleLinkUnlockResult(result);
 			}
 		});
 
 		return () => {
 			isCurrent = false;
 		};
-	}, [linkUnlock]);
+	}, [linkUnlockRequest]);
 
 	const handlePasswordChange = (event: ChangeEvent<HTMLInputElement>) => {
 		setPassword(event.target.value);
@@ -89,8 +89,8 @@ export function UnlockForm({ linkUnlock, onUnlock }: UnlockFormProps) {
 			return;
 		}
 
-		setIsChecking(true);
-		showResult(await requestUnlock(password), "typed");
+		setIsCheckingPassword(true);
+		handleUnlockResult(await requestUnlock(password), "typed");
 	};
 
 	return (
@@ -98,9 +98,9 @@ export function UnlockForm({ linkUnlock, onUnlock }: UnlockFormProps) {
 			<label htmlFor={PASSWORD_INPUT_ID} className="sr-only">
 				비밀번호
 			</label>
-			<div ref={fieldRef} className={cn("w-70", isBlocked && "opacity-50")}>
+			<div ref={passwordFieldRef} className={cn("w-70", isBlocked && "opacity-50")}>
 				<Input
-					ref={inputRef}
+					ref={passwordInputRef}
 					id={PASSWORD_INPUT_ID}
 					name="password"
 					type="password"
@@ -110,7 +110,7 @@ export function UnlockForm({ linkUnlock, onUnlock }: UnlockFormProps) {
 					required
 					value={password}
 					onChange={handlePasswordChange}
-					disabled={isChecking || isBlocked}
+					disabled={isCheckingPassword || isBlocked}
 					invalid={isInvalid}
 					aria-describedby={MESSAGE_ID}
 					submitLabel="확인"

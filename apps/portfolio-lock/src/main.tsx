@@ -12,10 +12,10 @@ if (!rootElement) {
 }
 
 const linkPassword = consumePasswordParam();
-const linkUnlock = linkPassword === null ? null : requestUnlock(linkPassword);
+const linkUnlockRequest = linkPassword === null ? null : requestUnlock(linkPassword);
 
 createRoot(rootElement).render(
 	<StrictMode>
-		<App linkUnlock={linkUnlock} />
+		<App linkUnlockRequest={linkUnlockRequest} />
 	</StrictMode>
 );

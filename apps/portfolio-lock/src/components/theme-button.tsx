@@ -5,7 +5,7 @@ export function ThemeButton() {
 	const { colorScheme, setColorScheme } = useColorScheme();
 	const isDark = colorScheme === "dark";
 
-	const handleClick = () => {
+	const handleThemeToggle = () => {
 		setColorScheme(isDark ? "light" : "dark");
 	};
 
@@ -14,7 +14,7 @@ export function ThemeButton() {
 			type="button"
 			aria-label="어두운 화면"
 			aria-pressed={isDark}
-			onClick={handleClick}
+			onClick={handleThemeToggle}
 			className="rounded-8 text-desktop-text focus-visible:outline-focus-ring grid size-8 cursor-pointer place-items-center focus-visible:outline-2 focus-visible:outline-offset-2"
 		>
 			<Moon aria-hidden size={18} nonScalingStroke />
