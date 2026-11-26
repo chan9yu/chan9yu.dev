@@ -13,6 +13,8 @@ paths:
 
 경로는 `apps/portfolio/` 기준이다. Bulletproof React의 feature 기반 구조를 따른다. 잠금 화면은 아래 잠금 화면 절에 있다.
 
+파일과 식별자 이름, 컴포넌트 props 선언은 [포트폴리오와 UI 패키지의 이름과 props](../../CONTRIBUTING.md#포트폴리오와-ui-패키지의-이름과-props)를 따른다.
+
 ```
 index.html     앱 입구. src/app/main.tsx를 읽는다
 src/app/       앱을 조립한다. 화면 형식을 고르고 셸에 앱 목록을 넘기고 창마다 feature를 합친다
@@ -28,9 +30,11 @@ src/shared/    feature 둘 이상이 쓰는 코드. components, hooks, lib, conf
 | `features/<이름>` | 자기 feature, `shared` |
 | `app`             | `features`, `shared`   |
 
-feature끼리 import하지 않는다. 여러 feature가 필요한 창은 `app/routes`에서 합친다. README 창은 `readme`의 소개와 `work`의 제품별 프로젝트 목록을 합치고, 검색은 `app`이 feature마다 목록을 모아 `search`에 넘긴다.
+feature끼리 import하지 않는다. 페이지 하나로 끝나는 창은 `app/portfolio-apps.ts`에 페이지를 직접 등록한다. 여러 feature를 합치거나 주소 값으로 본문을 찾는 창은 `app/routes`에 둔다. README 창은 `readme`의 소개와 `work`의 제품별 프로젝트 목록을 합치고, 검색은 `app`이 feature마다 목록을 모아 `search`에 넘긴다.
 
-셸(`desktop`, `mobile`)은 앱 내용을 모른다. `app`이 넘긴 앱 목록(이름, 아이콘, 주소, 내용 컴포넌트)만 그린다. 앱을 여는 일은 주소를 바꾸는 일이고 셸이 주소를 보고 창을 연다. 터미널의 `open`도 주소만 바꾼다.
+셸(`desktop`, `mobile`)은 앱 내용을 모른다. `app/portfolio-apps.ts`가 제목과 주소, 내용 컴포넌트를 정하고 `app/layouts.ts`가 아이콘과 배치를 정한다. 앱을 여는 일은 주소를 바꾸는 일이고 셸이 주소를 보고 창을 연다. 터미널의 `open`도 주소만 바꾼다.
+
+첫 화면에 쓰는 README와 열자마자 입력을 받아야 하는 검색, 터미널은 처음부터 불러온다. 나머지 페이지는 `app/lazy-page.tsx`로 처음 열 때 불러온다. 한 창의 로딩이나 실패가 다른 창을 막지 않게 한다.
 
 ## 잠금 화면
 
@@ -40,7 +44,7 @@ feature끼리 import하지 않는다. 여러 feature가 필요한 창은 `app/ro
 
 ```
 main.tsx       입구. 링크의 비밀번호를 그리기 전에 읽어 확인을 보내고 App을 그린다
-App.tsx        화면을 조립한다. 잠금이 풀리면 화면을 흐리게 한 뒤 새로 읽는다
+app.tsx        화면을 조립한다. 잠금이 풀리면 화면을 흐리게 한 뒤 새로 읽는다
 components/    화면 조각. 메뉴 막대와 상태 막대, 시계, 홈 막대, 입력 폼과 안내 문구, 화면 모드 버튼
 hooks/         훅
 utils/         React와 상관없는 함수. 블로그 라우트와 주고받는 unlock.ts, 날짜를 글자로 바꾸는 time.ts, 틀렸을 때 입력 칸을 흔드는 shake.ts
@@ -58,7 +62,7 @@ assets/        import하는 그림
 
 ## 내용
 
-이력 정보(경력, 학력, 수치, 제품과 프로젝트 설명, 사이드 프로젝트)는 코드에 쓰지 않는다. 이 저장소는 public이라 푸시하면 잠금과 상관없이 누구나 읽는다. 내용은 `contents/portfolio`(private 서브모듈)의 MDX에 두고, feature의 `content` 폴더가 빌드 때 `import.meta.glob`으로 읽어 zod로 검증한다. 검증에 실패하면 빌드가 멈춘다. 코드에 남기는 글자는 메뉴와 버튼 이름 같은 화면 틀의 글자뿐이다. 구조와 필드는 `contents/README.md`에 있다.
+이력 정보(경력, 학력, 수치, 제품과 프로젝트 설명, 사이드 프로젝트)는 코드에 쓰지 않는다. 이 저장소는 public이라 푸시하면 잠금과 상관없이 누구나 읽는다. 내용은 `contents/portfolio`(private 서브모듈)의 MDX에 두고, 각 feature의 `content` 폴더에서 `import.meta.glob`으로 읽어 `zod/mini`로 검증한다. 여러 feature가 쓰는 프로필은 `shared/lib/profile.ts`에서 한 번 읽는다. 빌드할 때 `features/*/content/*.ts`를 실행하므로 이 모듈에서 가져오는 프로필도 함께 검증된다. 검증에 실패하면 빌드가 멈춘다. 코드에 남기는 글자는 메뉴와 버튼 이름 같은 화면 틀의 글자뿐이다. 구조와 필드는 `contents/README.md`에 있다.
 
 ## feature 안
 
