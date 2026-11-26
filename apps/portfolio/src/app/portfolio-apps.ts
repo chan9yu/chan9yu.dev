@@ -1,0 +1,84 @@
+import { findProduct } from "../features/work/content/products";
+import { findProject, toProjectFileName } from "../features/work/content/projects";
+import type { PortfolioApp } from "../shared/types/app";
+import { lazyPage } from "./lazy-page";
+import { ReadmeContent } from "./routes/readme-content";
+import { SearchContent } from "./routes/search-content";
+import { TerminalContent } from "./routes/terminal-content";
+
+export const portfolioApps: readonly PortfolioApp[] = [
+	{
+		id: "readme",
+		path: "/",
+		getTitle: () => "README.md",
+		desktop: { kind: "window", width: 960, height: 612, x: 172, y: 60 },
+		Content: ReadmeContent
+	},
+	{
+		id: "work",
+		path: "/work",
+		getTitle: () => "알서포트",
+		desktop: { kind: "window", width: 1000, height: 602, x: 220, y: 72 },
+		Content: lazyPage(() => import("../features/work/components/work-page")),
+		screenHeader: "large-title"
+	},
+	{
+		id: "product",
+		path: "/work/:product",
+		getTitle: ({ product }) => findProduct(product)?.name ?? null,
+		desktop: { kind: "window", width: 1080, height: 620, x: 116, y: 52 },
+		Content: lazyPage(() => import("./routes/product-content")),
+		parent: "work"
+	},
+	{
+		id: "project-doc",
+		path: "/work/:product/:doc",
+		getTitle: ({ product, doc }) => {
+			const project = findProject(product, doc);
+			return project === undefined ? null : toProjectFileName(project);
+		},
+		desktop: { kind: "window", width: 1080, height: 620, x: 116, y: 52 },
+		Content: lazyPage(() => import("./routes/project-doc-content")),
+		parent: "work",
+		splitOnTablet: true
+	},
+	{
+		id: "about",
+		path: "/about",
+		getTitle: () => "소개",
+		desktop: { kind: "window", width: 760, height: 620, x: 48, y: 52 },
+		Content: lazyPage(() => import("../features/about/components/about-page")),
+		screenHeader: "large-title"
+	},
+	{
+		id: "side-projects",
+		path: "/side",
+		getTitle: () => "사이드 프로젝트",
+		desktop: { kind: "window", width: 960, height: 620, x: 124, y: 52 },
+		Content: lazyPage(() => import("../features/side-projects/components/side-projects-page")),
+		screenHeader: "large-title"
+	},
+	{
+		id: "posts",
+		path: "/posts",
+		getTitle: () => "글",
+		desktop: { kind: "window", width: 440, height: 540, x: 824, y: 112 },
+		Content: lazyPage(() => import("../features/posts/components/posts-page")),
+		screenHeader: "large-title"
+	},
+	{
+		id: "search",
+		path: "/search",
+		getTitle: () => "검색",
+		desktop: { kind: "palette", width: 640, top: 128 },
+		Content: SearchContent,
+		screenHeader: "none"
+	},
+	{
+		id: "terminal",
+		path: null,
+		getTitle: () => "터미널",
+		desktop: { kind: "window", width: 720, height: 596, x: 470, y: 78, surface: "terminal" },
+		Content: TerminalContent
+	}
+];

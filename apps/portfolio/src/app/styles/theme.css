@@ -1,0 +1,80 @@
+@theme static {
+	--color-desktop-bg: #e9ebef;
+	--color-desktop-cell: #eef0f3;
+	--color-desktop-lit: #dccff7;
+	--color-desktop-text: #14161c;
+	--color-desktop-text-dim: #5b6270;
+	--color-desktop-widget-readme-from: #ffffff;
+	--color-desktop-widget-readme-to: #efe8fa;
+	--color-desktop-widget-vs-from: #7a45d6;
+	--color-desktop-widget-vs-to: #5b24a0;
+	--color-desktop-widget-rv-from: #1e212a;
+	--color-desktop-widget-rv-to: #101216;
+
+	--color-dock-glass: #ffffffb8;
+	--color-dock-edge: #ffffffe5;
+
+	--color-terminal-bg: #14161c;
+	--color-terminal-text: #e7e9ed;
+	--color-terminal-dim: #8b93a1;
+	--color-terminal-accent: #b695f2;
+	--color-terminal-line: #2a2e3a;
+
+	--color-grass-1: #e7defa;
+	--color-grass-2: #cfbdf5;
+	--color-grass-3: #a887ea;
+	--color-grass-4: #7a45d6;
+
+	--color-data-before: #b4b9c4;
+	--color-data-before-soft: #d8dbe1;
+	--color-overlay-scrim: #14161c;
+
+	--color-app-side-projects: #f6823a;
+	--color-app-posts: #24b19e;
+	--color-app-about: #447eef;
+	--color-app-terminal: #23262f;
+	--color-app-mail: #eb578a;
+	--color-app-github: #434855;
+
+	--radius-app-tile: 25%;
+	--radius-store-screenshot: 1.125rem;
+	--radius-widget: 1.375rem;
+	--radius-10: 0.625rem;
+	--radius-32: 2rem;
+
+	--shadow-dock: 0 16px 36px 0 #14161c24, 0 1px 2px 0 #14161c0f;
+	--shadow-window-back: 0 8px 20px 0 #14161c14, 0 1px 3px 0 #14161c0d;
+
+	--drop-shadow-app-icon: 0 2px 2.5px #14171c1a;
+}
+
+@layer theme {
+	.dark {
+		--color-desktop-bg: #101216;
+		--color-desktop-cell: #171a20;
+		--color-desktop-lit: #2a1d47;
+		--color-desktop-text: #f1f2f5;
+		--color-desktop-text-dim: #a3a9b6;
+		--color-desktop-widget-readme-from: #1e212a;
+		--color-desktop-widget-readme-to: #2a1d47;
+		--color-desktop-widget-vs-from: #b695f2;
+		--color-desktop-widget-vs-to: #a887ea;
+		--color-desktop-widget-rv-from: #ffffff;
+		--color-desktop-widget-rv-to: #e9ebef;
+
+		--color-dock-glass: #1e212ab8;
+		--color-dock-edge: #ffffff24;
+
+		--color-terminal-bg: #0c0d11;
+		--color-terminal-line: #22252e;
+
+		--color-grass-1: #241a3f;
+		--color-grass-2: #3a2a66;
+		--color-grass-3: #5a40a4;
+		--color-grass-4: #9068ee;
+
+		--color-data-before: #6e7480;
+		--color-data-before-soft: #4a5060;
+		--color-overlay-scrim: #000000;
+	}
+}
