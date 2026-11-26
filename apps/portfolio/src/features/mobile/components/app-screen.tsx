@@ -1,0 +1,27 @@
+import type { ActiveApp } from "../../../shared/types/app";
+import { HomeIndicator } from "./home-indicator";
+import type { BackTarget } from "./navigation-bar";
+import { NavigationBar } from "./navigation-bar";
+import { ScreenContent } from "./screen-content";
+import { StatusBar } from "./status-bar";
+
+type AppScreenProps = {
+	active: ActiveApp;
+	back: BackTarget;
+	searchPath: string;
+};
+
+export function AppScreen({ active, back, searchPath }: AppScreenProps) {
+	return (
+		<div className="px-safe-area flex min-h-dvh flex-col">
+			<header className="bg-desktop-bg sticky top-0 z-10">
+				<StatusBar />
+				{active.app.screenHeader !== "none" && <NavigationBar back={back} searchPath={searchPath} />}
+			</header>
+			<main className="flex-1">
+				<ScreenContent app={active.app} title={active.title} params={active.params} />
+			</main>
+			<HomeIndicator />
+		</div>
+	);
+}
