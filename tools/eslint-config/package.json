@@ -6,7 +6,8 @@
 	"exports": {
 		"./base": "./eslint.base.mts",
 		"./next": "./eslint.next.mts",
-		"./react": "./eslint.react.mts"
+		"./react": "./eslint.react.mts",
+		"./typescript": "./eslint.typescript.mts"
 	},
 	"scripts": {
 		"type:check": "tsc --noEmit",
