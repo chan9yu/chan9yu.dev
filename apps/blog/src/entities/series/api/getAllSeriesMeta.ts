@@ -1,7 +1,7 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import { join } from "node:path";
 
-import { splitFrontmatter } from "@/shared/lib/splitFrontmatter";
+import { readMdxFile } from "@dev-blog/mdx/node";
 
 import { type SeriesMeta, SeriesMetaSchema } from "../model/seriesMeta";
 
@@ -16,15 +16,9 @@ export function getAllSeriesMeta() {
 
 	for (const fileName of files) {
 		const slug = fileName.replace(/\.md$/, "");
-		const raw = readFileSync(join(SERIES_DIR, fileName), "utf-8");
-		const { data } = splitFrontmatter(raw);
+		const { frontmatter } = readMdxFile(join(SERIES_DIR, fileName), SeriesMetaSchema);
 
-		const result = SeriesMetaSchema.safeParse(data);
-		if (!result.success) {
-			throw new Error(`[getAllSeriesMeta] "${fileName}" 스키마 검증 실패:\n${result.error.message}`);
-		}
-
-		metaBySlug.set(slug, result.data);
+		metaBySlug.set(slug, frontmatter);
 	}
 
 	return metaBySlug;

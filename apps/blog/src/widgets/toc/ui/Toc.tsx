@@ -1,11 +1,11 @@
 "use client";
 
+import type { TocItem } from "@dev-blog/mdx/plugins";
 import { AlignLeft, X } from "lucide-react";
 import type { MouseEvent } from "react";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-import type { TocItem } from "@/entities/post";
 import { useHydrated } from "@/shared/lib/browser/useHydrated";
 import { cn } from "@/shared/lib/cn";
 import { Drawer } from "@/shared/ui/Drawer";

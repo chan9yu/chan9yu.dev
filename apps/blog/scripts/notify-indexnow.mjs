@@ -1,8 +1,7 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { VFile } from "vfile";
-import { matter } from "vfile-matter";
+import { listSlugs, readFrontmatter } from "@dev-blog/mdx/node";
 
 const POSTS_DIR = "../../contents/posts";
 const PUBLIC_DIR = "public";
@@ -31,13 +30,10 @@ function resolveBaseUrl() {
 export function collectRecentPostUrls({ postsDir, baseUrl, now, windowDays }) {
 	const since = now - windowDays * DAY_MS;
 
-	return readdirSync(postsDir, { withFileTypes: true })
-		.filter((entry) => entry.isDirectory() && !entry.name.startsWith("@"))
-		.map((entry) => {
-			const filePath = join(postsDir, entry.name, "index.mdx");
-			const file = new VFile(readFileSync(filePath, "utf-8"));
-			matter(file);
-			return { slug: entry.name, filePath, frontmatter: file.data.matter };
+	return listSlugs(postsDir)
+		.map((slug) => {
+			const filePath = join(postsDir, slug, "index.mdx");
+			return { slug, filePath, frontmatter: readFrontmatter(filePath) };
 		})
 		.filter(({ filePath, frontmatter }) => {
 			if (frontmatter.private === true) return false;

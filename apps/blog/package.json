@@ -24,9 +24,9 @@
 		"install:vercel": "bash ../../scripts/clone-contents.sh && pnpm install"
 	},
 	"dependencies": {
+		"@dev-blog/mdx": "workspace:*",
 		"@dev-blog/portfolio": "workspace:*",
 		"@dev-blog/portfolio-lock": "workspace:*",
-		"@shikijs/rehype": "^4.6.1",
 		"@upstash/redis": "^1.41.1",
 		"@vercel/analytics": "^2.0.1",
 		"@vercel/speed-insights": "^2.1.1",
@@ -38,13 +38,7 @@
 		"next-themes": "^0.4.6",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
-		"rehype-slug": "^6.0.0",
-		"remark-breaks": "^4.0.0",
-		"remark-gfm": "^4.0.1",
-		"shiki": "^4.6.1",
 		"tailwind-merge": "^3.7.3",
-		"vfile": "^6.0.3",
-		"vfile-matter": "^5.0.1",
 		"zod": "^4.6.7"
 	},
 	"devDependencies": {

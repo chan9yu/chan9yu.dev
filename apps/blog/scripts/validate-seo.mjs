@@ -1,8 +1,7 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import { join } from "node:path";
 
-import { VFile } from "vfile";
-import { matter } from "vfile-matter";
+import { listSlugs, readFrontmatter } from "@dev-blog/mdx/node";
 
 const POSTS_DIR = "../../contents/posts";
 const SERIES_DIR = "../../contents/series";
@@ -11,10 +10,7 @@ const DESC_MIN = 120;
 const DESC_MAX = 160;
 const SLUG_REGEX = /^[a-z0-9-]+$/;
 
-const slugs = readdirSync(POSTS_DIR, { withFileTypes: true })
-	.filter((d) => d.isDirectory() && !d.name.startsWith("@"))
-	.map((d) => d.name)
-	.sort();
+const slugs = listSlugs(POSTS_DIR).sort();
 
 const violations = [];
 const seriesNames = new Set();
@@ -23,9 +19,7 @@ for (const slug of slugs) {
 	const filePath = join(POSTS_DIR, slug, "index.mdx");
 	let fm;
 	try {
-		const file = new VFile(readFileSync(filePath, "utf-8"));
-		matter(file);
-		fm = file.data.matter;
+		fm = readFrontmatter(filePath);
 	} catch (e) {
 		violations.push({ slug, errors: [`파일 파싱 실패: ${e.message}`] });
 		continue;
@@ -78,9 +72,7 @@ for (const name of seriesNames) {
 
 	let meta;
 	try {
-		const file = new VFile(readFileSync(join(SERIES_DIR, `${name}.md`), "utf-8"));
-		matter(file);
-		meta = file.data.matter;
+		meta = readFrontmatter(join(SERIES_DIR, `${name}.md`));
 	} catch (e) {
 		violations.push({ slug: `series/${name}`, errors: [`파일 파싱 실패: ${e.message}`] });
 		continue;

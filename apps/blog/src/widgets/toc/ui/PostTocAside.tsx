@@ -1,9 +1,9 @@
 "use client";
 
+import type { TocItem } from "@dev-blog/mdx/plugins";
 import { ChevronLeft, X } from "lucide-react";
 import { useState } from "react";
 
-import type { TocItem } from "@/entities/post";
 import { cn } from "@/shared/lib/cn";
 
 import { Toc } from "./Toc";

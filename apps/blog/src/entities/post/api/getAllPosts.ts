@@ -1,11 +1,10 @@
-import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { getReadingTimeMinutes } from "@dev-blog/mdx";
+import { listSlugs } from "@dev-blog/mdx/node";
 
-import { calculateReadingTime } from "../lib/calculateReadingTime";
-import { parseFrontmatter } from "../lib/parseFrontmatter";
 import { sortPostsByDateDescending } from "../lib/sortPostsByDateDescending";
 import type { PostSummary } from "../model/post";
 import { POSTS_DIR } from "./paths";
+import { readPost } from "./readPost";
 
 type GetAllPostsOptions = {
 	includePrivate?: boolean;
@@ -15,23 +14,15 @@ export function getAllPosts(options: GetAllPostsOptions = {}) {
 	const { includePrivate = false } = options;
 	const strict = process.env.STRICT_FRONTMATTER === "1";
 
-	const slugs = readdirSync(POSTS_DIR, { withFileTypes: true })
-		.filter((dirent) => dirent.isDirectory() && !dirent.name.startsWith("@"))
-		.map((dirent) => dirent.name);
-
 	const posts: PostSummary[] = [];
 
-	for (const slug of slugs) {
+	for (const slug of listSlugs(POSTS_DIR)) {
 		try {
-			const filePath = join(POSTS_DIR, slug, "index.mdx");
-			const raw = readFileSync(filePath, "utf-8");
-			const { frontmatter, content } = parseFrontmatter(raw, slug);
+			const { frontmatter, body } = readPost(slug);
 
 			if (!includePrivate && frontmatter.private) continue;
 
-			const readingTimeMinutes = calculateReadingTime(content);
-
-			posts.push({ ...frontmatter, readingTimeMinutes });
+			posts.push({ ...frontmatter, readingTimeMinutes: getReadingTimeMinutes(body) });
 		} catch (error) {
 			const message = error instanceof Error ? error.message : String(error);
 			if (strict) {

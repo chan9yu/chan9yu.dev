@@ -1,11 +1,6 @@
-import rehypeShikiFromHighlighter from "@shikijs/rehype/core";
+import { rehypePlugins, remarkPlugins } from "@dev-blog/mdx/plugins";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { Children, type ComponentProps, isValidElement } from "react";
-import rehypeSlug from "rehype-slug";
-import remarkBreaks from "remark-breaks";
-import remarkGfm from "remark-gfm";
-
-import { getShikiHighlighter, SHIKI_THEMES } from "@/shared/lib/shiki";
 
 import { Callout } from "./Callout";
 import { ImageRow } from "./ImageRow";
@@ -53,26 +48,8 @@ const MDX_COMPONENTS = {
 	ImageRow
 } as const;
 
-export async function CustomMDX({ source }: CustomMDXProps) {
-	const highlighter = await getShikiHighlighter();
-
+export function CustomMDX({ source }: CustomMDXProps) {
 	return (
-		<MDXRemote
-			source={source}
-			components={MDX_COMPONENTS}
-			options={{
-				mdxOptions: {
-					remarkPlugins: [remarkGfm, remarkBreaks],
-					rehypePlugins: [
-						rehypeSlug,
-						() =>
-							rehypeShikiFromHighlighter(highlighter, {
-								themes: SHIKI_THEMES,
-								defaultColor: false
-							})
-					]
-				}
-			}}
-		/>
+		<MDXRemote source={source} components={MDX_COMPONENTS} options={{ mdxOptions: { remarkPlugins, rehypePlugins } }} />
 	);
 }

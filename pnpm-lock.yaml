@@ -200,15 +200,15 @@ importers:
 
   apps/blog:
     dependencies:
+      '@dev-blog/mdx':
+        specifier: workspace:*
+        version: link:../../packages/mdx
       '@dev-blog/portfolio':
         specifier: workspace:*
         version: link:../portfolio
       '@dev-blog/portfolio-lock':
         specifier: workspace:*
         version: link:../portfolio-lock
-      '@shikijs/rehype':
-        specifier: ^4.6.1
-        version: 4.6.1
       '@upstash/redis':
         specifier: ^1.41.1
         version: 1.41.1
@@ -242,27 +242,9 @@ importers:
       react-dom:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
-      rehype-slug:
-        specifier: ^6.0.0
-        version: 6.0.0
-      remark-breaks:
-        specifier: ^4.0.0
-        version: 4.0.0
-      remark-gfm:
-        specifier: ^4.0.1
-        version: 4.0.1(supports-color@7.2.0)
-      shiki:
-        specifier: ^4.6.1
-        version: 4.6.1
       tailwind-merge:
         specifier: ^3.7.3
         version: 3.7.3
-      vfile:
-        specifier: ^6.0.3
-        version: 6.0.3
-      vfile-matter:
-        specifier: ^5.0.1
-        version: 5.0.1
       zod:
         specifier: ^4.6.7
         version: 4.6.7
