@@ -1,0 +1,49 @@
+{
+	"$schema": "https://json.schemastore.org/package.json",
+	"name": "@dev-blog/mdx",
+	"version": "0.0.0",
+	"private": true,
+	"description": "블로그와 포트폴리오가 함께 쓰는 MDX 처리. frontmatter 검증과 문서 읽기, 목차와 읽기 시간, remark와 rehype 플러그인",
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": "./src/index.ts",
+		"./node": "./src/node.ts",
+		"./plugins": "./src/plugins.ts"
+	},
+	"scripts": {
+		"type:check": "tsc --noEmit",
+		"lint": "eslint .",
+		"test": "vitest run"
+	},
+	"dependencies": {
+		"@shikijs/rehype": "^4.6.1",
+		"hast-util-heading-rank": "^3.0.0",
+		"hast-util-to-string": "^3.0.1",
+		"rehype-slug": "^6.0.0",
+		"remark-breaks": "^4.0.0",
+		"remark-cjk-friendly": "^2.3.5",
+		"remark-cjk-friendly-gfm-strikethrough": "^2.3.4",
+		"remark-gfm": "^4.0.1",
+		"remark-mdx": "^3.1.1",
+		"remark-parse": "^11.0.0",
+		"remark-rehype": "^11.1.2",
+		"unified": "^11.0.5",
+		"unist-util-visit": "^5.2.0",
+		"vfile": "^6.0.3",
+		"vfile-matter": "^5.0.1"
+	},
+	"devDependencies": {
+		"@dev-blog/eslint-config": "workspace:*",
+		"@dev-blog/typescript-config": "workspace:*",
+		"@types/node": "^26.6.12",
+		"eslint": "^9.39.5",
+		"jiti": "^2.7.0",
+		"typescript": "^6.0.3",
+		"vitest": "^5.1.2",
+		"zod": "^4.6.7"
+	},
+	"peerDependencies": {
+		"zod": "^4.0.0"
+	}
+}
