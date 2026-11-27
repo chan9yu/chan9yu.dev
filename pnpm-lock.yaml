@@ -318,6 +318,9 @@ importers:
 
   apps/portfolio:
     dependencies:
+      '@dev-blog/mdx':
+        specifier: workspace:*
+        version: link:../../packages/mdx
       '@dev-blog/ui':
         specifier: workspace:*
         version: link:../../packages/ui

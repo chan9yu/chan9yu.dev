@@ -1,3 +1,4 @@
+import { parseFrontmatter } from "@dev-blog/mdx";
 import type { MDXContent } from "mdx/types";
 import * as z from "zod/mini";
 
@@ -29,18 +30,11 @@ export function parseEntries<Schema extends z.ZodMiniType, Module extends MdxMod
 	modules: Record<string, Module>,
 	schema: Schema
 ): ContentEntry<z.output<Schema>, Module>[] {
-	return Object.entries(modules).map(([path, module]) => {
-		const result = schema.safeParse(module.frontmatter);
-		if (!result.success) {
-			throw new Error(`${path}의 frontmatter가 스키마와 맞지 않는다\n${z.prettifyError(result.error)}`);
-		}
-
-		return {
-			slug: toSlug(path),
-			frontmatter: result.data,
-			module
-		};
-	});
+	return Object.entries(modules).map(([path, module]) => ({
+		slug: toSlug(path),
+		frontmatter: parseFrontmatter(schema, module.frontmatter, path),
+		module
+	}));
 }
 
 export function parseEntry<Schema extends z.ZodMiniType, Module extends MdxModule>(

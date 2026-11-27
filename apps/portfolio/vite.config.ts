@@ -1,6 +1,7 @@
 import { globSync } from "node:fs";
 import { resolve } from "node:path";
 
+import { remarkPlugins } from "@dev-blog/mdx/plugins";
 import { colorSchemeScript } from "@dev-blog/ui/color-scheme";
 import mdx from "@mdx-js/rollup";
 import tailwindcss from "@tailwindcss/vite";
@@ -107,7 +108,9 @@ function createContentConfig() {
 		plugins: [
 			{
 				enforce: "pre",
-				...mdx({ remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter, remarkSectionOutline] })
+				...mdx({
+					remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter, ...remarkPlugins, remarkSectionOutline]
+				})
 			}
 		]
 	} satisfies InlineConfig;
