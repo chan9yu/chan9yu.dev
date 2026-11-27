@@ -72,13 +72,14 @@ git submodule update --init --recursive
 
 ## 프로젝트 구조
 
-pnpm 워크스페이스와 Turborepo로 묶은 저장소입니다. 블로그 앱은 `apps/blog`에 있고, ESLint와 TypeScript 설정은 `tools/`의 패키지를 앱이 가져다 씁니다. Prettier 설정은 저장소 루트에 하나만 둡니다.
+pnpm 워크스페이스와 Turborepo로 묶은 저장소입니다. 블로그 앱은 `apps/blog`에 있고, ESLint와 TypeScript 설정은 `tools/`의 패키지를 앱이 가져다 씁니다. 블로그와 포트폴리오가 함께 쓰는 코드는 `packages/`에 둡니다. Prettier 설정은 저장소 루트에 하나만 둡니다.
 
 ```
 apps/blog/               블로그 앱 (Next.js)
 apps/portfolio/          포트폴리오 (Vite와 React)
 apps/portfolio-lock/     포트폴리오 잠금 화면 (Vite와 React)
 packages/ui/             앱이 함께 쓰는 디자인 시스템
+packages/mdx/            앱이 함께 쓰는 MDX 처리 (frontmatter 검증, 목차, 플러그인)
 tools/
 ├── eslint-config/       앱이 함께 쓰는 ESLint flat config
 └── typescript-config/   앱이 함께 쓰는 tsconfig
@@ -130,7 +131,7 @@ apps/blog/
 
 ### 포트폴리오와 UI 패키지의 이름과 props
 
-`apps/portfolio`, `apps/portfolio-lock`, `packages/ui`의 `src/`에 적용합니다. `apps/blog`는 기존 표기를 유지합니다.
+`apps/portfolio`, `apps/portfolio-lock`, `packages/ui`, `packages/mdx`의 `src/`에 적용합니다. `apps/blog`는 기존 표기를 유지합니다.
 
 | 대상            | 표기                       | 예시                                                            |
 | --------------- | -------------------------- | --------------------------------------------------------------- |

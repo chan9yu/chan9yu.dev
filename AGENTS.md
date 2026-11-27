@@ -25,6 +25,7 @@ chan9yu 개발 블로그. 한국어권 프론트엔드 엔지니어를 위한 1�
 | `apps/portfolio`          | 포트폴리오. Vite와 React. 폴더 구조는 `.agents/rules/portfolio-architecture.md`. 블로그의 `/portfolio` 라우트가 잠금을 푼 사람에게 내준다. 화면은 피그마대로 껍데기를 만들었고 문서 본문은 하나만 있다 |
 | `apps/portfolio-lock`     | 포트폴리오 잠금 화면. Vite와 React. 블로그의 `/portfolio` 라우트가 잠금을 풀지 않은 요청에 내준다                                                                                                      |
 | `packages/ui`             | 블로그와 포트폴리오가 함께 쓰는 디자인 시스템. 파운데이션 토큰과 본문 글꼴(Pretendard), 화면 모드 훅, Button, Input                                                                                    |
+| `packages/mdx`            | 블로그와 포트폴리오가 함께 쓰는 MDX 처리. frontmatter 검증과 문서 읽기, 목차와 읽기 시간, remark와 rehype 플러그인                                                                                     |
 | `tools/eslint-config`     | 함께 쓰는 ESLint 설정                                                                                                                                                                                  |
 | `tools/typescript-config` | 함께 쓰는 TypeScript 설정                                                                                                                                                                              |
 | `contents`                | 글 저장소 `chan9yu/dev-blog-archive`의 서브모듈. private이라 받을 때 토큰이 필요하다                                                                                                                   |
