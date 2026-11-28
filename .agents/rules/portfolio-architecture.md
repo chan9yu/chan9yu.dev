@@ -22,6 +22,16 @@ src/features/  셸(desktop, mobile)과 앱(readme, work, about, side-projects, p
 src/shared/    feature 둘 이상이 쓰는 코드. components, hooks, lib, config, types, assets
 ```
 
+`src/app`은 역할마다 폴더 하나다. 진입 파일 `main.tsx`만 바로 아래에 두고 나머지는 폴더에 넣는다.
+
+```
+main.tsx       CSS를 읽고 라우터를 그린다
+config/        어떤 앱을 어디에 띄울지. portfolio-apps.ts는 앱마다 주소와 제목, 창 크기, 내용 컴포넌트를 등록하고 layouts.ts는 메뉴 막대와 독, 홈 화면 배치를 정한다
+routes/        주소와 그 주소가 그리는 컴포넌트. router.tsx(라우트 표), 루트 portfolio-root.tsx, feature 여럿을 합치는 창 내용
+loading/       처음 열 때 불러오는 페이지(lazy-page.tsx)와 그동안의 로딩, 오류 화면
+styles/        CSS. index.css가 Tailwind와 ui를 읽고 나머지를 차례로 읽는다
+```
+
 ## import 방향
 
 | 폴더              | import해도 되는 곳     |
@@ -30,11 +40,11 @@ src/shared/    feature 둘 이상이 쓰는 코드. components, hooks, lib, conf
 | `features/<이름>` | 자기 feature, `shared` |
 | `app`             | `features`, `shared`   |
 
-feature끼리 import하지 않는다. 페이지 하나로 끝나는 창은 `app/portfolio-apps.ts`에 페이지를 직접 등록한다. 여러 feature를 합치거나 주소 값으로 본문을 찾는 창은 `app/routes`에 둔다. README 창은 `readme`의 소개와 `work`의 제품별 프로젝트 목록을 합치고, 검색은 `app`이 feature마다 목록을 모아 `search`에 넘긴다.
+feature끼리 import하지 않는다. 페이지 하나로 끝나는 창은 `app/config/portfolio-apps.ts`에 페이지를 직접 등록한다. 여러 feature를 합치거나 주소 값으로 본문을 찾는 창은 `app/routes`에 둔다. README 창은 `readme`의 소개와 `work`의 제품별 프로젝트 목록을 합치고, 검색은 `app`이 feature마다 목록을 모아 `search`에 넘긴다.
 
-셸(`desktop`, `mobile`)은 앱 내용을 모른다. `app/portfolio-apps.ts`가 제목과 주소, 내용 컴포넌트를 정하고 `app/layouts.ts`가 아이콘과 배치를 정한다. 앱을 여는 일은 주소를 바꾸는 일이고 셸이 주소를 보고 창을 연다. 터미널의 `open`도 주소만 바꾼다.
+셸(`desktop`, `mobile`)은 앱 내용을 모른다. `app/config/portfolio-apps.ts`가 제목과 주소, 내용 컴포넌트를 정하고 `app/config/layouts.ts`가 아이콘과 배치를 정한다. 앱을 여는 일은 주소를 바꾸는 일이고 셸이 주소를 보고 창을 연다. 터미널의 `open`도 주소만 바꾼다.
 
-첫 화면에 쓰는 README와 열자마자 입력을 받아야 하는 검색, 터미널은 처음부터 불러온다. 나머지 페이지는 `app/lazy-page.tsx`로 처음 열 때 불러온다. 한 창의 로딩이나 실패가 다른 창을 막지 않게 한다.
+첫 화면에 쓰는 README와 열자마자 입력을 받아야 하는 검색, 터미널은 처음부터 불러온다. 나머지 페이지는 `app/loading/lazy-page.tsx`로 처음 열 때 불러온다. 한 창의 로딩이나 실패가 다른 창을 막지 않게 한다.
 
 ## 잠금 화면
 
