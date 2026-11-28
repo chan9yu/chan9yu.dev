@@ -52,7 +52,7 @@ pnpm harness:check   # 원본과 생성물이 같은지 본다. 커밋할 때 le
 | 룰           | `.claude/rules/*.md`를 `paths`에 맞춰 스스로 읽는다 | 없다. `AGENTS.md`의 룰 목록을 보고 직접 연다 |
 | 스킬         | `.claude/skills/<이름>/SKILL.md`                    | `.agents/skills/<이름>/SKILL.md`             |
 | 서브에이전트 | `.claude/agents/*.md`                               | `.codex/agents/*.toml`                       |
-| MCP 서버     | `.mcp.json`                                         | 저장소에 설정이 없다                         |
+| MCP 서버     | 루트 `.mcp.json`                                    | `.codex/config.toml`                         |
 
 Codex에게 확실히 가는 것은 `AGENTS.md`에 적힌 글자뿐이다. 어느 도구에서나 지켜야 하는 것은 짧게 줄여 `AGENTS.md`에 적는다.
 
