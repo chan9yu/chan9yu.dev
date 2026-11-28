@@ -1,13 +1,13 @@
 import { Suspense } from "react";
 import { Navigate, useMatches } from "react-router";
 
-import { DesktopShell } from "../features/desktop/components/desktop-shell";
-import { MobileShell } from "../features/mobile/components/mobile-shell";
-import { useFormFactor } from "../shared/hooks/use-form-factor";
-import type { ActiveApp } from "../shared/types/app";
-import { desktopLayout, mobileHome, tabletHome } from "./layouts";
-import { PageLoading } from "./page-load-state";
-import { portfolioApps } from "./portfolio-apps";
+import { DesktopShell } from "../../features/desktop/components/desktop-shell";
+import { MobileShell } from "../../features/mobile/components/mobile-shell";
+import { useFormFactor } from "../../shared/hooks/use-form-factor";
+import type { ActiveApp } from "../../shared/types/app";
+import { desktopLayout, mobileHome, tabletHome } from "../config/layouts";
+import { portfolioApps } from "../config/portfolio-apps";
+import { PageLoading } from "../loading/page-load-state";
 
 export function PortfolioRoot() {
 	const formFactor = useFormFactor();

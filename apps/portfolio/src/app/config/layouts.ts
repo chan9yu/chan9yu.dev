@@ -1,13 +1,33 @@
-import { RemoteViewWidget, RemoteVsWidget } from "../features/work/components/product-widgets";
-import type { DesktopLayout, HomeLayout, Launcher } from "../shared/types/layout";
-import { ReadmeHomeWidget } from "./routes/readme-content";
+import { RemoteViewWidget, RemoteVsWidget } from "../../features/work/components/product-widgets";
+import type { DesktopLayout, HomeLayout, Launcher } from "../../shared/types/layout";
+import { ReadmeHomeWidget } from "../routes/readme-content";
 
 const LAUNCHERS = {
-	work: { label: "알서포트", icon: "folder-rsupport", target: { kind: "route", to: "/work" } },
-	sideProjects: { label: "사이드 프로젝트", icon: "side-projects", target: { kind: "route", to: "/side" } },
-	posts: { label: "글", icon: "posts", target: { kind: "route", to: "/posts" } },
-	about: { label: "소개", icon: "about", target: { kind: "route", to: "/about" } },
-	terminal: { label: "터미널", icon: "terminal", target: { kind: "window", appId: "terminal" } },
+	work: {
+		label: "알서포트",
+		icon: "folder-rsupport",
+		target: { kind: "route", to: "/work" }
+	},
+	sideProjects: {
+		label: "사이드 프로젝트",
+		icon: "side-projects",
+		target: { kind: "route", to: "/side" }
+	},
+	posts: {
+		label: "글",
+		icon: "posts",
+		target: { kind: "route", to: "/posts" }
+	},
+	about: {
+		label: "소개",
+		icon: "about",
+		target: { kind: "route", to: "/about" }
+	},
+	terminal: {
+		label: "터미널",
+		icon: "terminal",
+		target: { kind: "window", appId: "terminal" }
+	},
 	mail: {
 		label: "메일",
 		icon: "mail",
@@ -23,8 +43,16 @@ const LAUNCHERS = {
 		icon: "linkedin",
 		target: { kind: "external", href: "https://www.linkedin.com/in/chan9yu/", newTab: true }
 	},
-	blog: { label: "블로그", icon: "blog", target: { kind: "external", href: "/", newTab: true } },
-	resume: { label: "이력서", icon: "pdf", target: { kind: "unavailable" } }
+	blog: {
+		label: "블로그",
+		icon: "blog",
+		target: { kind: "external", href: "/", newTab: true }
+	},
+	resume: {
+		label: "이력서",
+		icon: "pdf",
+		target: { kind: "unavailable" }
+	}
 } as const satisfies Record<string, Launcher>;
 
 export const desktopLayout: DesktopLayout = {

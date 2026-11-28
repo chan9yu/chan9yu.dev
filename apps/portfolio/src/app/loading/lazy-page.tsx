@@ -1,7 +1,7 @@
 import { lazy, useEffect, useState } from "react";
 
-import { usePresentation } from "../shared/lib/presentation";
-import type { AppContentProps, PortfolioApp } from "../shared/types/app";
+import { usePresentation } from "../../shared/lib/presentation";
+import type { AppContentProps, PortfolioApp } from "../../shared/types/app";
 import { PageLoadError, PageLoading } from "./page-load-state";
 
 type PageModule = { default: PortfolioApp["Content"] };

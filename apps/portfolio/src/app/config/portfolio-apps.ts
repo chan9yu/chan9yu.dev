@@ -1,10 +1,10 @@
-import { findProduct } from "../features/work/content/products";
-import { findProject, toProjectFileName } from "../features/work/content/projects";
-import type { PortfolioApp } from "../shared/types/app";
-import { lazyPage } from "./lazy-page";
-import { ReadmeContent } from "./routes/readme-content";
-import { SearchContent } from "./routes/search-content";
-import { TerminalContent } from "./routes/terminal-content";
+import { findProduct } from "../../features/work/content/products";
+import { findProject, toProjectFileName } from "../../features/work/content/projects";
+import type { PortfolioApp } from "../../shared/types/app";
+import { lazyPage } from "../loading/lazy-page";
+import { ReadmeContent } from "../routes/readme-content";
+import { SearchContent } from "../routes/search-content";
+import { TerminalContent } from "../routes/terminal-content";
 
 export const portfolioApps: readonly PortfolioApp[] = [
 	{
@@ -19,7 +19,7 @@ export const portfolioApps: readonly PortfolioApp[] = [
 		path: "/work",
 		getTitle: () => "알서포트",
 		desktop: { kind: "window", width: 1000, height: 602, x: 220, y: 72 },
-		Content: lazyPage(() => import("../features/work/components/work-page")),
+		Content: lazyPage(() => import("../../features/work/components/work-page")),
 		screenHeader: "large-title"
 	},
 	{
@@ -27,7 +27,7 @@ export const portfolioApps: readonly PortfolioApp[] = [
 		path: "/work/:product",
 		getTitle: ({ product }) => findProduct(product)?.name ?? null,
 		desktop: { kind: "window", width: 1080, height: 620, x: 116, y: 52 },
-		Content: lazyPage(() => import("./routes/product-content")),
+		Content: lazyPage(() => import("../routes/product-content")),
 		parent: "work"
 	},
 	{
@@ -38,7 +38,7 @@ export const portfolioApps: readonly PortfolioApp[] = [
 			return project === undefined ? null : toProjectFileName(project);
 		},
 		desktop: { kind: "window", width: 1080, height: 620, x: 116, y: 52 },
-		Content: lazyPage(() => import("./routes/project-doc-content")),
+		Content: lazyPage(() => import("../routes/project-doc-content")),
 		parent: "work",
 		splitOnTablet: true
 	},
@@ -47,7 +47,7 @@ export const portfolioApps: readonly PortfolioApp[] = [
 		path: "/about",
 		getTitle: () => "소개",
 		desktop: { kind: "window", width: 760, height: 620, x: 48, y: 52 },
-		Content: lazyPage(() => import("../features/about/components/about-page")),
+		Content: lazyPage(() => import("../../features/about/components/about-page")),
 		screenHeader: "large-title"
 	},
 	{
@@ -55,7 +55,7 @@ export const portfolioApps: readonly PortfolioApp[] = [
 		path: "/side",
 		getTitle: () => "사이드 프로젝트",
 		desktop: { kind: "window", width: 960, height: 620, x: 124, y: 52 },
-		Content: lazyPage(() => import("../features/side-projects/components/side-projects-page")),
+		Content: lazyPage(() => import("../../features/side-projects/components/side-projects-page")),
 		screenHeader: "large-title"
 	},
 	{
@@ -63,7 +63,7 @@ export const portfolioApps: readonly PortfolioApp[] = [
 		path: "/posts",
 		getTitle: () => "글",
 		desktop: { kind: "window", width: 440, height: 540, x: 824, y: 112 },
-		Content: lazyPage(() => import("../features/posts/components/posts-page")),
+		Content: lazyPage(() => import("../../features/posts/components/posts-page")),
 		screenHeader: "large-title"
 	},
 	{
