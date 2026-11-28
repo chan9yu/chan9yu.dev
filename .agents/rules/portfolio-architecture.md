@@ -62,7 +62,7 @@ assets/        import하는 그림
 
 ## 내용
 
-이력 정보(경력, 학력, 수치, 제품과 프로젝트 설명, 사이드 프로젝트)는 코드에 쓰지 않는다. 이 저장소는 public이라 푸시하면 잠금과 상관없이 누구나 읽는다. 내용은 `contents/portfolio`(private 서브모듈)의 MDX에 두고, 각 feature의 `content` 폴더에서 `import.meta.glob`으로 읽어 `zod/mini`로 검증한다. 여러 feature가 쓰는 프로필은 `shared/lib/profile.ts`에서 한 번 읽는다. 빌드할 때 `features/*/content/*.ts`를 실행하므로 이 모듈에서 가져오는 프로필도 함께 검증된다. 검증에 실패하면 빌드가 멈춘다. 코드에 남기는 글자는 메뉴와 버튼 이름 같은 화면 틀의 글자뿐이다. 구조와 필드는 `contents/README.md`에 있다.
+이력 정보(경력, 학력, 수치, 제품과 프로젝트 설명, 사이드 프로젝트)는 코드에 쓰지 않는다. 이 저장소는 public이라 푸시하면 잠금과 상관없이 누구나 읽는다. 내용은 `contents/portfolio`(private 서브모듈)의 MDX에 두고, 각 feature의 `content` 폴더에서 `import.meta.glob`으로 읽어 `zod/mini` 스키마로 검증한다. 검증은 `shared/lib/content.ts`가 `@dev-blog/mdx`의 `parseFrontmatter`로 하고, MDX 컴파일에 넘기는 remark 플러그인은 `vite.config.ts`가 `@dev-blog/mdx/plugins`에서 가져온다. 블로그와 같이 GFM(표, 취소선, URL 자동 링크)과 줄바꿈 한 번을 `<br>`로 바꾸는 규칙이 켜져 있다. 프로젝트 문서의 `<Section>` 검사처럼 포트폴리오에만 있는 규칙은 포트폴리오에 둔다. 여러 feature가 쓰는 프로필은 `shared/lib/profile.ts`에서 한 번 읽는다. 빌드할 때 `features/*/content/*.ts`를 실행하므로 이 모듈에서 가져오는 프로필도 함께 검증된다. 검증에 실패하면 빌드가 멈춘다. 코드에 남기는 글자는 메뉴와 버튼 이름 같은 화면 틀의 글자뿐이다. 구조와 필드는 `contents/README.md`에 있다.
 
 ## feature 안
 
