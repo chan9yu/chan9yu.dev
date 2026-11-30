@@ -17,10 +17,6 @@ const SEARCH_BUTTON_CLASS = cn(
 	FOCUS_RING_CLASS
 );
 
-function isRouteTo(item: MenuItem, path: string | null) {
-	return item.target.kind === "route" && item.target.to === path;
-}
-
 function MenuClock() {
 	const { now } = useClock();
 
@@ -59,7 +55,7 @@ export function MenuBar({ items, currentPath, toRouteHref, onOpenSearch, onOpenW
 				</Link>
 				<ul className="flex items-center">
 					{items.map((item) => {
-						const isCurrent = isRouteTo(item, currentPath);
+						const isCurrent = item.target.kind === "route" && item.target.to === currentPath;
 
 						return (
 							<li key={item.label}>

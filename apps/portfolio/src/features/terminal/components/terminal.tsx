@@ -60,16 +60,20 @@ export function Terminal({ documents }: TerminalProps) {
 			</div>
 			<div className="border-terminal-line flex flex-wrap items-center gap-2 border-t px-5 py-2.5">
 				<span className="text-terminal-dim">눌러서 실행</span>
-				{SHORTCUT_COMMANDS.map((command) => (
-					<button
-						key={command}
-						type="button"
-						onClick={() => handleCommand(command)}
-						className="border-terminal-line rounded-8 focus-visible:outline-terminal-accent h-7 cursor-pointer border px-2.5 focus-visible:outline-2 focus-visible:outline-offset-2"
-					>
-						{command}
-					</button>
-				))}
+				{SHORTCUT_COMMANDS.map((command) => {
+					const handleClick = () => handleCommand(command);
+
+					return (
+						<button
+							key={command}
+							type="button"
+							onClick={handleClick}
+							className="border-terminal-line rounded-8 focus-visible:outline-terminal-accent h-7 cursor-pointer border px-2.5 focus-visible:outline-2 focus-visible:outline-offset-2"
+						>
+							{command}
+						</button>
+					);
+				})}
 			</div>
 		</div>
 	);

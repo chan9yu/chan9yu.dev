@@ -68,7 +68,7 @@ export const PRODUCTS: readonly Product[] = sortByOrder(entries).map(({ slug, fr
 });
 
 function getProduct(slug: ProductSlug) {
-	const product = PRODUCTS.find((candidate) => candidate.slug === slug);
+	const product = findProduct(slug);
 	if (product === undefined) {
 		throw new Error(`contents/portfolio/products/${slug}/index.mdx가 없다`);
 	}

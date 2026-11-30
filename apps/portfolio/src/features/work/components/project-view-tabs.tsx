@@ -63,6 +63,7 @@ export function ProjectViewTabs({ idPrefix, selected, onSelect }: ProjectViewTab
 			{PROJECT_VIEWS.map((view, index) => {
 				const isSelected = view.id === selected.id;
 				const Icon = VIEW_ICONS[view.id];
+				const handleClick = () => onSelect(view);
 
 				return (
 					<button
@@ -76,7 +77,7 @@ export function ProjectViewTabs({ idPrefix, selected, onSelect }: ProjectViewTab
 						aria-selected={isSelected}
 						aria-controls={toViewPanelId(idPrefix)}
 						tabIndex={isSelected ? 0 : -1}
-						onClick={() => onSelect(view)}
+						onClick={handleClick}
 						className={cn(
 							"focus-visible:outline-focus-ring flex cursor-pointer items-center whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2",
 							isScreen

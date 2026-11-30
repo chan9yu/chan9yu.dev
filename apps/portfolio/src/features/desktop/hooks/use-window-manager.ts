@@ -46,7 +46,7 @@ function bringToFront(stack: WindowStack, entry: WindowEntry): WindowStack {
 	return [...stack.filter((candidate) => candidate.key !== entry.key), entry];
 }
 
-function requireWindow(stack: WindowStack, key: string) {
+export function requireWindow(stack: WindowStack, key: string) {
 	const entry = stack.find((candidate) => candidate.key === key);
 	if (entry === undefined) {
 		throw new Error(`창 ${key}이 열린 창 목록에 없다`);
@@ -66,7 +66,8 @@ function openWindow(stack: WindowStack, seed: WindowSeed, phase: WindowPhase) {
 	}
 
 	const { search, hash } = seed;
-	if (isWindowVisible(existing) && existing.search === search && existing.hash === hash) {
+	const isVisible = isWindowVisible(existing);
+	if (isVisible && existing.search === search && existing.hash === hash) {
 		return bringToFront(stack, existing);
 	}
 
@@ -74,7 +75,7 @@ function openWindow(stack: WindowStack, seed: WindowSeed, phase: WindowPhase) {
 		...existing,
 		search,
 		hash,
-		phase: isWindowVisible(existing) ? existing.phase : "restoring"
+		phase: isVisible ? existing.phase : "restoring"
 	});
 }
 

@@ -44,11 +44,15 @@ function CopyLinkButton({ to }: CopyLinkButtonProps) {
 	const { copy, status } = useClipboard(FEEDBACK_DURATION_MS);
 	const Icon = COPY_STATUS_ICON[status];
 
+	function handleCopyLink() {
+		void copy(new URL(href, window.location.origin).href);
+	}
+
 	return (
 		<>
 			<button
 				type="button"
-				onClick={() => copy(new URL(href, window.location.origin).href)}
+				onClick={handleCopyLink}
 				className={cn(
 					"rounded-8 text-caption-md text-text-secondary hover:text-text-primary flex h-7 cursor-pointer items-center gap-1.5 px-2",
 					FOCUS_RING_CLASS

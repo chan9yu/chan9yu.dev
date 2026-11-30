@@ -11,7 +11,7 @@ import { useDockPinned } from "../hooks/use-dock-pinned";
 import { useMotionAllowed } from "../hooks/use-motion-allowed";
 import { useViewport } from "../hooks/use-viewport";
 import type { WindowEntry, WindowSeed } from "../hooks/use-window-manager";
-import { isWindowVisible, useWindowManager } from "../hooks/use-window-manager";
+import { isWindowVisible, requireWindow, useWindowManager } from "../hooks/use-window-manager";
 import { getLauncherLinks, toWindowHref } from "../utils/launcher-links";
 import type { Point } from "../utils/window-geometry";
 import { createWindowRect, getWorkArea, keepReachable } from "../utils/window-geometry";
@@ -285,11 +285,7 @@ export function DesktopShell({ apps, active, layout }: DesktopShellProps) {
 	}
 
 	function handleMinimizeWindow(key: string) {
-		const entry = stack.find((candidate) => candidate.key === key);
-		if (entry === undefined) {
-			throw new Error(`창 ${key}이 열린 창 목록에 없다`);
-		}
-
+		const entry = requireWindow(stack, key);
 		const dockIcon = findDockIcon(toDockKey(entry.app));
 		const dockTarget = dockIcon ?? document.querySelector("[data-dock-panel]");
 		if (dockTarget === null) {
