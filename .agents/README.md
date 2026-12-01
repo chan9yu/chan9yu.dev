@@ -9,7 +9,7 @@
   skills/                스킬. 원본
   agents/                서브에이전트. 원본
   scripts/
-    agents-sync.mjs      원본을 도구 자리로 복사하고 바꾸는 생성기
+    agents-sync.mjs      원본으로 도구별 파일을 만드는 스크립트
 .claude/
   rules/                 생성. .agents/rules 복사본
   skills/                생성. .agents/skills 복사본
@@ -35,7 +35,7 @@ pnpm harness:check   # 원본과 생성물이 같은지 본다. 커밋할 때 le
 
 `pnpm install`이 끝나면 생성기가 돈다. 생성물을 커밋해 두면 저장소를 받은 직후에도 도구가 룰과 스킬을 읽는다.
 
-## 느슨하게 둔다
+## 공통 지침을 정하는 기준
 
 이 하네스는 저장소를 알아야만 할 수 있는 것만 담는다. 작업자가 따로 가진 룰과 스킬을 대신하지 않는다.
 
@@ -54,7 +54,7 @@ pnpm harness:check   # 원본과 생성물이 같은지 본다. 커밋할 때 le
 | 서브에이전트 | `.claude/agents/*.md`                               | `.codex/agents/*.toml`                       |
 | MCP 서버     | 루트 `.mcp.json`                                    | `.codex/config.toml`                         |
 
-Codex에게 확실히 가는 것은 `AGENTS.md`에 적힌 글자뿐이다. 어느 도구에서나 지켜야 하는 것은 짧게 줄여 `AGENTS.md`에 적는다.
+Codex는 경로에 맞는 룰을 자동으로 읽지 않는다. 모든 도구가 지켜야 하는 지침은 `AGENTS.md`에 짧게 적는다.
 
 ## 더하는 법
 

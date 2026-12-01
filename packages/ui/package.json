@@ -3,7 +3,7 @@
 	"name": "@dev-blog/ui",
 	"version": "0.0.0",
 	"private": true,
-	"description": "블로그와 포트폴리오가 함께 쓰는 디자인 시스템. 파운데이션 토큰과 공용 컴포넌트",
+	"description": "포트폴리오와 잠금 화면이 함께 쓰는 디자인 시스템. 파운데이션 토큰과 공용 컴포넌트",
 	"type": "module",
 	"sideEffects": [
 		"**/*.css"

@@ -1,6 +1,6 @@
 # 브랜치와 커밋, 릴리스
 
-브랜치를 어디서 따서 어디로 병합하는지, 커밋 메시지를 어떻게 쓰는지, main으로 어떻게 올리는지 적는다. 커밋과 푸시, 버전 번호에 대해 에이전트가 늘 지킬 것은 루트 `AGENTS.md`에 있다.
+에이전트가 커밋과 푸시, 버전 변경 전에 지킬 규칙은 루트 `AGENTS.md`에 있다.
 
 ## 브랜치
 
@@ -14,7 +14,7 @@ feature/{슬러그}    작업 단위 브랜치
 
 - 브랜치 이름은 `feature/search-modal`처럼 영문 케밥 케이스로 짓는다. 고치는 일이면 `fix/{슬러그}`를 쓴다
 - 한 브랜치에는 한 가지 일만 담는다
-- 원격의 최신 `develop`에서 딴다. 뒤처진 로컬에서 따면 나중에 충돌이 쌓인다
+- 최신 `origin/develop`에서 작업 브랜치를 만든다
 - 작업이 끝나면 `develop`으로 PR을 연다. 병합한 뒤 로컬 브랜치를 지운다
 
 ## 커밋 메시지
@@ -32,7 +32,7 @@ feature/{슬러그}    작업 단위 브랜치
 | feat     | 새로운 기능                          |
 | fix      | 버그 수정                            |
 | docs     | 문서 변경                            |
-| style    | 코드 포맷팅                          |
+| style    | 코드 서식 변경                       |
 | refactor | 코드 리팩터링                        |
 | perf     | 성능 개선                            |
 | test     | 테스트 추가나 수정                   |
@@ -54,11 +54,11 @@ lefthook이 커밋할 때 ESLint와 Prettier, 하네스 대조를, 푸시할 때
 
 squash 병합을 쓰지 않는다. merge commit이나 rebase merge만 쓴다. `gh pr merge`에는 `--merge`나 `--rebase`를 붙인다.
 
-squash로 합치면 `main`이 `develop`의 조상 관계를 잃어 다음 PR마다 충돌이 새로 생긴다. 커밋 단위 이력도 사라져 `git log`와 `git blame`으로 변경 의도를 쫓을 수 없다.
+squash로 병합하면 개별 커밋 이력이 사라져 `git log`와 `git blame`으로 변경 이유를 추적하기 어렵다. 다음 PR에서 같은 충돌을 다시 풀어야 할 수도 있다.
 
 ## main으로 올리기
 
-`develop`에서 `main`으로 PR을 열기 전에 `main`을 먼저 흡수한다. 건너뛰면 PR 화면에서 충돌이 뜬다.
+`develop`에서 `main`으로 PR을 열기 전에 최신 `origin/main`을 `develop`에 병합해 충돌을 미리 해결한다.
 
 ```bash
 git fetch origin main

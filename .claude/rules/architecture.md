@@ -1,47 +1,46 @@
 ---
-description: 블로그 앱의 폴더와 FSD 레이어, 라우트 파일, 슬라이스 경계. 새 파일을 어디에 둘지 정할 때
+description: 블로그의 라우트와 기능별 폴더, 공용 코드의 역할과 import 규칙
 paths:
   - "apps/blog/app/**"
-  - "apps/blog/pages/**"
   - "apps/blog/src/**"
+  - "apps/blog/eslint.config.mts"
 ---
 
 # 블로그 앱 구조
 
-경로는 `apps/blog/` 기준이다.
+경로는 `apps/blog/` 기준이다. `@/`는 `src/`를 가리킨다.
 
-```
-app/             Next.js App Router. 라우트 파일은 src의 구현을 재노출만 한다
-pages/           README 하나만 둔다. 라우팅하지 않는다
-src/app/         providers, styles, api-routes 구현, 루트 UI
-src/pages/       home, posts, post, tags, tag, series, series-detail, about
-src/widgets/     header, footer, mobile-menu, post-list, toc, mdx-content
-src/features/    search, views, comments, theme, lightbox
-src/entities/    post, tag, series
-src/shared/      assets, config, lib, seo, test, ui
-```
+## 라우트
 
-## 라우트 파일
+| 폴더                                    | 역할                                                                                                                                                               |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `app/`                                  | Next.js가 읽는 라우트 파일에서 구현 파일의 컴포넌트와 함수, 메타데이터를 다시 내보낸다                                                                             |
+| `src/app/routes/`                       | 페이지와 루트 레이아웃, 오류 화면을 만든다. 페이지에서 여러 기능을 조합하고 메타데이터를 정한다. 여러 기능을 합치는 페이지 조각(`about-profile.tsx`)도 여기에 둔다 |
+| `src/app/api-routes/`                   | 조회수 API와 RSS, sitemap, OG 이미지, 포트폴리오 등의 응답을 만든다. 포트폴리오 파일의 응답과 캐시 헤더는 `src/features/portfolio/server/`가 만든다                |
+| `src/app/providers/`, `src/app/styles/` | 앱 전체에 적용할 프로바이더와 스타일을 둔다                                                                                                                        |
 
-`app/`의 라우트 파일은 `src/`의 구현을 재노출만 한다. 예외는 route segment config(`dynamicParams` 등)다. 재노출하면 빌드가 거부해서 라우트 파일에 직접 적는다.
+Next.js는 `dynamicParams` 같은 라우트 설정을 정적으로 읽는다. 설정값은 `app/`의 라우트 파일에 직접 선언한다. 페이지를 추가하거나 옮길 때는 `.agents/rules/seo.md`에 따라 메타데이터도 확인한다.
 
-`pages/`는 지우지 않는다. 없으면 Next.js가 `src/pages`를 Pages Router로 잡아 빌드가 E801로 멈춘다. 여기에 라우트 파일을 만들지도 않는다. 이 폴더가 있어서 `usePathname`의 반환 타입이 `string | null`이므로 `null`을 활성 상태 아님으로 다룬다.
+## 기능과 공용 코드
 
-## 레이어
+파일 이름은 `post-detail-page.tsx`처럼 소문자와 하이픈으로 쓰고 컴포넌트 이름은 `PostDetailPage`처럼 쓴다.
 
-`src/`는 FSD 레이어 여섯이다. 위에서부터 `app`, `pages`, `widgets`, `features`, `entities`, `shared` 순이고 위 레이어가 아래 레이어만 참조한다. 레이어 이름에 밑줄을 붙이지 않는다. 이름이 겹치는 문제는 루트의 `app/`과 `pages/`가 푼다.
+한 기능에서만 쓰는 코드는 `src/features/<기능 이름>/`에 둔다. 컴포넌트는 `components/`, 훅은 `hooks/`, 서버에서만 실행하는 코드는 `server/`, 순수 함수는 `utils/`, 타입은 `types/`, React 컨텍스트는 `context/`, 브라우저에서 블로그 API를 부르는 코드는 `api/`에 둔다. 필요한 폴더만 만들고 테스트는 검사할 파일 옆에 둔다.
 
-어디에 둘지는 누가 그 개념을 아는지로 정한다. 포스트라는 개념을 아는 것은 entities, 사용자가 하는 동작은 features, 여러 조각을 묶은 화면 한 덩어리는 widgets, 라우트 하나에 대응하는 것은 `src/pages` 슬라이스, 도메인을 모르는 것은 shared다. 애매하면 아래 레이어에 두고 참조하는 곳이 늘면 그때 올린다.
+여러 기능이 함께 쓰는 컴포넌트와 훅, 타입, 설정, 함수는 `src/shared/`에 둔다. 서로 다른 기능의 결과를 합치는 일은 `src/app/`에서 맡는다. 예를 들어 `src/app/routes/post-detail-page.tsx`는 `posts`에서 글을 읽고 `reading`의 본문에 `comments`의 댓글과 `views`의 조회수를 함께 표시한다.
 
-## 슬라이스
+## import 규칙
 
-- 슬라이스 밖에서는 public API(`index.ts`)로만 가져온다. `index.ts`에는 재노출만 둔다
-- 서버 전용 수출(`node:fs`를 쓰는 것)은 `index.server.ts`에 둔다. `index.ts`에 섞으면 클라이언트 번들로 번져 빌드가 깨진다
-- 같은 레이어의 다른 슬라이스를 가져다 쓰지 않는다. entities끼리는 import 대신 구조적 타입으로 잇는다. `@x` 표기를 쓰지 않는다
-- 세그먼트는 `ui`, `model`, `api`, `lib` 넷이다
+| 가져오는 곳                 | 가져올 수 있는 앱 내부 코드               |
+| --------------------------- | ----------------------------------------- |
+| `src/app/`                  | `src/app/` 내부 구현과 각 기능, 공용 코드 |
+| `src/features/<기능 이름>/` | 같은 기능과 공용 코드                     |
+| `src/shared/`               | 공용 코드                                 |
 
-경계는 도구 둘이 막는다. ESLint의 `no-restricted-imports`가 위 레이어 참조와 깊은 import를 에디터에서 잡고, `pnpm lint:arch`(Steiger)가 같은 레이어 슬라이스끼리의 참조까지 잡는다. glob 패턴만으로는 자기 슬라이스를 가르지 못해 슬라이스끼리의 참조는 ESLint를 통과한다.
+다른 기능을 직접 import하지 않는다. ESLint의 `import/no-restricted-paths`가 `@/` 경로와 상대 경로를 모두 검사한다. 저장소 루트에서 `pnpm lint`로 확인한다.
+
+배럴 파일을 만들지 않는다. `import { getPostDetail } from "@/features/posts/server/get-post-detail"`처럼 구현 파일에서 직접 가져온다. 클라이언트 코드에서 `node:fs` 같은 서버 전용 모듈을 가져오지 않는다.
 
 ## 콘텐츠
 
-글은 저장소 루트의 `contents/`에 있고 빌드할 때만 읽는다. 경로는 `process.cwd()`에서 `../../contents`다. 런타임에 `contents/`를 읽는 코드를 새로 넣지 않는다.
+블로그의 `process.cwd()`를 기준으로 글 저장소는 `../../contents`에 있다. 개발 서버에서는 변경된 글을 바로 읽는다. 프로덕션에서는 빌드할 때만 읽고 `next.config.ts`가 공개 글 요약을 서버 코드에 넣는다. 홈을 재생성할 때도 `getPublicPosts()`로 이 목록을 읽는다.

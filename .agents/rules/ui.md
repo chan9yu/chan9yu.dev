@@ -1,5 +1,5 @@
 ---
-description: UI를 직접 만들 때 지킬 것. 토큰과 프리미티브, 대화상자 계열을 Dialog 위에 얹는 법, WCAG 2.2 AA로 확인할 것
+description: UI를 직접 만들 때 지킬 것. 토큰과 프리미티브, Dialog로 대화상자를 만드는 법, WCAG 2.2 AA로 확인할 것
 paths:
   - "apps/blog/src/**/*.tsx"
   - "apps/blog/src/app/styles/**"
@@ -12,12 +12,12 @@ shadcn/ui와 Radix를 쓰지 않고 토큰 위에 직접 만든다. 토큰과 �
 ## 프리미티브
 
 - 쓰는 곳이 없는 프리미티브는 미리 만들지 않는다
-- variant는 CVA 대신 매핑 객체와 `cn()`으로 만든다. 매핑 객체에 `as const`를 붙여야 키가 리터럴 타입이 되어 오타가 타입 검사에 걸린다
+- variant는 CVA 대신 매핑 객체와 `cn()`으로 만든다. 매핑 객체에 `as const`를 붙여 값의 리터럴 타입을 유지한다
 - 필요한 값이 토큰에 없으면 토큰을 늘린다. 디자인 문서에 없는 값을 지어서 채우지 않고 묻는다
 
 ## 대화상자 계열
 
-새 대화상자를 처음부터 만들지 않는다. `shared/ui/Dialog` 위에 얹는다. Drawer가 그렇게 방향만 얹은 것이다. Dialog는 네이티브 `dialog`의 `showModal()` 위에 Tab 순환과 포커스 복원, 스크롤 잠금을 이미 담당한다.
+새 대화상자는 `src/shared/components/dialog.tsx`의 `Dialog`로 만든다. `Dialog`는 네이티브 `dialog`의 `showModal()`을 호출하고 Tab 순환과 포커스 복원, 스크롤 잠금을 처리한다. `Drawer`는 이 동작을 그대로 쓰고 열리는 방향을 지정한다.
 
 브라우저가 이미 주는 것은 다시 확인하지 않는다. 모달 의미와 역할(`aria-modal`이 DOM에 없어도 정상), ESC 닫기, top layer 밖의 포커스 차단이다.
 

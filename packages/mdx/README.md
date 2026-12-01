@@ -2,11 +2,11 @@
 
 블로그와 포트폴리오가 함께 쓰는 MDX 처리 코드다. 글 파일을 읽어 frontmatter를 검증하고, 본문에서 목차와 읽기 시간을 뽑고, MDX를 그릴 때 넘기는 remark와 rehype 플러그인을 정한다.
 
-글 스키마와 공개 여부, 정렬처럼 앱마다 다른 규칙은 넣지 않는다. 블로그는 `apps/blog/src/entities`에, 포트폴리오는 `apps/portfolio/src/shared/lib/content.ts`에 둔다.
+글 스키마와 공개 여부, 정렬처럼 앱마다 다른 규칙은 넣지 않는다. 블로그는 `apps/blog/src/shared/types/frontmatter.ts`에 스키마를 정의하고 `apps/blog/src/features/posts/server/`에서 공개 여부와 정렬 순서를 정한다. 포트폴리오는 `apps/portfolio/src/shared/lib/content.ts`에서 처리한다.
 
 ## 쓰는 법
 
-글 하나를 읽는다. Node에서만 돈다.
+Node에서 글을 읽고 예상 읽기 시간을 계산한다.
 
 ```ts
 import { getReadingTimeMinutes } from "@dev-blog/mdx";
@@ -29,9 +29,9 @@ const toc = extractToc(body);
 
 ## 진입점
 
-실행 환경으로 나눈다. 브라우저 번들이 `node:fs`나 unified를 끌고 가지 않게 하려는 것이다.
+브라우저 번들에 `node:fs`나 unified가 포함되지 않도록 실행 환경에 따라 진입점을 나눈다.
 
-| 가져오는 곳             | 들어 있는 것                                                   | 도는 곳     |
+| 가져오는 곳             | 들어 있는 것                                                   | 실행 환경   |
 | ----------------------- | -------------------------------------------------------------- | ----------- |
 | `@dev-blog/mdx`         | `parseFrontmatter`, `getReadingTimeMinutes`                    | 어디서나    |
 | `@dev-blog/mdx/node`    | `readMdxFile`, `readFrontmatter`, `listSlugs`                  | Node        |

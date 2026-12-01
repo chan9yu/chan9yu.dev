@@ -1,10 +1,10 @@
 # @dev-blog/ui
 
-블로그와 포트폴리오가 함께 쓰는 디자인 시스템이다. 파운데이션 토큰과 공용 컴포넌트(Button, Input), 토큰을 아는 `cn`을 내보낸다. 값의 원본은 피그마 파일의 디자인 시스템 페이지(`Foundations`, `Shared components` 보드)다.
+포트폴리오와 잠금 화면이 함께 쓰는 디자인 시스템이다. 파운데이션 토큰과 공용 컴포넌트(Button, Input), 토큰에 맞춰 클래스를 병합하는 `cn`을 내보낸다. 값의 원본은 피그마 파일의 디자인 시스템 페이지(`Foundations`, `Shared components` 보드)다.
 
 빌드 단계가 없는 내부 패키지다. 앱의 번들러가 TS 원본을 그대로 컴파일한다. Next 16의 App Router와 Vite는 워크스페이스 패키지를 따로 설정하지 않아도 변환한다.
 
-파일과 식별자 이름, 컴포넌트 props 선언은 [포트폴리오와 UI 패키지의 이름과 props](../../CONTRIBUTING.md#포트폴리오와-ui-패키지의-이름과-props)를 따른다.
+파일과 식별자 이름, 컴포넌트 props 선언은 [이름과 props](../../CONTRIBUTING.md#이름과-props)를 따른다.
 
 ## 진입점
 
@@ -37,16 +37,16 @@
 - `setColorScheme`으로 바꿀 때는 View Transitions로 화면 전체를 크로스페이드한다. 시간은 `@dev-blog/ui/styles.css`가 `--duration-slow`(400ms)로 정하고, 이 CSS를 읽지 않는 앱은 브라우저 기본값으로 바뀐다. 전환하는 400ms 동안은 화면이 클릭을 받지 않는다
 - 브라우저가 View Transitions를 지원하지 않거나 모션 줄이기 설정이면 바로 바뀐다. 다른 탭이나 운영체제 설정을 따라 바뀔 때도 크로스페이드하지 않는다
 - 다른 탭에서 바꾸면 `storage` 이벤트로 따라 바꾼다
-- 첫 화면이 깜박이지 않게 `@dev-blog/ui/color-scheme`의 `colorSchemeScript`를 `<head>`에서 그리기 전에 실행한다. Vite 앱은 `vite.config.ts`의 `transformIndexHtml`로 넣고, Next 앱은 루트 layout의 `<head>`에 `<script>`로 넣는다
+- 첫 화면이 깜박이지 않게 `@dev-blog/ui/color-scheme`의 `colorSchemeScript`를 `<head>`에서 그리기 전에 실행한다. Vite 앱은 `vite.config.ts`의 `transformIndexHtml`로 넣고, Next 앱에서 이 훅을 쓴다면 루트 레이아웃의 `<head>`에 `<script>`로 넣는다
 - next-themes와 다른 점이 하나 있다. `light` 클래스는 붙이지 않는다. 블로그 CSS는 `.dark`만 본다
 
-블로그는 이 브랜치에서 next-themes를 그대로 쓰고, 토글에서 직접 300ms 크로스페이드를 한다.
+블로그는 next-themes를 쓰며 테마 토글에서 직접 300ms 동안 크로스페이드한다.
 
 본문 글꼴 `Pretendard Variable`은 이 CSS가 `pretendard` 패키지에서 불러온다. 코드 글꼴 `JetBrains Mono`는 테마가 이름만 가리키니 쓰는 앱이 불러온다.
 
 ## 파운데이션
 
-토큰 하나가 세 가지 모양으로 나온다. 이름은 피그마 변수 이름(`color/bg/default`)에서 `/`를 `-`로 바꾼 것이다.
+토큰은 CSS 변수와 Tailwind 클래스, TypeScript 값으로 제공한다. 이름은 피그마 변수 이름(`color/bg/default`)에서 `/`를 `-`로 바꾼 것이다.
 
 | 토큰      | CSS 변수                               | Tailwind 클래스                      | TS                               |
 | --------- | -------------------------------------- | ------------------------------------ | -------------------------------- |

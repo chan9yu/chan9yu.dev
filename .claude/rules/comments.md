@@ -56,11 +56,11 @@ paths:
 
 ```bash
 grep -rnE "eslint-disable|@vitest-environment|@jsxImportSource|@ts-nocheck|@ts-expect-error|@ts-ignore|prettier-ignore|v8 ignore|c8 ignore" \
-  --include="*.ts" --include="*.tsx" --include="*.mjs" --include="*.js" \
+  --include="*.ts" --include="*.tsx" --include="*.mts" --include="*.mjs" --include="*.js" \
   --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.git .
 ```
 
-걸린 줄을 목록으로 만든 다음 삭제를 돌린다. 삭제가 끝나면 `pnpm type:check`와 `pnpm test`, `pnpm lint`를 전부 돌려 대조한다. 지시문을 지운 사고는 타입 검사만으로는 드러나지 않는다.
+찾은 지시문은 남기고 설명 주석만 지운다. 그 뒤 `pnpm type:check`와 `pnpm test`, `pnpm lint`를 전부 돌려 대조한다. 지시문을 지운 사고는 타입 검사만으로는 드러나지 않는다.
 
 ## 쓸 때 지킬 것
 
@@ -68,5 +68,5 @@ grep -rnE "eslint-disable|@vitest-environment|@jsxImportSource|@ts-nocheck|@ts-e
 - 한국어로 쓴다. 코드 식별자는 영어 그대로 둔다
 - 설명할 코드 바로 위에 붙인다. 멀어지면 따로 논다
 - 근거가 저장소 밖에 있으면 링크나 이슈 번호를 남긴다. 링크 없는 "라이브러리 버그 때문"은 확인할 방법이 없다
-- 주석이 길어지면 주석을 다듬기 전에 코드를 고칠 자리인지 먼저 본다
+- 주석이 길어지면 코드를 고쳐 설명을 줄일 수 있는지 먼저 본다
 - 코드를 고치면 위의 주석도 함께 고친다. 틀린 주석은 없는 주석보다 나쁘다

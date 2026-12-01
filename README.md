@@ -1,6 +1,6 @@
 # chan9yu's dev blog
 
-Next.js 16 App Router와 MDX로 만든 개인 개발 블로그입니다. 글은 Git 서브모듈로 따로 관리하고, 모든 페이지를 빌드 시점에 정적으로 만들어 둡니다.
+Next.js 16 App Router와 MDX로 만든 개인 개발 블로그입니다. 글은 Git 서브모듈로 따로 관리하고, 콘텐츠 페이지는 빌드할 때 미리 만듭니다.
 
 [![Release](https://img.shields.io/github/v/release/chan9yu/dev-blog?logo=github&color=blue)](https://github.com/chan9yu/dev-blog/releases/latest)
 [![Node.js](https://img.shields.io/badge/Node.js-26-green.svg)](https://nodejs.org/)
@@ -10,7 +10,7 @@ Next.js 16 App Router와 MDX로 만든 개인 개발 블로그입니다. 글은 
 
 **[chan9yu.dev](https://chan9yu.dev)**
 
-## Stack
+## 기술 구성
 
 | 영역       | 사용 기술                                             |
 | ---------- | ----------------------------------------------------- |
@@ -21,26 +21,26 @@ Next.js 16 App Router와 MDX로 만든 개인 개발 블로그입니다. 글은 
 | 검증       | Zod (frontmatter 스키마 검증)                         |
 | 테스트     | Vitest, React Testing Library, MSW, Playwright        |
 | 런타임 API | Upstash Redis (조회수)                                |
-| 품질 도구  | ESLint 9, Prettier 3, Lefthook 2                      |
+| 품질 도구  | ESLint, Prettier, Lefthook                            |
 | 저장소     | pnpm 워크스페이스, Turborepo 2                        |
 
 ## 구조
 
-저장소는 pnpm 워크스페이스와 Turborepo로 묶여 있고 블로그 앱은 `apps/blog`에 있습니다. 앱 안에서 Next.js 라우팅은 `app/`이 맡고 라우트 파일은 `src/`의 구현을 재노출만 합니다. `src/`는 FSD(Feature-Sliced Design) 여섯 레이어로 나뉩니다. 위에서부터 `app`과 `pages`, `widgets`, `features`, `entities`, `shared` 순이고 위 레이어가 아래 레이어만 참조합니다. 슬라이스 밖과는 public API(`index.ts`)로만 연결합니다.
+블로그와 포트폴리오, 포트폴리오 잠금 화면을 pnpm 워크스페이스와 Turborepo로 관리합니다. 블로그 앱(`apps/blog/`)의 라우트는 `app/`에 둡니다. `src/app/routes/`에서 화면을 조립하고 `src/app/api-routes/`에서 응답을 만듭니다. 기능별 코드는 `src/features/`에, 여러 기능이 함께 쓰는 코드는 `src/shared/`에 둡니다.
 
 자세한 규칙과 디렉토리 구성은 [CONTRIBUTING.md](./CONTRIBUTING.md)에 있습니다.
 
 ## 설계 결정
 
-**정적 생성 우선.** 콘텐츠 페이지를 빌드 시점에 모두 만들어 둡니다. 런타임 CMS와 서버 검색, 클라이언트 캐시는 넣지 않았습니다. 런타임에 도는 것은 조회수를 세는 `/api/views`와 공유 카드를 그리는 `/og` 둘입니다.
+**콘텐츠 페이지는 미리 만듭니다.** 검색은 브라우저에서 처리합니다. 조회수 집계와 공유 카드 생성, 포트폴리오 접근 확인은 요청을 받을 때 처리합니다.
 
 **조회수는 실패해도 페이지를 막지 않습니다.** 저장소가 없거나 장애가 나면 0을 보여주고 기록은 건너뜁니다. 조회수 API 호출 자체가 실패하면 숫자 대신 대시를 띄웁니다.
 
 **글은 별도 저장소에 둡니다.** `contents/`를 서브모듈로 분리해 소스 코드와 글의 커밋 이력이 섞이지 않습니다.
 
-**주소 규칙은 영역마다 다릅니다.** 포스트 주소는 도구와 CDN 호환을 위해 영문만 씁니다. 태그와 시리즈는 한글을 허용하되 공백을 하이픈으로 바꿉니다.
+**주소 규칙은 영역마다 다릅니다.** 포스트 주소는 도구와 CDN 호환을 위해 영문 소문자와 숫자, 하이픈만 씁니다. 태그와 시리즈는 한글을 허용하되 공백을 하이픈으로 바꿉니다.
 
-**테스트는 남길 근거가 있는 것만 둡니다.** Testing Trophy를 따르되 층별 비율 목표는 두지 않습니다. 기준은 개수가 아니라 그 테스트가 빨간불을 냈을 때 무엇이 깨졌는지 이름으로 말할 수 있는가입니다.
+**테스트 이름에 실패의 의미를 담습니다.** 테스트가 실패했을 때 어떤 기능에 문제가 있는지 이름만 보고 알 수 있게 씁니다. Testing Trophy를 따르되 테스트 종류별 비율은 정하지 않습니다.
 
 ## 문서
 
@@ -57,14 +57,14 @@ Next.js 16 App Router와 MDX로 만든 개인 개발 블로그입니다. 글은 
 
 ## 배포
 
-Vercel에 자동으로 배포됩니다. `main`에 머지하면 프로덕션에 올라가고, `develop`으로 PR을 열면 Preview가 만들어집니다.
+Vercel은 `main`에 병합하면 프로덕션에 배포하고 `develop`으로 PR을 열면 미리보기를 만듭니다.
 
-배포 빌드는 `apps/blog`에서 `pnpm build:vercel`로 돌고 결과물은 `apps/blog/.next/`에 나옵니다. 로컬에서 같은 조건으로 확인하려면 `pnpm --filter @dev-blog/blog build:strict`를 씁니다. 그냥 `pnpm build`는 frontmatter를 어긴 글을 건너뛰기만 합니다. 조회수를 쓰려면 `UPSTASH_REDIS_REST_URL`과 `UPSTASH_REDIS_REST_TOKEN`을 환경 변수로 넣습니다. 넣지 않아도 빌드와 렌더는 정상 동작합니다.
+Vercel은 `apps/blog`에서 `pnpm build:vercel`을 실행합니다. 빌드 결과는 `apps/blog/.next/`에 저장합니다. 로컬에서는 `pnpm build`로 전체 앱을 빌드합니다. SEO 규칙을 어기면 로컬에서도 빌드가 멈춥니다. 배포와 같은 기준으로 글 스키마까지 검사하려면 `pnpm --filter @dev-blog/blog build:strict`를 실행하세요.
 
 ## 개발 참여
 
 환경 설정과 명령어, 코드 규약, Git 워크플로우는 [CONTRIBUTING.md](./CONTRIBUTING.md)에 정리했습니다.
 
-## License
+## 라이선스
 
 MIT License. 자세한 내용은 [LICENSE](./LICENSE)를 참조하세요.

@@ -11,15 +11,15 @@ paths:
 
 # 포트폴리오 앱 구조
 
-경로는 `apps/portfolio/` 기준이다. Bulletproof React의 feature 기반 구조를 따른다. 잠금 화면은 아래 잠금 화면 절에 있다.
+경로는 `apps/portfolio/` 기준이다. Bulletproof React의 기능별 구조를 따른다. 잠금 화면은 아래 잠금 화면 절에 있다.
 
-파일과 식별자 이름, 컴포넌트 props 선언은 [포트폴리오와 UI 패키지의 이름과 props](../../CONTRIBUTING.md#포트폴리오와-ui-패키지의-이름과-props)를 따른다.
+파일과 식별자 이름, 컴포넌트 props 선언은 `CONTRIBUTING.md`의 코드 규약를 따른다.
 
 ```
 index.html     앱 입구. src/app/main.tsx를 읽는다
-src/app/       앱을 조립한다. 화면 형식을 고르고 셸에 앱 목록을 넘기고 창마다 feature를 합친다
+src/app/       앱을 조립한다. 화면 형식을 고르고 셸에 앱 목록을 넘기고 창마다 기능을 합친다
 src/features/  셸(desktop, mobile)과 앱(readme, work, about, side-projects, posts, terminal, search)
-src/shared/    feature 둘 이상이 쓰는 코드. components, hooks, lib, config, types, assets
+src/shared/    여러 기능이 함께 쓰는 코드. components, hooks, lib, types, assets
 ```
 
 `src/app`은 역할마다 폴더 하나다. 진입 파일 `main.tsx`만 바로 아래에 두고 나머지는 폴더에 넣는다.
@@ -27,20 +27,20 @@ src/shared/    feature 둘 이상이 쓰는 코드. components, hooks, lib, conf
 ```
 main.tsx       CSS를 읽고 라우터를 그린다
 config/        어떤 앱을 어디에 띄울지. portfolio-apps.ts는 앱마다 주소와 제목, 창 크기, 내용 컴포넌트를 등록하고 layouts.ts는 메뉴 막대와 독, 홈 화면 배치를 정한다
-routes/        주소와 그 주소가 그리는 컴포넌트. router.tsx(라우트 표), 루트 portfolio-root.tsx, feature 여럿을 합치는 창 내용
+routes/        주소와 그 주소가 그리는 컴포넌트. router.tsx(라우트 표), 루트 portfolio-root.tsx, 여러 기능을 조합하는 창의 내용
 loading/       처음 열 때 불러오는 페이지(lazy-page.tsx)와 그동안의 로딩, 오류 화면
 styles/        CSS. index.css가 Tailwind와 ui를 읽고 나머지를 차례로 읽는다
 ```
 
 ## import 방향
 
-| 폴더              | import해도 되는 곳     |
-| ----------------- | ---------------------- |
-| `shared`          | 없음                   |
-| `features/<이름>` | 자기 feature, `shared` |
-| `app`             | `features`, `shared`   |
+| 폴더              | import해도 되는 곳   |
+| ----------------- | -------------------- |
+| `shared`          | 없음                 |
+| `features/<이름>` | 같은 기능, `shared`  |
+| `app`             | `features`, `shared` |
 
-feature끼리 import하지 않는다. 페이지 하나로 끝나는 창은 `app/config/portfolio-apps.ts`에 페이지를 직접 등록한다. 여러 feature를 합치거나 주소 값으로 본문을 찾는 창은 `app/routes`에 둔다. README 창은 `readme`의 소개와 `work`의 제품별 프로젝트 목록을 합치고, 검색은 `app`이 feature마다 목록을 모아 `search`에 넘긴다.
+다른 기능을 직접 import하지 않는다. 배럴 파일을 거치지 않고 구현 파일에서 가져온다. 페이지 하나로 끝나는 창은 `app/config/portfolio-apps.ts`에 페이지를 직접 등록한다. 여러 기능을 합치거나 주소 값으로 본문을 찾는 창은 `app/routes`에 둔다. README 창은 `readme`의 소개와 `work`의 제품별 프로젝트 목록을 합치고, 검색은 `app`이 기능마다 목록을 모아 `search`에 넘긴다.
 
 셸(`desktop`, `mobile`)은 앱 내용을 모른다. `app/config/portfolio-apps.ts`가 제목과 주소, 내용 컴포넌트를 정하고 `app/config/layouts.ts`가 아이콘과 배치를 정한다. 앱을 여는 일은 주소를 바꾸는 일이고 셸이 주소를 보고 창을 연다. 터미널의 `open`도 주소만 바꾼다.
 
@@ -72,12 +72,8 @@ assets/        import하는 그림
 
 ## 내용
 
-이력 정보(경력, 학력, 수치, 제품과 프로젝트 설명, 사이드 프로젝트)는 코드에 쓰지 않는다. 이 저장소는 public이라 푸시하면 잠금과 상관없이 누구나 읽는다. 내용은 `contents/portfolio`(private 서브모듈)의 MDX에 두고, 각 feature의 `content` 폴더에서 `import.meta.glob`으로 읽어 `zod/mini` 스키마로 검증한다. 검증은 `shared/lib/content.ts`가 `@dev-blog/mdx`의 `parseFrontmatter`로 하고, MDX 컴파일에 넘기는 remark 플러그인은 `vite.config.ts`가 `@dev-blog/mdx/plugins`에서 가져온다. 블로그와 같이 GFM(표, 취소선, URL 자동 링크)과 줄바꿈 한 번을 `<br>`로 바꾸는 규칙이 켜져 있다. 프로젝트 문서의 `<Section>` 검사처럼 포트폴리오에만 있는 규칙은 포트폴리오에 둔다. 여러 feature가 쓰는 프로필은 `shared/lib/profile.ts`에서 한 번 읽는다. 빌드할 때 `features/*/content/*.ts`를 실행하므로 이 모듈에서 가져오는 프로필도 함께 검증된다. 검증에 실패하면 빌드가 멈춘다. 코드에 남기는 글자는 메뉴와 버튼 이름 같은 화면 틀의 글자뿐이다. 구조와 필드는 `contents/README.md`에 있다.
+이력 정보(경력, 학력, 수치, 제품과 프로젝트 설명, 사이드 프로젝트)는 코드에 쓰지 않는다. 이 저장소는 public이라 푸시하면 잠금과 상관없이 누구나 읽는다. 내용은 `contents/portfolio`(private 서브모듈)의 MDX에 두고, 각 기능의 `content` 폴더에서 `import.meta.glob`으로 읽어 `zod/mini` 스키마로 검증한다. 검증은 `shared/lib/content.ts`가 `@dev-blog/mdx`의 `parseFrontmatter`로 하고, MDX 컴파일에 넘기는 remark 플러그인은 `vite.config.ts`가 `@dev-blog/mdx/plugins`에서 가져온다. 블로그와 같이 GFM(표, 취소선, URL 자동 링크)과 줄바꿈 한 번을 `<br>`로 바꾸는 규칙이 켜져 있다. 프로젝트 문서의 `<Section>` 검사처럼 포트폴리오에만 있는 규칙은 포트폴리오에 둔다. 여러 기능이 쓰는 프로필은 `shared/lib/profile.ts`에서 한 번 읽는다. 빌드할 때 `features/*/content/*.ts`를 실행하므로 이 모듈에서 가져오는 프로필도 함께 검증된다. 검증에 실패하면 빌드가 멈춘다. 코드에 남기는 글자는 메뉴와 버튼 이름 같은 화면 틀의 글자뿐이다. 구조와 필드는 `contents/README.md`에 있다.
 
-## feature 안
+## 기능별 폴더
 
 `components`, `hooks`, `stores`, `types`, `utils`, MDX를 읽는 `content` 가운데 쓰는 폴더만 만든다. 빈 폴더를 미리 만들지 않는다.
-
-## index.ts
-
-배럴 `index.ts`를 두지 않고 파일을 직접 import한다. Bulletproof React 문서가 Vite의 tree shaking 문제로 권하는 방식이다. 블로그(FSD)는 슬라이스마다 `index.ts`를 공개 API로 두니 앱마다 다르다.

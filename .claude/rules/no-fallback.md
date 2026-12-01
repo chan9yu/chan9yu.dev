@@ -65,25 +65,9 @@ frontmatter가 깨진 글이 "제목 없음"으로 배포된다. 빌드가 멈�
 
 **예외를 일으킨다.** 서버 컴포넌트에서 예외를 일으키면 `global-error.tsx`가 받는다. 빌드 타임에 일으키면 배포가 멈춘다. 틀린 페이지가 프로덕션에 나가는 것보다 배포가 멈추는 편이 낫다.
 
-**실패를 값의 타입에 남긴다.** 실패를 값으로 돌려줘야 하면 세 가지를 지킨다. 이름에 적고 로그를 남기고 호출자가 분기하게 한다.
+**반환 타입으로 실패를 알린다.** 실패를 값으로 돌려줘야 하면 함수 이름과 반환 타입에 실패할 수 있음을 드러내고 로그를 남긴다. 호출자는 실패와 정상 값을 구분해 처리한다.
 
-```ts
-export async function fetchPostViewsOrNull(slug: string) {
-	try {
-		const res = await fetch(`/api/views?slug=${encodeURIComponent(slug)}`, { cache: "no-store" });
-		if (!res.ok) {
-			console.warn(`[views] GET ${slug} failed: ${res.status}`);
-			return null;
-		}
-		return (await res.json()).views;
-	} catch (error) {
-		console.warn(`[views] GET ${slug} network error`, error);
-		return null;
-	}
-}
-```
-
-`null`이 반환값에 있으니 호출자는 분기해야 한다. 로그가 있으니 무슨 일이 있었는지 남는다.
+`src/features/views/api/kv-client.ts`의 `fetchPostViewsOrNull`은 요청이 실패하거나 응답 형식이 틀리면 경고를 기록하고 `null`을 반환한다. 조회수가 실제로 0이면 숫자 0을 반환한다.
 
 ## 허용되는 축소 동작
 
@@ -97,7 +81,7 @@ export async function fetchPostViewsOrNull(slug: string) {
 
 로그가 빠지면 감춘 것이다. 화면 구분이 빠지면 틀린 값을 사실처럼 보여주는 것이다.
 
-**흡수한 실패가 아래 단계에서 다시 뭉개지는 경우를 조심한다.** `fetchPostViewsOrNull`이 `null`을 제대로 돌려줘도 그 위에서 `?? 0`으로 받으면 "조회수 0"과 "조회수 모름"이 같아진다. RUNBOOK이 약속한 대시를 띄울 수 없다. `null`은 화면까지 살아가야 한다.
+호출자가 `fetchPostViewsOrNull`의 결과에 `?? 0`을 쓰면 조회수를 모르는 경우에도 0으로 표시한다. 화면에 대시를 표시할 수 있도록 `null`을 그대로 전달한다.
 
 ## 리뷰에서 볼 것
 

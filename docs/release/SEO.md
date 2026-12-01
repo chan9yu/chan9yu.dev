@@ -1,86 +1,62 @@
 # 검색 유입 운영
 
-코드로 할 수 없는 SEO 작업을 적는다. 코드가 이미 하는 일은 product/SPEC.md가 맡는다.
+## 발행 전 확인
 
-코드로 만들 수 없는 것은 도메인 권위와 외부 링크, 콘텐츠 깊이다. 이 문서가 그 셋을 다룬다.
+글의 제목은 독자가 겪은 문제나 구현하려는 기능을 먼저 알린다. 설명에는 글에서 실제로 시도한 방법과 확인한 결과를 쓴다. 개발 과정에서 수치를 쟀다면 어떤 환경에서 무엇을 비교했는지 본문에서 밝힌다.
 
-## 코드가 이미 하는 것
+이 블로그는 글 제목을 60자 이내로 쓰고 설명을 120자에서 160자로 쓴다. 저장소에서 정한 편집 기준이다. 검색 엔진은 검색어에 따라 본문 일부를 설명으로 쓰기도 한다. 화면 너비에 따라 표시하는 길이도 달라진다. [구글의 설명문 안내](https://developers.google.com/search/docs/appearance/snippet)와 [네이버의 콘텐츠 마크업 안내](https://searchadvisor.naver.com/guide/markup-content)를 2026년 12월 21일에 확인했다.
 
-아래는 빌드가 강제하므로 발행할 때 따로 점검하지 않는다.
+- `pnpm --filter @dev-blog/blog validate:seo`로 제목과 설명, 글 주소와 시리즈 소개를 검사한다.
+- `pnpm --filter @dev-blog/blog build:strict`로 빌드한 뒤 글의 제목과 본문 첫 화면, 공유 카드가 같은 내용을 설명하는지 확인한다. 제목에 같은 단어를 반복하지 않는다. [구글의 제목 작성 안내](https://developers.google.com/search/docs/appearance/title-link)
+- 글에 적힌 발행일을 유지한다. 내용을 고쳐 실제 수정일을 기록할 때만 `updated`를 넣는다. [구글의 발행일 안내](https://developers.google.com/search/docs/appearance/publication-dates)
+- 대표 이미지는 글의 내용을 보여 주는 그림을 고른다. 배포한 이미지 주소가 로그인 없이 열리는지 확인한다. [구글의 글 구조화 데이터 안내](https://developers.google.com/search/docs/appearance/structured-data/article)
 
-- 제목 60자 이내, 설명 120자에서 160자
-- slug는 영문 소문자와 숫자, 하이픈만. 디렉토리명과 일치
-- 어기면 빌드가 실패한다
+## 배포 후 확인
 
-메타데이터와 JSON-LD 4종, OG 이미지, sitemap, RSS, robots도 코드가 만든다. 그중 발행 판단에 영향을 주는 것은 하나다. 글이 한 편뿐인 태그는 사이트맵에서 빠진다. 그 태그 페이지는 계속 열리고 noindex로 나가되 링크는 따라가게 둔다. 같은 태그로 두 번째 글을 쓰면 다음 배포에서 사이트맵에 들어온다.
+홈과 글, 소개 페이지를 [리치 결과 테스트](https://search.google.com/test/rich-results)와 [Schema.org 검사기](https://validator.schema.org/)로 확인한다. 구글이 지원하는 검색 결과 유형과 JSON-LD 문법을 각각 검사한다. 검사를 통과해도 특정 모양으로 검색 결과가 나온다는 보장은 없다.
+
+- 홈의 `WebSite`에는 [사이트 이름](https://developers.google.com/search/docs/appearance/site-names)과 대체 이름을 넣는다. 글의 `BlogPosting.author`와 [소개 페이지](https://developers.google.com/search/docs/appearance/structured-data/profile-page)의 `ProfilePage.mainEntity`가 같은 저자를 가리키는지 본다.
+- `/sitemap.xml`과 `/rss`에 비공개 글이 없어야 한다. 사이트맵의 `lastmod`가 실제 글 날짜와 맞는지도 확인한다. [구글의 사이트맵 안내](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
+- Search Console의 URL 검사에서 구글이 선택한 대표 주소와 페이지의 `canonical`을 비교한다. 제목과 설명을 바꾼 뒤에는 검색 엔진이 다시 수집한 날짜도 확인한다.
+
+위 지침과 검사 도구의 용도는 2026년 12월 21일에 확인했다. 페이지별 색인 정책은 [기능 명세](../product/SPEC.md)에 있다.
 
 ## 검색 엔진 등록
 
 구글과 네이버는 등록이 끝났다. 다시 하지 않는다.
 
-| 서비스                | 소유 확인 방법                                            | 제출한 것    |
-| --------------------- | --------------------------------------------------------- | ------------ |
-| Google Search Console | 도메인 속성. DNS TXT 레코드                               | sitemap      |
-| 네이버 서치어드바이저 | HTML 태그. `NEXT_PUBLIC_NAVER_SITE_VERIFICATION` 환경변수 | sitemap, RSS |
+| 서비스                | 소유 확인 방법                                             | 제출한 것    |
+| --------------------- | ---------------------------------------------------------- | ------------ |
+| Google Search Console | 도메인 속성. DNS TXT 레코드                                | sitemap      |
+| 네이버 서치어드바이저 | HTML 태그. `NEXT_PUBLIC_NAVER_SITE_VERIFICATION` 환경 변수 | sitemap, RSS |
 
-빙과 다음은 아직 하지 않았다. 빙은 Search Console에서 가져올 수 있고 다음은 점유율이 낮지만 비용이 없다.
+빙과 다음에는 아직 등록하지 않았다.
 
 네이버는 사이트맵과 RSS를 각각 다른 화면에서 받는다. 사이트맵과 RSS는 전체 URL을 넣고 웹 페이지 수집은 경로만 넣는다. 같은 콘솔인데 입력 규칙이 다르므로 제출 전에 입력창의 현재 값을 확인한다. 프로그램으로 값을 채우면 버튼이 활성화되지 않고, 자동등록 방지 확인 절차가 중간에 끼어든다.
 
-### 소유 확인 meta
+### 소유 확인 태그
 
-값이 있으면 다음 배포부터 head에 meta가 실리고 비워 두면 그 meta 자체가 나가지 않는다. `NEXT_PUBLIC_` 접두사가 붙어 빌드 시점에 번들에 들어가므로 값만 저장하고 재배포하지 않으면 반영되지 않는다.
+빌드할 때 `NEXT_PUBLIC_`로 시작하는 환경 변수에서 값을 읽는다. 값을 바꾸면 다시 배포한다. 값이 비어 있으면 소유 확인 태그를 만들지 않는다.
 
 | 환경 변수                              | 필요한가                                                        |
 | -------------------------------------- | --------------------------------------------------------------- |
 | `NEXT_PUBLIC_NAVER_SITE_VERIFICATION`  | 필요하다. 서치어드바이저의 사이트 소유확인 HTML 태그 content 값 |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | 필요 없다. 구글은 DNS TXT 레코드로 확인돼 있다                  |
 
-Vercel에서는 Type을 Secret이 아니라 Config로 둔다. head에 그대로 공개되는 값이라 숨길 수 없고, Secret으로 저장하면 나중에 값을 대조할 수 없다.
-
-확인이 끝나도 변수는 지우지 않는다. meta가 사라지면 소유 확인이 풀릴 수 있다.
+소유 확인 값은 배포한 HTML에서 누구나 볼 수 있다. 확인이 끝난 뒤에도 네이버 소유 확인 태그를 유지한다.
 
 ## 월 1회 점검
 
-### Search Console
+Search Console에서 페이지별 노출 수와 클릭 수, 검색어를 지난달과 비교한다. 특정 글의 노출이 줄었다면 먼저 색인 여부와 대표 주소를 확인한다. 노출은 꾸준한데 클릭이 줄었다면 실제 검색어와 제목, 설명, 본문에서 답하는 질문을 비교한다. 순위만 보고 글을 고치지 않는다.
 
-- 성능에서 노출과 클릭, 평균 순위의 월별 추세를 본다
-- 색인 생성됨과 제외됨의 비율을 본다. 제외가 늘면 이유를 확인한다
-- sitemap에 제출한 수와 색인된 수가 벌어지는지 본다
-- 향상 항목에서 BlogPosting과 BreadcrumbList가 유효한지 본다
+사이트맵에 제출한 주소와 색인된 주소가 다르면 제외 사유를 확인한다. 일부러 색인을 막은 페이지는 [기능 명세](../product/SPEC.md)의 목록과 대조한다. 모바일 성능은 [릴리스 점검 절차](./RUNBOOK.md)에 따라 PageSpeed Insights에서 잰다.
 
-### 검색어
+### AI 검색
 
-성능의 검색어 목록에서 평균 순위를 기준으로 나눠 대응한다.
+실제 개발 문제를 검색해 어떤 글이 출처로 표시되는지 기록한다. 구글의 생성형 검색에는 별도의 `llms.txt`나 전용 마크업이 필요하지 않다. 본문에 재현 조건과 코드, 해결 과정을 설명하고 관련 글로 연결한다. [구글 생성형 검색 안내](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)를 2026년 12월 21일에 확인했다.
 
-- 30위 밖이면 그 글의 내용을 보강한다
-- 11위에서 20위 사이면 순위보다 클릭률 문제다. 설명과 OG 이미지를 손본다
-- 10위 안이면 그 주제로 글을 하나 더 써서 묶는다
+현재 `robots.txt`는 AI 크롤러에도 같은 규칙을 적용한다. 검색용 크롤러와 학습용 크롤러의 접근 정책을 바꾸려면 각 서비스의 최신 안내를 먼저 확인한다.
 
-### AI 답변 엔진
+## 다른 사이트에서 글을 소개할 때
 
-ChatGPT와 Perplexity, Claude, Google AI 개요에 대표 주제를 직접 물어보고 블로그가 출처로 인용되는지 기록한다. 인용 여부는 콘텐츠 품질과 외부 권위가 정한다.
-
-AI 크롤러는 robots.txt에서 전부 허용한다. 검색 노출용 봇(OAI-SearchBot, Claude-SearchBot, PerplexityBot)을 막으면 위 인용 유입이 끊긴다. 학습용 봇(GPTBot, ClaudeBot, CCBot)만 막는 선택은 검색 노출과 무관한 별도 결정이고, 막으려면 `src/app/api-routes/robots.ts`의 rules를 배열로 바꿔 봇별 항목을 더한다.
-
-### 성능
-
-PageSpeed Insights로 모바일 지표를 잰다. 기준과 절차는 RUNBOOK.md의 릴리스 전 검증에 있다.
-
-## 외부 링크 쌓기
-
-도메인 권위는 시간이 드는 일이라 꾸준히 한다.
-
-**크로스 포스팅.** dev.to와 Medium, Hashnode에 옮겨 실을 때 반드시 원문을 정본으로 지정한다. 지정하지 않으면 옮긴 글이 원문보다 위에 뜬다.
-
-**커뮤니티 공유.** 국내는 GeekNews와 OKKY, Disquiet이 있고 해외는 Hacker News와 Lobsters가 있다. 모든 글을 올리지 않는다. 스스로 읽을 만하다고 판단한 글만 올린다.
-
-**인용될 글 쓰기.** 남이 링크를 걸 이유가 있어야 링크가 생긴다. 다른 데 없는 측정치나 원인을 끝까지 따라간 사례가 그 이유가 된다.
-
-## 콘텐츠 쪽에서 할 것
-
-**첫 단락에 핵심어를 넣는다.** 검색 엔진이 첫 단락에 가중치를 둔다. 억지로 넣지 말고 무엇에 대한 글인지 첫 문장에서 밝히면 자연히 들어간다.
-
-**시리즈 안에서 서로 링크한다.** 각 편의 시작이나 끝에 다른 편 링크를 한둘 넣는다. 독자가 이어 읽고 검색 엔진이 묶음으로 인식한다.
-
-**질문에 답하는 제목을 쓴다.** 소제목을 질문으로 두면 검색 결과 상단 요약에 뽑힐 여지가 생긴다.
+다른 사이트에 같은 글을 실을 때는 원문 링크를 표시하고 대표 주소를 지정할 수 있으면 블로그 글의 주소를 쓴다. 커뮤니티에 공유할 때는 어떤 오류를 만났고 무엇을 시도했는지 함께 설명한다. 연재 글에서는 [링크 문구](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)만 읽어도 다음 편의 주제를 알 수 있게 쓴다. 이미 시리즈 이름이 보이면 각 편의 제목에서 같은 이름을 뺀다.
