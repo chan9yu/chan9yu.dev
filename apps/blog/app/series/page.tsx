@@ -1,1 +1,1 @@
-export { SeriesHubPage as default, metadata } from "@/pages/series";
+export { SeriesHubPage as default, metadata } from "@/app/routes/series-hub-page";

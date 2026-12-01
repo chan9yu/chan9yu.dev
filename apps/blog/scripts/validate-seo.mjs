@@ -21,7 +21,7 @@ for (const slug of slugs) {
 	try {
 		fm = readFrontmatter(filePath);
 	} catch (e) {
-		violations.push({ slug, errors: [`파일 파싱 실패: ${e.message}`] });
+		violations.push({ slug, errors: [`파일을 읽지 못했습니다. ${e.message}`] });
 		continue;
 	}
 
@@ -31,21 +31,21 @@ for (const slug of slugs) {
 
 	const errors = [];
 
-	if (!fm.title) {
+	if (typeof fm.title !== "string" || !fm.title.trim()) {
 		errors.push("title 누락");
 	} else if (fm.title.length > TITLE_MAX) {
 		errors.push(`title ${fm.title.length}자, 한도 ${TITLE_MAX}자 초과`);
 	}
 
-	if (!fm.description) {
+	if (typeof fm.description !== "string" || !fm.description.trim()) {
 		errors.push("description 누락");
 	} else if (fm.description.length < DESC_MIN) {
-		errors.push(`description ${fm.description.length}자, 최소 ${DESC_MIN}자 미달 (검색 스니펫 본문 자동 추출)`);
+		errors.push(`description ${fm.description.length}자, 최소 ${DESC_MIN}자 미달`);
 	} else if (fm.description.length > DESC_MAX) {
-		errors.push(`description ${fm.description.length}자, 최대 ${DESC_MAX}자 초과 (검색 스니펫 잘림)`);
+		errors.push(`description ${fm.description.length}자, 최대 ${DESC_MAX}자 초과`);
 	}
 
-	if (!fm.slug) {
+	if (typeof fm.slug !== "string" || !fm.slug.trim()) {
 		errors.push("slug 누락");
 	} else if (!SLUG_REGEX.test(fm.slug)) {
 		errors.push(`slug "${fm.slug}"는 영문 소문자와 숫자, 하이픈만 허용`);
@@ -66,7 +66,7 @@ const seriesMetaFiles = new Set(
 
 for (const name of seriesNames) {
 	if (!seriesMetaFiles.has(name)) {
-		violations.push({ slug: `series/${name}`, errors: [`${SERIES_DIR}/${name}.md 없음. 시리즈 소개가 비어버린다`] });
+		violations.push({ slug: `series/${name}`, errors: [`${SERIES_DIR}/${name}.md 파일이 없습니다.`] });
 		continue;
 	}
 
@@ -74,20 +74,20 @@ for (const name of seriesNames) {
 	try {
 		meta = readFrontmatter(join(SERIES_DIR, `${name}.md`));
 	} catch (e) {
-		violations.push({ slug: `series/${name}`, errors: [`파일 파싱 실패: ${e.message}`] });
+		violations.push({ slug: `series/${name}`, errors: [`파일을 읽지 못했습니다. ${e.message}`] });
 		continue;
 	}
 
 	const errors = [];
 
-	if (!meta.title) errors.push("title 누락");
-	if (!meta.description) errors.push("description 누락");
+	if (typeof meta.title !== "string" || !meta.title.trim()) errors.push("title 누락");
+	if (typeof meta.description !== "string" || !meta.description.trim()) errors.push("description 누락");
 
 	if (errors.length > 0) violations.push({ slug: `series/${name}`, errors });
 }
 
 if (violations.length > 0) {
-	console.error("\n[validate-seo] FAIL: frontmatter SEO 위반\n");
+	console.error("\n[validate-seo] FAIL: 검색용 제목과 설명, 주소를 확인하세요.\n");
 	for (const v of violations) {
 		console.error(`  ${v.slug}:`);
 		for (const e of v.errors) console.error(`    - ${e}`);

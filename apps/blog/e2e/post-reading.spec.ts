@@ -3,6 +3,24 @@ import { expect, test } from "@playwright/test";
 import { findPostWhere, loadAllArticleImages } from "./helpers";
 
 test.describe("M7-06 글 읽기 파이프라인", () => {
+	test("읽기 진행률이 스크롤 위치에 따라 바뀐다", async ({ page }) => {
+		await findPostWhere(
+			page,
+			(p) => p.evaluate(() => document.documentElement.scrollHeight > window.innerHeight * 2),
+			"스크롤할 수 있는 긴 글이 없다"
+		);
+		const progress = page.getByRole("progressbar", { name: "읽기 진행률" });
+		await expect(progress).toHaveAttribute("aria-valuenow", "0");
+		await loadAllArticleImages(page);
+		await page.evaluate(() => {
+			const { scrollHeight, clientHeight } = document.documentElement;
+			window.scrollTo({ top: (scrollHeight - clientHeight) / 2, behavior: "instant" });
+		});
+		await expect(progress).toHaveAttribute("aria-valuenow", "50");
+		await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+		await expect(progress).toHaveAttribute("aria-valuenow", "0");
+	});
+
 	test("코드 블록이 shiki 토큰으로 하이라이트되어 렌더된다", async ({ page }) => {
 		// 언어가 text인 코드 블록은 shiki가 색 토큰을 만들지 않으므로,
 		// 첫 블록 대신 하이라이트 토큰이 있는 블록을 찾아야 글 내용과 무관하게 안정적이다

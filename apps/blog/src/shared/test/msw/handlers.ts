@@ -1,6 +1,6 @@
 import { http, HttpResponse } from "msw/http";
 
-import { validateSlug } from "@/shared/lib/slug/slug";
+import { validateSlug } from "@/shared/lib/slug";
 
 const viewsStore = new Map<string, number>();
 

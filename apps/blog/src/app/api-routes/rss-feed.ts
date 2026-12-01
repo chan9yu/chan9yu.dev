@@ -1,6 +1,7 @@
-import type { PostSummary } from "@/entities/post";
-import { getPublicPosts } from "@/entities/post/index.server";
+import { getPublicPosts } from "@/features/posts/server/get-public-posts";
 import { getSiteUrl, siteMetadata } from "@/shared/config/site";
+import { latestModifiedAt } from "@/shared/seo/latest-modified-at";
+import type { PostSummary } from "@/shared/types/post";
 
 const RSS_ITEM_LIMIT = 50;
 
@@ -20,19 +21,6 @@ function escapeXml(value: string) {
 		.replace(/>/g, "&gt;")
 		.replace(/"/g, "&quot;")
 		.replace(/'/g, "&apos;");
-}
-
-function resolveLastBuildDate(posts: PostSummary[]) {
-	let latest: Date | undefined;
-
-	for (const post of posts) {
-		const modified = new Date(post.updated ?? post.date);
-		if (!latest || modified > latest) {
-			latest = modified;
-		}
-	}
-
-	return (latest ?? new Date()).toUTCString();
 }
 
 function buildItemXml(siteUrl: string, authorName: string, post: PostSummary) {
@@ -61,7 +49,7 @@ export function buildRssFeed(input: BuildRssFeedInput) {
 
 	const limited = posts.slice(0, RSS_ITEM_LIMIT);
 	const items = limited.map((post) => buildItemXml(siteUrl, authorName, post)).join("\n");
-	const lastBuildDate = resolveLastBuildDate(limited);
+	const lastBuildDate = latestModifiedAt(limited);
 
 	return [
 		'<?xml version="1.0" encoding="UTF-8"?>',
@@ -71,7 +59,7 @@ export function buildRssFeed(input: BuildRssFeedInput) {
 		`    <link>${escapeXml(siteUrl)}</link>`,
 		`    <description>${escapeXml(siteDescription)}</description>`,
 		`    <language>${language}</language>`,
-		`    <lastBuildDate>${lastBuildDate}</lastBuildDate>`,
+		lastBuildDate ? `    <lastBuildDate>${lastBuildDate.toUTCString()}</lastBuildDate>` : "",
 		`    <atom:link href="${escapeXml(siteUrl)}/rss" rel="self" type="application/rss+xml" />`,
 		items,
 		"  </channel>",
@@ -94,7 +82,7 @@ export function getRssFeed() {
 	return new Response(xml, {
 		headers: {
 			"Content-Type": "application/xml; charset=UTF-8",
-			"Cache-Control": "s-maxage=3600, stale-while-revalidate"
+			"Cache-Control": "s-maxage=3600"
 		}
 	});
 }

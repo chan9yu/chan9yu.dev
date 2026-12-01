@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 
 import { getRedis, hasRedisCredentials, postViewsKey } from "@/shared/lib/redis";
-import { validateSlug } from "@/shared/lib/slug/slug";
+import { validateSlug } from "@/shared/lib/slug";
 
 const NO_STORE_HEADERS = { "cache-control": "no-store" } as const;
 

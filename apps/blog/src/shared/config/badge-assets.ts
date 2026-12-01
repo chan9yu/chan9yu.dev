@@ -1,6 +1,6 @@
 import { join } from "node:path";
 
-import { fileToDataUri } from "@/shared/lib/fileToDataUri";
+import { fileToDataUri } from "@/shared/lib/file-to-data-uri";
 
 const IMAGE_DIR = join(process.cwd(), "src", "shared", "assets", "images");
 

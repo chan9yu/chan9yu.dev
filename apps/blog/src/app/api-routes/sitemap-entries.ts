@@ -1,30 +1,18 @@
 import type { MetadataRoute } from "next";
 
-import type { PostSummary } from "@/entities/post";
-import { getPublicPosts } from "@/entities/post/index.server";
-import type { Series } from "@/entities/series";
-import { getAllSeries } from "@/entities/series";
-import { TAG_INDEX_MIN_POSTS } from "@/entities/tag";
+import { getPublicPosts } from "@/features/posts/server/get-public-posts";
+import { getAllSeries } from "@/features/series/utils/get-all-series";
 import { getSiteUrl } from "@/shared/config/site";
+import { latestModifiedAt } from "@/shared/seo/latest-modified-at";
+import type { PostSummary } from "@/shared/types/post";
+import type { Series } from "@/shared/types/series";
+import { TAG_INDEX_MIN_POSTS } from "@/shared/types/tag";
 
 type BuildSitemapEntriesInput = {
 	siteUrl: string;
 	publicPosts: PostSummary[];
 	series: Series<PostSummary>[];
 };
-
-function latestModifiedAt(posts: PostSummary[]) {
-	let latest: Date | undefined;
-
-	for (const post of posts) {
-		const modified = new Date(post.updated ?? post.date);
-		if (!latest || modified > latest) {
-			latest = modified;
-		}
-	}
-
-	return latest;
-}
 
 function groupPostsByTag(posts: PostSummary[]) {
 	const grouped = new Map<string, PostSummary[]>();
@@ -60,9 +48,9 @@ export function buildSitemapEntries(input: BuildSitemapEntriesInput) {
 		lastModified: new Date(post.updated ?? post.date)
 	}));
 
-	const seriesEntries: MetadataRoute.Sitemap = series.map((s) => ({
-		url: `${siteUrl}/series/${encodeURIComponent(s.slug)}`,
-		lastModified: latestModifiedAt(s.posts)
+	const seriesEntries: MetadataRoute.Sitemap = series.map((group) => ({
+		url: `${siteUrl}/series/${encodeURIComponent(group.slug)}`,
+		lastModified: latestModifiedAt(group.posts)
 	}));
 
 	const tagEntries: MetadataRoute.Sitemap = Array.from(groupPostsByTag(publicPosts))

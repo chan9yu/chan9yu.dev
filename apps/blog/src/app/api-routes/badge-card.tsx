@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 
-import { getPublicPosts, resolveCardImageDataUri } from "@/entities/post/index.server";
+import { getPublicPosts } from "@/features/posts/server/get-public-posts";
+import { resolveCardImageDataUri } from "@/features/posts/server/resolve-card-image-data-uri";
 import {
 	BADGE_CACHE_CONTROL,
 	BADGE_CARD,
@@ -11,18 +12,16 @@ import {
 } from "@/shared/config/badge";
 import { BADGE_PLACEHOLDER_DATA_URI } from "@/shared/config/badge-assets";
 import { loadPretendardFonts, PRETENDARD_FAMILY } from "@/shared/config/fonts";
-import { formatDate } from "@/shared/lib/format/formatDate";
+import { formatDate } from "@/shared/lib/format/format-date";
 
 import { badgeIndices } from "./badge-redirect";
 
 export function generateBadgeCardParams() {
-	return BADGE_THEMES.flatMap((theme) => badgeIndices().map((index) => ({ index: String(index), theme })));
+	const indices = badgeIndices();
+	return BADGE_THEMES.flatMap((theme) => indices.map((index) => ({ index: String(index), theme })));
 }
 
-export async function renderBadgeCard(
-	_req: Request,
-	{ params }: { params: Promise<{ index: string; theme: string }> }
-) {
+export async function renderBadgeCard(_req: Request, { params }: RouteContext<"/badge/recent/[index]/[theme]">) {
 	const { index: rawIndex, theme } = await params;
 	const index = parseBadgeIndex(rawIndex);
 	if (index === null || !isBadgeTheme(theme)) {

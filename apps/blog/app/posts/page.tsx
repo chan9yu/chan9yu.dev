@@ -1,1 +1,1 @@
-export { PostsPage as default, metadata } from "@/pages/posts";
+export { PostsPage as default, metadata } from "@/app/routes/posts-page";

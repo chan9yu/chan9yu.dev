@@ -17,7 +17,6 @@
 		"lint": {
 			"dependsOn": ["^lint"]
 		},
-		"lint:arch": {},
 		"test": {
 			"dependsOn": ["^build"]
 		},

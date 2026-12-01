@@ -35,7 +35,7 @@
 			"inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/contents/posts/**", "$TURBO_ROOT$/contents/series/**"]
 		},
 		"test:e2e": {
-			"passThroughEnv": ["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"]
+			"passThroughEnv": ["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN", "PLAYWRIGHT_PORT"]
 		}
 	}
 }

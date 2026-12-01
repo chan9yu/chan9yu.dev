@@ -1,4 +1,4 @@
-import { getPublicPosts } from "@/entities/post/index.server";
+import { getPublicPosts } from "@/features/posts/server/get-public-posts";
 import { BADGE_CACHE_CONTROL, BADGE_RECENT_COUNT, parseBadgeIndex } from "@/shared/config/badge";
 import { getSiteUrl } from "@/shared/config/site";
 
@@ -11,7 +11,7 @@ export function generateBadgeRedirectParams() {
 	return badgeIndices().map((index) => ({ index: String(index) }));
 }
 
-export async function redirectToRecentPost(_req: Request, { params }: { params: Promise<{ index: string }> }) {
+export async function redirectToRecentPost(_req: Request, { params }: RouteContext<"/badge/recent/[index]">) {
 	const { index: raw } = await params;
 	const index = parseBadgeIndex(raw);
 	if (index === null) return new Response("Not Found", { status: 404 });

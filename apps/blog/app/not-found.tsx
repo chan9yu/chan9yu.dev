@@ -1,1 +1,1 @@
-export { NotFoundPage as default, notFoundMetadata as metadata } from "@/app/ui";
+export { NotFoundPage as default, metadata } from "@/app/routes/not-found-page";

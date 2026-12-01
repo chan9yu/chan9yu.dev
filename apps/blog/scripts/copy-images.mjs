@@ -22,88 +22,57 @@ function collectFiles(dir) {
 	return result;
 }
 
-function dirExists(dir) {
-	try {
-		return statSync(dir).isDirectory();
-	} catch {
-		return false;
-	}
-}
-
 function main() {
 	let copied = 0;
 	let skipped = 0;
 	let pruned = 0;
 
-	let slugDirs;
-	try {
-		slugDirs = readdirSync(CONTENTS_DIR, { withFileTypes: true }).filter(
-			(d) => d.isDirectory() && !d.name.startsWith("@")
-		);
-	} catch (err) {
-		const isNotFound = err.code === "ENOENT";
-		if (isNotFound) {
-			console.log("[copy-images] contents/posts/ 디렉토리 없음, 스킵.");
-			return;
-		}
-		throw err;
+	if (!statSync(CONTENTS_DIR, { throwIfNoEntry: false })) {
+		console.log("[copy-images] contents/posts/ 폴더가 없어 건너뜁니다.");
+		return;
 	}
 
-	const sourceSlugs = new Set(slugDirs.map((d) => d.name));
+	const sourceSlugs = new Set(
+		readdirSync(CONTENTS_DIR, { withFileTypes: true })
+			.filter((entry) => entry.isDirectory() && !entry.name.startsWith("@"))
+			.map((entry) => entry.name)
+	);
 
-	for (const slugDir of slugDirs) {
-		const slug = slugDir.name;
+	for (const slug of sourceSlugs) {
 		const srcImagesDir = join(CONTENTS_DIR, slug, "images");
 		const destImagesDir = join(PUBLIC_DIR, slug, "images");
 
-		if (!dirExists(srcImagesDir)) continue;
+		if (!statSync(srcImagesDir, { throwIfNoEntry: false })?.isDirectory()) continue;
 
-		const srcFiles = collectFiles(srcImagesDir);
-
-		for (const srcFile of srcFiles) {
+		for (const srcFile of collectFiles(srcImagesDir)) {
 			const relPath = relative(srcImagesDir, srcFile);
 			const destFile = join(destImagesDir, relPath);
+			const srcStat = statSync(srcFile);
+			const destStat = statSync(destFile, { throwIfNoEntry: false });
 
-			let shouldCopy = true;
-			try {
-				const srcStat = statSync(srcFile);
-				const destStat = statSync(destFile);
-				// 이름만 바꾼 파일은 내용 수정 시각이 그대로라 시각만 보면 건너뛴다. 크기까지 본다
-				if (destStat.mtimeMs >= srcStat.mtimeMs && destStat.size === srcStat.size) {
-					shouldCopy = false;
-					skipped++;
-				}
-			} catch (err) {
-				if (err.code !== "ENOENT") throw err;
+			// 이름만 바꾼 파일은 수정 시각이 그대로라 크기도 비교한다
+			if (destStat && destStat.mtimeMs >= srcStat.mtimeMs && destStat.size === srcStat.size) {
+				skipped++;
+				continue;
 			}
 
-			if (shouldCopy) {
-				mkdirSync(dirname(destFile), { recursive: true });
-				cpSync(srcFile, destFile);
-				copied++;
-				console.log(`  복사 ${slug}/images/${relPath}`);
-			}
+			mkdirSync(dirname(destFile), { recursive: true });
+			cpSync(srcFile, destFile);
+			copied++;
+			console.log(`  복사 ${slug}/images/${relPath}`);
 		}
 	}
 
-	let destSlugs = [];
-	try {
-		destSlugs = readdirSync(PUBLIC_DIR, { withFileTypes: true })
-			.filter((d) => d.isDirectory())
-			.map((d) => d.name);
-	} catch (err) {
-		if (err.code !== "ENOENT") throw err;
-	}
+	mkdirSync(PUBLIC_DIR, { recursive: true });
+	for (const entry of readdirSync(PUBLIC_DIR, { withFileTypes: true })) {
+		if (!entry.isDirectory() || sourceSlugs.has(entry.name)) continue;
 
-	for (const destSlug of destSlugs) {
-		if (sourceSlugs.has(destSlug)) continue;
-
-		const destImagesDir = join(PUBLIC_DIR, destSlug, "images");
-		if (!dirExists(destImagesDir)) continue;
+		const destImagesDir = join(PUBLIC_DIR, entry.name, "images");
+		if (!statSync(destImagesDir, { throwIfNoEntry: false })?.isDirectory()) continue;
 
 		rmSync(destImagesDir, { recursive: true, force: true });
 		pruned++;
-		console.log(`  제거 public/posts/${destSlug}/images`);
+		console.log(`  제거 public/posts/${entry.name}/images`);
 	}
 
 	console.log(`\n[copy-images] 완료. 복사 ${copied}개, 스킵 ${skipped}개, 제거 ${pruned}개`);

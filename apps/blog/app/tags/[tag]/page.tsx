@@ -1,3 +1,3 @@
 export const dynamicParams = false;
 
-export { TagDetailPage as default, generateMetadata, generateStaticParams } from "@/pages/tag";
+export { TagDetailPage as default, generateMetadata, generateStaticParams } from "@/app/routes/tag-detail-page";

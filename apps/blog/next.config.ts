@@ -1,8 +1,9 @@
 import path from "node:path";
 
 import type { NextConfig } from "next";
+import { PHASE_PRODUCTION_BUILD } from "next/constants.js";
 
-const WORKSPACE_ROOT = path.join(__dirname, "..", "..");
+const WORKSPACE_ROOT = path.join(import.meta.dirname, "..", "..");
 
 const nextConfig: NextConfig = {
 	cacheComponents: false,
@@ -17,7 +18,7 @@ const nextConfig: NextConfig = {
 		"/portfolio/*": ["../portfolio/dist/**/*", "../portfolio-lock/dist/**/*"]
 	},
 	outputFileTracingExcludes: {
-		"*": ["../../contents/**/images/**"]
+		"*": ["../../contents/**"]
 	},
 	async headers() {
 		return [
@@ -43,4 +44,13 @@ const nextConfig: NextConfig = {
 	}
 };
 
-export default nextConfig;
+export default async function config(phase: string): Promise<NextConfig> {
+	if (phase !== PHASE_PRODUCTION_BUILD) return nextConfig;
+
+	const { getAllPosts } = await import("./src/features/posts/server/get-all-posts.ts");
+	const publicPosts = getAllPosts({ includePrivate: false });
+	return {
+		...nextConfig,
+		compiler: { defineServer: { BLOG_PUBLIC_POSTS: JSON.stringify(publicPosts) } }
+	};
+}

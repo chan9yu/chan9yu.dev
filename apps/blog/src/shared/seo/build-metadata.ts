@@ -12,7 +12,7 @@ type BuildMetadataInput = {
 	type?: "website" | "article";
 	publishedAt?: string;
 	modifiedAt?: string;
-	authors?: string[];
+	author?: { name: string; url: string };
 	tags?: string[];
 	noIndex?: boolean;
 	follow?: boolean;
@@ -46,8 +46,8 @@ export function buildMetadata(input: BuildMetadataInput) {
 					...ogCommon,
 					type: "article",
 					publishedTime: input.publishedAt,
-					modifiedTime: input.modifiedAt ?? input.publishedAt,
-					authors: input.authors && input.authors.length > 0 ? input.authors : undefined,
+					modifiedTime: input.modifiedAt,
+					authors: input.author ? [input.author.url] : undefined,
 					tags: input.tags && input.tags.length > 0 ? input.tags : undefined
 				}
 			: {
@@ -56,6 +56,7 @@ export function buildMetadata(input: BuildMetadataInput) {
 				};
 
 	const meta: Metadata = {
+		authors: input.author ? [input.author] : undefined,
 		title: input.title,
 		description: input.description,
 		alternates: {
@@ -81,7 +82,7 @@ export function buildMetadata(input: BuildMetadataInput) {
 }
 
 export const NOT_FOUND_METADATA: Metadata = {
-	title: "404 Not Found",
+	title: "페이지를 찾을 수 없습니다",
 	description: "요청하신 페이지를 찾을 수 없습니다.",
 	robots: { index: false, follow: false },
 	alternates: { canonical: null },
