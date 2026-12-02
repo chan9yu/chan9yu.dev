@@ -17,7 +17,9 @@ import { buildMetadata, NOT_FOUND_METADATA } from "@/shared/seo/build-metadata";
 import { buildBreadcrumbJsonLd } from "@/shared/seo/json-ld";
 import { JsonLdScript } from "@/shared/seo/json-ld-script";
 
-type SeriesDetailPageProps = Pick<PageProps<"/series/[slug]">, "params">;
+type SeriesDetailPageProps = {
+	params: Promise<{ slug: string }>;
+};
 
 const findSeriesBySlug = cache((slug: string) => getSeriesDetail(getPublicPosts(), slug, getAllSeriesMeta()));
 

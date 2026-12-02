@@ -21,7 +21,10 @@ export function generateBadgeCardParams() {
 	return BADGE_THEMES.flatMap((theme) => indices.map((index) => ({ index: String(index), theme })));
 }
 
-export async function renderBadgeCard(_req: Request, { params }: RouteContext<"/badge/recent/[index]/[theme]">) {
+export async function renderBadgeCard(
+	_req: Request,
+	{ params }: { params: Promise<{ index: string; theme: string }> }
+) {
 	const { index: rawIndex, theme } = await params;
 	const index = parseBadgeIndex(rawIndex);
 	if (index === null || !isBadgeTheme(theme)) {

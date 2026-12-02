@@ -15,7 +15,9 @@ import { buildBreadcrumbJsonLd } from "@/shared/seo/json-ld";
 import { JsonLdScript } from "@/shared/seo/json-ld-script";
 import { TAG_INDEX_MIN_POSTS } from "@/shared/types/tag";
 
-type TagDetailPageProps = Pick<PageProps<"/tags/[tag]">, "params">;
+type TagDetailPageProps = {
+	params: Promise<{ tag: string }>;
+};
 
 const findPostsByTag = cache((decoded: string) => getPostsByTag(getListedPosts(), decoded));
 

@@ -26,7 +26,9 @@ import { buildMetadata, NOT_FOUND_METADATA } from "@/shared/seo/build-metadata";
 import { buildBlogPostingJsonLd, buildBreadcrumbJsonLd } from "@/shared/seo/json-ld";
 import { JsonLdScript } from "@/shared/seo/json-ld-script";
 
-type PostDetailPageProps = Pick<PageProps<"/posts/[slug]">, "params">;
+type PostDetailPageProps = {
+	params: Promise<{ slug: string }>;
+};
 
 const loadPostDetail = cache((slug: string) => {
 	const post = getPostDetail(slug);

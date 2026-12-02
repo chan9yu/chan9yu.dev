@@ -11,7 +11,7 @@ export function generateBadgeRedirectParams() {
 	return badgeIndices().map((index) => ({ index: String(index) }));
 }
 
-export async function redirectToRecentPost(_req: Request, { params }: RouteContext<"/badge/recent/[index]">) {
+export async function redirectToRecentPost(_req: Request, { params }: { params: Promise<{ index: string }> }) {
 	const { index: raw } = await params;
 	const index = parseBadgeIndex(raw);
 	if (index === null) return new Response("Not Found", { status: 404 });

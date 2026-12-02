@@ -11,7 +11,7 @@ import {
 	serveHtml
 } from "@/features/portfolio/server/files";
 
-type PortfolioRouteContext = RouteContext<"/portfolio/[[...path]]">;
+type PortfolioRouteContext = { params: Promise<{ path?: string[] }> };
 
 const LOCK_SEGMENT = "_lock";
 const PASSWORD_PARAM = "password";

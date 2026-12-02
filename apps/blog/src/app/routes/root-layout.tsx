@@ -3,6 +3,7 @@ import "@/app/styles/globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
 import { Suspense } from "react";
 
 import { BlogProviders } from "@/app/providers/blog-providers";
@@ -82,7 +83,9 @@ export const rootViewport: Viewport = {
 	]
 };
 
-type RootLayoutProps = LayoutProps<"/">;
+type RootLayoutProps = {
+	children: ReactNode;
+};
 
 export function RootLayout({ children }: RootLayoutProps) {
 	const searchablePosts = getListedPosts().map((post) => ({
