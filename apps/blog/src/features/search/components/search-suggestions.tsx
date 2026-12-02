@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import { formatDate } from "@/shared/lib/format/format-date";
 import { formatLocalizedSlug } from "@/shared/lib/format/format-localized-slug";
+import { getPostHref } from "@/shared/lib/post-link";
 import { getTrendingTags } from "@/shared/lib/tags/get-trending-tags";
 
 import type { SearchPost } from "../types/search-post";
@@ -27,7 +28,7 @@ export function SearchSuggestions({ posts, onSelect }: SearchSuggestionsProps) {
 	}
 
 	const trendingTags = getTrendingTags(posts, TRENDING_TAGS_LIMIT);
-	const recentPosts = [...posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, RECENT_POSTS_LIMIT);
+	const recentPosts = posts.slice(0, RECENT_POSTS_LIMIT);
 
 	return (
 		<div className="space-y-4 px-2 py-3" aria-label="검색 추천">
@@ -68,7 +69,7 @@ export function SearchSuggestions({ posts, onSelect }: SearchSuggestionsProps) {
 					{recentPosts.map((post) => (
 						<li key={post.slug}>
 							<Link
-								href={`/posts/${post.slug}`}
+								href={getPostHref(post)}
 								onClick={onSelect}
 								className="hover:bg-muted focus-visible:bg-muted focus-visible:ring-ring flex min-h-14 flex-col justify-center rounded-md px-4 py-3 focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
 							>

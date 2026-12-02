@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-import type { PostSummary } from "@/shared/types/post";
+import type { ListedPost } from "@/shared/types/post";
 
 import { PostCard } from "./post-card";
 import { PostRow } from "./post-row";
@@ -8,7 +8,7 @@ import { PostRow } from "./post-row";
 export type ViewMode = "list" | "grid";
 
 type PostViewSwapProps = {
-	posts: PostSummary[];
+	posts: ListedPost[];
 	view: ViewMode;
 };
 

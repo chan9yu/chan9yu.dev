@@ -1,3 +1,6 @@
 import { join } from "node:path";
 
-export const POSTS_DIR = join(process.cwd(), "..", "..", "contents", "posts");
+const CONTENTS_DIR = join(process.cwd(), "..", "..", "contents");
+
+export const POSTS_DIR = join(CONTENTS_DIR, "posts");
+export const EXTERNAL_POSTS_FILE = join(CONTENTS_DIR, "external-posts.json");

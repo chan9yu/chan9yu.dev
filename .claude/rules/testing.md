@@ -1,7 +1,7 @@
 ---
 description: 테스트 종류별 역할과 중복을 판단하는 기준, 삭제 전에 확인할 항목
 paths:
-  - "**/*.test.{ts,tsx}"
+  - "**/*.test.{ts,tsx,mjs}"
   - "apps/blog/e2e/**"
 ---
 

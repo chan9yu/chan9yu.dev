@@ -9,6 +9,7 @@ import { SidebarSection } from "@/features/home/components/sidebar-section";
 import { TrendingSeries } from "@/features/home/components/trending-series";
 import { TrendingTags } from "@/features/home/components/trending-tags";
 import { RecentPostsList } from "@/features/posts/components/recent-posts-list";
+import { getListedPosts } from "@/features/posts/server/get-listed-posts";
 import { getPublicPosts } from "@/features/posts/server/get-public-posts";
 import { getTrendingPosts } from "@/features/posts/server/get-trending-posts";
 import { resolvePostThumbnails } from "@/features/posts/server/resolve-thumbnail";
@@ -42,7 +43,7 @@ const TRENDING_TAGS_LIMIT = 10;
 
 export async function HomePage() {
 	const allPosts = getPublicPosts();
-	const recentPosts = resolvePostThumbnails(allPosts.slice(0, RECENT_POSTS_LIMIT));
+	const recentPosts = resolvePostThumbnails(getListedPosts().slice(0, RECENT_POSTS_LIMIT));
 
 	const trending = await getTrendingPosts(allPosts, POPULAR_POSTS_LIMIT);
 	const popularPosts = resolvePostThumbnails(trending.posts);

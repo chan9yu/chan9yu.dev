@@ -4,14 +4,14 @@ import type { ReactNode } from "react";
 import { useState } from "react";
 
 import { SectionTitle } from "@/shared/components/section-title";
-import type { PostSummary } from "@/shared/types/post";
+import type { ListedPost } from "@/shared/types/post";
 
 import type { ViewMode } from "./post-view-swap";
 import { PostViewSwap } from "./post-view-swap";
 import { ViewToggle } from "./view-toggle";
 
 type RecentPostsListProps = {
-	posts: PostSummary[];
+	posts: ListedPost[];
 	title: ReactNode;
 	titleId?: string;
 	footer?: ReactNode;

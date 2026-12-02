@@ -11,7 +11,7 @@ import { buildMetadata } from "@/shared/seo/build-metadata";
 export const metadata: Metadata = buildMetadata({
 	title: "프론트엔드 개발 시리즈",
 	description:
-		"WebRTC로 화상 통화를 구현하고 RADIO로 검색창과 채팅 앱을 설계한 연재 글을 순서대로 읽어 보세요. AI 에이전트와 함께 개발한 경험과 항해 플러스 주차별 회고도 담았습니다.",
+		"WebRTC로 화상 통화를 구현하고 RADIO로 검색창과 채팅 앱을 설계한 연재 글을 순서대로 읽어 보세요. AI 에이전트와 함께 개발한 경험도 담았습니다.",
 	path: "/series"
 });
 

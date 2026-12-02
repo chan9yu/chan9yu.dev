@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { getPublicPosts } from "@/features/posts/server/get-public-posts";
+import { getListedPosts } from "@/features/posts/server/get-listed-posts";
 import { TagCard } from "@/features/tags/components/tag-card";
 import { Container } from "@/shared/components/container";
 import { EmptyState } from "@/shared/components/empty-state";
@@ -15,7 +15,7 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export function TagsHubPage() {
-	const tags = getTagCounts(getPublicPosts());
+	const tags = getTagCounts(getListedPosts());
 
 	return (
 		<Container>

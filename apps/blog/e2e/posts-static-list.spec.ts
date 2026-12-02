@@ -12,7 +12,9 @@ test.describe("/posts 초기 HTML과 태그 필터", () => {
 		expect(response.status()).toBe(200);
 
 		const html = await response.text();
-		const postLinks = new Set(Array.from(html.matchAll(/href="(\/posts\/[^"]+)"/g), (match) => match[1]));
+		const postLinks = new Set(
+			Array.from(html.matchAll(/href="(\/posts\/[^"]+|https:\/\/velog\.io\/@[^"]+)"/g), (match) => match[1])
+		);
 
 		expect(html, "프리렌더가 클라이언트 렌더로 밀리면 이 마커가 남고 본문 자리에는 fallback만 실린다").not.toContain(
 			"BAILOUT_TO_CLIENT_SIDE_RENDERING"
@@ -26,7 +28,7 @@ test.describe("/posts 초기 HTML과 태그 필터", () => {
 	test("태그를 고르면 제자리에서 목록이 좁혀지고 뒤로가기로 전체가 돌아온다", async ({ page }) => {
 		await gotoAndWaitForHydration(page, "/posts");
 
-		const postLinks = page.locator('main a[href^="/posts/"]');
+		const postLinks = page.locator('main a[href^="/posts/"], main a[href^="https://velog.io/@"]');
 		await expect(postLinks.first()).toBeVisible({ timeout: HYDRATION_TIMEOUT_MS });
 		const initialCount = await postLinks.count();
 

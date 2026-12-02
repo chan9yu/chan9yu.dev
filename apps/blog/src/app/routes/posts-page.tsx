@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { TagFilteredPosts } from "@/features/posts/components/tag-filtered-posts";
-import { getPublicPosts } from "@/features/posts/server/get-public-posts";
+import { getListedPosts } from "@/features/posts/server/get-listed-posts";
 import { resolvePostThumbnails } from "@/features/posts/server/resolve-thumbnail";
 import { Container } from "@/shared/components/container";
 import { getTagCounts } from "@/shared/lib/tags/get-tag-counts";
@@ -15,7 +15,7 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export function PostsPage() {
-	const basePosts = getPublicPosts();
+	const basePosts = getListedPosts();
 	const allTags = getTagCounts(basePosts);
 	const resolvedPosts = resolvePostThumbnails(basePosts);
 

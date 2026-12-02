@@ -1,21 +1,23 @@
 import type { MetadataRoute } from "next";
 
+import { getListedPosts } from "@/features/posts/server/get-listed-posts";
 import { getPublicPosts } from "@/features/posts/server/get-public-posts";
 import { getAllSeries } from "@/features/series/utils/get-all-series";
 import { getSiteUrl } from "@/shared/config/site";
+import { isExternalPost } from "@/shared/lib/post-link";
 import { latestModifiedAt } from "@/shared/seo/latest-modified-at";
-import type { PostSummary } from "@/shared/types/post";
+import type { ListedPost, PostSummary } from "@/shared/types/post";
 import type { Series } from "@/shared/types/series";
 import { TAG_INDEX_MIN_POSTS } from "@/shared/types/tag";
 
 type BuildSitemapEntriesInput = {
 	siteUrl: string;
-	publicPosts: PostSummary[];
+	posts: ListedPost[];
 	series: Series<PostSummary>[];
 };
 
-function groupPostsByTag(posts: PostSummary[]) {
-	const grouped = new Map<string, PostSummary[]>();
+function groupPostsByTag(posts: ListedPost[]) {
+	const grouped = new Map<string, ListedPost[]>();
 
 	for (const post of posts) {
 		for (const tag of post.tags) {
@@ -32,8 +34,8 @@ function groupPostsByTag(posts: PostSummary[]) {
 }
 
 export function buildSitemapEntries(input: BuildSitemapEntriesInput) {
-	const { siteUrl, publicPosts, series } = input;
-	const siteModifiedAt = latestModifiedAt(publicPosts);
+	const { siteUrl, posts, series } = input;
+	const siteModifiedAt = latestModifiedAt(posts);
 
 	const staticEntries: MetadataRoute.Sitemap = [
 		{ url: `${siteUrl}/`, lastModified: siteModifiedAt },
@@ -43,17 +45,18 @@ export function buildSitemapEntries(input: BuildSitemapEntriesInput) {
 		{ url: `${siteUrl}/about` }
 	];
 
-	const postEntries: MetadataRoute.Sitemap = publicPosts.map((post) => ({
-		url: `${siteUrl}/posts/${post.slug}`,
-		lastModified: new Date(post.updated ?? post.date)
-	}));
+	const postEntries: MetadataRoute.Sitemap = posts.flatMap((post) =>
+		isExternalPost(post)
+			? []
+			: [{ url: `${siteUrl}/posts/${post.slug}`, lastModified: new Date(post.updated ?? post.date) }]
+	);
 
 	const seriesEntries: MetadataRoute.Sitemap = series.map((group) => ({
 		url: `${siteUrl}/series/${encodeURIComponent(group.slug)}`,
 		lastModified: latestModifiedAt(group.posts)
 	}));
 
-	const tagEntries: MetadataRoute.Sitemap = Array.from(groupPostsByTag(publicPosts))
+	const tagEntries: MetadataRoute.Sitemap = Array.from(groupPostsByTag(posts))
 		.filter(([, tagged]) => tagged.length >= TAG_INDEX_MIN_POSTS)
 		.sort(([a], [b]) => a.localeCompare(b))
 		.map(([tag, tagged]) => ({
@@ -65,11 +68,11 @@ export function buildSitemapEntries(input: BuildSitemapEntriesInput) {
 }
 
 export function sitemap(): MetadataRoute.Sitemap {
-	const publicPosts = getPublicPosts();
+	const posts = getListedPosts();
 
 	return buildSitemapEntries({
 		siteUrl: getSiteUrl(),
-		publicPosts,
-		series: getAllSeries(publicPosts)
+		posts,
+		series: getAllSeries(getPublicPosts())
 	});
 }

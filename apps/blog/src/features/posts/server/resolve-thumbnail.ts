@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import type { PostSummary } from "@/shared/types/post";
+import { isExternalPost } from "@/shared/lib/post-link";
+import type { ListedPost } from "@/shared/types/post";
 
 const PLACEHOLDER_COUNT = 5;
 
@@ -36,9 +37,8 @@ export function resolveThumbnail(thumbnail: string | null, slug: string) {
 	return { src: placeholderForSlug(slug), shareImage: undefined };
 }
 
-export function resolvePostThumbnails(posts: PostSummary[]) {
-	return posts.map((post) => ({
-		...post,
-		thumbnail: resolveThumbnail(post.thumbnail, post.slug).src
-	}));
+export function resolvePostThumbnails<TPost extends ListedPost>(posts: TPost[]): TPost[] {
+	return posts.map((post) =>
+		isExternalPost(post) ? post : { ...post, thumbnail: resolveThumbnail(post.thumbnail, post.slug).src }
+	);
 }

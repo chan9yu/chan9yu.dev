@@ -46,7 +46,7 @@ describe("buildSitemapEntries", () => {
 	it("정적 경로 5개를 생성한다", () => {
 		const entries = buildSitemapEntries({
 			siteUrl: BASE,
-			publicPosts: [],
+			posts: [],
 			series: []
 		});
 
@@ -58,7 +58,7 @@ describe("buildSitemapEntries", () => {
 	it("/와 /posts, /series, /tags는 공개 글 전체의 최신 수정일을 쓰고 /about은 lastModified가 없다", () => {
 		const entries = buildSitemapEntries({
 			siteUrl: BASE,
-			publicPosts: SAMPLE_PUBLIC_POSTS,
+			posts: SAMPLE_PUBLIC_POSTS,
 			series: []
 		});
 
@@ -73,7 +73,7 @@ describe("buildSitemapEntries", () => {
 	it("포스트 lastModified는 updated가 있으면 updated, 없으면 date다", () => {
 		const entries = buildSitemapEntries({
 			siteUrl: BASE,
-			publicPosts: SAMPLE_PUBLIC_POSTS,
+			posts: SAMPLE_PUBLIC_POSTS,
 			series: []
 		});
 
@@ -87,7 +87,7 @@ describe("buildSitemapEntries", () => {
 	it("시리즈 lastModified는 그 시리즈 글들의 최신 수정일이다", () => {
 		const entries = buildSitemapEntries({
 			siteUrl: BASE,
-			publicPosts: [],
+			posts: [],
 			series: SAMPLE_SERIES
 		});
 
@@ -98,7 +98,7 @@ describe("buildSitemapEntries", () => {
 	it("태그 lastModified는 그 태그 글들의 최신 수정일이다", () => {
 		const entries = buildSitemapEntries({
 			siteUrl: BASE,
-			publicPosts: SAMPLE_PUBLIC_POSTS,
+			posts: SAMPLE_PUBLIC_POSTS,
 			series: []
 		});
 
@@ -109,7 +109,7 @@ describe("buildSitemapEntries", () => {
 	it("글이 한 편뿐인 태그는 noindex 대상이므로 사이트맵에서 뺀다", () => {
 		const entries = buildSitemapEntries({
 			siteUrl: BASE,
-			publicPosts: SAMPLE_PUBLIC_POSTS,
+			posts: SAMPLE_PUBLIC_POSTS,
 			series: []
 		});
 
@@ -117,12 +117,35 @@ describe("buildSitemapEntries", () => {
 		expect(entries.some((e) => e.url === `${BASE}/tags/next`)).toBe(false);
 	});
 
+	it("외부 글은 글 주소로 넣지 않고 태그의 글 수에는 센다", () => {
+		const externalPost = {
+			slug: "velog-post",
+			url: "https://velog.io/@chan9yu/velog-post",
+			title: "velog 글",
+			description: "...",
+			date: "2026-04-01",
+			tags: ["next"],
+			thumbnail: null,
+			series: null,
+			seriesOrder: null
+		};
+
+		const entries = buildSitemapEntries({
+			siteUrl: BASE,
+			posts: [...SAMPLE_PUBLIC_POSTS, externalPost],
+			series: []
+		});
+
+		expect(entries.some((e) => e.url.includes("velog-post"))).toBe(false);
+		expect(entries.some((e) => e.url === `${BASE}/tags/next`)).toBe(true);
+	});
+
 	it("태그 URL을 인코딩한다", () => {
 		const koreanTagged = SAMPLE_PUBLIC_POSTS.map((post) => ({ ...post, tags: ["타입스크립트"] }));
 
 		const entries = buildSitemapEntries({
 			siteUrl: BASE,
-			publicPosts: koreanTagged,
+			posts: koreanTagged,
 			series: []
 		});
 

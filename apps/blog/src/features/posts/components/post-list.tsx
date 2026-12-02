@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { EmptyState } from "@/shared/components/empty-state";
-import type { PostSummary } from "@/shared/types/post";
+import type { ListedPost } from "@/shared/types/post";
 
 import type { ViewMode } from "./post-view-swap";
 import { PostViewSwap } from "./post-view-swap";
@@ -12,7 +12,7 @@ import { ViewToggle } from "./view-toggle";
 const PAGE_SIZE = 30;
 
 type PostListProps = {
-	posts: PostSummary[];
+	posts: ListedPost[];
 	countLabel?: string;
 };
 

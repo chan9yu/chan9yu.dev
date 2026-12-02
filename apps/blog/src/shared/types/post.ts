@@ -1,8 +1,10 @@
-import type { PostFrontmatter } from "./frontmatter";
+import type { ExternalPost, PostFrontmatter } from "./frontmatter";
 
 export type PostSummary = PostFrontmatter & {
 	readingTimeMinutes: number;
 };
+
+export type ListedPost = PostSummary | ExternalPost;
 
 export type AdjacentPosts = {
 	prev: PostSummary | null;

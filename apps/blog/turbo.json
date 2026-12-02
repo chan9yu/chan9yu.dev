@@ -16,7 +16,8 @@
 				".env*",
 				"$TURBO_ROOT$/contents/posts/**",
 				"$TURBO_ROOT$/contents/series/**",
-				"$TURBO_ROOT$/contents/about/**"
+				"$TURBO_ROOT$/contents/about/**",
+				"$TURBO_ROOT$/contents/external-posts.json"
 			],
 			"outputs": [".next/**", "!.next/cache/**", "!.next/dev/**", "next-env.d.ts"],
 			"env": [

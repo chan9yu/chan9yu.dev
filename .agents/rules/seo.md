@@ -71,11 +71,11 @@ export { PostDetailPage as default, generateMetadata, generateStaticParams } fro
 
 ## sitemap
 
-`src/app/api-routes/sitemap-entries.ts`가 낸다. 정적 페이지 다섯과 공개 글 전부, 시리즈 전부, 글이 `TAG_INDEX_MIN_POSTS`(2) 이상인 태그가 들어간다.
+`src/app/api-routes/sitemap-entries.ts`가 낸다. 정적 페이지 다섯과 공개 글 전부, 시리즈 전부, 글이 `TAG_INDEX_MIN_POSTS`(2) 이상인 태그가 들어간다. 외부 글은 원본이 다른 사이트에 있어 글 주소는 넣지 않고, 태그의 글 수와 `lastmod`에는 센다. 외부 글은 시리즈에 묶지 않는다. 태그 상세의 noindex도 같은 글 수로 정한다.
 
 `changefreq`와 `priority`는 넣지 않는다.
 
-**`lastmod`는 글에서 계산한다.** 글 상세는 그 글의 `updated ?? date`이고, 시리즈와 태그는 묶인 글들 중 가장 최근 값이며, 홈과 `/posts`, `/series`, `/tags`는 전체 공개 글의 가장 최근 값이다. `new Date()`로 빌드 시각을 넣지 않는다. 모든 URL이 배포마다 갱신된 것처럼 보이면 구글이 값 자체를 신뢰하지 않는다.
+**`lastmod`는 글에서 계산한다.** 글 상세는 그 글의 `updated ?? date`이고, 시리즈와 태그는 묶인 글들 중 가장 최근 값이며, 홈과 `/posts`, `/series`, `/tags`는 공개 글과 외부 글을 합친 목록의 가장 최근 값이다. `new Date()`로 빌드 시각을 넣지 않는다. 모든 URL이 배포마다 갱신된 것처럼 보이면 구글이 값 자체를 신뢰하지 않는다.
 
 **계산할 값이 없으면 `lastmod`를 생략한다.** `/about`이 그렇다. 글에서 유도되지 않는 페이지에 그럴듯한 날짜를 채우지 않는다.
 

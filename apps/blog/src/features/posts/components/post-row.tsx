@@ -1,20 +1,21 @@
 import Link from "next/link";
 
 import { formatDate } from "@/shared/lib/format/format-date";
-import type { PostSummary } from "@/shared/types/post";
+import { getPostHref } from "@/shared/lib/post-link";
+import type { ListedPost } from "@/shared/types/post";
 
 import { PostMetaRow } from "./post-meta-row";
 import { Thumbnail } from "./thumbnail";
 
 type PostRowProps = {
-	post: PostSummary;
+	post: ListedPost;
 	eager?: boolean;
 };
 
 export function PostRow({ post, eager = false }: PostRowProps) {
 	return (
 		<Link
-			href={`/posts/${post.slug}`}
+			href={getPostHref(post)}
 			className="group bg-card border-border-subtle grid-post-row hover:border-accent/40 focus-visible:ring-ring grid items-stretch gap-3.5 rounded-lg border p-4.5 transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none lg:gap-5"
 		>
 			<Thumbnail
@@ -33,7 +34,7 @@ export function PostRow({ post, eager = false }: PostRowProps) {
 					{formatDate(post.date)}
 				</time>
 				<p className="text-muted-foreground leading-body mt-2 line-clamp-2 text-sm text-pretty">{post.description}</p>
-				<PostMetaRow tags={post.tags} readingTimeMinutes={post.readingTimeMinutes} className="mt-3" />
+				<PostMetaRow post={post} className="mt-3" />
 			</div>
 		</Link>
 	);

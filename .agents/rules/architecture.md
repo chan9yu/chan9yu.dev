@@ -43,4 +43,4 @@ Next.js는 `dynamicParams` 같은 라우트 설정을 정적으로 읽는다. �
 
 ## 콘텐츠
 
-블로그의 `process.cwd()`를 기준으로 글 저장소는 `../../contents`에 있다. 개발 서버에서는 변경된 글을 바로 읽는다. 프로덕션에서는 빌드할 때만 읽고 `next.config.ts`가 공개 글 요약을 서버 코드에 넣는다. 홈을 재생성할 때도 `getPublicPosts()`로 이 목록을 읽는다.
+블로그의 `process.cwd()`를 기준으로 글 저장소는 `../../contents`에 있다. 개발 서버에서는 변경된 글을 바로 읽는다. 프로덕션에서는 빌드할 때만 읽고 `next.config.ts`가 공개 글 요약과 외부 글 목록을 서버 코드에 넣는다. 홈을 재생성할 때도 `getPublicPosts()`와 `getListedPosts()`로 이 목록을 읽는다.

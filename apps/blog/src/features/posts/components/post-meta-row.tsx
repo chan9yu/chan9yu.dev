@@ -1,19 +1,20 @@
-import { Clock } from "lucide-react";
+import { ArrowUpRight, Clock } from "lucide-react";
 
 import { TagChip } from "@/shared/components/tag-chip";
 import { cn } from "@/shared/lib/cn";
+import { isExternalPost } from "@/shared/lib/post-link";
+import type { ListedPost } from "@/shared/types/post";
 
 const MAX_TAGS = 2;
 
 type PostMetaRowProps = {
-	tags: string[];
-	readingTimeMinutes: number;
+	post: ListedPost;
 	className?: string;
 };
 
-export function PostMetaRow({ tags, readingTimeMinutes, className }: PostMetaRowProps) {
-	const visible = tags.slice(0, MAX_TAGS);
-	const hidden = tags.length - visible.length;
+export function PostMetaRow({ post, className }: PostMetaRowProps) {
+	const visible = post.tags.slice(0, MAX_TAGS);
+	const hidden = post.tags.length - visible.length;
 
 	return (
 		<div className={cn("flex items-center gap-2", className)}>
@@ -29,10 +30,38 @@ export function PostMetaRow({ tags, readingTimeMinutes, className }: PostMetaRow
 				)}
 			</div>
 			<span className="text-muted-foreground text-chip ml-auto inline-flex shrink-0 items-center gap-1 whitespace-nowrap tabular-nums">
-				<Clock className="size-3" aria-hidden />
-				<span className="sr-only">읽는 시간 {readingTimeMinutes}분</span>
-				<span aria-hidden>{readingTimeMinutes}분</span>
+				{isExternalPost(post) ? <ExternalSource url={post.url} /> : <ReadingTime minutes={post.readingTimeMinutes} />}
 			</span>
 		</div>
+	);
+}
+
+type ReadingTimeProps = {
+	minutes: number;
+};
+
+function ReadingTime({ minutes }: ReadingTimeProps) {
+	return (
+		<>
+			<Clock className="size-3" aria-hidden />
+			<span className="sr-only">읽는 시간 {minutes}분</span>
+			<span aria-hidden>{minutes}분</span>
+		</>
+	);
+}
+
+type ExternalSourceProps = {
+	url: string;
+};
+
+function ExternalSource({ url }: ExternalSourceProps) {
+	const host = new URL(url).hostname;
+
+	return (
+		<>
+			<ArrowUpRight className="size-3" aria-hidden />
+			<span className="sr-only">{host}에서 읽기</span>
+			<span aria-hidden>{host}</span>
+		</>
 	);
 }

@@ -13,6 +13,7 @@
 		"build:strict": "STRICT_FRONTMATTER=1 pnpm build",
 		"build:vercel": "pnpm --filter @dev-blog/portfolio --filter @dev-blog/portfolio-lock build && pnpm build:strict && node scripts/notify-indexnow.mjs",
 		"validate:seo": "node scripts/validate-seo.mjs",
+		"sync:external": "node scripts/sync-external-posts.mjs",
 		"copy:images": "node scripts/copy-images.mjs",
 		"type:check": "next typegen && tsc --noEmit",
 		"lint": "eslint .",

@@ -1,15 +1,15 @@
 import { z } from "zod";
 
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}(T.*)?$/;
+const SLUG = /^[a-z0-9-]+$/;
+
 export const PostFrontmatterSchema = z
 	.object({
 		title: z.string().min(1),
 		description: z.string().min(1),
-		slug: z.string().regex(/^[a-z0-9-]+$/, "slug는 영문 소문자와 숫자, 하이픈만 허용"),
-		date: z.string().regex(/^\d{4}-\d{2}-\d{2}(T.*)?$/, "date는 ISO 8601 형식이어야 합니다"),
-		updated: z
-			.string()
-			.regex(/^\d{4}-\d{2}-\d{2}(T.*)?$/, "updated는 ISO 8601 형식이어야 합니다")
-			.optional(),
+		slug: z.string().regex(SLUG, "slug는 영문 소문자와 숫자, 하이픈만 허용"),
+		date: z.string().regex(ISO_DATE, "date는 ISO 8601 형식이어야 합니다"),
+		updated: z.string().regex(ISO_DATE, "updated는 ISO 8601 형식이어야 합니다").optional(),
 		private: z.boolean().default(false),
 		tags: z.array(z.string()).default([]),
 		thumbnail: z.string().nullable().default(null),
@@ -28,3 +28,15 @@ export const PostFrontmatterSchema = z
 	);
 
 export type PostFrontmatter = z.infer<typeof PostFrontmatterSchema>;
+
+export const ExternalPostSchema = z.object({
+	slug: z.string().regex(SLUG, "slug는 영문 소문자와 숫자, 하이픈만 허용"),
+	url: z.httpUrl(),
+	title: z.string().min(1),
+	description: z.string().min(1),
+	thumbnail: z.httpUrl().nullable(),
+	date: z.string().regex(ISO_DATE, "date는 ISO 8601 형식이어야 합니다"),
+	tags: z.array(z.string()).default([])
+});
+
+export type ExternalPost = z.infer<typeof ExternalPostSchema>;

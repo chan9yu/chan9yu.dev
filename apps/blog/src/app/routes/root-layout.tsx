@@ -9,12 +9,13 @@ import { BlogProviders } from "@/app/providers/blog-providers";
 import { Footer } from "@/features/navigation/components/footer";
 import { Header } from "@/features/navigation/components/header";
 import { MobileMenu } from "@/features/navigation/components/mobile-menu";
-import { getPublicPosts } from "@/features/posts/server/get-public-posts";
+import { getListedPosts } from "@/features/posts/server/get-listed-posts";
 import { SearchTrigger } from "@/features/search/components/search-trigger";
 import { ThemeSwitcher } from "@/features/theme/components/theme-switcher";
 import { ScrollReset } from "@/shared/components/scroll-reset";
 import { ScrollToTop } from "@/shared/components/scroll-to-top";
 import { getSiteUrl, OG_DEFAULT_IMAGE, siteMetadata } from "@/shared/config/site";
+import { isExternalPost } from "@/shared/lib/post-link";
 
 const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 const naverSiteVerification = process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION?.trim();
@@ -84,12 +85,13 @@ export const rootViewport: Viewport = {
 type RootLayoutProps = LayoutProps<"/">;
 
 export function RootLayout({ children }: RootLayoutProps) {
-	const searchablePosts = getPublicPosts().map(({ slug, title, description, tags, date }) => ({
-		slug,
-		title,
-		description,
-		tags,
-		date
+	const searchablePosts = getListedPosts().map((post) => ({
+		slug: post.slug,
+		title: post.title,
+		description: post.description,
+		tags: post.tags,
+		date: post.date,
+		...(isExternalPost(post) && { url: post.url })
 	}));
 
 	return (

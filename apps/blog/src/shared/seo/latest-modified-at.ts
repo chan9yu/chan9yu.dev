@@ -1,6 +1,9 @@
-import type { PostSummary } from "@/shared/types/post";
+type ModifiablePost = {
+	date: string;
+	updated?: string;
+};
 
-export function latestModifiedAt(posts: PostSummary[]) {
+export function latestModifiedAt(posts: ModifiablePost[]) {
 	let latest: Date | undefined;
 
 	for (const post of posts) {

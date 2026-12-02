@@ -2,7 +2,7 @@
 
 import { formatLocalizedSlug } from "@/shared/lib/format/format-localized-slug";
 import { getPostsByTag } from "@/shared/lib/tags/get-posts-by-tag";
-import type { PostSummary } from "@/shared/types/post";
+import type { ListedPost } from "@/shared/types/post";
 import type { TagCount } from "@/shared/types/tag";
 
 import { useActiveTag } from "../hooks/use-active-tag";
@@ -10,7 +10,7 @@ import { PostList } from "./post-list";
 import { TagFilter } from "./tag-filter";
 
 type TagFilteredPostsProps = {
-	posts: PostSummary[];
+	posts: ListedPost[];
 	tags: TagCount[];
 };
 

@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 
 import { PostList } from "@/features/posts/components/post-list";
-import { getPublicPosts } from "@/features/posts/server/get-public-posts";
+import { getListedPosts } from "@/features/posts/server/get-listed-posts";
 import { resolvePostThumbnails } from "@/features/posts/server/resolve-thumbnail";
 import { getAllTags } from "@/features/tags/utils/get-all-tags";
 import { Breadcrumb } from "@/shared/components/breadcrumb";
@@ -17,7 +17,7 @@ import { TAG_INDEX_MIN_POSTS } from "@/shared/types/tag";
 
 type TagDetailPageProps = Pick<PageProps<"/tags/[tag]">, "params">;
 
-const findPostsByTag = cache((decoded: string) => getPostsByTag(getPublicPosts(), decoded));
+const findPostsByTag = cache((decoded: string) => getPostsByTag(getListedPosts(), decoded));
 
 const DESCRIPTION_MAX_LENGTH = 160;
 
@@ -30,7 +30,7 @@ function buildTagDescription(tag: string, count: number, latestTitle: string) {
 }
 
 export async function generateStaticParams() {
-	return getAllTags(getPublicPosts()).map((tag) => ({ tag }));
+	return getAllTags(getListedPosts()).map((tag) => ({ tag }));
 }
 
 export async function generateMetadata({ params }: TagDetailPageProps) {
