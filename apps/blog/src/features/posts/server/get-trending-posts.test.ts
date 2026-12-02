@@ -83,15 +83,16 @@ describe("getTrendingPosts", () => {
 		expect(mgetMock).not.toHaveBeenCalled();
 	});
 
-	it("Redis 요청이 실패하면 최신 글부터 보여준다", async () => {
+	it("Redis 요청이 실패하면 경고를 남기고 최신 글부터 보여준다", async () => {
 		mgetMock.mockRejectedValueOnce(new Error("Redis upstream error"));
-		vi.spyOn(console, "warn").mockImplementation(() => {});
+		const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
 		const posts = [post("b", "2026-01-01"), post("a", "2026-02-01")];
 
 		const result = await getTrendingPosts(posts, 2);
 
 		expect(result.fallback).toBe(true);
 		expect(result.posts.map((p) => p.slug)).toEqual(["a", "b"]);
+		expect(warnSpy).toHaveBeenCalled();
 	});
 
 	it("빈 입력에는 빈 배열과 fallback false를 반환한다", async () => {
