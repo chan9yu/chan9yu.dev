@@ -23,7 +23,7 @@ export function AboutProfile() {
 						fill
 						sizes="112px"
 						className="object-cover"
-						preload
+						loading="eager"
 					/>
 				</div>
 				<div className="min-w-0">

@@ -1,7 +1,7 @@
 "use client";
 
 type GlobalErrorProps = {
-	error: Error & { digest?: string };
+	error: unknown;
 	retry: () => void;
 };
 
@@ -104,6 +104,8 @@ const STYLES = `
 `;
 
 export default function GlobalError({ error, retry }: GlobalErrorProps) {
+	const digest = error instanceof Error && "digest" in error && typeof error.digest === "string" ? error.digest : null;
+
 	return (
 		<html lang="ko">
 			<body>
@@ -112,7 +114,7 @@ export default function GlobalError({ error, retry }: GlobalErrorProps) {
 				<main className="ge-box">
 					<h1 className="ge-title">페이지를 불러오지 못했습니다</h1>
 					<p className="ge-desc">일시적인 문제일 수 있습니다. 다시 시도하거나 홈으로 이동해 주세요.</p>
-					{error.digest && <p className="ge-digest">오류 코드 {error.digest}</p>}
+					{digest && <p className="ge-digest">오류 코드 {digest}</p>}
 					<div className="ge-actions">
 						<button type="button" className="ge-retry" onClick={retry}>
 							다시 시도

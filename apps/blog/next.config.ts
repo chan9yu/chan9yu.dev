@@ -19,8 +19,8 @@ const nextConfig: NextConfig = {
 	images: {
 		formats: ["image/avif", "image/webp"],
 		remotePatterns: [
-			{ protocol: "https", hostname: "avatars.githubusercontent.com" },
-			{ protocol: "https", hostname: "velog.velcdn.com" }
+			{ protocol: "https", hostname: "avatars.githubusercontent.com", pathname: "/u/80776262" },
+			{ protocol: "https", hostname: "velog.velcdn.com", pathname: "/images/chan9yu/**" }
 		]
 	},
 	outputFileTracingRoot: WORKSPACE_ROOT,

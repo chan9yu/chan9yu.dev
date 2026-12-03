@@ -1,5 +1,4 @@
 import { Rss } from "lucide-react";
-import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { Container } from "@/shared/components/container";
@@ -37,7 +36,7 @@ export function Footer() {
 
 						<nav className="flex flex-wrap items-center gap-6" aria-label="푸터 링크">
 							{FOOTER_LINKS.map((link) => (
-								<Link
+								<a
 									key={link.href}
 									href={link.href}
 									target={link.external ? "_blank" : undefined}
@@ -47,7 +46,7 @@ export function Footer() {
 									{link.icon}
 									{link.label}
 									{link.external && <span className="sr-only"> (새 창에서 열림)</span>}
-								</Link>
+								</a>
 							))}
 						</nav>
 					</div>
