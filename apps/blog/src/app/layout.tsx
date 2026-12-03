@@ -12,7 +12,6 @@ import { MobileMenu } from "@/features/navigation/components/mobile-menu";
 import { getListedPosts } from "@/features/posts/server/get-listed-posts";
 import { SearchTrigger } from "@/features/search/components/search-trigger";
 import { ThemeSwitcher } from "@/features/theme/components/theme-switcher";
-import { ScrollReset } from "@/shared/components/scroll-reset";
 import { ScrollToTop } from "@/shared/components/scroll-to-top";
 import { getSiteUrl, OG_DEFAULT_IMAGE, siteMetadata } from "@/shared/config/site";
 import { isExternalPost } from "@/shared/lib/post-link";
@@ -102,7 +101,6 @@ export default function RootLayout({ children }: RootLayoutProps) {
 		<html lang="ko" data-scroll-behavior="smooth" suppressHydrationWarning>
 			<body className="bg-background text-foreground flex min-h-screen flex-col font-sans antialiased">
 				<BlogProviders>
-					<ScrollReset />
 					<a
 						href="#main-content"
 						className="focus-visible:ring-ring bg-card border-border text-foreground z-floating transition-position fixed -top-16 left-4 inline-flex h-11 items-center rounded-md border px-4 text-sm font-medium focus-visible:top-4 focus-visible:ring-2 focus-visible:outline-none print:hidden"
