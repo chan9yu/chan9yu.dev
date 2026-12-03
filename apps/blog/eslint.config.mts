@@ -29,7 +29,7 @@ const config: Linter.Config[] = defineConfig([
 			]
 		}
 	},
-	globalIgnores([".next/**", "coverage/**"])
+	globalIgnores([".next/**"])
 ]);
 
 export default config;

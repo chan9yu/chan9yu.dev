@@ -17,9 +17,6 @@
 		"copy:images": "node scripts/copy-images.mjs",
 		"type:check": "tsc --noEmit",
 		"lint": "eslint .",
-		"test": "vitest run",
-		"test:watch": "vitest",
-		"test:coverage": "vitest run --coverage",
 		"test:e2e": "playwright test",
 		"test:e2e:ui": "playwright test --ui",
 		"install:vercel": "bash ../../scripts/clone-contents.sh && pnpm install"
@@ -48,20 +45,14 @@
 		"@playwright/test": "^1.66.1",
 		"@svgr/webpack": "^8.1.0",
 		"@tailwindcss/postcss": "^4.3.5",
-		"@testing-library/jest-dom": "^8.0.0",
-		"@testing-library/react": "^16.3.3",
-		"@testing-library/user-event": "^14.6.15",
 		"@types/node": "^26.6.12",
 		"@types/react": "^19.3.4",
 		"@types/react-dom": "^19.3.0",
-		"@vitest/coverage-v8": "^5.1.2",
 		"babel-plugin-react-compiler": "^1.0.0",
 		"eslint": "^9.39.5",
 		"jiti": "^2.7.0",
 		"jsdom": "^31.3.0",
-		"msw": "^3.0.12",
 		"tailwindcss": "^4.3.5",
-		"typescript": "^6.0.3",
-		"vitest": "^5.1.2"
+		"typescript": "^6.0.3"
 	}
 }

@@ -32,9 +32,6 @@
 		"type:check": {
 			"inputs": ["$TURBO_DEFAULT$", "next-env.d.ts", ".next/types/**", ".next/dev/types/**"]
 		},
-		"test": {
-			"inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/contents/posts/**", "$TURBO_ROOT$/contents/series/**"]
-		},
 		"test:e2e": {
 			"passThroughEnv": ["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN", "PLAYWRIGHT_PORT"]
 		}
