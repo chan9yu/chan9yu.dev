@@ -12,6 +12,24 @@ const MOVED_SERIES_REDIRECT = {
 	permanent: true
 };
 
+const GISCUS_ORIGIN = "https://giscus.app";
+// React 개발 모드가 디버깅에 eval을 쓴다
+const DEV_SCRIPT_SOURCE = process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "";
+
+const CONTENT_SECURITY_POLICY = [
+	"default-src 'self'",
+	`script-src 'self' 'unsafe-inline' ${GISCUS_ORIGIN}${DEV_SCRIPT_SOURCE}`,
+	`style-src 'self' 'unsafe-inline' ${GISCUS_ORIGIN}`,
+	"img-src 'self' blob: data:",
+	// 포트폴리오 빌드가 작은 글꼴을 CSS 안에 data URI로 넣는다
+	"font-src 'self' data:",
+	`frame-src ${GISCUS_ORIGIN}`,
+	"object-src 'none'",
+	"base-uri 'self'",
+	"form-action 'self'",
+	"frame-ancestors 'self'"
+].join("; ");
+
 const nextConfig: NextConfig = {
 	cacheComponents: false,
 	reactCompiler: true,
@@ -35,6 +53,7 @@ const nextConfig: NextConfig = {
 			{
 				source: "/(.*)",
 				headers: [
+					{ key: "Content-Security-Policy", value: CONTENT_SECURITY_POLICY },
 					{ key: "X-Content-Type-Options", value: "nosniff" },
 					{ key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
 					{ key: "X-Frame-Options", value: "SAMEORIGIN" },
