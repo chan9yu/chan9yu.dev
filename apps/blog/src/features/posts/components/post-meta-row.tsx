@@ -60,7 +60,7 @@ function ExternalSource({ url }: ExternalSourceProps) {
 	return (
 		<>
 			<ArrowUpRight className="size-3" aria-hidden />
-			<span className="sr-only">{host}에서 읽기</span>
+			<span className="sr-only">{host}에서 새 창으로 읽기</span>
 			<span aria-hidden>{host}</span>
 		</>
 	);

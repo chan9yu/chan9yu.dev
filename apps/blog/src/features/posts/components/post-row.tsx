@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { formatDate } from "@/shared/lib/format/format-date";
-import { getPostHref } from "@/shared/lib/post-link";
+import { getPostLinkProps } from "@/shared/lib/post-link";
 import type { ListedPost } from "@/shared/types/post";
 
 import { PostMetaRow } from "./post-meta-row";
@@ -15,7 +15,7 @@ type PostRowProps = {
 export function PostRow({ post, eager = false }: PostRowProps) {
 	return (
 		<Link
-			href={getPostHref(post)}
+			{...getPostLinkProps(post)}
 			className="group bg-card border-border-subtle grid-post-row hover:border-accent/40 focus-visible:ring-ring grid items-stretch gap-3.5 rounded-lg border p-4.5 transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none lg:gap-5"
 		>
 			<Thumbnail

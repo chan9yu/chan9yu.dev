@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { formatDate } from "@/shared/lib/format/format-date";
-import { getPostHref } from "@/shared/lib/post-link";
+import { getPostLinkProps } from "@/shared/lib/post-link";
 import type { ListedPost } from "@/shared/types/post";
 
 import { PostMetaRow } from "./post-meta-row";
@@ -17,7 +17,7 @@ type PostCardProps = {
 export function PostCard({ post, eager = false }: PostCardProps) {
 	return (
 		<Link
-			href={getPostHref(post)}
+			{...getPostLinkProps(post)}
 			className="group bg-card border-border-subtle hover:border-accent/40 focus-visible:ring-ring flex h-full flex-col overflow-hidden rounded-lg border transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
 		>
 			<Thumbnail src={post.thumbnail} sizes={IMAGE_SIZES} eager={eager} />

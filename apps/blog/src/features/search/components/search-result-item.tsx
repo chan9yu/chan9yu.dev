@@ -4,7 +4,7 @@ import type { FuseResult } from "fuse.js";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { getPostHref } from "@/shared/lib/post-link";
+import { getPostLinkProps } from "@/shared/lib/post-link";
 
 import type { SearchPost } from "../types/search-post";
 
@@ -22,7 +22,7 @@ export function SearchResultItem({ result, onSelect }: SearchResultItemProps) {
 
 	return (
 		<Link
-			href={getPostHref(post)}
+			{...getPostLinkProps(post)}
 			onClick={onSelect}
 			className="hover:bg-bg-subtle focus-visible:bg-bg-subtle focus-visible:ring-ring border-border-subtle grid-content-aside grid min-h-14 items-center gap-4 border-b px-4 py-3 focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
 		>
@@ -36,6 +36,7 @@ export function SearchResultItem({ result, onSelect }: SearchResultItemProps) {
 			</span>
 			<span className="bg-accent-subtle text-accent text-11 inline-flex h-6 shrink-0 items-center rounded-sm px-2 whitespace-nowrap">
 				{post.url ? new URL(post.url).hostname : "포스트"}
+				{post.url && <span className="sr-only"> (새 창에서 열림)</span>}
 			</span>
 		</Link>
 	);
