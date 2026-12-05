@@ -19,14 +19,14 @@ Next.js 16 App Router와 MDX로 만든 개인 개발 블로그입니다. 글은 
 | 언어       | TypeScript 6 strict                                   |
 | 콘텐츠     | MDX, Shiki 코드 하이라이팅                            |
 | 검증       | Zod (frontmatter 스키마 검증)                         |
-| 테스트     | Vitest, React Testing Library, MSW, Playwright        |
+| 테스트     | Playwright(블로그), Vitest(공용 패키지)               |
 | 런타임 API | Upstash Redis (조회수)                                |
 | 품질 도구  | ESLint, Prettier, Lefthook                            |
 | 저장소     | pnpm 워크스페이스, Turborepo 2                        |
 
 ## 구조
 
-블로그와 포트폴리오, 포트폴리오 잠금 화면을 pnpm 워크스페이스와 Turborepo로 관리합니다. 블로그 앱(`apps/blog/`)의 라우트는 `app/`에 둡니다. `src/app/routes/`에서 화면을 조립하고 `src/app/api-routes/`에서 응답을 만듭니다. 기능별 코드는 `src/features/`에, 여러 기능이 함께 쓰는 코드는 `src/shared/`에 둡니다.
+블로그와 포트폴리오, 포트폴리오 잠금 화면을 pnpm 워크스페이스와 Turborepo로 관리합니다. 블로그 앱(`apps/blog/`)의 라우트는 `src/app/`에 둡니다. 라우트 파일에서 화면을 조립하고 응답을 만듭니다. 기능별 코드는 `src/features/`에, 여러 기능이 함께 쓰는 코드는 `src/shared/`에 둡니다.
 
 자세한 규칙과 디렉토리 구성은 [CONTRIBUTING.md](./CONTRIBUTING.md)에 있습니다.
 

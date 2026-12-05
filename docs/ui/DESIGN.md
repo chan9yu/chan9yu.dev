@@ -72,7 +72,7 @@
 
 ## 색
 
-역할 이름으로 정의하고 코드의 테마 토큰과 이름을 맞춘다. 원본은 `src/app/styles/tokens.css`이고 Tailwind 유틸 매핑은 `globals.css`의 `@theme inline`이 맡는다.
+역할 이름으로 정의하고 코드의 테마 토큰과 이름을 맞춘다. 원본은 `src/shared/styles/tokens.css`이고 Tailwind 유틸 매핑은 `globals.css`의 `@theme inline`이 맡는다.
 
 라이트는 slate 계열, 액센트는 indigo 계열이다. 다크는 표면과 테두리, 보조 텍스트가 zinc 한 계열이고 본문 텍스트만 흰색에 가까운 `#f8fafc`다.
 
@@ -117,7 +117,7 @@ WCAG 2.2의 AA를 기준으로 삼는다. WCAG 3.0은 2030년 이후 완료 전�
 
 ## 타이포그래피
 
-본문 폰트는 Pretendard Variable 하나이고 유니코드 범위로 쪼갠 동적 서브셋(`public/fonts/pretendard/`, `src/app/styles/fonts.css`의 @font-face)으로 자체 호스팅한다. 브라우저가 화면에 실제로 쓰인 범위의 조각만 내려받아 첫 로드 폰트 전송량이 홈 기준 392KB다. 코드 폰트는 시스템 모노스페이스를 쓴다.
+본문 폰트는 Pretendard Variable 하나이고 유니코드 범위로 쪼갠 동적 서브셋(`src/shared/assets/fonts/pretendard/`, `src/shared/styles/fonts.css`의 @font-face)으로 자체 호스팅한다. 빌드가 파일 이름에 해시를 붙여 `/_next/static/media/`로 내보내므로 브라우저가 1년 동안 캐시한다. 브라우저가 화면에 실제로 쓰인 범위의 조각만 내려받아 첫 로드 폰트 전송량이 홈 기준 392KB다. 코드 폰트는 시스템 모노스페이스를 쓴다.
 
 ### 본문 조판
 
@@ -199,11 +199,11 @@ WCAG 2.2의 AA를 기준으로 삼는다. WCAG 3.0은 2030년 이후 완료 전�
 
 화면을 만들 때는 토큰과 공용 컴포넌트를 사용한다. 공용 컴포넌트는 개별 기능을 가져오지 않는다.
 
-| 층         | 내용                                          | 위치                        |
-| ---------- | --------------------------------------------- | --------------------------- |
-| 토큰       | 색, 타이포, 간격, 모서리, 그림자, 모션 값     | `src/app/styles/tokens.css` |
-| 프리미티브 | 여러 기능에서 쓰는 버튼, 태그 칩, 대화상자    | `src/shared/components/`    |
-| 패턴       | 기능별 컴포넌트. 포스트 카드, 목차, 검색 모달 | `src/features/`             |
+| 층         | 내용                                          | 위치                           |
+| ---------- | --------------------------------------------- | ------------------------------ |
+| 토큰       | 색, 타이포, 간격, 모서리, 그림자, 모션 값     | `src/shared/styles/tokens.css` |
+| 프리미티브 | 여러 기능에서 쓰는 버튼, 태그 칩, 대화상자    | `src/shared/components/`       |
+| 패턴       | 기능별 컴포넌트. 포스트 카드, 목차, 검색 모달 | `src/features/`                |
 
 ### 프리미티브 목록
 
@@ -218,7 +218,7 @@ WCAG 2.2의 AA를 기준으로 삼는다. WCAG 3.0은 2030년 이후 완료 전�
 | Container                                         | 페이지 공통 폭과 좌우 여백                                                                                                                      |
 | NavLink                                           | 현재 경로를 강조하는 네비 링크                                                                                                                  |
 | Breadcrumb, SectionTitle, EmptyState, SocialLinks | 경로 안내와 구역 제목, 빈 상태 안내, 소셜 링크                                                                                                  |
-| ScrollToTop, ScrollReset                          | 맨 위로 버튼과 라우트 이동 시 스크롤 초기화                                                                                                     |
+| ScrollToTop                                       | 맨 위로 버튼. 라우트를 옮길 때 맨 위로 올리고 뒤로 가기에서 위치를 되돌리는 일은 Next.js가 한다                                                 |
 | NavigationHint                                    | `useLinkStatus`의 pending을 데이터 속성으로 내보내는 이동 대기 표시. NavLink가 쓴다                                                             |
 
 별도의 Toast와 Skeleton, VisuallyHidden, FocusTrap 프리미티브는 없다. 복사 알림은 공유 버튼 컴포넌트가 `role="status"` 라이브 리전으로 직접 그리고, 화면 낭독 전용 텍스트는 `sr-only` 유틸 클래스로 처리하며, 포커스 가두기는 Dialog 안에 들어 있다. Badge와 Accordion, DropdownMenu는 쓰는 곳이 없어 만들지 않았고 Tooltip은 필요해질 때 만든다.

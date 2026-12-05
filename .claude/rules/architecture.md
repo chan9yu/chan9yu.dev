@@ -1,7 +1,6 @@
 ---
 description: 블로그의 라우트와 기능별 폴더, 공용 코드의 역할과 import 규칙
 paths:
-  - "apps/blog/app/**"
   - "apps/blog/src/**"
   - "apps/blog/eslint.config.mts"
 ---
@@ -12,22 +11,26 @@ paths:
 
 ## 라우트
 
-| 폴더                                    | 역할                                                                                                                                                               |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `app/`                                  | Next.js가 읽는 라우트 파일에서 구현 파일의 컴포넌트와 함수, 메타데이터를 다시 내보낸다                                                                             |
-| `src/app/routes/`                       | 페이지와 루트 레이아웃, 오류 화면을 만든다. 페이지에서 여러 기능을 조합하고 메타데이터를 정한다. 여러 기능을 합치는 페이지 조각(`about-profile.tsx`)도 여기에 둔다 |
-| `src/app/api-routes/`                   | 조회수 API와 RSS, sitemap, OG 이미지, 포트폴리오 등의 응답을 만든다. 포트폴리오 파일의 응답과 캐시 헤더는 `src/features/portfolio/server/`가 만든다                |
-| `src/app/providers/`, `src/app/styles/` | 앱 전체에 적용할 프로바이더와 스타일을 둔다                                                                                                                        |
+`src/app/`이 Next.js App Router 폴더다. 루트에 `app/`을 만들지 않는다. 루트에 `app/`이 있으면 Next.js가 `src/app`을 읽지 않는다.
 
-Next.js는 `dynamicParams` 같은 라우트 설정을 정적으로 읽는다. 설정값은 `app/`의 라우트 파일에 직접 선언한다. 페이지를 추가하거나 옮길 때는 `.agents/rules/seo.md`에 따라 메타데이터도 확인한다.
+| 파일                                                          | 역할                                                                                       |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `layout.tsx`, `page.tsx`, `not-found.tsx`, `global-error.tsx` | 루트 레이아웃과 페이지, 오류 화면이다. 페이지에서 여러 기능을 조합하고 메타데이터를 정한다 |
+| `route.ts`, `route.tsx`                                       | 조회수 API와 RSS, OG 이미지, 배지, 포트폴리오의 응답을 만든다                              |
+| `sitemap.ts`, `robots.ts`, `manifest.ts`                      | Next.js 메타데이터 파일이다                                                                |
+| `providers.tsx`                                               | 앱 전체에 적용할 프로바이더다                                                              |
+
+라우트 파일은 Next.js가 읽는 이름(`default`, `metadata`, `generateMetadata`, `generateStaticParams`, `GET`, `POST`, 라우트 설정)만 내보낸다. 한 라우트에서만 쓰는 조각은 그 라우트 폴더에 함께 둔다. `about/about-profile.tsx`와 `badge/recent/badge-indices.ts`가 그렇다. 입력만으로 계산하는 코드는 `src/shared`에 둔다. RSS XML과 sitemap 항목은 `src/shared/seo`가 만들고 라우트는 글 목록을 읽어 넘긴다. 포트폴리오 파일의 응답과 캐시 헤더는 `src/features/portfolio/server/`가 만든다. `src/app/`에는 테스트 파일을 두지 않는다.
+
+Next.js는 `dynamicParams`와 `revalidate`, `dynamic` 같은 라우트 설정을 정적으로 읽는다. 설정값은 라우트 파일에 직접 선언한다. 페이지를 추가하거나 옮길 때는 `.agents/rules/seo.md`에 따라 메타데이터도 확인한다.
 
 ## 기능과 공용 코드
 
-파일 이름은 `post-detail-page.tsx`처럼 소문자와 하이픈으로 쓰고 컴포넌트 이름은 `PostDetailPage`처럼 쓴다.
+파일 이름은 `post-card.tsx`처럼 소문자와 하이픈으로 쓰고 컴포넌트 이름은 `PostCard`처럼 쓴다. `src/app/`의 라우트 파일 이름은 Next.js 규약을 따른다.
 
-한 기능에서만 쓰는 코드는 `src/features/<기능 이름>/`에 둔다. 컴포넌트는 `components/`, 훅은 `hooks/`, 서버에서만 실행하는 코드는 `server/`, 순수 함수는 `utils/`, 타입은 `types/`, React 컨텍스트는 `context/`, 브라우저에서 블로그 API를 부르는 코드는 `api/`에 둔다. 필요한 폴더만 만들고 테스트는 검사할 파일 옆에 둔다.
+한 기능에서만 쓰는 코드는 `src/features/<기능 이름>/`에 둔다. 컴포넌트는 `components/`, 훅은 `hooks/`, 서버에서만 실행하는 코드는 `server/`, 순수 함수는 `utils/`, 타입은 `types/`, React 컨텍스트는 `context/`, 브라우저에서 블로그 API를 부르는 코드는 `api/`에 둔다. 필요한 폴더만 만든다.
 
-여러 기능이 함께 쓰는 컴포넌트와 훅, 타입, 설정, 함수는 `src/shared/`에 둔다. 서로 다른 기능의 결과를 합치는 일은 `src/app/`에서 맡는다. 예를 들어 `src/app/routes/post-detail-page.tsx`는 `posts`에서 글을 읽고 `reading`의 본문에 `comments`의 댓글과 `views`의 조회수를 함께 표시한다.
+여러 기능이 함께 쓰는 컴포넌트와 훅, 타입, 설정, 함수는 `src/shared/`에 둔다. 전역 스타일과 토큰은 `src/shared/styles/`에 있다. 서로 다른 기능의 결과를 합치는 일은 `src/app/`에서 맡는다. 예를 들어 `src/app/posts/[slug]/page.tsx`는 `posts`에서 글을 읽고 `reading`의 본문에 `comments`의 댓글과 `views`의 조회수를 함께 표시한다.
 
 ## import 규칙
 

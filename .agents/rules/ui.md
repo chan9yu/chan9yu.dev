@@ -2,7 +2,7 @@
 description: UI를 직접 만들 때 지킬 것. 토큰과 프리미티브, Dialog로 대화상자를 만드는 법, WCAG 2.2 AA로 확인할 것
 paths:
   - "apps/blog/src/**/*.tsx"
-  - "apps/blog/src/app/styles/**"
+  - "apps/blog/src/shared/styles/**"
 ---
 
 # UI

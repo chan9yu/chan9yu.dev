@@ -42,12 +42,18 @@ SEO 규칙을 어기면 로컬 `pnpm build`도 실패한다. SEO 검사를 통�
 
 ## 포트폴리오 잠금
 
-`/portfolio` 아래 요청은 블로그의 `app/portfolio/[[...path]]/route.ts`가 모두 받는다. 쿠키가 없으면 잠금 화면(`apps/portfolio-lock/dist`)만 내주고, 비밀번호가 맞으면 쿠키를 설정해 포트폴리오(`apps/portfolio/dist`)를 내준다. 쿠키는 브라우저를 닫으면 사라진다.
+`/portfolio` 아래 요청은 블로그의 `src/app/portfolio/[[...path]]/route.ts`가 모두 받는다. 쿠키가 없으면 잠금 화면(`apps/portfolio-lock/dist`)만 내주고, 비밀번호가 맞으면 쿠키를 설정해 포트폴리오(`apps/portfolio/dist`)를 내준다. 쿠키는 브라우저를 닫으면 사라진다.
 
 - 회사에 주는 링크는 `https://chan9yu.dev/portfolio?password=<비밀번호>`다. 잠금 화면이 주소에서 비밀번호를 지우고 직접 입력한 것과 같은 방법으로 확인한다
 - 비밀번호를 바꾸려면 Vercel에서 `PORTFOLIO_PASSWORD`를 고치고 다시 배포한다. 예전 링크와 이미 잠금을 푼 브라우저가 모두 다시 잠긴다
 - 같은 IP에서 5번 틀리면 10분 동안 맞는 비밀번호도 받지 않는다. 먼저 풀어야 하면 Upstash에서 `portfolio:unlock:failed:<IP>` 키를 지운다
 - `/portfolio`가 500이면 함수 로그를 본다. `[portfolio]`로 시작하는 줄은 환경 변수나 요청 헤더가 빠진 경우다. `portfolio-lock/dist/index.html`이나 `portfolio/dist/index.html`을 열지 못했다는 `ENOENT`면 배포 빌드에서 잠금 화면이나 포트폴리오 빌드가 빠진 것이다
+
+## 보안 헤더
+
+`apps/blog/next.config.ts`의 `headers()`가 모든 응답에 Content-Security-Policy를 붙인다. 스크립트와 스타일, iframe은 블로그 자신과 giscus(`https://giscus.app`)만 허용하고 이미지는 블로그 자신과 `data:`, `blob:`만 허용한다. 정적 페이지를 유지하려고 nonce를 쓰지 않아 인라인 스크립트와 스타일은 `'unsafe-inline'`으로 허용한다.
+
+다른 출처의 스크립트나 iframe, 이미지, 글꼴을 새로 쓰면 이 목록에 그 출처를 더해야 한다. 더하지 않으면 브라우저가 막고 콘솔에 CSP 위반만 남는다. 글 본문에 다른 사이트의 이미지를 직접 걸어도 같다. Vercel 미리보기 배포의 댓글 도구 모음(`vercel.live`)은 허용 목록에 없어 뜨지 않는다.
 
 ## IndexNow 키
 

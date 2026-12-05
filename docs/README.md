@@ -28,14 +28,14 @@
 
 여러 문서에서 같은 값이 필요하면 아래 정본에만 적고 다른 문서에서는 정본을 가리킨다.
 
-| 무엇                     | 정본                                                                   | 가리키는 쪽                        |
-| ------------------------ | ---------------------------------------------------------------------- | ---------------------------------- |
-| 범위와 넣지 않는 것      | `product/PRD.md`                                                       | ROADMAP은 검토한 뒤 뺀 것만 적는다 |
-| 기능의 동작              | `product/SPEC.md`                                                      | DESIGN-SPEC은 배치만 적는다        |
-| 색과 글자, 모션의 값     | 코드의 토큰(`apps/blog/src/app/styles/tokens.css`). 문서는 쓰는 규칙만 | DESIGN-SPEC                        |
-| 프리미티브 목록          | `ui/DESIGN.md`의 프리미티브 목록 절                                    | DESIGN-SPEC과 룰                   |
-| 코드에서 지키는 SEO 규약 | `.agents/rules/seo.md`                                                 | `release/SEO.md`                   |
-| 브랜치와 커밋 규약       | `release/BRANCHING.md`                                                 | `CONTRIBUTING.md`, `AGENTS.md`     |
+| 무엇                     | 정본                                                                      | 가리키는 쪽                        |
+| ------------------------ | ------------------------------------------------------------------------- | ---------------------------------- |
+| 범위와 넣지 않는 것      | `product/PRD.md`                                                          | ROADMAP은 검토한 뒤 뺀 것만 적는다 |
+| 기능의 동작              | `product/SPEC.md`                                                         | DESIGN-SPEC은 배치만 적는다        |
+| 색과 글자, 모션의 값     | 코드의 토큰(`apps/blog/src/shared/styles/tokens.css`). 문서는 쓰는 규칙만 | DESIGN-SPEC                        |
+| 프리미티브 목록          | `ui/DESIGN.md`의 프리미티브 목록 절                                       | DESIGN-SPEC과 룰                   |
+| 코드에서 지키는 SEO 규약 | `.agents/rules/seo.md`                                                    | `release/SEO.md`                   |
+| 브랜치와 커밋 규약       | `release/BRANCHING.md`                                                    | `CONTRIBUTING.md`, `AGENTS.md`     |
 
 ## docs 밖에 있는 정본
 

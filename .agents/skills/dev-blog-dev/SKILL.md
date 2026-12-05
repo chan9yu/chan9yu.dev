@@ -13,7 +13,7 @@ description: dev-blog 저장소에서 기능을 만들거나 동작을 바꿀 �
 
 ## 2. 어디에 둘지 정한다
 
-- 블로그 코드는 `apps/blog`에 둔다. `.agents/rules/architecture.md`에 따라 화면은 `src/app/routes`에서 조합하고 응답은 `src/app/api-routes`에서 만든다. 기능은 `src/features`, 공용 코드는 `src/shared`에 둔다
+- 블로그 코드는 `apps/blog`에 둔다. `.agents/rules/architecture.md`에 따라 화면과 응답은 `src/app`의 라우트 파일에서 만든다. 기능은 `src/features`, 공용 코드는 `src/shared`에 둔다
 - 포트폴리오와 잠금 화면은 `.agents/rules/portfolio-architecture.md`를 따른다
 - 여러 앱이 함께 쓸 설정은 `tools/` 아래 패키지에 둔다
 

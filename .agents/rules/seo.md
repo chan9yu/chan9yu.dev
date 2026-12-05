@@ -1,7 +1,6 @@
 ---
 description: 메타데이터와 JSON-LD, sitemap, RSS, OG 이미지, frontmatter 게이트를 코드에서 다룰 때 지키는 것. 운영 절차는 docs/release/SEO.md
 paths:
-  - "apps/blog/app/**"
   - "apps/blog/src/shared/seo/**"
   - "apps/blog/src/shared/config/**"
   - "apps/blog/src/shared/types/tag.ts"
@@ -32,25 +31,17 @@ Next.js는 페이지가 `openGraph`나 `alternates`를 지정하면 상위 레�
 
 - `robots.googleBot`에 `max-image-preview: large`와 `max-snippet: -1`, `max-video-preview: -1`을 지정한다.
 - `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`과 `NEXT_PUBLIC_NAVER_SITE_VERIFICATION`에서 앞뒤 공백을 없앤 뒤 값이 없으면 소유 확인 태그를 만들지 않는다.
-- `themeColor`는 `rootViewport`에서 지정한다. `app/layout.tsx`에서 `viewport`로 내보낸다.
+- `themeColor`는 `src/app/layout.tsx`의 `viewport`에서 지정한다.
 
 글이나 태그, 시리즈가 없으면 `NOT_FOUND_METADATA`를 반환한다. 404 페이지에 홈의 대표 주소와 공유 카드가 남지 않도록 `alternates.canonical`과 `openGraph`, `twitter`를 `null`로 지정한다. 비공개 글은 `noindex, nofollow`, 글이 한 편인 태그는 `noindex, follow`로 둔다.
 
-### 라우트에서 메타데이터를 내보낸다
+### 페이지 파일에서 메타데이터를 내보낸다
 
-`src/app/routes/`의 페이지 파일에서 `metadata`나 `generateMetadata`를 내보낸다. `app/`의 라우트 파일은 페이지 컴포넌트와 메타데이터를 같은 파일에서 가져와 다시 내보낸다. 메타데이터를 빠뜨리면 타입 검사와 빌드는 통과하지만 페이지 제목에 루트 기본값이 쓰인다.
+`src/app/`의 `page.tsx`마다 `metadata`나 `generateMetadata`를 내보낸다. 빠뜨리면 타입 검사와 빌드는 통과하지만 페이지 제목에 루트 기본값이 쓰인다. 이것을 잡는 자동 검사는 없다. 페이지를 추가하거나 옮기면 개발 서버(포트 3100)나 빌드 결과에서 페이지를 열어 `head`의 `title`과 `canonical`, `og:title` 값을 확인한다.
 
-`src/app/routes/metadata-reexport.test.ts`는 라우트가 필요한 항목을 내보내는지 검사한다. 페이지를 추가하거나 옮기면 테스트의 라우트 목록도 갱신한다. 개발 서버(포트 3100)나 빌드 결과에서 페이지를 열어 `head`의 `title`과 `canonical`, `og:title` 값도 확인한다.
+Next.js는 `dynamicParams` 같은 설정을 라우트 파일에서 직접 읽는다. 다른 파일에서 가져와 다시 내보내면 빌드가 실패한다. 동적 라우트 파일에 `export const dynamicParams = false;`를 직접 선언한다.
 
-Next.js는 `dynamicParams` 같은 설정을 라우트 파일에서 직접 읽는다. 다른 파일에서 가져와 다시 내보내면 빌드가 실패한다. `app/posts/[slug]/page.tsx`에서는 다음과 같이 선언한다.
-
-```ts
-export const dynamicParams = false;
-
-export { PostDetailPage as default, generateMetadata, generateStaticParams } from "@/app/routes/post-detail-page";
-```
-
-지금 이 선언이 걸린 라우트는 다섯이다. 페이지 셋(`app/posts/[slug]`, `app/tags/[tag]`, `app/series/[slug]`)과 배지 라우트 둘(`app/badge/recent/[index]`, `app/badge/recent/[index]/[theme]`)이다. 전부 `generateStaticParams`가 낸 목록 밖의 파라미터를 정적 404로 돌려보내 런타임에 `contents/`를 읽지 않게 한다. 글 상세의 `generateStaticParams`는 private 글까지 포함해 프리렌더한다. 빼면 private 글의 직접 URL 200 동작(SPEC의 경계 조건)이 404로 바뀐다. 페이지 셋의 선언이 빠졌는지는 `src/app/routes/metadata-reexport.test.ts`의 "동적 라우트의 dynamicParams"가 검사한다.
+지금 이 선언이 걸린 라우트는 다섯이다. 페이지 셋(`src/app/posts/[slug]`, `src/app/tags/[tag]`, `src/app/series/[slug]`)과 배지 라우트 둘(`src/app/badge/recent/[index]`, `src/app/badge/recent/[index]/[theme]`)이다. 전부 `generateStaticParams`가 낸 목록 밖의 파라미터를 정적 404로 돌려보내 런타임에 `contents/`를 읽지 않게 한다. 글 상세의 `generateStaticParams`는 private 글까지 포함해 프리렌더한다. 빼면 private 글의 직접 URL 200 동작(SPEC의 경계 조건)이 404로 바뀐다. 선언이 빠져도 빌드는 통과한다. 동적 라우트를 고치면 빌드 결과에서 목록에 없는 주소가 404인지 확인한다.
 
 ## JSON-LD
 
@@ -71,7 +62,7 @@ export { PostDetailPage as default, generateMetadata, generateStaticParams } fro
 
 ## sitemap
 
-`src/app/api-routes/sitemap-entries.ts`가 낸다. 정적 페이지 다섯과 공개 글 전부, 시리즈 전부, 글이 `TAG_INDEX_MIN_POSTS`(2) 이상인 태그가 들어간다. 외부 글은 원본이 다른 사이트에 있어 글 주소는 넣지 않고, 태그의 글 수와 `lastmod`에는 센다. 외부 글은 시리즈에 묶지 않는다. 태그 상세의 noindex도 같은 글 수로 정한다.
+`src/shared/seo/build-sitemap-entries.ts`가 항목을 만들고 `src/app/sitemap.ts`가 낸다. 정적 페이지 다섯과 공개 글 전부, 시리즈 전부, 글이 `TAG_INDEX_MIN_POSTS`(2) 이상인 태그가 들어간다. 외부 글은 원본이 다른 사이트에 있어 글 주소는 넣지 않고, 태그의 글 수와 `lastmod`에는 센다. 외부 글은 시리즈에 묶지 않는다. 태그 상세의 noindex도 같은 글 수로 정한다.
 
 `changefreq`와 `priority`는 넣지 않는다.
 
@@ -83,7 +74,7 @@ export { PostDetailPage as default, generateMetadata, generateStaticParams } fro
 
 ## RSS
 
-`src/app/api-routes/rss-feed.ts`의 `RSS_ITEM_LIMIT`이 50이다. 공개 글 최신 50편만 RSS 2.0 XML로 내보낸다. `app/rss/route.ts`는 `force-static`이고 응답에 `s-maxage=3600` 캐시를 건다. 편수를 문서에 적을 일이 있으면 이 상수를 다시 보고 적는다.
+`src/shared/seo/build-rss-feed.ts`의 `RSS_ITEM_LIMIT`이 50이다. 공개 글 최신 50편만 RSS 2.0 XML로 내보낸다. `src/app/rss/route.ts`는 `force-static`이고 응답에 `s-maxage=3600` 캐시를 건다. 편수를 문서에 적을 일이 있으면 이 상수를 다시 보고 적는다.
 
 저자는 `dc:creator`에 이름만 적는다. RSS 2.0의 `<author>`는 이메일 주소를 요구하는 필드라 그대로 쓰면 피드에 이메일이 공개된다. `dc` 네임스페이스는 채널 여는 태그에 이미 선언돼 있다.
 
@@ -91,7 +82,7 @@ export { PostDetailPage as default, generateMetadata, generateStaticParams } fro
 
 ## /og 이미지
 
-`app/og/route.ts`는 `force-dynamic`이고 **런타임은 Node.js다.** runtime 지정이 없는 데다 폰트를 `node:fs`의 readFileSync로 `src/shared/assets/fonts`에서 읽는다. edge 런타임으로 바꾸면 폰트 로딩이 깨진다.
+`src/app/og/route.tsx`는 `force-dynamic`이고 **런타임은 Node.js다.** runtime 지정이 없는 데다 폰트를 `node:fs`의 readFileSync로 `src/shared/assets/fonts`에서 읽는다. edge 런타임으로 바꾸면 폰트 로딩이 깨진다.
 
 - 폰트는 Pretendard Regular(400)와 Bold(700) 2종이다. `src/shared/config/fonts.ts`가 모듈 로드 시점에 읽는다
 - 크기는 `OG_IMAGE_SIZE`(1200x630) 하나에서 나온다. 라우트와 `buildMetadata`, 기본 이미지가 같은 상수를 본다. 숫자를 다시 적지 않는다

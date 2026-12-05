@@ -33,7 +33,7 @@ chan9yu.dev는 한국어권 프론트엔드 엔지니어를 위해 혼자 쓰는
 | `docs/`                   | 기준 문서. 주제별 문서 목록은 `docs/README.md`                                                                                                                                         |
 | `.agents/`                | 룰과 스킬, 서브에이전트의 원본. 고치는 법은 `.agents/README.md`                                                                                                                        |
 
-룰과 문서에서 `src/`와 `app/`, `public/`, `e2e/`처럼 앱 안을 가리키는 경로는 `apps/blog/` 기준이다.
+룰과 문서에서 `src/`와 `public/`, `e2e/`처럼 앱 안을 가리키는 경로는 `apps/blog/` 기준이다.
 
 ## 룰
 

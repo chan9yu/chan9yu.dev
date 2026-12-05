@@ -28,7 +28,7 @@ paths:
 
 순서대로 본다.
 
-**1. 기존 토큰에 같은 값이 있는지 본다.** `src/app/styles/tokens.css`와 `globals.css`의 `@theme inline`이 정본이다. Tailwind 기본 토큰도 저장소가 덮어쓰지 않은 것은 살아 있다. `--tracking-tight`가 `-0.025em`이고 `--leading-relaxed`가 `1.625`인 식이다.
+**1. 기존 토큰에 같은 값이 있는지 본다.** `src/shared/styles/tokens.css`와 `globals.css`의 `@theme inline`이 정본이다. Tailwind 기본 토큰도 저장소가 덮어쓰지 않은 것은 살아 있다. `--tracking-tight`가 `-0.025em`이고 `--leading-relaxed`가 `1.625`인 식이다.
 
 **2. 두 곳 이상에서 쓰는 값이면 토큰을 만든다.** 색과 반경, 그림자, 간격, 자간, 줄 높이, 글자 크기가 여기 해당한다. `tokens.css`에 값을 두고 `globals.css`의 `@theme inline`에서 별칭을 건다.
 

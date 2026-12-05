@@ -53,21 +53,19 @@ git submodule update --init --recursive
 | `pnpm lint`          | ESLint로 코드 규칙과 기능 간 의존 관계 검사                      |
 | `pnpm format`        | Prettier로 포매팅                                                |
 | `pnpm format:check`  | 파일을 수정하지 않고 Prettier로 검사                             |
-| `pnpm test`          | Vitest 단위 테스트와 통합 테스트                                 |
+| `pnpm test`          | 공용 패키지(`packages/mdx`, `packages/ui`)의 Vitest 테스트       |
 | `pnpm test:e2e`      | Playwright 브라우저 테스트                                       |
 | `pnpm check`         | 커밋 전 검사 일괄 실행                                           |
 | `pnpm harness:sync`  | `.agents/` 원본을 도구 폴더로 복사                               |
 
 블로그 앱에만 있는 스크립트는 `pnpm --filter @dev-blog/blog`를 앞에 붙여 돌립니다.
 
-| 스크립트        | 설명                                          |
-| --------------- | --------------------------------------------- |
-| `start`         | 빌드 결과 실행                                |
-| `build:strict`  | frontmatter SEO 게이트 포함. 배포와 같은 조건 |
-| `test:watch`    | Vitest 감시 모드                              |
-| `test:coverage` | 커버리지 리포트                               |
-| `test:e2e:ui`   | Playwright UI 모드                            |
-| `validate:seo`  | 빌드 없이 frontmatter SEO 규칙만 검사         |
+| 스크립트       | 설명                                          |
+| -------------- | --------------------------------------------- |
+| `start`        | 빌드 결과 실행                                |
+| `build:strict` | frontmatter SEO 게이트 포함. 배포와 같은 조건 |
+| `test:e2e:ui`  | Playwright UI 모드                            |
+| `validate:seo` | 빌드 없이 frontmatter SEO 규칙만 검사         |
 
 ## 프로젝트 구조
 
@@ -89,16 +87,14 @@ scripts/                 서브모듈 받기와 커밋 템플릿
 
 블로그의 경로는 `apps/blog/`를 기준으로 읽습니다.
 
-| 경로                  | 역할                                                           |
-| --------------------- | -------------------------------------------------------------- |
-| `app/`                | Next.js App Router의 라우트 파일에서 구현을 내보냅니다         |
-| `src/app/routes/`     | 여러 기능을 조합해 화면을 만듭니다                             |
-| `src/app/api-routes/` | 조회수 API와 RSS 등 요청에 대한 응답을 만듭니다                |
-| `src/app/styles/`     | 전역 스타일과 디자인 토큰을 정의합니다                         |
-| `src/features/`       | 포스트, 검색, 댓글 등 기능별로 코드를 모읍니다                 |
-| `src/shared/`         | 여러 기능이 함께 쓰는 컴포넌트와 타입, 설정, 유틸리티를 둡니다 |
-| `e2e/`                | Playwright로 브라우저 동작을 확인합니다                        |
-| `scripts/`            | 빌드 전에 글을 검사하고 이미지를 복사합니다                    |
+| 경로                 | 역할                                                                                     |
+| -------------------- | ---------------------------------------------------------------------------------------- |
+| `src/app/`           | Next.js App Router 폴더입니다. 라우트 파일에서 여러 기능을 조합해 화면과 응답을 만듭니다 |
+| `src/shared/styles/` | 전역 스타일과 디자인 토큰을 정의합니다                                                   |
+| `src/features/`      | 포스트, 검색, 댓글 등 기능별로 코드를 모읍니다                                           |
+| `src/shared/`        | 여러 기능이 함께 쓰는 컴포넌트와 타입, 설정, 유틸리티를 둡니다                           |
+| `e2e/`               | Playwright로 브라우저 동작을 확인합니다                                                  |
+| `scripts/`           | 빌드 전에 글을 검사하고 이미지를 복사합니다                                              |
 
 `src/app/`에서는 기능과 공용 코드를 모두 가져올 수 있습니다. 기능끼리는 서로 가져오지 않습니다. 여러 기능을 연결할 때는 화면이나 응답을 만드는 곳에서 필요한 값을 넘깁니다. 공용 코드는 앱이나 기능에 의존하지 않습니다.
 
