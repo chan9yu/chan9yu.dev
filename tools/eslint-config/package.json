@@ -5,6 +5,7 @@
 	"description": "워크스페이스가 함께 쓰는 ESLint flat config",
 	"exports": {
 		"./base": "./eslint.base.mts",
+		"./conventions": "./eslint.conventions.mts",
 		"./next": "./eslint.next.mts",
 		"./react": "./eslint.react.mts",
 		"./typescript": "./eslint.typescript.mts"
@@ -17,6 +18,9 @@
 		"@eslint/js": "^9.39.5",
 		"eslint-config-next": "^16.5.3",
 		"eslint-config-prettier": "^10.2.0",
+		"eslint-plugin-check-file": "^3.3.2",
+		"eslint-plugin-import": "^2.32.0",
+		"eslint-plugin-react": "^7.37.5",
 		"eslint-plugin-react-hooks": "^7.1.1",
 		"eslint-plugin-react-refresh": "^0.5.8",
 		"eslint-plugin-simple-import-sort": "^14.0.0",
