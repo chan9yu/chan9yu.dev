@@ -1,6 +1,7 @@
 import { readdirSync } from "node:fs";
 
 import { createBaseConfig } from "@dev-blog/eslint-config/base";
+import { createConventionsConfig } from "@dev-blog/eslint-config/conventions";
 import { createNextConfig } from "@dev-blog/eslint-config/next";
 import type { Linter } from "eslint";
 import { defineConfig, globalIgnores } from "eslint/config";
@@ -12,6 +13,7 @@ const featureBoundaries = readdirSync(new URL("./src/features/", import.meta.url
 const config: Linter.Config[] = defineConfig([
 	...createNextConfig(),
 	...createBaseConfig(),
+	...createConventionsConfig(),
 	{ languageOptions: { parserOptions: { tsconfigRootDir: import.meta.dirname } } },
 	{
 		files: ["src/**/*.{ts,tsx}"],
