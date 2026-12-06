@@ -4,8 +4,12 @@ export const durationMs = {
 	slow: 400
 } as const;
 
+export const EASE_OUT_POINTS = [0, 0, 0.2, 1] as const;
+
+const [x1, y1, x2, y2] = EASE_OUT_POINTS;
+
 export const easing = {
-	out: "cubic-bezier(0, 0, 0.2, 1)",
+	out: `cubic-bezier(${x1}, ${y1}, ${x2}, ${y2})`,
 	move: "cubic-bezier(0.2, 0, 0, 1)"
 } as const;
 

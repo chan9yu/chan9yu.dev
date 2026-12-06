@@ -1,10 +1,5 @@
-export type { ColorName, ColorScheme } from "./color";
-export { color, palette } from "./color";
-export type { RadiusName, SpacePx } from "./dimension";
-export { radiusPx, spacePx, spacingUnitPx } from "./dimension";
-export type { DurationName, EasingName } from "./motion";
-export { durationMs, easing } from "./motion";
-export type { ShadowName } from "./shadow";
-export { shadow } from "./shadow";
-export type { TextStyleName } from "./typography";
-export { fontFamily, textStyle } from "./typography";
+export { color, type ColorName, type ColorScheme, palette } from "./color";
+export { type RadiusName, radiusPx, type SpacePx, spacePx, spacingUnitPx } from "./dimension";
+export { durationMs, type DurationName, easing, type EasingName } from "./motion";
+export { shadow, type ShadowName } from "./shadow";
+export { fontFamily, textStyle, type TextStyleName } from "./typography";

@@ -58,7 +58,8 @@ export const color = {
 		success: "#00a63e",
 		warning: "#d08700",
 		danger: "#c4202e",
-		"focus-ring": purple[700]
+		"focus-ring": purple[700],
+		"overlay-scrim": gray[900]
 	},
 	dark: {
 		"bg-default": gray[900],
@@ -81,7 +82,8 @@ export const color = {
 		success: "#05df72",
 		warning: "#fdc700",
 		danger: "#ff8a93",
-		"focus-ring": purple[300]
+		"focus-ring": purple[300],
+		"overlay-scrim": "#000000"
 	}
 } as const;
 
