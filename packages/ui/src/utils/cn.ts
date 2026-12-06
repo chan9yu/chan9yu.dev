@@ -1,10 +1,8 @@
-import type { ClassValue } from "clsx";
-import { clsx } from "clsx";
-import { extendTailwindMerge } from "tailwind-merge";
+import { clsx, createTV, extendTailwindMerge, type TWMergeConfig } from "tailwind-variants/config";
 
 import { color, durationMs, easing, radiusPx, shadow, textStyle } from "../tokens";
 
-const twMerge = extendTailwindMerge({
+const twMergeConfig = {
 	extend: {
 		theme: {
 			color: Object.keys(color.light),
@@ -18,8 +16,12 @@ const twMerge = extendTailwindMerge({
 			"border-w": [{ border: ["1.5"] }]
 		}
 	}
-});
+} satisfies TWMergeConfig;
 
-export function cn(...inputs: ClassValue[]) {
+const twMerge = extendTailwindMerge(twMergeConfig);
+
+export const tv = createTV({ twMergeConfig });
+
+export function cn(...inputs: Parameters<typeof clsx>) {
 	return twMerge(clsx(inputs));
 }
