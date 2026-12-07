@@ -1,8 +1,11 @@
 @import "./theme.css";
+@import "./dialog.css";
+@import "./tooltip.css";
 @import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 
 @source "../components";
 @source not "../**/*.test.tsx";
+@source not "../**/*.stories.tsx";
 
 @utility border-1.5 {
 	border-width: 1.5px;
