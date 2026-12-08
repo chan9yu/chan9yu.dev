@@ -1,0 +1,28 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+import { shadow } from "../src/tokens";
+
+<Meta title="Foundations/그림자" />
+
+# 그림자
+
+`shadow-sm`, `shadow-md`, `shadow-lg`는 블로그와 포트폴리오가 함께 쓴다.<br />
+`shadow-window`는 포트폴리오 창에만 쓴다.<br />
+밝은 화면과 어두운 화면이 같은 값이다.
+
+<div style={{ display: "flex", flexWrap: "wrap", gap: 32, padding: 24 }}>
+	{Object.entries(shadow).map(([name, value]) => (
+		<div key={name} style={{ textAlign: "center" }}>
+			<div
+				style={{
+					width: 160,
+					height: 96,
+					borderRadius: 12,
+					background: "var(--color-bg-default)",
+					boxShadow: value
+				}}
+			/>
+			<code>shadow-{name}</code>
+		</div>
+	))}
+</div>

@@ -9,6 +9,7 @@ coverage
 dist
 next-env.d.ts
 out
+storybook-static
 
 # 정적 자산
 apps/blog/public/posts

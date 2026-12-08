@@ -1,0 +1,49 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+import { fontFamily, textStyle } from "../src/tokens";
+
+<Meta title="Foundations/글자" />
+
+# 글자
+
+피그마 텍스트 스타일 28개다.<br />
+클래스 하나(`text-body-md`)가 크기와 줄 높이, 자간, 굵기를 함께 낸다.<br />
+크기와 줄 높이를 따로 쓰지 않는다.<br />
+본문 글꼴은 Pretendard, `mono` 계열은 코드 글꼴이다.
+
+<table>
+	<thead>
+		<tr>
+			<th>클래스</th>
+			<th>크기와 줄 높이</th>
+			<th>굵기</th>
+			<th>자간</th>
+			<th>보기</th>
+		</tr>
+	</thead>
+	<tbody>
+		{Object.entries(textStyle).map(([name, style]) => (
+			<tr key={name}>
+				<td>
+					<code>text-{name}</code>
+				</td>
+				<td>
+					{style.fontSizePx}/{style.lineHeightPx}px
+				</td>
+				<td>{style.fontWeight}</td>
+				<td>{style.letterSpacingEm}em</td>
+				<td
+					style={{
+						fontFamily: (name.startsWith("mono") ? fontFamily.mono : fontFamily.sans).join(", "),
+						fontSize: style.fontSizePx,
+						lineHeight: `${style.lineHeightPx}px`,
+						fontWeight: style.fontWeight,
+						letterSpacing: `${style.letterSpacingEm}em`
+					}}
+				>
+					다람쥐 헌 쳇바퀴에 타고파
+				</td>
+			</tr>
+		))}
+	</tbody>
+</table>

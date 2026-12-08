@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import "../src/styles/index.css";
+
+@source "../src";
+@source "../docs";
+
+body {
+	background-color: var(--color-bg-default);
+	color: var(--color-text-primary);
+	font-family: var(--font-sans);
+}

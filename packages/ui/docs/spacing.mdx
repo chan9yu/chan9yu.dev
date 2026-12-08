@@ -1,0 +1,56 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+import { radiusPx, spacePx, spacingUnitPx } from "../src/tokens";
+
+<Meta title="Foundations/간격과 모서리" />
+
+# 간격과 모서리
+
+## 간격
+
+Tailwind 간격 단위는 {spacingUnitPx}px다.<br />
+`p-4`는 16px, `gap-2`는 8px다.<br />
+피그마 `Dimension`의 간격은 아래 열넷이고 화면은 이 값만 쓴다.<br />
+`p-[18px]` 같은 임의값을 쓰지 않는다.
+
+<table>
+	<tbody>
+		{spacePx.map((px) => (
+			<tr key={px}>
+				<td>
+					<code>{px / spacingUnitPx}</code>
+				</td>
+				<td>{px}px</td>
+				<td>
+					<div style={{ width: px, height: 12, background: "var(--color-accent-default)", borderRadius: 2 }} />
+				</td>
+			</tr>
+		))}
+	</tbody>
+</table>
+
+## 모서리
+
+<table>
+	<tbody>
+		{Object.entries(radiusPx).map(([name, px]) => (
+			<tr key={name}>
+				<td>
+					<code>rounded-{name}</code>
+				</td>
+				<td>{name === "full" ? "완전한 원" : `${px}px`}</td>
+				<td>
+					<div
+						style={{
+							width: 64,
+							height: 40,
+							borderRadius: px,
+							border: "1px solid var(--color-border-strong)",
+							background: "var(--color-bg-subtle)"
+						}}
+					/>
+				</td>
+			</tr>
+		))}
+	</tbody>
+</table>

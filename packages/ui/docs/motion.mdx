@@ -1,0 +1,69 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+import { durationMs, easing } from "../src/tokens";
+
+export const DURATIONS = [
+	{ name: "fast", use: "색과 테두리가 바뀔 때, 모달과 토스트가 사라질 때" },
+	{ name: "base", use: "모달, 드로어, 시트, 토스트가 나타날 때, 떠 있는 버튼" },
+	{ name: "slow", use: "화면 모드 전환 크로스페이드" }
+];
+
+export const EASINGS = [
+	{ name: "out", use: "나타나는 것, 색 전환" },
+	{ name: "move", use: "자리를 옮기는 것, 화면 모드 전환" }
+];
+
+<Meta title="Foundations/움직임" />
+
+# 움직임
+
+시간은 넷, 곡선은 둘이다.<br />
+숫자를 따로 적지 않고 CSS에서는 `duration-fast`, `ease-out` 클래스나 변수를, 코드에서는 `@dev-blog/ui/tokens`의 `durationMs`, `easing`을 쓴다.
+
+<table>
+	<thead>
+		<tr>
+			<th>시간</th>
+			<th>값</th>
+			<th>쓰는 곳</th>
+		</tr>
+	</thead>
+	<tbody>
+		{DURATIONS.map(({ name, use }) => (
+			<tr key={name}>
+				<td>
+					<code>duration-{name}</code>
+				</td>
+				<td>{durationMs[name]}ms</td>
+				<td>{use}</td>
+			</tr>
+		))}
+	</tbody>
+</table>
+
+<table>
+	<thead>
+		<tr>
+			<th>곡선</th>
+			<th>값</th>
+			<th>쓰는 곳</th>
+		</tr>
+	</thead>
+	<tbody>
+		{EASINGS.map(({ name, use }) => (
+			<tr key={name}>
+				<td>
+					<code>ease-{name}</code>
+				</td>
+				<td>
+					<code>{easing[name]}</code>
+				</td>
+				<td>{use}</td>
+			</tr>
+		))}
+	</tbody>
+</table>
+
+- 모달과 토스트는 아래 8px에서 올라오며 나타난다
+- 위치를 옮기는 움직임은 운영체제의 모션 줄이기 설정을 따라 꺼진다.<br />칸 무늬도 멈춘 그림이 된다
+- 스스로 움직이는 것은 칸 무늬뿐이다
