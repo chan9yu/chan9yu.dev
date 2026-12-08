@@ -1,13 +1,11 @@
 :root {
-	--ease-out: cubic-bezier(0, 0, 0.2, 1);
 	--ease-enter: cubic-bezier(0, 0, 0, 1);
 	--ease-exit: cubic-bezier(0.3, 0, 1, 1);
-	--ease-move: cubic-bezier(0.2, 0, 0, 1);
 
-	--duration-color: 150ms;
-	--duration-enter: 250ms;
-	--duration-exit: 200ms;
-	--duration-screen: 300ms;
+	--duration-color: var(--duration-fast);
+	--duration-enter: var(--duration-base);
+	--duration-exit: var(--duration-fast);
+	--duration-screen: var(--duration-slow);
 
 	--header-height: 64px;
 	--sticky-offset: 96px;
@@ -25,10 +23,8 @@
 	--default-transition-duration: var(--duration-color);
 	--default-transition-timing-function: var(--ease-out);
 
-	--ease-out: var(--ease-out);
 	--ease-enter: var(--ease-enter);
 	--ease-exit: var(--ease-exit);
-	--ease-move: var(--ease-move);
 }
 
 :focus-visible {

@@ -1,4 +1,8 @@
 @layer base {
+	.lucide * {
+		vector-effect: non-scaling-stroke;
+	}
+
 	*,
 	*::before,
 	*::after {

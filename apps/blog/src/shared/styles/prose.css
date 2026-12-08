@@ -1,7 +1,6 @@
 .prose {
+	@apply text-body-md;
 	color: var(--color-text-primary);
-	font-size: 0.96875rem;
-	line-height: var(--leading-prose);
 	text-wrap: pretty;
 }
 
@@ -14,33 +13,21 @@
 }
 
 .prose h2 {
-	font-size: 1.25rem;
-	font-weight: 700;
-	line-height: 1.5;
-	letter-spacing: -0.025em;
+	@apply text-h3-md;
 	margin-top: 56px;
 	margin-bottom: 20px;
 }
 
 .prose h3 {
-	font-size: 1rem;
-	font-weight: 700;
-	line-height: 1.45;
-	letter-spacing: -0.02em;
+	@apply text-h3-sm;
 	margin-top: 32px;
 	margin-bottom: 14px;
 }
 
 .prose h4 {
-	font-size: 0.96875rem;
-	font-weight: 600;
-	line-height: 1.45;
+	@apply text-body-strong;
 	margin-top: 28px;
 	margin-bottom: 10px;
-}
-
-.prose p {
-	line-height: var(--leading-prose);
 }
 
 /* 볼드만 있는 문단은 소제목으로 쓴다. MDX가 이것을 p 없이 strong 하나로 내보내 인라인이 되므로
@@ -71,7 +58,7 @@
 }
 
 .prose strong {
-	font-weight: 600;
+	font-weight: 700;
 	color: var(--color-text-primary);
 }
 
@@ -108,7 +95,7 @@
 	width: 4px;
 	height: 4px;
 	border-radius: var(--radius-full);
-	background-color: var(--color-accent-default);
+	background-color: var(--color-text-tertiary);
 }
 
 .prose ol > li::marker {
@@ -116,9 +103,9 @@
 }
 
 .prose blockquote {
-	border-left: 2px solid var(--color-accent-default);
+	border-left: 3px solid var(--color-text-primary);
 	padding: 0.25em 0 0.25em 1em;
-	color: var(--color-text-secondary);
+	color: var(--color-text-primary);
 	margin-top: 1.625em;
 	margin-bottom: 1.625em;
 }
@@ -127,7 +114,7 @@
 	background-color: var(--color-code-inline-bg);
 	color: var(--color-code-inline-fg);
 	padding: 0.15em 0.4em;
-	border-radius: var(--radius-sm);
+	border-radius: var(--radius-6);
 	font-size: 0.9em;
 	font-family: var(--font-mono);
 }
@@ -135,12 +122,11 @@
 .prose pre {
 	background-color: var(--color-code-bg);
 	color: var(--color-text-primary);
+	@apply text-mono-md;
 	padding: 1em 1.25em;
-	border-radius: var(--radius-code);
+	border-radius: var(--radius-12);
 	border: 1px solid var(--color-code-border);
 	overflow-x: auto;
-	line-height: 1.6;
-	font-size: 0.84375rem;
 }
 
 .prose hr {
@@ -150,13 +136,13 @@
 }
 
 .prose img {
-	border-radius: var(--radius-lg);
+	border-radius: var(--radius-12);
 	margin: 0 auto;
 }
 
 .prose table {
+	@apply text-small-md;
 	border-collapse: collapse;
-	font-size: 0.90625rem;
 }
 
 .prose th,
@@ -170,7 +156,8 @@
 }
 
 .prose th {
-	font-weight: 600;
+	@apply text-small-strong;
+	color: var(--color-text-secondary);
 	border-bottom: 1px solid var(--color-border-strong);
 	background-color: transparent;
 }
@@ -185,10 +172,7 @@
 	margin-top: 0;
 	margin-bottom: 8px;
 	padding-left: 18px;
-	font-size: 0.90625rem;
-	line-height: 1.8;
-	color: var(--color-text-secondary);
-	break-inside: avoid;
+	color: var(--color-text-primary);
 }
 
 .prose-about ul > li::before {
@@ -196,9 +180,18 @@
 	top: 12px;
 }
 
-@media (min-width: 1024px) {
-	.prose-about ul {
-		columns: 2;
-		column-gap: 40px;
-	}
+.prose-about,
+.prose-about p,
+.prose-about ul > li {
+	@apply text-body-md;
+}
+
+.prose-about h2 {
+	@apply text-h3-md;
+}
+
+.prose-about h3,
+.prose-about h4,
+.prose-about > strong {
+	@apply text-h3-sm;
 }
