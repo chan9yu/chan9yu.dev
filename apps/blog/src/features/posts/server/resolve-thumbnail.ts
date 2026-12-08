@@ -18,7 +18,7 @@ function hashSlug(slug: string) {
 
 function placeholderForSlug(slug: string) {
 	const bucket = (hashSlug(slug) % PLACEHOLDER_COUNT) + 1;
-	return `/images/placeholders/cover-${bucket}.svg`;
+	return `/images/placeholders/cover-${bucket}.png`;
 }
 
 export function publicFilePath(routePath: string) {
