@@ -1,4 +1,4 @@
-export type ColorScheme = "light" | "dark";
+export type { ColorScheme } from "../tokens/color.js";
 
 export const COLOR_SCHEME_STORAGE_KEY = "theme";
 export const SYSTEM_DARK_QUERY = "(prefers-color-scheme: dark)";

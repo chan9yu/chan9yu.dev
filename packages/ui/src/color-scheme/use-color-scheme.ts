@@ -38,7 +38,8 @@ function subscribe(onChange: () => void) {
 	};
 
 	const handleStorageChange = (event: StorageEvent) => {
-		if (event.key !== COLOR_SCHEME_STORAGE_KEY) return;
+		if (event.storageArea !== localStorage) return;
+		if (event.key !== null && event.key !== COLOR_SCHEME_STORAGE_KEY) return;
 		applyColorScheme(readStoredColorScheme() ?? (systemDarkQuery.matches ? "dark" : "light"));
 	};
 
@@ -72,6 +73,7 @@ function setColorScheme(scheme: ColorScheme) {
 
 	const root = document.documentElement;
 	root.dataset.colorSchemeTransition = "";
+
 	const transition = document.startViewTransition(() => {
 		applyColorScheme(scheme);
 	});
