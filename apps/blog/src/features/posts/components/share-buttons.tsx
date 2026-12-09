@@ -1,9 +1,22 @@
 "use client";
 
-import { Share2 } from "lucide-react";
+import { Button, Toast } from "@dev-blog/ui";
+import { Check, Share2, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const TOAST_DURATION_MS = 2000;
+
+const TOAST_MESSAGE = {
+	copied: "링크가 복사되었습니다",
+	failed: "링크를 복사하지 못했습니다"
+} as const;
+
+type ToastKind = keyof typeof TOAST_MESSAGE;
+
+type ToastState = {
+	kind: ToastKind;
+	id: number;
+};
 
 type ShareButtonsProps = {
 	title: string;
@@ -11,13 +24,18 @@ type ShareButtonsProps = {
 };
 
 export function ShareButtons({ title, url }: ShareButtonsProps) {
-	const [toast, setToast] = useState<"copied" | "failed" | null>(null);
+	const [toast, setToast] = useState<ToastState | null>(null);
+	const toastId = toast?.id;
 
 	useEffect(() => {
-		if (!toast) return;
+		if (toastId === undefined) return;
 		const timerId = window.setTimeout(() => setToast(null), TOAST_DURATION_MS);
 		return () => window.clearTimeout(timerId);
-	}, [toast]);
+	}, [toastId]);
+
+	function showToast(kind: ToastKind) {
+		setToast((previous) => ({ kind, id: (previous?.id ?? 0) + 1 }));
+	}
 
 	const handleShare = async () => {
 		if (typeof navigator.share === "function") {
@@ -31,38 +49,25 @@ export function ShareButtons({ title, url }: ShareButtonsProps) {
 
 		try {
 			await navigator.clipboard.writeText(url);
-			setToast("copied");
+			showToast("copied");
 		} catch (error) {
 			console.warn("[share] clipboard write failed", error);
-			setToast("failed");
+			showToast("failed");
 		}
 	};
 
 	return (
 		<>
-			<button
-				type="button"
-				onClick={handleShare}
-				aria-label="공유하기"
-				className="bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring group inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg px-3 py-2 transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none sm:gap-2 sm:px-4"
-			>
-				<Share2 className="size-4" aria-hidden />
-				<span className="text-xs font-medium sm:text-sm">공유</span>
-			</button>
+			<Button kind="gray" size="md" leadingIcon={<Share2 />} onClick={handleShare} aria-label="공유하기">
+				공유
+			</Button>
 
-			<div
-				role="status"
-				aria-live="polite"
-				aria-atomic="true"
-				className="z-toast pointer-events-none fixed bottom-20 left-1/2 -translate-x-1/2 sm:bottom-8"
-			>
-				{toast && (
-					<div className="bg-card border-border text-foreground motion-safe:animate-fade-in rounded-lg border px-4 py-2 sm:px-6 sm:py-3">
-						<p className="text-xs font-medium sm:text-sm">
-							{toast === "copied" ? "링크가 복사되었습니다" : "링크를 복사하지 못했습니다"}
-						</p>
-					</div>
-				)}
+			<div className="pointer-events-none fixed bottom-20 left-1/2 z-toast w-max -translate-x-1/2 sm:bottom-8">
+				<Toast
+					open={toast !== null}
+					message={toast ? TOAST_MESSAGE[toast.kind] : ""}
+					icon={toast?.kind === "failed" ? <X /> : <Check />}
+				/>
 			</div>
 		</>
 	);

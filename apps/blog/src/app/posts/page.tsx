@@ -4,6 +4,7 @@ import { TagFilteredPosts } from "@/features/posts/components/tag-filtered-posts
 import { getListedPosts } from "@/features/posts/server/get-listed-posts";
 import { resolvePostThumbnails } from "@/features/posts/server/resolve-thumbnail";
 import { Container } from "@/shared/components/container";
+import { PageHeader } from "@/shared/components/page-header";
 import { getTagCounts } from "@/shared/lib/tags/get-tag-counts";
 import { buildMetadata } from "@/shared/seo/build-metadata";
 
@@ -21,14 +22,8 @@ export default function PostsPage() {
 
 	return (
 		<Container>
-			<div className="short:pt-6 w420:pt-16 pt-10">
-				<header className="mb-8">
-					<h1 className="text-foreground tracking-heading border-border-subtle mb-2.5 inline-block border-b-2 pb-2 text-2xl leading-tight font-bold">
-						포스트
-					</h1>
-					<p className="text-muted-foreground text-subtitle leading-prose">개발하면서 배운 것들을 기록합니다</p>
-				</header>
-
+			<div className="pt-10 w420:pt-16 short:pt-6">
+				<PageHeader title="포스트" description="개발하면서 배운 것들을 기록합니다" underlined />
 				<TagFilteredPosts posts={resolvedPosts} tags={allTags} />
 			</div>
 		</Container>

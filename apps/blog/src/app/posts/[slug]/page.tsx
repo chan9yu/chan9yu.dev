@@ -14,13 +14,13 @@ import { getPublicPosts } from "@/features/posts/server/get-public-posts";
 import { resolveThumbnail } from "@/features/posts/server/resolve-thumbnail";
 import { findAdjacentPosts } from "@/features/posts/utils/find-adjacent-posts";
 import { findRelatedPostsByTags } from "@/features/posts/utils/find-related-posts-by-tags";
-import { CustomMDX } from "@/features/reading/components/custom-mdx";
+import { CustomMdx } from "@/features/reading/components/custom-mdx";
 import { PostTocAside } from "@/features/reading/components/post-toc-aside";
 import { SeriesNavigation } from "@/features/series/components/series-navigation";
 import { getSeriesDetail } from "@/features/series/utils/get-series-detail";
 import { ViewCounter } from "@/features/views/components/view-counter";
 import { Container } from "@/shared/components/container";
-import { getSiteUrl, siteMetadata } from "@/shared/config/site";
+import { getSiteUrl, SITE_METADATA } from "@/shared/config/site";
 import { normalizeSlug } from "@/shared/lib/slug";
 import { buildMetadata, NOT_FOUND_METADATA } from "@/shared/seo/build-metadata";
 import { buildBlogPostingJsonLd, buildBreadcrumbJsonLd } from "@/shared/seo/json-ld";
@@ -34,7 +34,10 @@ const loadPostDetail = cache((slug: string) => {
 	const post = getPostDetail(slug);
 	if (!post) return null;
 
-	return { ...post, image: resolveThumbnail(post.thumbnail, slug) };
+	return {
+		...post,
+		image: resolveThumbnail(post.thumbnail, slug)
+	};
 });
 
 export const dynamicParams = false;
@@ -60,7 +63,7 @@ export async function generateMetadata({ params }: PostDetailPageProps) {
 		type: "article",
 		publishedAt: post.date,
 		modifiedAt: post.updated,
-		author: { name: siteMetadata.author, url: `${getSiteUrl()}/about` },
+		author: { name: SITE_METADATA.author, url: `${getSiteUrl()}/about` },
 		tags: post.tags,
 		noIndex: post.private
 	});
@@ -87,7 +90,7 @@ export default async function PostDetailPage({ params }: PostDetailPageProps) {
 		? null
 		: buildBlogPostingJsonLd({
 				siteUrl,
-				authorName: siteMetadata.author,
+				authorName: SITE_METADATA.author,
 				slug: detail.slug,
 				title: detail.title,
 				description: detail.description,
@@ -102,7 +105,7 @@ export default async function PostDetailPage({ params }: PostDetailPageProps) {
 		: buildBreadcrumbJsonLd({
 				siteUrl,
 				items: [
-					{ name: siteMetadata.name, path: "/" },
+					{ name: SITE_METADATA.name, path: "/" },
 					{ name: "포스트", path: "/posts" },
 					{ name: detail.title, path: `/posts/${detail.slug}` }
 				]
@@ -114,15 +117,13 @@ export default async function PostDetailPage({ params }: PostDetailPageProps) {
 			{breadcrumbLd && <JsonLdScript id="breadcrumb-json-ld" data={breadcrumbLd} />}
 			<ReadingProgress />
 			<Container>
-				<div className="short:pt-6 w420:pt-16 lg:grid-content-aside grid pt-10">
+				<div className="grid pt-10 w420:pt-16 lg:grid-content-aside short:pt-6">
 					<article className="min-w-0 space-y-10 pb-12 sm:pb-16">
 						<PostMetaHeader
 							post={detail}
 							shareSlot={<ShareButtons title={detail.title} url={shareUrl} />}
 							viewCounterSlot={
-								<Suspense
-									fallback={<span className="bg-muted inline-block h-4 w-12 animate-pulse rounded" aria-hidden />}
-								>
+								<Suspense fallback={<span className="inline-block h-3 w-10 rounded-6 bg-bg-muted" aria-hidden />}>
 									<ViewCounter slug={detail.slug} />
 								</Suspense>
 							}
@@ -131,7 +132,7 @@ export default async function PostDetailPage({ params }: PostDetailPageProps) {
 						{currentSeries && <SeriesNavigation series={currentSeries} currentSlug={detail.slug} />}
 
 						{thumbnailSrc && (
-							<div className="relative aspect-2/1 w-full overflow-hidden rounded-lg">
+							<div className="relative aspect-2/1 w-full overflow-hidden rounded-16 bg-bg-muted">
 								<Image
 									src={thumbnailSrc}
 									alt={detail.title}
@@ -144,13 +145,11 @@ export default async function PostDetailPage({ params }: PostDetailPageProps) {
 						)}
 
 						<section aria-label="본문" className="prose">
-							<CustomMDX source={detail.contentMdx} />
+							<CustomMdx source={detail.contentMdx} />
 						</section>
 
 						<PostNavigation adjacent={adjacent} />
-
 						<RelatedPosts posts={related} />
-
 						<CommentsSection slug={detail.slug} isPrivate={detail.private} />
 					</article>
 

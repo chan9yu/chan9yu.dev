@@ -52,7 +52,7 @@ export function PostList({ posts, countLabel }: PostListProps) {
 		<div>
 			<h2 className="sr-only">포스트 목록</h2>
 			<div className="mb-3.5 flex items-center justify-between gap-4">
-				<p aria-hidden className="text-text-tertiary text-xs">
+				<p aria-hidden className="text-caption-md text-text-tertiary">
 					{countLabel ?? `${posts.length}개의 포스트`}
 				</p>
 				<div className="hidden lg:block">

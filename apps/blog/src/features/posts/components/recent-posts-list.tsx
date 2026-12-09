@@ -3,11 +3,11 @@
 import type { ReactNode } from "react";
 import { useState } from "react";
 
-import { SectionTitle } from "@/shared/components/section-title";
 import type { ListedPost } from "@/shared/types/post";
 
 import type { ViewMode } from "./post-view-swap";
 import { PostViewSwap } from "./post-view-swap";
+import { SectionTitle } from "./section-title";
 import { ViewToggle } from "./view-toggle";
 
 type RecentPostsListProps = {
@@ -32,9 +32,7 @@ export function RecentPostsList({ posts, title, titleId, footer }: RecentPostsLi
 			>
 				{title}
 			</SectionTitle>
-
 			<PostViewSwap posts={posts} view={view} />
-
 			{footer}
 		</div>
 	);

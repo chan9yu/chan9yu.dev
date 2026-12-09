@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 
+import { badgeIndices } from "@/features/posts/server/badge-indices";
 import { getPublicPosts } from "@/features/posts/server/get-public-posts";
 import { resolveCardImageDataUri } from "@/features/posts/server/resolve-card-image-data-uri";
 import {
@@ -14,8 +15,6 @@ import { BADGE_PLACEHOLDER_DATA_URI } from "@/shared/config/badge-assets";
 import { loadPretendardFonts, PRETENDARD_FAMILY } from "@/shared/config/fonts";
 import { formatDate } from "@/shared/lib/format/format-date";
 
-import { badgeIndices } from "../../badge-indices";
-
 export const dynamic = "force-static";
 export const dynamicParams = false;
 
@@ -24,7 +23,7 @@ export function generateStaticParams() {
 	return BADGE_THEMES.flatMap((theme) => indices.map((index) => ({ index: String(index), theme })));
 }
 
-export async function GET(_req: Request, { params }: { params: Promise<{ index: string; theme: string }> }) {
+export async function GET(request: Request, { params }: { params: Promise<{ index: string; theme: string }> }) {
 	const { index: rawIndex, theme } = await params;
 	const index = parseBadgeIndex(rawIndex);
 	if (index === null || !isBadgeTheme(theme)) {

@@ -22,7 +22,7 @@ export function TagFilteredPosts({ posts, tags }: TagFilteredPostsProps) {
 	const countLabel = `${scope}, ${visiblePosts.length}개의 포스트`;
 
 	return (
-		<div className="lg:grid-tag-rail grid gap-7 lg:gap-11">
+		<div className="grid gap-7 lg:grid-tag-rail lg:gap-11">
 			<TagFilter tags={tags} activeTag={activeTag} />
 
 			<div className="min-w-0">

@@ -1,13 +1,12 @@
+import { cn } from "@dev-blog/ui";
 import Link from "next/link";
 
+import { Thumbnail } from "@/shared/components/thumbnail";
 import { formatDate } from "@/shared/lib/format/format-date";
 import { getPostLinkProps } from "@/shared/lib/post-link";
 import type { ListedPost } from "@/shared/types/post";
 
 import { PostMetaRow } from "./post-meta-row";
-import { Thumbnail } from "./thumbnail";
-
-const IMAGE_SIZES = "(max-width: 480px) 100vw, (max-width: 1024px) 50vw, 33vw";
 
 type PostCardProps = {
 	post: ListedPost;
@@ -18,19 +17,24 @@ export function PostCard({ post, eager = false }: PostCardProps) {
 	return (
 		<Link
 			{...getPostLinkProps(post)}
-			className="group bg-card border-border-subtle hover:border-accent/40 focus-visible:ring-ring flex h-full flex-col overflow-hidden rounded-lg border transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+			className={cn(
+				"flex h-full flex-col overflow-hidden",
+				"rounded-16 border border-border-subtle bg-bg-default",
+				"transition-colors hover:border-border-strong",
+				"focus-visible:border-focus-ring focus-visible:ring-1",
+				"focus-visible:ring-focus-ring focus-visible:outline-none focus-visible:ring-inset"
+			)}
 		>
-			<Thumbnail src={post.thumbnail} sizes={IMAGE_SIZES} eager={eager} />
-
+			<Thumbnail src={post.thumbnail} eager={eager} sizes="(max-width: 480px) 100vw, (max-width: 1024px) 50vw, 33vw" />
 			<div className="flex flex-1 flex-col gap-2 p-4.5">
-				<h3 className="text-card-foreground group-hover:text-accent tracking-flat line-clamp-2 text-base leading-normal font-bold text-pretty transition-colors">
-					{post.title}
-				</h3>
-				<time className="text-muted-foreground text-12 block tabular-nums" dateTime={post.date}>
+				<h3 className="line-clamp-2 text-body-strong text-pretty text-text-primary">{post.title}</h3>
+				<time className="text-caption-md text-text-tertiary tabular-nums" dateTime={post.date}>
 					{formatDate(post.date)}
 				</time>
-				<p className="text-muted-foreground leading-body text-13 line-clamp-3 text-pretty">{post.description}</p>
-				<PostMetaRow post={post} className="mt-auto pt-3" />
+				<p className="line-clamp-3 text-small-md text-pretty text-text-secondary">{post.description}</p>
+				<div className="mt-auto pt-2">
+					<PostMetaRow post={post} />
+				</div>
 			</div>
 		</Link>
 	);

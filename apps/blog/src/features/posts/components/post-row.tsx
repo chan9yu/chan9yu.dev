@@ -1,11 +1,12 @@
+import { cn } from "@dev-blog/ui";
 import Link from "next/link";
 
+import { Thumbnail } from "@/shared/components/thumbnail";
 import { formatDate } from "@/shared/lib/format/format-date";
 import { getPostLinkProps } from "@/shared/lib/post-link";
 import type { ListedPost } from "@/shared/types/post";
 
 import { PostMetaRow } from "./post-meta-row";
-import { Thumbnail } from "./thumbnail";
 
 type PostRowProps = {
 	post: ListedPost;
@@ -16,7 +17,13 @@ export function PostRow({ post, eager = false }: PostRowProps) {
 	return (
 		<Link
 			{...getPostLinkProps(post)}
-			className="group bg-card border-border-subtle grid-post-row hover:border-accent/40 focus-visible:ring-ring grid items-stretch gap-3.5 rounded-lg border p-4.5 transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none lg:gap-5"
+			className={cn(
+				"grid grid-post-row items-stretch gap-5 p-4.5",
+				"rounded-16 border border-border-subtle bg-bg-default",
+				"transition-colors hover:border-border-strong",
+				"focus-visible:border-focus-ring focus-visible:ring-1",
+				"focus-visible:ring-focus-ring focus-visible:outline-none focus-visible:ring-inset"
+			)}
 		>
 			<Thumbnail
 				src={post.thumbnail}
@@ -26,15 +33,13 @@ export function PostRow({ post, eager = false }: PostRowProps) {
 				className="lg:aspect-auto lg:h-full"
 			/>
 
-			<div className="min-w-0">
-				<h3 className="text-card-foreground group-hover:text-accent tracking-flat line-clamp-2 text-base leading-normal font-bold text-pretty transition-colors">
-					{post.title}
-				</h3>
-				<time className="text-muted-foreground text-chip mt-2 block tabular-nums" dateTime={post.date}>
+			<div className="flex min-w-0 flex-col gap-2">
+				<h3 className="line-clamp-2 text-body-strong text-pretty text-text-primary">{post.title}</h3>
+				<time className="text-caption-md text-text-tertiary tabular-nums" dateTime={post.date}>
 					{formatDate(post.date)}
 				</time>
-				<p className="text-muted-foreground leading-body mt-2 line-clamp-2 text-sm text-pretty">{post.description}</p>
-				<PostMetaRow post={post} className="mt-3" />
+				<p className="line-clamp-2 text-small-md text-pretty text-text-secondary">{post.description}</p>
+				<PostMetaRow post={post} />
 			</div>
 		</Link>
 	);

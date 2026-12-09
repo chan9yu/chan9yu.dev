@@ -32,6 +32,15 @@ test.describe("/posts 초기 HTML과 태그 필터", () => {
 		await expect(postLinks.first()).toBeVisible({ timeout: HYDRATION_TIMEOUT_MS });
 		const initialCount = await postLinks.count();
 
+		const toolbar = page.getByRole("toolbar", { name: "뷰 모드" });
+		await expect
+			.poll(
+				() =>
+					toolbar.getByRole("button").evaluateAll((buttons) => buttons.filter((button) => button.tabIndex >= 0).length),
+				"뷰 모드에서 Tab으로 멈추는 버튼은 하나여야 한다"
+			)
+			.toBe(1);
+
 		const rail = page.getByRole("navigation", { name: "태그로 좁히기" });
 		const allButton = rail.getByRole("button").first();
 		const narrowestTag = rail.getByRole("button").last();
