@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { OG_IMAGE_SIZE, siteMetadata } from "@/shared/config/site";
+import { OG_IMAGE_SIZE, SITE_METADATA } from "@/shared/config/site";
 
 type OgImageInput = string | { url: string; width: number; height: number };
 
@@ -20,12 +20,21 @@ type BuildMetadataInput = {
 
 function resolveOgImage(image: OgImageInput | undefined, title: string) {
 	if (typeof image === "string") {
-		return { url: image, alt: title };
+		return {
+			url: image,
+			alt: title
+		};
 	}
 
-	const resolved = image ?? { url: `/og?title=${encodeURIComponent(title)}`, ...OG_IMAGE_SIZE };
+	const resolved = image ?? {
+		url: `/og?title=${encodeURIComponent(title)}`,
+		...OG_IMAGE_SIZE
+	};
 
-	return { ...resolved, alt: title };
+	return {
+		...resolved,
+		alt: title
+	};
 }
 
 export function buildMetadata(input: BuildMetadataInput) {
@@ -33,8 +42,8 @@ export function buildMetadata(input: BuildMetadataInput) {
 
 	const ogCommon = {
 		url: input.path,
-		siteName: siteMetadata.siteName,
-		locale: siteMetadata.locale,
+		siteName: SITE_METADATA.siteName,
+		locale: SITE_METADATA.locale,
 		title: input.title,
 		description: input.description,
 		images: [ogImage]
@@ -70,12 +79,20 @@ export function buildMetadata(input: BuildMetadataInput) {
 			card: "summary_large_image",
 			title: input.title,
 			description: input.description,
-			images: [{ url: ogImage.url, alt: input.title }]
+			images: [
+				{
+					url: ogImage.url,
+					alt: input.title
+				}
+			]
 		}
 	};
 
 	if (input.noIndex) {
-		meta.robots = { index: false, follow: input.follow ?? false };
+		meta.robots = {
+			index: false,
+			follow: input.follow ?? false
+		};
 	}
 
 	return meta;

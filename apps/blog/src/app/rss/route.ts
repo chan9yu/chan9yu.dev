@@ -1,5 +1,5 @@
 import { getPublicPosts } from "@/features/posts/server/get-public-posts";
-import { getSiteUrl, siteMetadata } from "@/shared/config/site";
+import { getSiteUrl, SITE_METADATA } from "@/shared/config/site";
 import { buildRssFeed } from "@/shared/seo/build-rss-feed";
 
 export const dynamic = "force-static";
@@ -7,10 +7,10 @@ export const dynamic = "force-static";
 export function GET() {
 	const xml = buildRssFeed({
 		siteUrl: getSiteUrl(),
-		siteTitle: siteMetadata.title,
-		siteDescription: siteMetadata.description,
-		authorName: siteMetadata.author,
-		locale: siteMetadata.locale,
+		siteTitle: SITE_METADATA.title,
+		siteDescription: SITE_METADATA.description,
+		authorName: SITE_METADATA.author,
+		locale: SITE_METADATA.locale,
 		posts: getPublicPosts()
 	});
 

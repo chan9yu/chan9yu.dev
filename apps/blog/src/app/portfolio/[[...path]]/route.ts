@@ -56,7 +56,10 @@ export async function POST(request: NextRequest) {
 
 	const status = UNLOCK_HTTP_STATUS[result.status];
 	const response = NextResponse.json({ status: result.status }, { status, headers: NO_STORE_HEADERS });
-	if (result.status !== "unlocked") return response;
+	if (result.status !== "unlocked") {
+		return response;
+	}
+
 	response.cookies.set({
 		name: SESSION_COOKIE,
 		value: result.token,

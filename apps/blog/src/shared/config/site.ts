@@ -7,7 +7,7 @@ type NavItem = {
 	label: string;
 };
 
-export const siteNav: NavItem[] = [
+export const SITE_NAV: NavItem[] = [
 	{ href: "/", label: "홈" },
 	{ href: "/posts", label: "포스트" },
 	{ href: "/series", label: "시리즈" },
@@ -15,7 +15,7 @@ export const siteNav: NavItem[] = [
 	{ href: "/about", label: "About" }
 ];
 
-export const siteMetadata = {
+export const SITE_METADATA = {
 	name: "chan9yu",
 	siteName: "chan9yu 기술블로그",
 	title: "여찬규의 프론트엔드 개발 블로그 | chan9yu",
@@ -29,7 +29,7 @@ export const siteMetadata = {
 	backgroundColor: "#ffffff"
 } as const;
 
-export const siteHostname = new URL(siteMetadata.url).hostname;
+export const SITE_HOSTNAME = new URL(SITE_METADATA.url).hostname;
 
 export const OG_IMAGE_SIZE = {
 	width: 1200,
@@ -47,7 +47,7 @@ type SocialLinkConfig = {
 	iconName: "Github" | "Linkedin" | "Mail";
 };
 
-export const siteSocials: SocialLinkConfig[] = [
+export const SITE_SOCIALS: SocialLinkConfig[] = [
 	{ label: "GitHub", href: "https://github.com/chan9yu", iconName: "Github" },
 	{ label: "LinkedIn", href: "https://linkedin.com/in/chan9yu", iconName: "Linkedin" },
 	{ label: "Email", href: "mailto:dev.cgyeo@gmail.com", iconName: "Mail" }
@@ -71,7 +71,7 @@ export function getSiteUrl() {
 	}
 
 	if (process.env.VERCEL_ENV === "production") {
-		return siteMetadata.url;
+		return SITE_METADATA.url;
 	}
 
 	if (process.env.VERCEL_URL) {

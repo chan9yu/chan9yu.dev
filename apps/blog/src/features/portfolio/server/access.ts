@@ -32,7 +32,6 @@ function matches(candidate: string, expected: string) {
 
 export function isUnlocked(request: NextRequest) {
 	const cookie = request.cookies.get(SESSION_COOKIE)?.value;
-
 	return cookie !== undefined && matches(cookie, sessionToken(readPassword()));
 }
 
@@ -84,5 +83,9 @@ export async function verifyPassword(request: NextRequest) {
 	}
 
 	await redis.del(key);
-	return { status: "unlocked", token: sessionToken(password) } as const;
+
+	return {
+		status: "unlocked",
+		token: sessionToken(password)
+	} as const;
 }

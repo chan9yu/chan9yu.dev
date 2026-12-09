@@ -2,9 +2,9 @@ import { Mail } from "lucide-react";
 
 import GithubIcon from "@/shared/assets/svgs/github.svg";
 import LinkedinIcon from "@/shared/assets/svgs/linkedin.svg";
-import { siteSocials } from "@/shared/config/site";
+import { SITE_SOCIALS } from "@/shared/config/site";
 
-type SocialIconName = (typeof siteSocials)[number]["iconName"];
+type SocialIconName = (typeof SITE_SOCIALS)[number]["iconName"];
 
 const ICON_MAP = {
 	Github: GithubIcon,
@@ -12,7 +12,12 @@ const ICON_MAP = {
 	Mail
 } satisfies Record<SocialIconName, unknown>;
 
-export const socialItems = siteSocials.map(({ label, href, iconName }) => {
+export const SOCIAL_ITEMS = SITE_SOCIALS.map(({ label, href, iconName }) => {
 	const Icon = ICON_MAP[iconName];
-	return { label, href, icon: <Icon className="size-4" aria-hidden /> };
+
+	return {
+		label,
+		href,
+		icon: <Icon className="size-4" aria-hidden />
+	};
 });

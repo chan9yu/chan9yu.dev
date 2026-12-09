@@ -1,9 +1,10 @@
 "use client";
 
+import { cn } from "@dev-blog/ui";
 import { ArrowUp } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { cn } from "@/shared/lib/cn";
+import { FloatingActionButton } from "./floating-action-button";
 
 const SCROLL_THRESHOLD = 300;
 
@@ -24,22 +25,19 @@ export function ScrollToTop() {
 		};
 	}, []);
 
-	const handleClick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+	const handleClick = () => {
+		window.scrollTo({ top: 0, behavior: "auto" });
+	};
 
 	return (
-		<button
-			type="button"
-			onClick={handleClick}
-			aria-label="맨 위로 이동"
-			inert={!visible ? true : undefined}
+		<div
+			inert={!visible}
 			className={cn(
-				"bg-accent text-accent-foreground hover:bg-accent/90 focus-visible:ring-ring z-floating shadow-floating fixed right-4 bottom-4 inline-flex size-11 cursor-pointer items-center justify-center rounded-full transition focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none print:hidden",
-				visible
-					? "ease-enter translate-y-0 opacity-100 duration-250"
-					: "ease-exit pointer-events-none translate-y-16 opacity-0 duration-200"
+				"fixed right-4 bottom-4 z-floating transition-opacity duration-base print:hidden",
+				visible ? "opacity-100" : "pointer-events-none opacity-0"
 			)}
 		>
-			<ArrowUp className="size-6" aria-hidden />
-		</button>
+			<FloatingActionButton label="맨 위로 이동" onClick={handleClick} icon={<ArrowUp />} />
+		</div>
 	);
 }

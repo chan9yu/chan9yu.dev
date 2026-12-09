@@ -2,25 +2,25 @@ import { ImageResponse } from "next/og";
 
 import { LOGO_MARK_WHITE_DATA_URI, OG_BACKGROUND_DATA_URI } from "@/shared/config/brand";
 import { loadPretendardFonts, PRETENDARD_FAMILY } from "@/shared/config/fonts";
-import { OG_IMAGE_SIZE, siteHostname, siteMetadata } from "@/shared/config/site";
+import { OG_IMAGE_SIZE, SITE_HOSTNAME, SITE_METADATA } from "@/shared/config/site";
 
 const MAX_TITLE = 80;
 const MAX_TAG = 32;
 const MARK_SIZE = 44;
-const CACHE_HEADERS = {
+const CACHE_HEADERS: HeadersInit = {
 	"Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800"
 };
 
 function truncate(input: string, max: number) {
-	if (input.length <= max) return input;
-	return `${input.slice(0, max - 1).trimEnd()}…`;
+	return input.length <= max ? input : `${input.slice(0, max - 1).trimEnd()}…`;
 }
 
-function isAllowedThumbnailUrl(thumbnail: string, requestHostname: string): boolean {
+function isAllowedThumbnailUrl(thumbnail: string, requestHostname: string) {
 	try {
 		const target = new URL(thumbnail);
-		if (target.protocol !== "https:" && target.protocol !== "http:") return false;
-		return target.hostname === requestHostname || target.hostname === siteHostname;
+		return target.protocol !== "https:" && target.protocol !== "http:"
+			? false
+			: target.hostname === requestHostname || target.hostname === SITE_HOSTNAME;
 	} catch {
 		return false;
 	}
@@ -30,8 +30,9 @@ export const dynamic = "force-dynamic";
 
 export function GET(req: Request) {
 	const { searchParams, origin, hostname } = new URL(req.url);
+
 	const rawTitle = searchParams.get("title")?.trim();
-	const title = truncate(rawTitle || siteMetadata.name, MAX_TITLE);
+	const title = truncate(rawTitle || SITE_METADATA.name, MAX_TITLE);
 	const tagParam = searchParams.get("tag")?.trim();
 	const tag = tagParam ? truncate(tagParam, MAX_TAG) : null;
 	const thumbnail = searchParams.get("thumbnail");
@@ -100,7 +101,7 @@ export function GET(req: Request) {
 				{title}
 			</div>
 
-			<div style={{ display: "flex", fontSize: 22, color: "#a1a1aa" }}>{siteHostname}</div>
+			<div style={{ display: "flex", fontSize: 22, color: "#a1a1aa" }}>{SITE_HOSTNAME}</div>
 		</div>,
 		{
 			...OG_IMAGE_SIZE,
