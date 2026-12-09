@@ -1,4 +1,4 @@
-import { ChevronRight } from "lucide-react";
+import { cn } from "@dev-blog/ui";
 import Link from "next/link";
 
 import { formatDate } from "@/shared/lib/format/format-date";
@@ -10,7 +10,7 @@ type PopularPostsProps = {
 
 export function PopularPosts({ posts }: PopularPostsProps) {
 	if (posts.length === 0) {
-		return <p className="text-muted-foreground text-sm">아직 포스트가 없습니다.</p>;
+		return <p className="text-small-md text-text-secondary">아직 포스트가 없습니다.</p>;
 	}
 
 	return (
@@ -19,17 +19,18 @@ export function PopularPosts({ posts }: PopularPostsProps) {
 				<li key={post.slug}>
 					<Link
 						href={`/posts/${post.slug}`}
-						className="group focus-visible:ring-ring relative flex min-h-11 flex-col justify-center rounded py-2 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+						className="group flex min-h-11 flex-col justify-center rounded-6 py-2 focus-visible:control-focus"
 					>
-						<ChevronRight
-							className="text-accent absolute top-1/2 left-0 size-3.5 -translate-y-1/2 opacity-0 transition duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 motion-safe:-translate-x-1.5 motion-safe:group-hover:translate-x-0 motion-safe:group-focus-visible:translate-x-0"
-							aria-hidden
-						/>
-						<div className="flex flex-col gap-1.25 transition-transform duration-200 motion-safe:group-hover:translate-x-5 motion-safe:group-focus-visible:translate-x-5">
-							<h3 className="text-card-foreground group-hover:text-accent group-focus-visible:text-accent text-13 line-clamp-2 leading-snug font-semibold transition-colors">
+						<div className="flex flex-col gap-1">
+							<h3
+								className={cn(
+									"line-clamp-2 text-label-md text-text-primary",
+									"transition-colors group-hover:text-accent-default"
+								)}
+							>
 								{post.title}
 							</h3>
-							<time className="text-muted-foreground text-chip block tabular-nums" dateTime={post.date}>
+							<time className="block text-caption-md text-text-tertiary tabular-nums" dateTime={post.date}>
 								{formatDate(post.date)}
 							</time>
 						</div>

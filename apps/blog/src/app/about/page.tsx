@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 
+import { AboutProfile } from "@/features/about/components/about-profile";
+import { getAboutContent } from "@/features/about/server/get-about-content";
+import { CustomMdx } from "@/features/reading/components/custom-mdx";
 import { Container } from "@/shared/components/container";
-import { getSiteUrl, siteMetadata, siteSocials } from "@/shared/config/site";
+import { getSiteUrl, SITE_METADATA, SITE_SOCIALS } from "@/shared/config/site";
 import { buildMetadata } from "@/shared/seo/build-metadata";
 import { buildProfilePageJsonLd } from "@/shared/seo/json-ld";
 import { JsonLdScript } from "@/shared/seo/json-ld-script";
-
-import { AboutProfile } from "./about-profile";
 
 export const metadata: Metadata = buildMetadata({
 	title: "프론트엔드 개발자 여찬규 소개",
@@ -15,21 +16,23 @@ export const metadata: Metadata = buildMetadata({
 	path: "/about"
 });
 
-const profilePageJsonLd = buildProfilePageJsonLd({
+const PROFILE_PAGE_JSON_LD = buildProfilePageJsonLd({
 	siteUrl: getSiteUrl(),
-	name: siteMetadata.author,
-	alternateName: siteMetadata.name,
-	image: siteMetadata.avatar,
-	sameAs: siteSocials.filter((social) => !social.href.startsWith("mailto:")).map((social) => social.href)
+	name: SITE_METADATA.author,
+	alternateName: SITE_METADATA.name,
+	image: SITE_METADATA.avatar,
+	sameAs: SITE_SOCIALS.filter((social) => !social.href.startsWith("mailto:")).map((social) => social.href)
 });
 
 export default function AboutPage() {
 	return (
 		<>
-			<JsonLdScript id="profile-page-json-ld" data={profilePageJsonLd} />
+			<JsonLdScript id="profile-page-json-ld" data={PROFILE_PAGE_JSON_LD} />
 			<Container>
-				<div className="short:pt-6 w420:pt-16 pt-10 pb-10 lg:pb-14">
-					<AboutProfile />
+				<div className="pt-10 w420:pt-16 short:pt-6">
+					<AboutProfile>
+						<CustomMdx source={getAboutContent()} />
+					</AboutProfile>
 				</div>
 			</Container>
 		</>

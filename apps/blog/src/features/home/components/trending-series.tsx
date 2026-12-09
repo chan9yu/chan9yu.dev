@@ -1,4 +1,4 @@
-import { ChevronRight } from "lucide-react";
+import { cn } from "@dev-blog/ui";
 import Link from "next/link";
 
 import type { PostSummary } from "@/shared/types/post";
@@ -10,7 +10,7 @@ type TrendingSeriesProps = {
 
 export function TrendingSeries({ series }: TrendingSeriesProps) {
 	if (series.length === 0) {
-		return <p className="text-muted-foreground text-sm">아직 시리즈가 없습니다.</p>;
+		return <p className="text-small-md text-text-secondary">아직 시리즈가 없습니다.</p>;
 	}
 
 	return (
@@ -19,16 +19,20 @@ export function TrendingSeries({ series }: TrendingSeriesProps) {
 				<li key={item.slug}>
 					<Link
 						href={`/series/${item.slug}`}
-						className="group focus-visible:ring-ring relative -my-1 flex items-center justify-between gap-3 rounded py-1 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+						className={cn(
+							"group -my-1 flex items-center justify-between gap-3 py-1",
+							"rounded-6 focus-visible:control-focus"
+						)}
 					>
-						<ChevronRight
-							className="text-accent absolute top-1/2 left-0 size-3.5 -translate-y-1/2 opacity-0 transition duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 motion-safe:-translate-x-1.5 motion-safe:group-hover:translate-x-0 motion-safe:group-focus-visible:translate-x-0"
-							aria-hidden
-						/>
-						<span className="text-card-foreground group-hover:text-accent group-focus-visible:text-accent line-clamp-1 text-sm font-medium transition duration-200 motion-safe:group-hover:translate-x-5 motion-safe:group-focus-visible:translate-x-5">
+						<span
+							className={cn(
+								"line-clamp-1 text-label-md text-text-primary",
+								"transition-colors group-hover:text-accent-default"
+							)}
+						>
 							{item.name}
 						</span>
-						<span className="text-muted-foreground shrink-0 text-xs tabular-nums">{item.posts.length}편</span>
+						<span className="shrink-0 text-caption-md text-text-tertiary tabular-nums">{item.posts.length}편</span>
 					</Link>
 				</li>
 			))}

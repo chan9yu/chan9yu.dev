@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+import { SidebarTitle } from "@/shared/components/sidebar-title";
+
 type SidebarSectionProps = {
 	title: string;
 	titleId: string;
@@ -8,11 +10,10 @@ type SidebarSectionProps = {
 
 export function SidebarSection({ title, titleId, children }: SidebarSectionProps) {
 	return (
-		<section aria-labelledby={titleId} className="space-y-2.5">
-			<h2 id={titleId} className="text-foreground tracking-flat flex items-center gap-2 text-xs font-bold">
-				<span className="bg-accent size-1.25 shrink-0 rounded-full" aria-hidden />
+		<section aria-labelledby={titleId} className="space-y-2.5 pb-6 last:pb-0">
+			<SidebarTitle id={titleId}>
 				<span lang="en">{title}</span>
-			</h2>
+			</SidebarTitle>
 			{children}
 		</section>
 	);

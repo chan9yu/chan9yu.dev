@@ -1,8 +1,9 @@
+import { Button, cn } from "@dev-blog/ui";
 import Link from "next/link";
 
 import { getPublicPosts } from "@/features/posts/server/get-public-posts";
-import { Button } from "@/shared/components/button";
 import { Container } from "@/shared/components/container";
+import { SidebarTitle } from "@/shared/components/sidebar-title";
 import { formatDate } from "@/shared/lib/format/format-date";
 
 export { NOT_FOUND_METADATA as metadata } from "@/shared/seo/build-metadata";
@@ -14,40 +15,38 @@ export default function NotFound() {
 
 	return (
 		<Container>
-			<div className="flex flex-col items-start pt-10 pb-6">
-				<span className="bg-logo-mark mb-7 block size-11 opacity-55" aria-hidden />
-				<p className="text-text-tertiary text-13 mb-3 font-mono tracking-widest">404 NOT FOUND</p>
-				<h1 className="text-foreground tracking-hero mb-4 text-3xl leading-tight font-extrabold text-pretty">
-					찾으시는 페이지가 없습니다
-				</h1>
-				<p className="text-muted-foreground leading-prose mb-8 max-w-prose text-base text-pretty">
-					주소가 바뀌었거나 삭제된 글일 수 있습니다. 아래에서 다시 찾아보세요.
-				</p>
-				<div className="mb-11 flex flex-wrap gap-2">
-					<Button href="/" variant="accent">
-						홈으로
-					</Button>
-					<Button href="/posts">전체 포스트</Button>
+			<div className="space-y-25 pt-10">
+				<div>
+					<p className="mb-3 font-mono text-mono-md text-text-secondary">404 NOT FOUND</p>
+					<h1 className="mb-4 text-h2-sm text-text-primary w500:text-h2-md">찾으시는 페이지가 없습니다</h1>
+					<p className="mb-8 text-body-md text-text-secondary">
+						주소가 바뀌었거나 삭제된 글일 수 있습니다. 아래에서 다시 찾아보세요.
+					</p>
+					<div className="flex flex-wrap gap-2">
+						<Button as={Link} href="/" size="md">
+							홈으로
+						</Button>
+						<Button as={Link} href="/posts" size="md" kind="gray">
+							전체 포스트
+						</Button>
+					</div>
 				</div>
-
 				{recentPosts.length > 0 && (
 					<section aria-labelledby="not-found-recent" className="w-full">
-						<h2
-							id="not-found-recent"
-							className="text-foreground tracking-flat mb-2.5 flex items-center gap-2 text-xs font-bold"
-						>
-							<span className="bg-accent size-1.25 shrink-0 rounded-full" aria-hidden />
-							최근 글
-						</h2>
+						<SidebarTitle id="not-found-recent">최근 글</SidebarTitle>
 						<ul>
 							{recentPosts.map((post) => (
 								<li key={post.slug}>
 									<Link
 										href={`/posts/${post.slug}`}
-										className="border-border-subtle hover:text-accent focus-visible:ring-ring focus-visible:text-accent flex min-h-11 items-center justify-between gap-4 border-b py-3 transition-colors focus-visible:ring-2 focus-visible:outline-none"
+										className={cn(
+											"flex min-h-11 items-center justify-between gap-4 py-3",
+											"border-b border-border-subtle text-text-primary",
+											"transition-colors hover:text-accent-default focus-visible:control-focus"
+										)}
 									>
-										<span className="line-clamp-2 text-sm leading-relaxed font-semibold text-pretty">{post.title}</span>
-										<time className="text-text-tertiary text-chip shrink-0 tabular-nums" dateTime={post.date}>
+										<span className="line-clamp-2 text-label-md">{post.title}</span>
+										<time className="shrink-0 text-caption-md text-text-tertiary tabular-nums" dateTime={post.date}>
 											{formatDate(post.date)}
 										</time>
 									</Link>
