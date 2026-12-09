@@ -9,7 +9,7 @@ export async function gotoAndWaitForHydration(page: Page, path: string) {
 	await page.emulateMedia({ colorScheme: "dark" });
 	await page.goto(path);
 
-	const hydratedThemeToggle = page.getByRole("button", { name: "라이트 모드로 변경" });
+	const hydratedThemeToggle = page.getByRole("button", { name: "어두운 화면", pressed: true });
 	await expect(hydratedThemeToggle).toBeVisible({ timeout: HYDRATION_TIMEOUT_MS });
 }
 
