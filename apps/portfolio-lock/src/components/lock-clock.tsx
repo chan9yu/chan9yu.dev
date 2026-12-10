@@ -5,7 +5,7 @@ export function LockClock() {
 	const { now } = useClock();
 
 	return (
-		<div aria-hidden="true" className="desktop:hidden flex flex-col items-center gap-0.5 pt-9">
+		<div aria-hidden="true" className="flex flex-col items-center gap-0.5 pt-9 desktop:hidden">
 			<p className="text-small-md text-desktop-text-dim">{formatLongDate(now)}</p>
 			<time dateTime={now.toISOString()} className="text-display-md text-desktop-text">
 				{formatHourMinute(now)}

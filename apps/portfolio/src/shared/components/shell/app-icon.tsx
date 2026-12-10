@@ -54,18 +54,18 @@ function IconArtwork({ art }: IconArtworkProps) {
 			return <img src={art.src} alt="" className="size-full" />;
 		case "glyph":
 			return (
-				<span className={cn("rounded-app-tile grid size-7/8 place-items-center", art.tile)}>
+				<span className={cn("grid size-7/8 place-items-center rounded-app-tile", art.tile)}>
 					<art.Glyph className="size-4/7 text-white" strokeWidth={2.5} />
 				</span>
 			);
 		case "mark":
 			return (
-				<span className={cn("rounded-app-tile grid size-7/8 place-items-center", art.tile)}>
+				<span className={cn("grid size-7/8 place-items-center rounded-app-tile", art.tile)}>
 					<img src={art.src} alt="" className="size-9/14" />
 				</span>
 			);
 		case "cover":
-			return <img src={art.src} alt="" className="rounded-app-tile size-7/8 object-cover" />;
+			return <img src={art.src} alt="" className="size-7/8 rounded-app-tile object-cover" />;
 	}
 }
 
@@ -76,7 +76,7 @@ type AppIconProps = {
 
 export function AppIcon({ name, size }: AppIconProps) {
 	return (
-		<span aria-hidden className={cn("drop-shadow-app-icon grid shrink-0 place-items-center", ICON_SIZE_CLASSES[size])}>
+		<span aria-hidden className={cn("grid shrink-0 place-items-center drop-shadow-app-icon", ICON_SIZE_CLASSES[size])}>
 			<IconArtwork art={ICON_ART[name]} />
 		</span>
 	);

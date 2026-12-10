@@ -11,8 +11,10 @@ export interface WindowParent {
 	href: string;
 }
 
-const FOCUS_RING_CLASS = "focus-visible:outline-focus-ring focus-visible:outline-2 focus-visible:outline-offset-2";
-const WINDOW_CONTROL_CLASS = cn("rounded-6 grid size-4.5 shrink-0 cursor-pointer place-items-center", FOCUS_RING_CLASS);
+const WINDOW_CONTROL_CLASS = cn(
+	"grid size-4.5 shrink-0 place-items-center rounded-6",
+	"cursor-pointer focus-visible:control-focus"
+);
 const FEEDBACK_DURATION_MS = 1600;
 
 const COPY_STATUS_MESSAGE: Record<CopyStatus, string> = {
@@ -44,9 +46,9 @@ function CopyLinkButton({ to }: CopyLinkButtonProps) {
 	const { copy, status } = useClipboard(FEEDBACK_DURATION_MS);
 	const Icon = COPY_STATUS_ICON[status];
 
-	function handleCopyLink() {
+	const handleCopyLink = () => {
 		void copy(new URL(href, window.location.origin).href);
-	}
+	};
 
 	return (
 		<>
@@ -54,8 +56,9 @@ function CopyLinkButton({ to }: CopyLinkButtonProps) {
 				type="button"
 				onClick={handleCopyLink}
 				className={cn(
-					"rounded-8 text-caption-md text-text-secondary hover:text-text-primary flex h-7 cursor-pointer items-center gap-1.5 px-2",
-					FOCUS_RING_CLASS
+					"flex h-7 items-center gap-1.5 rounded-8 px-2",
+					"text-caption-md text-text-secondary",
+					"cursor-pointer hover:text-text-primary focus-visible:control-focus"
 				)}
 			>
 				<Icon aria-hidden size={14} nonScalingStroke />
@@ -105,17 +108,17 @@ export function WindowTitleBar({
 	const titleColorClass = isTerminal ? "text-terminal-dim" : isFront ? "text-text-primary" : "text-text-secondary";
 	const MaximizeIcon = isMaximized ? Minimize2 : Maximize2;
 
-	function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
+	const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
 		if (!isInteractive(event.target)) {
 			onPointerDown(event);
 		}
-	}
+	};
 
-	function handleDoubleClick(event: MouseEvent<HTMLDivElement>) {
+	const handleDoubleClick = (event: MouseEvent<HTMLDivElement>) => {
 		if (!isInteractive(event.target)) {
 			onToggleMaximize();
 		}
-	}
+	};
 
 	return (
 		<div
@@ -158,14 +161,17 @@ export function WindowTitleBar({
 					<>
 						<Link
 							to={parent.href}
-							className={cn("rounded-6 text-small-md text-text-secondary hover:text-text-primary", FOCUS_RING_CLASS)}
+							className={cn(
+								"rounded-6 text-small-md text-text-secondary",
+								"hover:text-text-primary focus-visible:control-focus"
+							)}
 						>
 							{parent.title}
 						</Link>
-						<ChevronRight aria-hidden size={14} className="text-text-tertiary shrink-0" nonScalingStroke />
+						<ChevronRight aria-hidden size={14} className="shrink-0 text-text-tertiary" nonScalingStroke />
 					</>
 				)}
-				<span className={cn("text-small-strong truncate", titleColorClass)}>{title}</span>
+				<span className={cn("truncate text-small-strong", titleColorClass)}>{title}</span>
 			</h2>
 			<div className="flex w-30 shrink-0 justify-end">
 				{parent !== null && href !== null && <CopyLinkButton to={href} />}

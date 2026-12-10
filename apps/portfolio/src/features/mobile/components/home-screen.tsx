@@ -9,8 +9,6 @@ import { HomeIndicator } from "./home-indicator";
 import { LaunchLink } from "./launch-link";
 import { StatusBar } from "./status-bar";
 
-const FOCUS_RING_CLASS = "focus-visible:outline-focus-ring focus-visible:outline-2 focus-visible:outline-offset-2";
-
 const WIDGET_CLASSES: Record<WidgetSize, { cell: string; frame: string }> = {
 	small: { cell: "col-span-2", frame: "aspect-square" },
 	medium: { cell: "col-span-4", frame: "h-38.5" },
@@ -35,10 +33,10 @@ type HomeScreenProps = {
 
 export function HomeScreen({ layout, formFactor, searchPath }: HomeScreenProps) {
 	return (
-		<div className="px-safe-area flex min-h-dvh flex-col">
+		<div className="flex min-h-dvh flex-col px-safe-area">
 			<StatusBar />
 			<main className="relative isolate flex flex-1 flex-col">
-				<div aria-hidden className="bg-home-cells absolute inset-0 -z-10" />
+				<div aria-hidden className="absolute inset-0 -z-10 bg-home-cells" />
 				<h1 className="sr-only">홈</h1>
 				<div className={cn("grid justify-between", HOME_GRID_CLASSES[formFactor])}>
 					{layout.widgets.map((slot) => (
@@ -53,8 +51,9 @@ export function HomeScreen({ layout, formFactor, searchPath }: HomeScreenProps) 
 						<Link
 							to={searchPath}
 							className={cn(
-								"rounded-16 border-dock-edge bg-dock-glass text-caption-md text-desktop-text-dim flex h-8 items-center gap-1.5 border pr-3.5 pl-3",
-								FOCUS_RING_CLASS
+								"flex h-8 items-center gap-1.5 pr-3.5 pl-3",
+								"rounded-16 border border-dock-edge bg-dock-glass",
+								"text-caption-md text-desktop-text-dim focus-visible:control-focus"
 							)}
 						>
 							<Search aria-hidden size={14} nonScalingStroke />
@@ -63,7 +62,7 @@ export function HomeScreen({ layout, formFactor, searchPath }: HomeScreenProps) 
 						<nav
 							aria-label="독"
 							className={cn(
-								"rounded-32 border-dock-edge bg-dock-glass shadow-dock flex border py-3.5 backdrop-blur-md",
+								"flex rounded-32 border border-dock-edge bg-dock-glass py-3.5 shadow-dock backdrop-blur-md",
 								DOCK_CLASSES[formFactor]
 							)}
 						>
@@ -72,7 +71,7 @@ export function HomeScreen({ layout, formFactor, searchPath }: HomeScreenProps) 
 									key={item.label}
 									launch={item.target}
 									label={item.label}
-									className={cn("rounded-12 shrink-0", FOCUS_RING_CLASS)}
+									className="shrink-0 rounded-12 focus-visible:control-focus"
 								>
 									<AppIcon name={item.icon} size={60} />
 								</LaunchLink>
@@ -116,10 +115,10 @@ function HomeApp({ app, iconSize }: HomeAppProps) {
 	return (
 		<LaunchLink
 			launch={app.target}
-			className={cn("rounded-12 flex flex-col items-center gap-1.5 justify-self-center", FOCUS_RING_CLASS)}
+			className={cn("flex flex-col items-center gap-1.5 justify-self-center", "rounded-12 focus-visible:control-focus")}
 		>
 			<AppIcon name={app.icon} size={iconSize} />
-			<span className="text-caption-md text-desktop-text whitespace-nowrap">{app.label}</span>
+			<span className="text-caption-md whitespace-nowrap text-desktop-text">{app.label}</span>
 		</LaunchLink>
 	);
 }

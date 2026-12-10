@@ -40,7 +40,7 @@ export function useSearchCombobox(items: readonly SearchItem[], initialActiveInd
 		[navigate, shouldReplaceHistory]
 	);
 
-	function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+	const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
 		const isComposing = event.nativeEvent.isComposing;
 		if (isComposing || results.length === 0) {
 			return;
@@ -57,7 +57,7 @@ export function useSearchCombobox(items: readonly SearchItem[], initialActiveInd
 			event.preventDefault();
 			openItem(activeItem);
 		}
-	}
+	};
 
 	return {
 		query,

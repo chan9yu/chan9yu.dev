@@ -2,7 +2,7 @@ import { Button } from "@dev-blog/ui";
 
 export function PageLoading() {
 	return (
-		<p role="status" className="text-small-md p-4">
+		<p role="status" className="p-4 text-small-md">
 			불러오는 중입니다.
 		</p>
 	);

@@ -20,10 +20,10 @@ export function SplitScreen({ list, detail, params, searchPath }: SplitScreenPro
 	const { pathname } = useLocation();
 
 	return (
-		<div className="px-safe-area flex h-dvh flex-col">
+		<div className="flex h-dvh flex-col px-safe-area">
 			<StatusBar />
 			<main className="flex min-h-0 flex-1">
-				<section aria-label={list.title} className="border-border-default flex w-93.75 shrink-0 flex-col border-r">
+				<section aria-label={list.title} className="flex w-93.75 shrink-0 flex-col border-r border-border-default">
 					<NavigationBar back={list.back} />
 					<div className="relative flex-1 overflow-y-auto">
 						<ScreenContent app={list.app} title={list.title} params={params} />

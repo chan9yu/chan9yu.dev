@@ -1,3 +1,4 @@
+import { cn } from "@dev-blog/ui";
 import type { ComponentType, SyntheticEvent } from "react";
 import { useEffect, useRef } from "react";
 
@@ -25,10 +26,10 @@ export function SearchOverlay({ title, placement, Content, params, onClose }: Se
 		return () => dialog.close();
 	}, []);
 
-	function handleCancel(event: SyntheticEvent<HTMLDialogElement>) {
+	const handleCancel = (event: SyntheticEvent<HTMLDialogElement>) => {
 		event.preventDefault();
 		onClose();
-	}
+	};
 
 	return (
 		<dialog
@@ -36,15 +37,25 @@ export function SearchOverlay({ title, placement, Content, params, onClose }: Se
 			aria-label={title}
 			onCancel={handleCancel}
 			style={{ paddingTop: `min(${placement.top}px, 20dvh)` }}
-			className="fixed inset-0 m-0 size-full max-h-none max-w-none overflow-hidden bg-transparent p-0 backdrop:bg-transparent"
+			className={cn(
+				"fixed inset-0 m-0 size-full max-h-none max-w-none overflow-hidden p-0",
+				"bg-transparent backdrop:bg-transparent"
+			)}
 		>
 			<div
 				aria-hidden
 				onClick={onClose}
-				className="bg-overlay-scrim/32 duration-fast absolute inset-0 transition-opacity motion-reduce:duration-100 starting:opacity-0"
+				className={cn(
+					"absolute inset-0 bg-overlay-scrim/32",
+					"transition-opacity duration-fast motion-reduce:duration-100 starting:opacity-0"
+				)}
 			/>
 			<div
-				className="duration-fast ease-move relative mx-auto flex max-h-full flex-col transition motion-reduce:duration-100 starting:opacity-0 motion-safe:starting:-translate-y-2"
+				className={cn(
+					"relative mx-auto flex max-h-full flex-col",
+					"transition duration-fast ease-move starting:opacity-0",
+					"motion-reduce:duration-100 motion-safe:starting:-translate-y-2"
+				)}
 				style={{ width: placement.width }}
 			>
 				<PresentationContext value="window">

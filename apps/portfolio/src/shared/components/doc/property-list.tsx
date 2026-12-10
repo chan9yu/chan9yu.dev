@@ -25,14 +25,14 @@ export function Property({ icon: Icon, name, children }: PropertyProps) {
 		<div className="flex items-start gap-2">
 			<dt
 				className={cn(
-					"text-small-md text-text-tertiary flex shrink-0 items-center gap-2",
+					"flex shrink-0 items-center gap-2 text-small-md text-text-tertiary",
 					presentation === "screen" ? "w-24" : "w-37"
 				)}
 			>
 				<Icon aria-hidden className="shrink-0" size={16} nonScalingStroke strokeWidth={1.6} />
 				{name}
 			</dt>
-			<dd className="text-small-md text-text-primary flex min-w-0 flex-1 flex-wrap items-center gap-1.5 py-1.25">
+			<dd className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5 py-1.25 text-small-md text-text-primary">
 				{children}
 			</dd>
 		</div>

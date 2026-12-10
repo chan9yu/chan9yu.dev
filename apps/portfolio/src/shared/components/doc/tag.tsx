@@ -10,7 +10,7 @@ export function Tag({ tone, children }: TagProps) {
 	return (
 		<span
 			className={cn(
-				"rounded-6 text-caption-md inline-flex items-center px-2 py-0.5 whitespace-nowrap",
+				"inline-flex items-center rounded-6 px-2 py-0.5 text-caption-md whitespace-nowrap",
 				tone === "accent" ? "bg-accent-subtle text-accent-default" : "bg-bg-muted text-text-secondary"
 			)}
 		>

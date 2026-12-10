@@ -11,17 +11,17 @@ import type { MenuItem } from "../../../shared/types/layout";
 import type { OpenWindowHandler } from "./launch-control";
 import { LaunchControl } from "./launch-control";
 
-const FOCUS_RING_CLASS = "focus-visible:outline-focus-ring focus-visible:outline-2 focus-visible:outline-offset-2";
 const SEARCH_BUTTON_CLASS = cn(
-	"bg-bg-default relative flex h-8 w-42 cursor-pointer items-center gap-1.5 rounded-full pr-1.5 pl-3",
-	FOCUS_RING_CLASS
+	"relative flex h-8 w-42 items-center gap-1.5 pr-1.5 pl-3",
+	"rounded-full bg-bg-default",
+	"cursor-pointer focus-visible:control-focus"
 );
 
 function MenuClock() {
 	const { now } = useClock();
 
 	return (
-		<time dateTime={now.toISOString()} className="text-caption-md text-desktop-text-dim px-1">
+		<time dateTime={now.toISOString()} className="px-1 text-caption-md text-desktop-text-dim">
 			{formatDateTime(now)}
 		</time>
 	);
@@ -36,9 +36,9 @@ type MenuBarProps = {
 };
 
 export function MenuBar({ items, currentPath, toRouteHref, onOpenSearch, onOpenWindow }: MenuBarProps) {
-	function handleSearchClick(event: MouseEvent<HTMLButtonElement>) {
+	const handleSearchClick = (event: MouseEvent<HTMLButtonElement>) => {
 		onOpenSearch(event.currentTarget);
-	}
+	};
 
 	return (
 		<header className="relative z-30 flex h-11 items-center justify-between pr-3 pl-4">
@@ -46,11 +46,11 @@ export function MenuBar({ items, currentPath, toRouteHref, onOpenSearch, onOpenW
 				<Link
 					to={toRouteHref("/")}
 					className={cn(
-						"rounded-8 text-label-md text-desktop-text flex h-10 items-center gap-2 pr-2 font-bold",
-						FOCUS_RING_CLASS
+						"flex h-10 items-center gap-2 rounded-8 pr-2",
+						"text-label-md font-bold text-desktop-text focus-visible:control-focus"
 					)}
 				>
-					<img src={blogFavicon} alt="" className="rounded-6 size-5 border border-white/16" />
+					<img src={blogFavicon} alt="" className="size-5 rounded-6 border border-white/16" />
 					개발자 여찬규
 				</Link>
 				<ul className="flex items-center">
@@ -65,9 +65,8 @@ export function MenuBar({ items, currentPath, toRouteHref, onOpenSearch, onOpenW
 									toRouteHref={toRouteHref}
 									onOpenWindow={onOpenWindow}
 									className={cn(
-										"rounded-8 text-label-md flex h-10 items-center px-3",
-										isCurrent ? "text-desktop-text" : "text-desktop-text-dim hover:text-desktop-text",
-										FOCUS_RING_CLASS
+										"flex h-10 items-center rounded-8 px-3 text-label-md focus-visible:control-focus",
+										isCurrent ? "text-desktop-text" : "text-desktop-text-dim hover:text-desktop-text"
 									)}
 								>
 									{item.label}
@@ -85,15 +84,19 @@ export function MenuBar({ items, currentPath, toRouteHref, onOpenSearch, onOpenW
 					onClick={handleSearchClick}
 					className={SEARCH_BUTTON_CLASS}
 				>
-					<Search aria-hidden className="text-text-tertiary shrink-0" size={15} nonScalingStroke />
-					<span className="text-caption-md text-text-tertiary min-w-0 flex-1 text-left">검색</span>
+					<Search aria-hidden className="shrink-0 text-text-tertiary" size={15} nonScalingStroke />
+					<span className="min-w-0 flex-1 text-left text-caption-md text-text-tertiary">검색</span>
 					<span
 						aria-hidden
-						className="border-border-control pointer-events-none absolute inset-0 rounded-full border"
+						className="pointer-events-none absolute inset-0 rounded-full border border-border-control"
 					/>
 					<kbd
 						aria-hidden
-						className="rounded-6 border-border-default text-key-md text-text-tertiary inline-flex h-5 shrink-0 items-center border px-1.5 font-sans"
+						className={cn(
+							"inline-flex h-5 shrink-0 items-center px-1.5",
+							"rounded-6 border border-border-default",
+							"font-sans text-key-md text-text-tertiary"
+						)}
 					>
 						⌘K
 					</kbd>

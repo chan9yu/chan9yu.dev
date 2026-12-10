@@ -1,3 +1,4 @@
+import { cn } from "@dev-blog/ui";
 import { ArrowUpRight, Calendar, Code, Link as LinkIcon, Play, User } from "lucide-react";
 import { Fragment, useId } from "react";
 
@@ -24,12 +25,12 @@ function ProductIntro({ product }: ProductIntroProps) {
 	return (
 		<div className="flex flex-col gap-4">
 			<div className="flex flex-col gap-2">
-				<div className="rounded-16 bg-bg-muted grid aspect-video place-items-center">
+				<div className="grid aspect-video place-items-center rounded-16 bg-bg-muted">
 					<button
 						type="button"
 						disabled
 						aria-label={`${product.name} 소개 영상 재생`}
-						className="bg-bg-default grid size-14 place-items-center rounded-full"
+						className="grid size-14 place-items-center rounded-full bg-bg-default"
 					>
 						<Play aria-hidden className="text-text-primary" size={22} nonScalingStroke strokeWidth={2} />
 					</button>
@@ -68,7 +69,10 @@ function ProductProperties({ product }: ProductPropertiesProps) {
 					href={product.site.href}
 					target="_blank"
 					rel="noreferrer"
-					className="rounded-6 focus-visible:outline-focus-ring inline-flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-2"
+					className={cn(
+						"inline-flex items-center gap-1.5 rounded-6",
+						"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+					)}
 				>
 					<span className="underline">{product.site.label}</span>
 					<ArrowUpRight aria-hidden className="text-text-tertiary" size={14} nonScalingStroke strokeWidth={2} />
@@ -105,7 +109,7 @@ export function ProductPage({ product }: ProductPageProps) {
 				title={product.name}
 				summary={isScreen ? null : <ProductIntro product={product} />}
 			>
-				<p className="text-body-md text-text-secondary pt-1.5">{product.summary}</p>
+				<p className="pt-1.5 text-body-md text-text-secondary">{product.summary}</p>
 				<ProductProperties product={product} />
 			</PageHeader>
 			{isScreen && (

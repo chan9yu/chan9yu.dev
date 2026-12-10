@@ -16,7 +16,7 @@ function StackedRow({ row, columnCount }: StackedRowProps) {
 	const detailCells = hasTrailingCell ? remainingCells.slice(0, -1) : remainingCells;
 
 	return (
-		<li className="border-border-subtle flex flex-col gap-1 border-t py-3">
+		<li className="flex flex-col gap-1 border-t border-border-subtle py-3">
 			<div className="flex items-center justify-between gap-2">
 				<span className="text-small-strong text-text-primary">{firstCell}</span>
 				{trailingCell}
@@ -51,9 +51,9 @@ export function DocTable({ columns, rows }: DocTableProps) {
 	return (
 		<table className="w-full border-collapse text-left">
 			<thead>
-				<tr className="border-border-subtle border-y">
+				<tr className="border-y border-border-subtle">
 					{columns.map((column) => (
-						<th key={column} scope="col" className="text-caption-md text-text-tertiary px-2 py-2">
+						<th key={column} scope="col" className="px-2 py-2 text-caption-md text-text-tertiary">
 							{column}
 						</th>
 					))}
@@ -61,9 +61,9 @@ export function DocTable({ columns, rows }: DocTableProps) {
 			</thead>
 			<tbody>
 				{rows.map((row, rowIndex) => (
-					<tr key={rowIndex} className="border-border-subtle border-b last:border-b-0">
+					<tr key={rowIndex} className="border-b border-border-subtle last:border-b-0">
 						{row.map((cell, cellIndex) => (
-							<td key={cellIndex} className="text-small-md text-text-primary px-2 py-2.5 align-top">
+							<td key={cellIndex} className="px-2 py-2.5 align-top text-small-md text-text-primary">
 								{cell}
 							</td>
 						))}

@@ -18,7 +18,10 @@ function ProductWidget({ product }: ProductWidgetProps) {
 		<Link
 			to={toProductPath(product)}
 			className={cn(
-				"rounded-widget focus-visible:outline-focus-ring flex size-full flex-col justify-between bg-linear-to-br from-8% to-92% p-4 break-keep focus-visible:outline-2 focus-visible:outline-offset-2 md:px-5 md:py-4.5",
+				"flex size-full flex-col justify-between p-4",
+				"rounded-widget bg-linear-to-br from-8% to-92% break-keep",
+				"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
+				"md:px-5 md:py-4.5",
 				WIDGET_TONE[product.slug]
 			)}
 		>

@@ -1,3 +1,4 @@
+import { cn } from "@dev-blog/ui";
 import { useLayoutEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 
@@ -31,7 +32,7 @@ export function Terminal({ documents }: TerminalProps) {
 		}
 	}, [entries]);
 
-	function handleCommand(command: string) {
+	const handleCommand = (command: string) => {
 		const { output, action } = runCommand(command, documents);
 		setEntries((previous) => [...previous, { id: previous.length, command, output, isAnimated: true }]);
 
@@ -44,10 +45,10 @@ export function Terminal({ documents }: TerminalProps) {
 		if (action?.kind === "close") {
 			appWindow.close();
 		}
-	}
+	};
 
 	return (
-		<div className="bg-terminal-bg text-mono-md text-terminal-text flex h-full flex-col font-mono scheme-dark">
+		<div className="flex h-full flex-col bg-terminal-bg font-mono text-mono-md text-terminal-text scheme-dark">
 			<div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
 				<div className="flex flex-col gap-3.5 px-5 py-4">
 					<div role="log" aria-label="터미널 출력" className="flex flex-col gap-3.5">
@@ -58,7 +59,7 @@ export function Terminal({ documents }: TerminalProps) {
 					<TerminalPrompt history={history} onSubmit={handleCommand} />
 				</div>
 			</div>
-			<div className="border-terminal-line flex flex-wrap items-center gap-2 border-t px-5 py-2.5">
+			<div className="flex flex-wrap items-center gap-2 border-t border-terminal-line px-5 py-2.5">
 				<span className="text-terminal-dim">눌러서 실행</span>
 				{SHORTCUT_COMMANDS.map((command) => {
 					const handleClick = () => handleCommand(command);
@@ -68,7 +69,11 @@ export function Terminal({ documents }: TerminalProps) {
 							key={command}
 							type="button"
 							onClick={handleClick}
-							className="border-terminal-line rounded-8 focus-visible:outline-terminal-accent h-7 cursor-pointer border px-2.5 focus-visible:outline-2 focus-visible:outline-offset-2"
+							className={cn(
+								"h-7 cursor-pointer px-2.5",
+								"rounded-8 border border-terminal-line",
+								"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal-accent"
+							)}
 						>
 							{command}
 						</button>

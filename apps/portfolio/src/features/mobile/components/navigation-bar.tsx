@@ -1,3 +1,4 @@
+import { cn } from "@dev-blog/ui";
 import { ArrowLeft, Search } from "lucide-react";
 import { Link } from "react-router";
 
@@ -17,7 +18,11 @@ export function NavigationBar({ back, searchPath }: NavigationBarProps) {
 			{back && (
 				<Link
 					to={back.to}
-					className="rounded-10 text-small-md text-accent-default focus-visible:outline-focus-ring flex h-9 items-center gap-0.5 pr-2.5 pl-1.5 focus-visible:outline-2 focus-visible:outline-offset-2"
+					className={cn(
+						"flex h-9 items-center gap-0.5 pr-2.5 pl-1.5",
+						"rounded-10 text-small-md text-accent-default",
+						"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+					)}
 				>
 					<ArrowLeft aria-hidden size={18} nonScalingStroke />
 					{back.label}
@@ -27,7 +32,11 @@ export function NavigationBar({ back, searchPath }: NavigationBarProps) {
 				<Link
 					to={searchPath}
 					aria-label="검색"
-					className="rounded-10 text-accent-default focus-visible:outline-focus-ring ml-auto grid size-9 place-items-center focus-visible:outline-2 focus-visible:outline-offset-2"
+					className={cn(
+						"ml-auto grid size-9 place-items-center",
+						"rounded-10 text-accent-default",
+						"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+					)}
 				>
 					<Search aria-hidden size={18} nonScalingStroke />
 				</Link>

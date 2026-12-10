@@ -16,7 +16,7 @@ type FeaturedProjectSectionProps = {
 function FeaturedProjectSection({ isScreen }: FeaturedProjectSectionProps) {
 	return (
 		<section className={cn("flex flex-col", isScreen ? "rounded-24 bg-bg-default p-5" : "pt-7")}>
-			<div className="text-text-primary flex flex-col gap-2.5">
+			<div className="flex flex-col gap-2.5 text-text-primary">
 				<h2 className={isScreen ? "text-h3-sm" : "text-h3-md"}>{featuredProject.name}</h2>
 				<p className="text-body-md">{featuredProject.description}</p>
 			</div>
@@ -39,7 +39,7 @@ function FeaturedProjectSection({ isScreen }: FeaturedProjectSectionProps) {
 							src={screenshot.src}
 							alt={screenshot.alt}
 							loading="lazy"
-							className="rounded-store-screenshot aspect-110/239 w-full object-cover"
+							className="aspect-110/239 w-full rounded-store-screenshot object-cover"
 						/>
 					</li>
 				))}
@@ -58,16 +58,20 @@ function OtherProject({ project, isScreen }: OtherProjectProps) {
 		<article
 			className={cn(
 				"flex flex-col gap-1.5",
-				isScreen ? "rounded-24 bg-bg-default p-5" : "border-border-subtle border-t py-4"
+				isScreen ? "rounded-24 bg-bg-default p-5" : "border-t border-border-subtle py-4"
 			)}
 		>
 			<div className="flex items-center justify-between gap-3">
-				<h3 className="type-body-strong text-text-primary shrink-0">{project.name}</h3>
+				<h3 className="shrink-0 type-body-strong text-text-primary">{project.name}</h3>
 				<a
 					href={project.link.href}
 					target="_blank"
 					rel="noreferrer"
-					className="rounded-6 text-small-md text-text-secondary focus-visible:outline-focus-ring flex min-w-0 items-center gap-0.5 focus-visible:outline-2 focus-visible:outline-offset-2"
+					className={cn(
+						"flex min-w-0 items-center gap-0.5 rounded-6",
+						"text-small-md text-text-secondary",
+						"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+					)}
 				>
 					<span className="truncate underline">{project.link.label}</span>
 					<ArrowUpRight aria-hidden className="shrink-0" size={14} nonScalingStroke />

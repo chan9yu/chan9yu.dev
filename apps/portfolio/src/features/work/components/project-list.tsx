@@ -14,17 +14,18 @@ export function ProjectList({ projects }: ProjectListProps) {
 	const { search } = useAppAddress();
 
 	return (
-		<ul className="rounded-24 bg-bg-default flex flex-col">
+		<ul className="flex flex-col rounded-24 bg-bg-default">
 			{projects.map((project) => (
 				<li
 					key={project.slug}
-					className="border-border-subtle first:*:rounded-t-24 last:*:rounded-b-24 border-t first:border-t-0"
+					className="border-t border-border-subtle first:border-t-0 first:*:rounded-t-24 last:*:rounded-b-24"
 				>
 					<NavLink
 						to={{ pathname: toProjectPath(project), search }}
 						className={({ isActive }) =>
 							cn(
-								"focus-visible:outline-focus-ring flex items-center gap-2 py-3 pr-3 pl-4 focus-visible:outline-2 focus-visible:outline-offset-2",
+								"flex items-center gap-2 py-3 pr-3 pl-4",
+								"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
 								isActive && "bg-accent-subtle"
 							)
 						}
@@ -35,7 +36,7 @@ export function ProjectList({ projects }: ProjectListProps) {
 						</span>
 						<ChevronRight
 							aria-hidden
-							className="text-text-tertiary shrink-0"
+							className="shrink-0 text-text-tertiary"
 							size={16}
 							nonScalingStroke
 							strokeWidth={2}

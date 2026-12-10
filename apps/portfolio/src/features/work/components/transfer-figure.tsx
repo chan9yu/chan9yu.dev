@@ -51,14 +51,14 @@ function TransferRow({ bar, scaleKb, isResult, isScreen }: TransferRowProps) {
 				{bar.segments.map((segment) => (
 					<span
 						key={segment.label}
-						className={cn("rounded-6 min-w-0.75", SEGMENT_TONE[segment.tone])}
+						className={cn("min-w-0.75 rounded-6", SEGMENT_TONE[segment.tone])}
 						style={{ width: `${(segment.kb / scaleKb) * 100}%` }}
 					/>
 				))}
 			</div>
 			<ul className="flex flex-wrap gap-x-4 gap-y-1">
 				{bar.segments.map((segment) => (
-					<li key={segment.label} className="text-caption-md text-text-secondary flex items-center gap-1.5">
+					<li key={segment.label} className="flex items-center gap-1.5 text-caption-md text-text-secondary">
 						<span aria-hidden className={cn("size-2 rounded-xs", SEGMENT_TONE[segment.tone])} />
 						{segment.label} {formatKilobytes(segment.kb)}
 					</li>
@@ -80,7 +80,7 @@ export function TransferFigure({ caption, before, after }: TransferFigureProps) 
 	return (
 		<figure className="flex flex-col gap-2 pt-2.5">
 			<div
-				className={cn("bg-bg-subtle flex flex-col", isScreen ? "rounded-16 gap-6 px-4 py-5" : "rounded-24 gap-8 p-10")}
+				className={cn("flex flex-col bg-bg-subtle", isScreen ? "gap-6 rounded-16 px-4 py-5" : "gap-8 rounded-24 p-10")}
 			>
 				<TransferRow bar={before} scaleKb={before.totalKb} isResult={false} isScreen={isScreen} />
 				<TransferRow bar={after} scaleKb={before.totalKb} isResult isScreen={isScreen} />

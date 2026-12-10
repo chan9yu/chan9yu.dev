@@ -20,7 +20,8 @@ export function ThemeButton({ className }: ThemeButtonProps) {
 			aria-pressed={isDark}
 			onClick={handleThemeToggle}
 			className={cn(
-				"focus-visible:outline-focus-ring grid size-8 cursor-pointer place-items-center focus-visible:outline-2 focus-visible:outline-offset-2",
+				"grid size-8 place-items-center",
+				"cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
 				className
 			)}
 		>

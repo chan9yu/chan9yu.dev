@@ -16,7 +16,7 @@ export function MilestoneList({ milestones }: MilestoneListProps) {
 				<li
 					key={`${milestone.period} ${milestone.name}`}
 					className={cn(
-						"border-border-subtle flex border-t",
+						"flex border-t border-border-subtle",
 						isScreen ? "flex-col gap-0.5 py-3" : "items-start gap-4 py-2.5"
 					)}
 				>

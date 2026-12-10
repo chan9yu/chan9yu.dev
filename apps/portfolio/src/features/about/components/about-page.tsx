@@ -1,3 +1,4 @@
+import { cn } from "@dev-blog/ui";
 import { ArrowUpRight, Code, Link, Mail } from "lucide-react";
 import { Fragment } from "react";
 
@@ -23,7 +24,7 @@ export default function AboutPage() {
 					</Quote>
 				}
 			>
-				<p className="text-body-md text-text-secondary pt-1.5">{profile.role}</p>
+				<p className="pt-1.5 text-body-md text-text-secondary">{profile.role}</p>
 				<PropertyList>
 					<Property icon={Code} name="기술">
 						{profile.skills.map((skill) => (
@@ -40,7 +41,10 @@ export default function AboutPage() {
 							href={profile.blog.href}
 							target="_blank"
 							rel="noreferrer"
-							className="rounded-6 focus-visible:outline-focus-ring inline-flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-2"
+							className={cn(
+								"inline-flex items-center gap-1.5 rounded-6",
+								"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+							)}
 						>
 							<span className="underline">{profile.blog.label}</span>
 							<ArrowUpRight aria-hidden className="text-text-tertiary" size={14} nonScalingStroke />

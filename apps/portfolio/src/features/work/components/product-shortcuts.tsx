@@ -1,3 +1,4 @@
+import { cn } from "@dev-blog/ui";
 import { ChevronRight } from "lucide-react";
 import { Link } from "react-router";
 
@@ -57,13 +58,17 @@ export function ProductShortcuts() {
 						</h2>
 						<Link
 							to={toProductPath(product)}
-							className="text-caption-md text-text-secondary focus-visible:outline-focus-ring rounded-6 flex items-center gap-0.5 focus-visible:outline-2 focus-visible:outline-offset-2"
+							className={cn(
+								"flex items-center gap-0.5 rounded-6",
+								"text-caption-md text-text-secondary",
+								"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+							)}
 						>
 							소개 보기
 							<ChevronRight aria-hidden size={14} nonScalingStroke strokeWidth={2} />
 						</Link>
 					</div>
-					<p className="text-caption-md text-text-tertiary pt-0.5 pb-2 pl-2">
+					<p className="pt-0.5 pb-2 pl-2 text-caption-md text-text-tertiary">
 						{product.service}. {product.period}
 					</p>
 					<ReadmeLinks projects={readmeProjects} />

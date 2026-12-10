@@ -57,7 +57,7 @@ export function ProjectViewTabs({ idPrefix, selected, onSelect }: ProjectViewTab
 			onKeyDown={handleKeyDown}
 			className={cn(
 				"flex",
-				isScreen ? "rounded-12 bg-bg-muted p-0.75" : "border-border-subtle items-start gap-1 border-b"
+				isScreen ? "rounded-12 bg-bg-muted p-0.75" : "items-start gap-1 border-b border-border-subtle"
 			)}
 		>
 			{PROJECT_VIEWS.map((view, index) => {
@@ -79,13 +79,14 @@ export function ProjectViewTabs({ idPrefix, selected, onSelect }: ProjectViewTab
 						tabIndex={isSelected ? 0 : -1}
 						onClick={handleClick}
 						className={cn(
-							"focus-visible:outline-focus-ring flex cursor-pointer items-center whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2",
+							"flex items-center whitespace-nowrap",
+							"cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
 							isScreen
-								? "rounded-8 text-caption-md h-8 min-w-0 flex-1 justify-center"
-								: "text-label-md gap-1.5 border-b-2 px-2.5",
+								? "h-8 min-w-0 flex-1 justify-center rounded-8 text-caption-md"
+								: "gap-1.5 border-b-2 px-2.5 text-label-md",
 							isScreen && (isSelected ? "bg-bg-default text-text-primary" : "text-text-secondary"),
 							!isScreen &&
-								(isSelected ? "border-text-primary text-text-primary" : "text-text-secondary border-transparent")
+								(isSelected ? "border-text-primary text-text-primary" : "border-transparent text-text-secondary")
 						)}
 					>
 						{!isScreen && Icon && (

@@ -239,7 +239,7 @@ export function DesktopShell({ apps, active, layout }: DesktopShellProps) {
 		}
 	});
 
-	function handleOpenWindow(appId: AppId) {
+	const handleOpenWindow = (appId: AppId) => {
 		const launchPoint = consumeLaunchPoint();
 		if (frontWindow?.key === appId) {
 			findWindowElement(appId)?.focus({ preventScroll: true });
@@ -251,9 +251,9 @@ export function DesktopShell({ apps, active, layout }: DesktopShellProps) {
 		const seed = createWindowSeed({ app, params: {}, title }, NO_ADDRESS, launchPoint);
 		dispatch({ type: "open", seed, phase: "opening" });
 		scheduleFocus(() => findWindowElement(seed.key));
-	}
+	};
 
-	function handleFocusWindow(key: string) {
+	const handleFocusWindow = (key: string) => {
 		const entry = stack.find((candidate) => candidate.key === key);
 		const canFocus = entry !== undefined && isWindowVisible(entry) && frontWindow?.key !== key;
 		if (!canFocus) {
@@ -265,9 +265,9 @@ export function DesktopShell({ apps, active, layout }: DesktopShellProps) {
 		if (href !== null && href !== currentHref) {
 			navigate(href, WINDOW_ADDRESS_UPDATE);
 		}
-	}
+	};
 
-	function handleCloseWindow(key: string) {
+	const handleCloseWindow = (key: string) => {
 		const next = visibleStack.findLast((entry) => entry.key !== key);
 		const minimized = stack.findLast((entry) => entry.phase === "minimizing" || entry.phase === "minimized");
 
@@ -282,9 +282,9 @@ export function DesktopShell({ apps, active, layout }: DesktopShellProps) {
 		if (frontWindow?.key === key) {
 			navigateToFrontWindow(next);
 		}
-	}
+	};
 
-	function handleMinimizeWindow(key: string) {
+	const handleMinimizeWindow = (key: string) => {
 		const entry = requireWindow(stack, key);
 		const dockIcon = findDockIcon(toDockKey(entry.app));
 		const dockTarget = dockIcon ?? document.querySelector("[data-dock-panel]");
@@ -308,9 +308,9 @@ export function DesktopShell({ apps, active, layout }: DesktopShellProps) {
 		if (frontWindow?.key === key) {
 			navigateToFrontWindow(next);
 		}
-	}
+	};
 
-	function handleReplaceAddress(key: string, change: WindowAddressChange) {
+	const handleReplaceAddress = (key: string, change: WindowAddressChange) => {
 		const entry = stack.find((candidate) => candidate.key === key);
 		if (entry === undefined || entry.path === null) {
 			throw new Error(`창 ${key}은 주소가 없어 주소를 바꿀 수 없다`);
@@ -320,21 +320,21 @@ export function DesktopShell({ apps, active, layout }: DesktopShellProps) {
 		const hash = change.hash ?? entry.hash;
 		dispatch({ type: "replaceAddress", key, search, hash });
 		navigate({ pathname: entry.path, search, hash }, WINDOW_ADDRESS_UPDATE);
-	}
+	};
 
-	function handleOpenSearch(opener: HTMLElement | null) {
+	const handleOpenSearch = (opener: HTMLElement | null) => {
 		searchOpenerRef.current = opener;
 		navigate("/search");
-	}
+	};
 
-	function handleCloseSearch() {
+	const handleCloseSearch = () => {
 		if (location.key !== "default") {
 			navigate(-1);
 			return;
 		}
 
 		navigateToFrontWindow(frontWindow);
-	}
+	};
 
 	useDesktopShortcuts({
 		isSearchOpen,
@@ -344,15 +344,15 @@ export function DesktopShell({ apps, active, layout }: DesktopShellProps) {
 		onCloseWindow: handleCloseWindow
 	});
 
-	function handleClickCapture(event: MouseEvent) {
+	const handleClickCapture = (event: MouseEvent) => {
 		launchPointRef.current = event.detail > 0 ? { x: event.clientX, y: event.clientY } : getControlCenter(event.target);
-	}
+	};
 
-	function handleKeyDownCapture(event: ReactKeyboardEvent) {
+	const handleKeyDownCapture = (event: ReactKeyboardEvent) => {
 		if (event.key !== "Tab") {
 			launchPointRef.current = null;
 		}
-	}
+	};
 
 	return (
 		<div

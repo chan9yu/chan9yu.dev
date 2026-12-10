@@ -5,8 +5,6 @@ import { PageHeader } from "../../../shared/components/doc/page-header";
 import { usePresentation } from "../../../shared/lib/presentation";
 import { allPostsLink, type BlogPost, posts } from "../content/posts";
 
-const FOCUS_RING_CLASS = "focus-visible:outline-focus-ring focus-visible:outline-2 focus-visible:outline-offset-2";
-
 type PostDateProps = {
 	date: string;
 	className: string;
@@ -26,7 +24,12 @@ type WindowPostProps = {
 
 function WindowPost({ post }: WindowPostProps) {
 	return (
-		<a href={post.href} target="_blank" rel="noreferrer" className={cn("rounded-8 flex gap-2.5 p-2", FOCUS_RING_CLASS)}>
+		<a
+			href={post.href}
+			target="_blank"
+			rel="noreferrer"
+			className="flex gap-2.5 rounded-8 p-2 focus-visible:control-focus"
+		>
 			<span className="flex h-5 w-4 shrink-0 items-center justify-center">
 				<ArrowUpRight aria-hidden className="text-text-tertiary" size={16} nonScalingStroke />
 			</span>
@@ -48,7 +51,7 @@ function ScreenPost({ post }: ScreenPostProps) {
 			href={post.href}
 			target="_blank"
 			rel="noreferrer"
-			className={cn("rounded-8 flex gap-3 py-3.5", FOCUS_RING_CLASS)}
+			className="flex gap-3 rounded-8 py-3.5 focus-visible:control-focus"
 		>
 			<span className="flex min-w-0 flex-1 flex-col gap-0.5">
 				<span className="text-small-strong text-text-primary">{post.title}</span>
@@ -69,7 +72,7 @@ export default function PostsPage() {
 			{!isScreen && <PageHeader icon="posts" title="글" />}
 			<ul className={cn("flex flex-col", isScreen ? "rounded-24 bg-bg-default px-4 py-1" : "pt-4")}>
 				{posts.map((post) => (
-					<li key={post.href} className={cn(isScreen && "border-border-subtle border-b last:border-b-0")}>
+					<li key={post.href} className={cn(isScreen && "border-b border-border-subtle last:border-b-0")}>
 						{isScreen ? <ScreenPost post={post} /> : <WindowPost post={post} />}
 					</li>
 				))}
@@ -80,9 +83,8 @@ export default function PostsPage() {
 					target="_blank"
 					rel="noreferrer"
 					className={cn(
-						"rounded-6 inline-flex items-center gap-1",
-						isScreen ? "text-label-lg text-text-primary h-12" : "text-label-md text-text-secondary",
-						FOCUS_RING_CLASS
+						"inline-flex items-center gap-1 rounded-6 focus-visible:control-focus",
+						isScreen ? "h-12 text-label-lg text-text-primary" : "text-label-md text-text-secondary"
 					)}
 				>
 					{allPostsLink.label}

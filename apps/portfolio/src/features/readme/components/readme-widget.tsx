@@ -1,4 +1,4 @@
-import { Button, buttonStyles, cn } from "@dev-blog/ui";
+import { Button, cn } from "@dev-blog/ui";
 import type { ReactNode } from "react";
 
 import blogFavicon from "../../../shared/assets/images/blog-favicon.png";
@@ -18,27 +18,29 @@ export function ReadmeWidget({ size, projects }: ReadmeWidgetProps) {
 	return (
 		<div
 			className={cn(
-				"rounded-widget from-desktop-widget-readme-from to-desktop-widget-readme-to flex size-full flex-col bg-linear-to-br from-8% to-92% break-keep",
+				"flex size-full flex-col rounded-widget",
+				"bg-linear-to-br from-desktop-widget-readme-from from-8%",
+				"to-desktop-widget-readme-to to-92% break-keep",
 				isLarge ? "px-5.5 py-5" : "justify-between px-4 py-3.5"
 			)}
 		>
 			<div className="flex items-center gap-2">
-				<img src={blogFavicon} alt="" className="rounded-6 size-5.5" />
+				<img src={blogFavicon} alt="" className="size-5.5 rounded-6" />
 				<span className="text-caption-md text-text-secondary">{`개발자 ${profile.name}`}</span>
 			</div>
-			<p className={cn("text-text-primary", isLarge ? "text-h3-sm pt-3" : "type-body-strong")}>
+			<p className={cn("text-text-primary", isLarge ? "pt-3 text-h3-sm" : "type-body-strong")}>
 				{readme.headline.join(" ")}
 			</p>
-			{isLarge && <ReadmeLead className="text-small-md text-text-secondary pt-2" />}
+			{isLarge && <ReadmeLead className="pt-2 text-small-md text-text-secondary" />}
 			<div className={cn("flex items-center gap-2", isLarge && "pt-4")}>
-				<a href={`mailto:${profile.email}`} className={buttonStyles({ kind: "filled", size: "sm" })}>
+				<Button as="a" href={`mailto:${profile.email}`} kind="filled" size="sm">
 					메일 보내기
-				</a>
-				<Button kind="tinted" size="sm" disabled className="disabled:opacity-100">
+				</Button>
+				<Button kind="tinted" size="sm" disabled>
 					이력서 PDF
 				</Button>
 			</div>
-			{isLarge && <div className="border-border-subtle mt-auto border-t pt-2">{projects}</div>}
+			{isLarge && <div className="mt-auto border-t border-border-subtle pt-2">{projects}</div>}
 		</div>
 	);
 }

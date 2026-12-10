@@ -6,7 +6,7 @@ export function StatusBar() {
 	const { now } = useClock();
 
 	return (
-		<div className="pt-safe-area box-content flex h-12.5 items-center justify-between px-6">
+		<div className="box-content flex h-12.5 items-center justify-between px-6 pt-safe-area">
 			<time aria-hidden dateTime={now.toISOString()} className="text-small-strong text-desktop-text">
 				{formatTime(now)}
 			</time>

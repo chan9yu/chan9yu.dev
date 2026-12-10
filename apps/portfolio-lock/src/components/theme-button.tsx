@@ -1,4 +1,4 @@
-import { useColorScheme } from "@dev-blog/ui";
+import { cn, useColorScheme } from "@dev-blog/ui";
 import { Moon } from "lucide-react";
 
 export function ThemeButton() {
@@ -15,7 +15,11 @@ export function ThemeButton() {
 			aria-label="어두운 화면"
 			aria-pressed={isDark}
 			onClick={handleThemeToggle}
-			className="rounded-8 text-desktop-text focus-visible:outline-focus-ring grid size-8 cursor-pointer place-items-center focus-visible:outline-2 focus-visible:outline-offset-2"
+			className={cn(
+				"grid size-8 place-items-center",
+				"rounded-8 text-desktop-text",
+				"cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+			)}
 		>
 			<Moon aria-hidden size={18} nonScalingStroke />
 		</button>

@@ -16,7 +16,7 @@ export function DocSection({ id, title, children }: DocSectionProps) {
 		return (
 			<section
 				{...anchorProps}
-				className="rounded-24 bg-bg-default text-body-md text-text-primary flex flex-col gap-2.5 p-5 outline-none"
+				className="flex flex-col gap-2.5 rounded-24 bg-bg-default p-5 text-body-md text-text-primary outline-none"
 			>
 				<h2 className="text-h3-sm">{title}</h2>
 				{children}
@@ -25,7 +25,7 @@ export function DocSection({ id, title, children }: DocSectionProps) {
 	}
 
 	return (
-		<section {...anchorProps} className="text-body-md text-text-primary flex flex-col gap-2.5 pt-9 outline-none">
+		<section {...anchorProps} className="flex flex-col gap-2.5 pt-9 text-body-md text-text-primary outline-none">
 			<h2 className="text-h3-md">{title}</h2>
 			{children}
 		</section>

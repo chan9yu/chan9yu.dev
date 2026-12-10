@@ -21,7 +21,8 @@ export function DocNeighbors({ previous, next }: DocNeighborsProps) {
 			<Link
 				to={{ pathname: toProjectPath(project), search: isScreen ? search : "" }}
 				className={cn(
-					"focus-visible:outline-focus-ring flex flex-col gap-1 break-keep focus-visible:outline-2 focus-visible:outline-offset-2",
+					"flex flex-col gap-1 break-keep",
+					"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
 					cardClass,
 					column
 				)}

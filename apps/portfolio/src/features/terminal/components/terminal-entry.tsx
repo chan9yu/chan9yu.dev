@@ -70,7 +70,7 @@ function TerminalOutputLines({ output, isAnimated }: TerminalOutputLinesProps) {
 					<dl className="flex flex-col gap-0.5">
 						{WHOAMI_ROWS.map((row, index) => (
 							<Line key={row.label} index={index} isAnimated={isAnimated} className="flex gap-4">
-								<dt className="text-terminal-accent w-14 shrink-0">{row.label}</dt>
+								<dt className="w-14 shrink-0 text-terminal-accent">{row.label}</dt>
 								<dd>{row.value}</dd>
 							</Line>
 						))}

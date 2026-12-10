@@ -73,13 +73,13 @@ export function Wallpaper({ playsIntro }: WallpaperProps) {
 		};
 	}, []);
 
-	function handlePointerMove(event: PointerEvent<HTMLCanvasElement>) {
+	const handlePointerMove = (event: PointerEvent<HTMLCanvasElement>) => {
 		rendererRef.current?.pointTo(event.clientX, event.clientY);
-	}
+	};
 
-	function handlePointerLeave() {
+	const handlePointerLeave = () => {
 		rendererRef.current?.clearPointer();
-	}
+	};
 
 	return (
 		<canvas

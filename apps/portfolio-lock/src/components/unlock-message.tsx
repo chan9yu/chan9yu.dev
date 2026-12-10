@@ -27,10 +27,10 @@ export function UnlockMessage({ id, message }: UnlockMessageProps) {
 			id={id}
 			role="status"
 			className={cn(
-				"desktop:w-75 text-caption-md w-70 text-center break-keep",
-				message === null && "text-desktop-text-dim font-normal",
-				message === "linkRejected" && "text-desktop-text font-medium",
-				isError && "text-danger font-medium"
+				"w-70 text-center text-caption-md break-keep desktop:w-75",
+				message === null && "font-normal text-desktop-text-dim",
+				message === "linkRejected" && "font-medium text-desktop-text",
+				isError && "font-medium text-danger"
 			)}
 		>
 			{toMessageText(message)}

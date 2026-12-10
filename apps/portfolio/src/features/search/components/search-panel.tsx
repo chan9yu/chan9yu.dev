@@ -9,9 +9,11 @@ import { useSearchCombobox } from "../hooks/use-search-combobox";
 import type { SearchItem, SearchMoreLink } from "../types/search";
 import { getEmptySearchTitle } from "../utils/search-message";
 
-const FOCUS_RING_CLASS = "focus-visible:outline-focus-ring focus-visible:outline-2 focus-visible:outline-offset-2";
-const KEY_CAP_CLASS =
-	"rounded-6 border-border-default bg-bg-default text-key-md text-text-secondary flex h-5 shrink-0 items-center border px-1.5 font-sans";
+const KEY_CAP_CLASS = cn(
+	"flex h-5 shrink-0 items-center px-1.5",
+	"rounded-6 border border-border-default bg-bg-default",
+	"font-sans text-key-md text-text-secondary"
+);
 
 type ResultIconProps = {
 	item: SearchItem;
@@ -20,7 +22,7 @@ type ResultIconProps = {
 
 function ResultIcon({ item, size }: ResultIconProps) {
 	const Icon = item.target.kind === "route" ? FileText : ArrowUpRight;
-	return <Icon aria-hidden className="text-text-secondary shrink-0" size={size} nonScalingStroke />;
+	return <Icon aria-hidden className="shrink-0 text-text-secondary" size={size} nonScalingStroke />;
 }
 
 type ResultOptionProps = {
@@ -32,9 +34,9 @@ type ResultOptionProps = {
 };
 
 const ResultOption = memo(function ResultOption({ id, item, isActive, isScreen, onOpen }: ResultOptionProps) {
-	function handleClick() {
+	const handleClick = () => {
 		onOpen(item);
-	}
+	};
 
 	if (isScreen) {
 		return (
@@ -43,12 +45,16 @@ const ResultOption = memo(function ResultOption({ id, item, isActive, isScreen, 
 				role="option"
 				aria-selected={isActive}
 				onClick={handleClick}
-				className="border-border-subtle aria-selected:bg-bg-subtle flex cursor-pointer items-center gap-3 border-b py-3 last:border-b-0"
+				className={cn(
+					"flex items-center gap-3 py-3",
+					"border-b border-border-subtle",
+					"cursor-pointer last:border-b-0 aria-selected:bg-bg-subtle"
+				)}
 			>
 				<ResultIcon item={item} size={20} />
 				<span className="flex min-w-0 flex-1 flex-col">
 					<span className="text-small-strong text-text-primary">{item.title}</span>
-					{item.detail && <span className="text-small-md text-text-secondary truncate">{item.detail}</span>}
+					{item.detail && <span className="truncate text-small-md text-text-secondary">{item.detail}</span>}
 				</span>
 			</div>
 		);
@@ -60,11 +66,11 @@ const ResultOption = memo(function ResultOption({ id, item, isActive, isScreen, 
 			role="option"
 			aria-selected={isActive}
 			onClick={handleClick}
-			className="rounded-8 aria-selected:bg-bg-subtle flex h-12 cursor-pointer items-center gap-3 px-3"
+			className="flex h-12 cursor-pointer items-center gap-3 rounded-8 px-3 aria-selected:bg-bg-subtle"
 		>
 			<ResultIcon item={item} size={18} />
-			<span className="text-small-strong text-text-primary min-w-0 truncate">{item.title}</span>
-			<span className="text-small-md text-text-secondary min-w-0 flex-1 truncate">{item.detail}</span>
+			<span className="min-w-0 truncate text-small-strong text-text-primary">{item.title}</span>
+			<span className="min-w-0 flex-1 truncate text-small-md text-text-secondary">{item.detail}</span>
 			{isActive && (
 				<span aria-hidden className="flex shrink-0 items-center gap-1.5">
 					<span className="text-caption-md text-text-secondary">열기</span>
@@ -85,14 +91,14 @@ function EmptyResult({ title, moreLink, isScreen }: EmptyResultProps) {
 	return (
 		<div className={cn("flex flex-col", isScreen ? "rounded-24 bg-bg-default px-5 pt-4 pb-1" : "px-3 pt-4")}>
 			<p className="text-small-strong text-text-primary">{title}</p>
-			<p className="text-small-md text-text-secondary pt-1">다른 말로 찾아보거나 작업 전체를 열어 보세요.</p>
+			<p className="pt-1 text-small-md text-text-secondary">다른 말로 찾아보거나 작업 전체를 열어 보세요.</p>
 			<div className="pt-2 pb-1">
 				<Link
 					to={moreLink.to}
 					replace={!isScreen}
 					className={cn(
-						"rounded-6 text-label-lg text-text-primary inline-flex h-11 items-center gap-0.5",
-						FOCUS_RING_CLASS
+						"inline-flex h-11 items-center gap-0.5 rounded-6",
+						"text-label-lg text-text-primary focus-visible:control-focus"
 					)}
 				>
 					{moreLink.label}
@@ -126,13 +132,13 @@ export function SearchPanel({ items, moreLink }: SearchPanelProps) {
 		resultsRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
 	}, [search.activeIndex]);
 
-	function handleQueryChange(event: ChangeEvent<HTMLInputElement>) {
+	const handleQueryChange = (event: ChangeEvent<HTMLInputElement>) => {
 		search.changeQuery(event.currentTarget.value);
 		const scroller = isScreen ? document.scrollingElement : resultsRef.current;
 		scroller?.scrollTo({ top: 0 });
-	}
+	};
 
-	function handleCancel() {
+	const handleCancel = () => {
 		const isFirstEntry = location.key === "default";
 		if (isFirstEntry) {
 			navigate("/");
@@ -140,7 +146,7 @@ export function SearchPanel({ items, moreLink }: SearchPanelProps) {
 		}
 
 		navigate(-1);
-	}
+	};
 
 	const comboboxProps = {
 		role: "combobox",
@@ -170,7 +176,7 @@ export function SearchPanel({ items, moreLink }: SearchPanelProps) {
 						>
 							{group.label}
 						</div>
-						<div className={cn("flex flex-col", isScreen && "rounded-24 bg-bg-default mt-1.5 px-4 py-1")}>
+						<div className={cn("flex flex-col", isScreen && "mt-1.5 rounded-24 bg-bg-default px-4 py-1")}>
 							{group.entries.map(({ item, index }) => (
 								<ResultOption
 									key={`${item.title} ${item.target.kind}`}
@@ -207,7 +213,7 @@ export function SearchPanel({ items, moreLink }: SearchPanelProps) {
 					<button
 						type="button"
 						onClick={handleCancel}
-						className={cn("rounded-6 text-small-md text-accent-default shrink-0", FOCUS_RING_CLASS)}
+						className="shrink-0 rounded-6 text-small-md text-accent-default focus-visible:control-focus"
 					>
 						취소
 					</button>
@@ -222,12 +228,21 @@ export function SearchPanel({ items, moreLink }: SearchPanelProps) {
 	}
 
 	return (
-		<div className="rounded-16 border-border-default bg-bg-default shadow-window flex w-full flex-col overflow-hidden border break-keep">
-			<div className="border-border-subtle flex h-14 shrink-0 items-center gap-3 border-b pr-4 pl-5">
-				<Search aria-hidden className="text-text-secondary shrink-0" size={20} nonScalingStroke />
+		<div
+			className={cn(
+				"flex w-full flex-col overflow-hidden",
+				"rounded-16 border border-border-default bg-bg-default break-keep shadow-window"
+			)}
+		>
+			<div className="flex h-14 shrink-0 items-center gap-3 border-b border-border-subtle pr-4 pl-5">
+				<Search aria-hidden className="shrink-0 text-text-secondary" size={20} nonScalingStroke />
 				<input
 					{...comboboxProps}
-					className="text-body-md text-text-primary caret-text-primary placeholder:text-text-tertiary min-w-0 flex-1 bg-transparent outline-none"
+					className={cn(
+						"min-w-0 flex-1 bg-transparent",
+						"text-body-md text-text-primary",
+						"caret-text-primary outline-none placeholder:text-text-tertiary"
+					)}
 				/>
 				<kbd aria-hidden className={KEY_CAP_CLASS}>
 					esc

@@ -18,7 +18,7 @@ export function ProductStory({ milestones }: ProductStoryProps) {
 					<dt className={cn("flex shrink-0 py-0.5", isScreen ? "w-18" : "w-22")}>
 						<Tag tone="gray">{milestone.key}</Tag>
 					</dt>
-					<dd className="text-body-md text-text-primary min-w-0 flex-1">{milestone.text}</dd>
+					<dd className="min-w-0 flex-1 text-body-md text-text-primary">{milestone.text}</dd>
 				</div>
 			))}
 		</dl>

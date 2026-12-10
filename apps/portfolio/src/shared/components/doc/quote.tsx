@@ -6,7 +6,7 @@ type QuoteProps = {
 
 export function Quote({ children }: QuoteProps) {
 	return (
-		<blockquote className="border-text-primary text-body-md text-text-primary border-l-3 py-0.5 pl-4.5">
+		<blockquote className="border-l-3 border-text-primary py-0.5 pl-4.5 text-body-md text-text-primary">
 			{children}
 		</blockquote>
 	);

@@ -13,7 +13,7 @@ function Screenshot({ caption }: ScreenshotProps) {
 
 	return (
 		<figure className="flex flex-col gap-2">
-			<div aria-hidden className={cn("rounded-12 bg-bg-muted w-full", isScreen ? "h-40.75" : "h-54.5")} />
+			<div aria-hidden className={cn("w-full rounded-12 bg-bg-muted", isScreen ? "h-40.75" : "h-54.5")} />
 			<figcaption className="text-small-md text-text-secondary">{caption}</figcaption>
 		</figure>
 	);
@@ -38,7 +38,10 @@ function SwipeableGallery({ screens }: SwipeableGalleryProps) {
 				tabIndex={0}
 				aria-label="서비스 화면"
 				onScroll={handleScroll}
-				className="focus-visible:outline-focus-ring flex snap-x snap-mandatory gap-3 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2"
+				className={cn(
+					"flex snap-x snap-mandatory gap-3 overflow-x-auto",
+					"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+				)}
 			>
 				{screens.map((caption) => (
 					<li key={caption} className="w-65 shrink-0 snap-start">

@@ -27,8 +27,9 @@ export function BookmarkList({ bookmarks }: BookmarkListProps) {
 						target="_blank"
 						rel="noreferrer"
 						className={cn(
-							"focus-visible:outline-focus-ring flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2",
-							isScreen ? "border-border-subtle border-t py-3" : "rounded-12 border-border-default border px-4 py-3.5"
+							"flex items-center gap-3",
+							"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
+							isScreen ? "border-t border-border-subtle py-3" : "rounded-12 border border-border-default px-4 py-3.5"
 						)}
 					>
 						<span className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -39,7 +40,7 @@ export function BookmarkList({ bookmarks }: BookmarkListProps) {
 						</span>
 						<ArrowUpRight
 							aria-hidden
-							className="text-text-tertiary shrink-0"
+							className="shrink-0 text-text-tertiary"
 							size={16}
 							nonScalingStroke
 							strokeWidth={2}

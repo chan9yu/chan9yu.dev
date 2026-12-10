@@ -1,4 +1,4 @@
-import { Button, buttonStyles } from "@dev-blog/ui";
+import { Button } from "@dev-blog/ui";
 import type { ReactNode } from "react";
 
 import { AppIcon } from "../../../shared/components/shell/app-icon";
@@ -25,12 +25,12 @@ export function ReadmePage({ products }: ReadmePageProps) {
 						{secondLine}
 					</h1>
 				</header>
-				<ReadmeLead className="text-body-md text-text-secondary pt-2.5" />
+				<ReadmeLead className="pt-2.5 text-body-md text-text-secondary" />
 				<div className="flex flex-wrap items-center gap-2.5 pt-4.5">
-					<a href={`mailto:${profile.email}`} className={buttonStyles({ kind: "filled", size: "md" })}>
+					<Button as="a" href={`mailto:${profile.email}`} kind="filled" size="md">
 						메일 보내기
-					</a>
-					<Button kind="tinted" size="md" disabled className="disabled:opacity-100">
+					</Button>
+					<Button kind="tinted" size="md" disabled>
 						이력서 PDF
 					</Button>
 					<div className="flex items-center gap-1 pl-2">

@@ -86,7 +86,7 @@ export function UnlockForm({ linkUnlockRequest, onUnlock }: UnlockFormProps) {
 	};
 
 	return (
-		<form onSubmit={handleSubmit} className="desktop:gap-3 flex flex-col items-center gap-5">
+		<form onSubmit={handleSubmit} className="flex flex-col items-center gap-5 desktop:gap-3">
 			<label htmlFor={PASSWORD_INPUT_ID} className="sr-only">
 				비밀번호
 			</label>

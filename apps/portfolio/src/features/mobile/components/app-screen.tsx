@@ -13,8 +13,8 @@ type AppScreenProps = {
 
 export function AppScreen({ active, back, searchPath }: AppScreenProps) {
 	return (
-		<div className="px-safe-area flex min-h-dvh flex-col">
-			<header className="bg-desktop-bg sticky top-0 z-10">
+		<div className="flex min-h-dvh flex-col px-safe-area">
+			<header className="sticky top-0 z-10 bg-desktop-bg">
 				<StatusBar />
 				{active.app.screenHeader !== "none" && <NavigationBar back={back} searchPath={searchPath} />}
 			</header>

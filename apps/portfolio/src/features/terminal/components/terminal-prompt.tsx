@@ -1,3 +1,4 @@
+import { cn } from "@dev-blog/ui";
 import type { ChangeEvent, KeyboardEvent, SubmitEvent, SyntheticEvent } from "react";
 import { useState } from "react";
 
@@ -31,17 +32,17 @@ export function TerminalPrompt({ history, onSubmit }: TerminalPromptProps) {
 		showCommand(command, index);
 	}
 
-	function handleChange(event: ChangeEvent<HTMLInputElement>) {
+	const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
 		setValue(event.currentTarget.value);
 		setCaretPosition(getCaretPosition(event.currentTarget));
 		setHistoryIndex(null);
-	}
+	};
 
-	function handleSelect(event: SyntheticEvent<HTMLInputElement>) {
+	const handleSelect = (event: SyntheticEvent<HTMLInputElement>) => {
 		setCaretPosition(getCaretPosition(event.currentTarget));
-	}
+	};
 
-	function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+	const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
 		if (event.nativeEvent.isComposing) {
 			return;
 		}
@@ -58,13 +59,13 @@ export function TerminalPrompt({ history, onSubmit }: TerminalPromptProps) {
 			event.preventDefault();
 			showHistoryEntry(historyIndex + 1);
 		}
-	}
+	};
 
-	function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+	const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
 		event.preventDefault();
 		onSubmit(value);
 		showCommand("", null);
-	}
+	};
 
 	return (
 		<form onSubmit={handleSubmit} className="flex gap-2">
@@ -77,7 +78,13 @@ export function TerminalPrompt({ history, onSubmit }: TerminalPromptProps) {
 			<span className="group relative min-w-0 flex-1">
 				<span aria-hidden className="whitespace-pre">
 					{value.slice(0, caretPosition)}
-					<span className="outline-terminal-accent group-focus-within:bg-terminal-accent group-focus-within:text-terminal-bg inline-block h-4 min-w-2 rounded-xs align-middle leading-4 outline -outline-offset-1">
+					<span
+						className={cn(
+							"inline-block h-4 min-w-2 rounded-xs align-middle leading-4",
+							"outline -outline-offset-1 outline-terminal-accent",
+							"group-focus-within:bg-terminal-accent group-focus-within:text-terminal-bg"
+						)}
+					>
 						{value.slice(caretPosition, caretPosition + 1)}
 					</span>
 					{value.slice(caretPosition + 1)}

@@ -116,25 +116,25 @@ export function DesktopWindow({
 		return () => animation.cancel();
 	}, [isMaximized, isMotionAllowed]);
 
-	function handleFocus() {
+	const handleFocus = () => {
 		onFocus(key);
-	}
+	};
 
-	function handleClose() {
+	const handleClose = () => {
 		onClose(key);
-	}
+	};
 
-	function handleMinimize() {
+	const handleMinimize = () => {
 		onMinimize(key);
-	}
+	};
 
-	function handleToggleMaximize() {
+	const handleToggleMaximize = () => {
 		const section = sectionRef.current;
 		if (section !== null) {
 			zoomFromRef.current = section.getBoundingClientRect();
 		}
 		dispatch({ type: "toggleMaximize", key });
-	}
+	};
 
 	return (
 		<section
@@ -153,17 +153,19 @@ export function DesktopWindow({
 				zIndex: stackIndex
 			}}
 		>
-			<span aria-hidden className="rounded-20 shadow-window-back absolute inset-0" />
+			<span aria-hidden className="absolute inset-0 rounded-20 shadow-window-back" />
 			<span
 				aria-hidden
 				className={cn(
-					"rounded-20 shadow-window duration-fast ease-move absolute inset-0 opacity-0 motion-safe:transition-opacity",
+					"absolute inset-0",
+					"rounded-20 shadow-window",
+					"opacity-0 duration-fast ease-move motion-safe:transition-opacity",
 					isFront && "opacity-100"
 				)}
 			/>
 			<div
 				className={cn(
-					"rounded-20 relative flex size-full flex-col overflow-hidden border",
+					"relative flex size-full flex-col overflow-hidden rounded-20 border",
 					isTerminal ? "border-terminal-line bg-terminal-bg" : "border-border-default bg-bg-default"
 				)}
 			>

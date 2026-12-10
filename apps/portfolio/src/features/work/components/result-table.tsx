@@ -20,13 +20,13 @@ function ResultList({ rows }: ResultListProps) {
 	return (
 		<ul className="flex flex-col pt-1">
 			{rows.map((row) => (
-				<li key={row.item} className="border-border-subtle flex flex-col gap-0.5 border-t py-3">
+				<li key={row.item} className="flex flex-col gap-0.5 border-t border-border-subtle py-3">
 					<span className="text-label-md text-text-primary">{row.item}</span>
-					<span className="text-small-md flex items-center gap-1.5">
+					<span className="flex items-center gap-1.5 text-small-md">
 						<span className="text-text-secondary">{row.before}</span>
 						<ArrowRight
 							aria-hidden
-							className="text-text-tertiary shrink-0"
+							className="shrink-0 text-text-tertiary"
 							size={14}
 							nonScalingStroke
 							strokeWidth={2}

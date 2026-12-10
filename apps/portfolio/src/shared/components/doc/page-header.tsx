@@ -16,7 +16,7 @@ export function PageHeader({ icon, title, summary, children }: PageHeaderProps) 
 
 	if (presentation === "screen") {
 		return (
-			<header className="rounded-24 bg-bg-default flex flex-col p-5">
+			<header className="flex flex-col rounded-24 bg-bg-default p-5">
 				<div className="flex flex-col gap-3">
 					<AppIcon name={icon} size={40} />
 					<h1 className="type-h1-sm text-text-primary">{title}</h1>
@@ -38,7 +38,7 @@ export function PageHeader({ icon, title, summary, children }: PageHeaderProps) 
 			</header>
 			{summary && (
 				<>
-					<hr className="border-border-subtle mt-3.5 mb-5" />
+					<hr className="mt-3.5 mb-5 border-border-subtle" />
 					{summary}
 				</>
 			)}
