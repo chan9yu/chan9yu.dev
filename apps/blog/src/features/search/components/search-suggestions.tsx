@@ -1,6 +1,7 @@
 "use client";
 
-import { Hash, TrendingUp } from "lucide-react";
+import { cn, Tag } from "@dev-blog/ui";
+import { TrendingUp } from "lucide-react";
 import Link from "next/link";
 
 import { formatDate } from "@/shared/lib/format/format-date";
@@ -21,7 +22,7 @@ type SearchSuggestionsProps = {
 export function SearchSuggestions({ posts, onSelect }: SearchSuggestionsProps) {
 	if (posts.length === 0) {
 		return (
-			<div className="text-muted-foreground flex items-center justify-center py-12 text-center text-sm">
+			<div className="flex items-center justify-center py-12 text-center text-small-md text-text-secondary">
 				검색어를 입력하세요
 			</div>
 		);
@@ -31,12 +32,12 @@ export function SearchSuggestions({ posts, onSelect }: SearchSuggestionsProps) {
 	const recentPosts = posts.slice(0, RECENT_POSTS_LIMIT);
 
 	return (
-		<div className="space-y-4 px-2 py-3" aria-label="검색 추천">
+		<div className="space-y-5 px-3 py-4" aria-label="검색 추천">
 			{trendingTags.length > 0 && (
 				<section aria-labelledby="search-trending-tags-heading">
 					<h2
 						id="search-trending-tags-heading"
-						className="text-muted-foreground mb-2 flex items-center gap-1.5 px-1 text-xs font-medium tracking-wide uppercase"
+						className="mb-2 flex items-center gap-1.5 px-1 text-caption-md text-text-tertiary"
 					>
 						<TrendingUp className="size-3.5" aria-hidden />
 						인기 태그
@@ -44,14 +45,12 @@ export function SearchSuggestions({ posts, onSelect }: SearchSuggestionsProps) {
 					<ul className="flex flex-wrap gap-2 px-1">
 						{trendingTags.map(({ tag }) => (
 							<li key={tag}>
-								<Link
-									href={`/tags/${encodeURIComponent(tag)}`}
-									onClick={onSelect}
-									className="border-border-subtle text-muted-foreground hover:border-accent/50 hover:bg-accent-subtle hover:text-accent focus-visible:ring-ring inline-flex items-center gap-1 rounded border px-2.5 py-1 font-mono text-xs transition-colors focus-visible:ring-2 focus-visible:outline-none"
-								>
-									<Hash className="size-3" aria-hidden />
-									{formatLocalizedSlug(tag)}
-								</Link>
+								<Tag as={Link} href={`/tags/${encodeURIComponent(tag)}`} onClick={onSelect}>
+									<span className="truncate">
+										<span aria-hidden>#</span>
+										{formatLocalizedSlug(tag)}
+									</span>
+								</Tag>
 							</li>
 						))}
 					</ul>
@@ -59,25 +58,25 @@ export function SearchSuggestions({ posts, onSelect }: SearchSuggestionsProps) {
 			)}
 
 			<section aria-labelledby="search-recent-posts-heading">
-				<h2
-					id="search-recent-posts-heading"
-					className="text-muted-foreground mb-2 px-1 text-xs font-medium tracking-wide uppercase"
-				>
+				<h2 id="search-recent-posts-heading" className="mb-2 px-1 text-caption-md text-text-tertiary">
 					최근 포스트
 				</h2>
-				<ul className="space-y-1">
+				<ul className="search-recent space-y-1">
 					{recentPosts.map((post) => (
 						<li key={post.slug}>
 							<Link
 								{...getPostLinkProps(post)}
 								onClick={onSelect}
-								className="hover:bg-muted focus-visible:bg-muted focus-visible:ring-ring flex min-h-14 flex-col justify-center rounded-md px-4 py-3 focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
+								className={cn(
+									"flex min-h-14 flex-col justify-center gap-1 rounded-12 px-3 py-3",
+									"transition-colors hover:bg-bg-subtle focus-visible:bg-bg-subtle focus-visible:control-focus"
+								)}
 							>
-								<p className="text-foreground line-clamp-1 text-sm font-medium">
+								<p className="line-clamp-1 text-label-md text-text-primary">
 									{post.title}
 									{post.url && <span className="sr-only"> (새 창에서 열림)</span>}
 								</p>
-								<p className="text-muted-foreground line-clamp-1 text-xs tabular-nums">{formatDate(post.date)}</p>
+								<p className="line-clamp-1 text-caption-md text-text-secondary tabular-nums">{formatDate(post.date)}</p>
 							</Link>
 						</li>
 					))}

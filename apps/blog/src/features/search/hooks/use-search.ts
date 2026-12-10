@@ -9,7 +9,7 @@ const SEARCH_THRESHOLD = 0.4;
 const DEFAULT_LIMIT = 10;
 const DEBOUNCE_MS = 200;
 
-const fuseOptions: IFuseOptions<SearchPost> = {
+const FUSE_OPTIONS: IFuseOptions<SearchPost> = {
 	keys: [
 		{ name: "title", weight: 0.5 },
 		{ name: "description", weight: 0.3 },
@@ -32,7 +32,7 @@ export function useSearch({ posts, limit = DEFAULT_LIMIT }: UseSearchOptions) {
 
 	const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
-	const fuse = useMemo(() => new Fuse(posts, fuseOptions), [posts]);
+	const fuse = useMemo(() => new Fuse(posts, FUSE_OPTIONS), [posts]);
 
 	const setQuery = (next: string) => {
 		setQueryState(next);

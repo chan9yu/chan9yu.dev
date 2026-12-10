@@ -1,10 +1,11 @@
 "use client";
 
+import { cn, Dialog, IconButton, Spinner } from "@dev-blog/ui";
 import { Search, X } from "lucide-react";
 import type { ChangeEvent, KeyboardEvent } from "react";
 import { useId } from "react";
 
-import { Dialog } from "@/shared/components/dialog";
+import { EmptyState } from "@/shared/components/empty-state";
 
 import { useSearch } from "../hooks/use-search";
 import type { SearchPost } from "../types/search-post";
@@ -58,7 +59,7 @@ export function SearchModal({ open, onOpenChange, posts }: SearchModalProps) {
 			onKeyDown={handleKeyDown}
 			aria-labelledby={titleId}
 			data-align="start"
-			panelClassName="bg-card border-border-subtle w-full max-w-150 overflow-hidden rounded-modal border"
+			panelClassName="flex w-full max-w-150 flex-col overflow-hidden rounded-20 bg-bg-default shadow-lg"
 		>
 			<h2 id={titleId} className="sr-only">
 				포스트 검색
@@ -71,8 +72,8 @@ export function SearchModal({ open, onOpenChange, posts }: SearchModalProps) {
 				{phase === "results" && `검색 결과 ${results.length}개`}
 			</div>
 
-			<div className="border-border-control flex min-h-14 items-center gap-3 border-b px-4">
-				<Search className="text-muted-foreground size-4.5 shrink-0" aria-hidden />
+			<div className="flex min-h-14 shrink-0 items-center gap-3 border-b border-border-subtle px-4">
+				<Search className="size-4.5 shrink-0 text-text-secondary" aria-hidden />
 				<input
 					type="text"
 					autoFocus
@@ -80,37 +81,42 @@ export function SearchModal({ open, onOpenChange, posts }: SearchModalProps) {
 					value={query}
 					onChange={handleQueryChange}
 					aria-label="검색어"
-					className="text-foreground placeholder:text-muted-foreground text-15 min-h-11 min-w-0 flex-1 bg-transparent outline-none"
+					className={cn(
+						"min-h-11 min-w-0 flex-1 bg-transparent",
+						"text-body-md text-text-primary",
+						"outline-none placeholder:text-text-tertiary"
+					)}
 				/>
 				<span
 					aria-hidden
-					className="border-border-subtle text-muted-foreground w420:inline-flex text-11 hidden h-6 shrink-0 items-center rounded-sm border px-2"
+					className={cn(
+						"hidden h-6 shrink-0 items-center px-2",
+						"rounded-6 border border-border-subtle",
+						"text-key-md text-text-secondary w420:inline-flex"
+					)}
 				>
 					ESC
 				</span>
-				<button
-					type="button"
-					onClick={handleClose}
-					className="text-muted-foreground hover:text-foreground w420:hidden flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors"
-					aria-label="검색 닫기"
-				>
-					<X className="size-4" aria-hidden />
-				</button>
+				<div className="w420:hidden">
+					<IconButton label="검색 닫기" icon={<X />} onClick={handleClose} />
+				</div>
 			</div>
 
-			<div className="max-h-search-results overflow-y-auto">
+			<div className="max-h-search-results min-h-0 overflow-y-auto overscroll-contain">
 				{phase === "pending" && (
-					<div className="text-muted-foreground flex items-center justify-center py-12 text-center text-sm">
+					<div className="flex items-center justify-center gap-2 py-12 text-small-md text-text-secondary">
+						<Spinner />
 						검색 중...
 					</div>
 				)}
 				{phase === "idle" && <SearchSuggestions posts={posts} onSelect={handleClose} />}
 				{phase === "empty" && (
-					<p className="text-muted-foreground text-13 leading-prose px-5 py-9 text-center">
-						{`"${trimmed}"에 해당하는 글이 없습니다.`}
-						<br />
-						태그 목록에서 주제별로 찾아보세요.
-					</p>
+					<div className="p-4">
+						<EmptyState
+							title={`"${trimmed}"에 해당하는 글이 없습니다.`}
+							description="태그 목록에서 주제별로 찾아보세요."
+						/>
+					</div>
 				)}
 				{phase === "results" && (
 					<ul key={trimmed} className="animate-fade-in" aria-label="검색 결과">
@@ -123,7 +129,13 @@ export function SearchModal({ open, onOpenChange, posts }: SearchModalProps) {
 				)}
 			</div>
 
-			<div className="border-border-subtle bg-bg-subtle text-muted-foreground text-11 flex items-center justify-between gap-3 border-t px-4 py-2.5">
+			<div
+				className={cn(
+					"flex shrink-0 flex-wrap items-center justify-between gap-x-3 px-4 py-2.5",
+					"border-t border-border-subtle bg-bg-subtle",
+					"text-caption-md text-text-secondary"
+				)}
+			>
 				<span>위아래로 이동, Enter로 열기</span>
 				<span className="tabular-nums">총 {posts.length}개의 포스트</span>
 			</div>

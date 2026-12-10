@@ -20,3 +20,19 @@ test.describe("M7-02 Cmd+K 검색 스모크", () => {
 		await expect(page).toHaveURL(href ?? /\/posts\//);
 	});
 });
+
+test("가로 화면에서 검색 추천의 첫 링크와 마지막 링크 사이로 초점이 순환한다", async ({ page }) => {
+	await page.setViewportSize({ width: 844, height: 390 });
+	await gotoAndWaitForHydration(page, "/");
+	await page.getByRole("button", { name: "검색 열기" }).click();
+	const dialog = page.getByRole("dialog", { name: "포스트 검색" });
+	await expect(dialog.getByLabel("검색어")).toBeFocused({ timeout: HYDRATION_TIMEOUT_MS });
+	const links = dialog.getByRole("link");
+	await page.keyboard.press("ArrowDown");
+	await expect(links.first()).toBeFocused();
+	await page.keyboard.press("ArrowUp");
+	await expect(links.last()).toBeFocused();
+	await expect(links.last()).toBeInViewport();
+	await page.keyboard.press("ArrowDown");
+	await expect(links.first()).toBeFocused();
+});
