@@ -4,6 +4,7 @@ import { getListedPosts } from "@/features/posts/server/get-listed-posts";
 import { TagCard } from "@/features/tags/components/tag-card";
 import { Container } from "@/shared/components/container";
 import { EmptyState } from "@/shared/components/empty-state";
+import { PageHeader } from "@/shared/components/page-header";
 import { getTagCounts } from "@/shared/lib/tags/get-tag-counts";
 import { buildMetadata } from "@/shared/seo/build-metadata";
 
@@ -19,16 +20,13 @@ export default function TagsHubPage() {
 
 	return (
 		<Container>
-			<div className="short:pt-6 w420:pt-16 space-y-8 pt-10 pb-8 lg:pb-10">
-				<header className="space-y-3">
-					<h1 className="text-foreground tracking-heading text-2xl leading-tight font-bold">태그</h1>
-					<p className="text-muted-foreground text-sm leading-relaxed sm:text-base">모든 태그를 한눈에 확인하세요</p>
-				</header>
+			<div className="pt-10 pb-8 w420:pt-16 lg:pb-10 short:pt-6">
+				<PageHeader title="태그" description="모든 태그를 한눈에 확인하세요" />
 
 				{tags.length === 0 ? (
 					<EmptyState title="아직 태그가 없습니다." description="글이 쌓이면 주제별로 모아 보여드립니다." />
 				) : (
-					<ul className="grid-tags grid gap-3" aria-label="태그 목록">
+					<ul className="grid grid-tags gap-3" aria-label="태그 목록">
 						{tags.map((item) => (
 							<li key={item.slug}>
 								<TagCard tag={item.tag} slug={item.slug} count={item.count} />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useTheme } from "next-themes";
+import { cn, useColorScheme } from "@dev-blog/ui";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 type CommentsSectionProps = {
@@ -23,16 +23,12 @@ function readGiscusConfig() {
 	return { repo, repoId, category, categoryId };
 }
 
-function resolveGiscusTheme(resolvedTheme: string | undefined) {
-	return resolvedTheme === "dark" ? "dark" : "light";
-}
-
 export function CommentsSection({ slug, isPrivate = false }: CommentsSectionProps) {
 	const containerRef = useRef<HTMLElement>(null);
 	const [shouldLoad, setShouldLoad] = useState(false);
-	const { resolvedTheme } = useTheme();
+	const { colorScheme } = useColorScheme();
 	const [config] = useState(readGiscusConfig);
-	const getInitialTheme = useEffectEvent(() => resolveGiscusTheme(resolvedTheme));
+	const getInitialTheme = useEffectEvent(() => colorScheme ?? "light");
 
 	useEffect(() => {
 		const container = containerRef.current;
@@ -91,11 +87,8 @@ export function CommentsSection({ slug, isPrivate = false }: CommentsSectionProp
 		const iframe = containerRef.current?.querySelector<HTMLIFrameElement>("iframe.giscus-frame");
 		if (!iframe?.contentWindow) return;
 
-		iframe.contentWindow.postMessage(
-			{ giscus: { setConfig: { theme: resolveGiscusTheme(resolvedTheme) } } },
-			GISCUS_ORIGIN
-		);
-	}, [resolvedTheme, shouldLoad, config]);
+		iframe.contentWindow.postMessage({ giscus: { setConfig: { theme: colorScheme ?? "light" } } }, GISCUS_ORIGIN);
+	}, [colorScheme, shouldLoad, config]);
 
 	if (isPrivate) return null;
 
@@ -103,16 +96,23 @@ export function CommentsSection({ slug, isPrivate = false }: CommentsSectionProp
 		<section
 			ref={containerRef}
 			aria-labelledby="comments-title"
-			className="border-border-subtle mt-16 border-t pt-8"
+			className="mt-16 border-t border-border-subtle pt-8"
 			data-post-slug={slug}
 		>
-			<h2 id="comments-title" className="text-foreground mb-6 text-xl font-bold tracking-tight">
+			<h2 id="comments-title" className="mb-6 text-h3-md text-text-primary">
 				댓글
 			</h2>
 
 			{!config && (
-				<div role="status" className="bg-muted text-muted-foreground min-h-32 rounded-md p-6 text-center text-sm">
-					Giscus 환경변수(NEXT_PUBLIC_GISCUS_REPO / REPO_ID / CATEGORY / CATEGORY_ID) 설정 후 댓글이 활성화됩니다.
+				<div
+					role="status"
+					className={cn(
+						"flex min-h-32 items-center justify-center p-6",
+						"rounded-12 bg-bg-muted",
+						"text-center text-small-md text-text-secondary"
+					)}
+				>
+					Giscus 값 설정 후 댓글이 활성화됩니다.
 				</div>
 			)}
 
@@ -120,7 +120,11 @@ export function CommentsSection({ slug, isPrivate = false }: CommentsSectionProp
 				<div
 					role="status"
 					aria-live="polite"
-					className="bg-muted text-muted-foreground min-h-32 rounded-md p-6 text-center text-sm"
+					className={cn(
+						"flex min-h-32 items-center justify-center p-6",
+						"rounded-12 bg-bg-muted",
+						"text-center text-small-md text-text-secondary"
+					)}
 				>
 					스크롤하면 댓글이 로드됩니다.
 				</div>

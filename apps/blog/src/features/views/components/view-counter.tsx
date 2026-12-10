@@ -12,12 +12,8 @@ export function ViewCounter({ slug }: ViewCounterProps) {
 	const state = useViews(slug);
 
 	return (
-		<span
-			role="status"
-			aria-live="polite"
-			className="text-muted-foreground inline-flex items-center gap-1.5 text-sm tabular-nums"
-		>
-			<Eye className="size-4" aria-hidden />
+		<span role="status" aria-live="polite" className="inline-flex items-center gap-1.5 tabular-nums">
+			<Eye className="size-3.25" aria-hidden />
 			{state.status === "failed" && (
 				<>
 					<span aria-hidden>조회 –</span>
@@ -26,7 +22,7 @@ export function ViewCounter({ slug }: ViewCounterProps) {
 			)}
 			{state.status === "loading" && (
 				<>
-					<span aria-hidden className="bg-muted inline-block h-4 w-12 animate-pulse rounded" />
+					<span aria-hidden className="inline-block h-3 w-10 rounded-6 bg-bg-muted" />
 					<span className="sr-only">조회수 불러오는 중</span>
 				</>
 			)}

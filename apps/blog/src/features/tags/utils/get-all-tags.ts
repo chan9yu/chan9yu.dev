@@ -7,5 +7,6 @@ export function getAllTags(posts: TaggedPost[]): string[] {
 			tagSet.add(tag);
 		}
 	}
+
 	return Array.from(tagSet).sort((a, b) => a.localeCompare(b));
 }

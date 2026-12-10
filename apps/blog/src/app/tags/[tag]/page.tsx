@@ -5,9 +5,9 @@ import { PostList } from "@/features/posts/components/post-list";
 import { getListedPosts } from "@/features/posts/server/get-listed-posts";
 import { resolvePostThumbnails } from "@/features/posts/server/resolve-thumbnail";
 import { getAllTags } from "@/features/tags/utils/get-all-tags";
-import { Breadcrumb } from "@/shared/components/breadcrumb";
 import { Container } from "@/shared/components/container";
-import { getSiteUrl, siteMetadata } from "@/shared/config/site";
+import { DetailHeader } from "@/shared/components/detail-header";
+import { getSiteUrl, SITE_METADATA } from "@/shared/config/site";
 import { formatLocalizedSlug } from "@/shared/lib/format/format-localized-slug";
 import { getPostsByTag } from "@/shared/lib/tags/get-posts-by-tag";
 import { buildMetadata, NOT_FOUND_METADATA } from "@/shared/seo/build-metadata";
@@ -73,7 +73,7 @@ export default async function TagDetailPage({ params }: TagDetailPageProps) {
 	const breadcrumbLd = buildBreadcrumbJsonLd({
 		siteUrl: getSiteUrl(),
 		items: [
-			{ name: siteMetadata.name, path: "/" },
+			{ name: SITE_METADATA.name, path: "/" },
 			{ name: "태그", path: "/tags" },
 			{ name: `#${display}`, path: `/tags/${encodeURIComponent(decoded)}` }
 		]
@@ -83,17 +83,12 @@ export default async function TagDetailPage({ params }: TagDetailPageProps) {
 		<>
 			<JsonLdScript id="tag-breadcrumb-json-ld" data={breadcrumbLd} />
 			<Container>
-				<div className="short:pt-6 w420:pt-16 pt-10 pb-8 lg:pb-10">
-					<header className="mb-12 space-y-6">
-						<Breadcrumb items={[{ label: "태그", href: "/tags" }, { label: `#${display}` }]} />
-						<div className="space-y-4">
-							<h1 className="text-foreground tracking-heading text-2xl leading-tight font-bold text-balance break-keep">
-								#{display}
-							</h1>
-							<p className="text-muted-foreground text-sm">총 {filtered.length}개의 글</p>
-						</div>
-						<hr className="border-border" />
-					</header>
+				<div className="pt-10 pb-8 w420:pt-16 lg:pb-10 short:pt-6">
+					<DetailHeader
+						parent={{ label: "태그", href: "/tags" }}
+						title={`#${display}`}
+						meta={<span>총 {filtered.length}개의 글</span>}
+					/>
 
 					<PostList posts={filtered} />
 				</div>

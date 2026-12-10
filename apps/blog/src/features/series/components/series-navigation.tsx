@@ -1,4 +1,5 @@
-import { BookOpen, ChevronLeft, ChevronRight, List } from "lucide-react";
+import { Badge, cn } from "@dev-blog/ui";
+import { Layers, List } from "lucide-react";
 import Link from "next/link";
 
 import type { PostSummary } from "@/shared/types/post";
@@ -6,6 +7,7 @@ import type { Series } from "@/shared/types/series";
 
 import { getAdjacentInSeries } from "../utils/get-adjacent-in-series";
 import { stripSeriesPrefix } from "../utils/strip-series-prefix";
+import { SeriesNavigationLink } from "./series-navigation-link";
 
 type SeriesNavigationProps = {
 	series: Series<PostSummary>;
@@ -14,75 +16,61 @@ type SeriesNavigationProps = {
 
 export function SeriesNavigation({ series, currentSlug }: SeriesNavigationProps) {
 	const { prev, next, order, total } = getAdjacentInSeries(series, currentSlug);
-	if (order === null) return null;
+
+	if (order === null) {
+		return null;
+	}
 
 	return (
-		<aside aria-label="시리즈 안내" className="bg-muted border-border-subtle space-y-4 rounded-lg border p-6">
+		<aside aria-label="시리즈 안내" className="flex flex-col gap-4 rounded-16 bg-bg-subtle p-6">
 			<div className="flex items-center justify-between gap-3">
-				<div className="flex items-center gap-2">
-					<div className="bg-card flex size-8 items-center justify-center rounded-lg">
-						<BookOpen className="text-accent size-4" aria-hidden />
-					</div>
-					<div>
-						<p className="text-muted-foreground text-xs font-medium tracking-wider uppercase">시리즈</p>
+				<div className="flex items-center gap-3">
+					<span
+						aria-hidden
+						className={cn(
+							"flex size-9 shrink-0 items-center justify-center",
+							"rounded-8 bg-accent-default text-accent-foreground"
+						)}
+					>
+						<Layers className="size-4.5" />
+					</span>
+					<div className="flex flex-col">
+						<span className="text-caption-md text-text-secondary">시리즈</span>
 						<Link
 							href={`/series/${series.slug}`}
-							className="text-foreground hover:text-accent focus-visible:text-accent -my-1 inline-block py-1 font-semibold transition-colors focus-visible:outline-none"
+							className={cn(
+								"text-body-strong text-text-primary",
+								"transition-colors hover:text-accent-default focus-visible:control-focus"
+							)}
 						>
 							{series.name}
 						</Link>
 					</div>
 				</div>
-				<span className="text-muted-foreground shrink-0 text-sm font-medium tabular-nums">
+				<Badge tone="accent">
 					{order} / {total}
-				</span>
+				</Badge>
 			</div>
 
 			<div className="flex gap-3">
-				{prev ? (
-					<Link
-						href={`/posts/${prev.slug}`}
-						className="group bg-card border-border-subtle focus-visible:ring-ring hover:border-accent/40 flex flex-1 flex-col gap-1 rounded-lg border p-3 transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
-					>
-						<span className="text-muted-foreground flex items-center gap-1 text-xs font-medium">
-							<ChevronLeft className="size-3" aria-hidden />
-							이전 글
-						</span>
-						<span className="text-foreground group-hover:text-accent line-clamp-1 text-sm font-medium transition-colors">
-							{stripSeriesPrefix(prev.title, series.name)}
-						</span>
-					</Link>
-				) : (
-					<div className="bg-card border-border-subtle flex flex-1 flex-col gap-1 rounded-lg border p-3 opacity-80">
-						<span className="text-muted-foreground text-xs font-medium">이전 글</span>
-						<span className="text-muted-foreground text-sm">첫 번째 글입니다</span>
-					</div>
-				)}
-
-				{next ? (
-					<Link
-						href={`/posts/${next.slug}`}
-						className="group bg-card border-border-subtle focus-visible:ring-ring hover:border-accent/40 flex flex-1 flex-col gap-1 rounded-lg border p-3 text-right transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
-					>
-						<span className="text-muted-foreground flex items-center justify-end gap-1 text-xs font-medium">
-							다음 글
-							<ChevronRight className="size-3" aria-hidden />
-						</span>
-						<span className="text-foreground group-hover:text-accent line-clamp-1 text-sm font-medium transition-colors">
-							{stripSeriesPrefix(next.title, series.name)}
-						</span>
-					</Link>
-				) : (
-					<div className="bg-card border-border-subtle flex flex-1 flex-col gap-1 rounded-lg border p-3 text-right opacity-80">
-						<span className="text-muted-foreground text-xs font-medium">다음 글</span>
-						<span className="text-muted-foreground text-sm">마지막 글입니다</span>
-					</div>
-				)}
+				<SeriesNavigationLink
+					direction="prev"
+					post={prev && { slug: prev.slug, title: stripSeriesPrefix(prev.title, series.name) }}
+				/>
+				<SeriesNavigationLink
+					direction="next"
+					post={next && { slug: next.slug, title: stripSeriesPrefix(next.title, series.name) }}
+				/>
 			</div>
 
 			<Link
 				href={`/series/${series.slug}`}
-				className="bg-card border-border-subtle text-muted-foreground hover:text-foreground focus-visible:ring-ring hover:border-accent/40 flex items-center justify-center gap-2 rounded-lg border py-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+				className={cn(
+					"flex items-center justify-center gap-2 py-2.5",
+					"rounded-12 border border-border-subtle bg-bg-default",
+					"text-label-md text-text-secondary",
+					"transition-colors hover:border-border-strong hover:text-text-primary focus-visible:control-focus"
+				)}
 			>
 				<List className="size-4" aria-hidden />
 				시리즈 전체 보기
