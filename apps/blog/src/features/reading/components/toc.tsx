@@ -1,40 +1,39 @@
 "use client";
 
 import type { TocItem } from "@dev-blog/mdx/plugins";
-import { AlignLeft, X } from "lucide-react";
+import { cn, Drawer, IconButton } from "@dev-blog/ui";
+import { TextAlignStart, X } from "lucide-react";
 import type { MouseEvent } from "react";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-import { Drawer } from "@/shared/components/drawer";
+import { FloatingActionButton } from "@/shared/components/floating-action-button";
 import { useHydrated } from "@/shared/hooks/use-hydrated";
-import { cn } from "@/shared/lib/cn";
-
-type TocProps = {
-	items: TocItem[];
-};
 
 const SCROLL_TOP_THRESHOLD_PX = 100;
 const ACTIVE_LINK_MARGIN_PX = 24;
 const INTERSECTION_ROOT_MARGIN = "-100px 0px -66% 0px";
 
-const TOC_LINK_BASE_CLASS =
-	"focus-visible:ring-ring pointer-coarse:min-h-11 flex min-h-8 items-center rounded-r border-l-2 py-1.5 pl-3 text-xs leading-snug transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none";
+const LEVEL_INDENT = {
+	1: "pl-3",
+	2: "pl-6",
+	3: "pl-9"
+} as const;
 
-const TOC_LINK_STATE_CLASS: Record<"active" | "inactive", string> = {
-	active: "border-accent text-accent font-semibold",
-	inactive: "border-transparent text-muted-foreground font-normal"
-};
+function navigateToHeading(heading: HTMLElement) {
+	heading.scrollIntoView();
+	window.history.replaceState(null, "", `#${heading.id}`);
+	heading.focus({ preventScroll: true });
+}
 
-const LEVEL_PADDING_CLASS: Record<1 | 2 | 3, string> = {
-	1: "pl-0",
-	2: "pl-3",
-	3: "pl-6"
+type TocProps = {
+	items: TocItem[];
 };
 
 export function Toc({ items }: TocProps) {
 	const [activeId, setActiveId] = useState<string | null>(null);
 	const [isMobileOpen, setIsMobileOpen] = useState(false);
+	const pendingHeading = useRef<HTMLElement | null>(null);
 	const listRef = useRef<HTMLUListElement>(null);
 	const mounted = useHydrated();
 	const mobileTitleId = useId();
@@ -111,87 +110,90 @@ export function Toc({ items }: TocProps) {
 		const element = document.getElementById(id);
 		if (!element) return;
 
-		element.scrollIntoView();
-		window.history.replaceState(null, "", `#${id}`);
-
 		if (isMobileOpen) {
+			pendingHeading.current = element;
 			setIsMobileOpen(false);
 			return;
 		}
 
-		element.focus({ preventScroll: true });
+		navigateToHeading(element);
 	};
 
 	const handleOpenMobile = () => setIsMobileOpen(true);
 	const handleCloseMobile = () => setIsMobileOpen(false);
 
-	const tocItems = items.map((item) => {
-		const isActive = activeId === item.id;
-		return (
-			<li key={item.id} className={LEVEL_PADDING_CLASS[item.level]}>
-				<a
-					href={`#${item.id}`}
-					data-toc-id={item.id}
-					onClick={handleClick}
-					aria-current={isActive ? "location" : undefined}
-					className={cn(TOC_LINK_BASE_CLASS, TOC_LINK_STATE_CLASS[isActive ? "active" : "inactive"])}
-				>
-					{item.text}
-				</a>
-			</li>
-		);
-	});
+	// Dialog가 열기 버튼에 초점을 돌려놓은 뒤 onClose를 호출한다
+	const handleAfterClose = () => {
+		setIsMobileOpen(false);
+		const heading = pendingHeading.current;
+		pendingHeading.current = null;
+		if (heading) navigateToHeading(heading);
+	};
+
+	const renderTocItems = (placement: "rail" | "sheet") =>
+		items.map((item) => {
+			const isActive = activeId === item.id;
+			return (
+				<li key={item.id}>
+					<a
+						href={`#${item.id}`}
+						data-toc-id={item.id}
+						onClick={handleClick}
+						aria-current={isActive ? "location" : undefined}
+						className={cn(
+							"flex min-h-8 items-center py-1.5 text-caption-md transition-colors pointer-coarse:min-h-11",
+							"focus-visible:control-focus-inset",
+							LEVEL_INDENT[item.level],
+							isActive ? "text-accent-default" : "text-text-secondary hover:text-text-primary",
+							placement === "rail" && ["border-l-2", isActive ? "border-accent-default" : "border-transparent"],
+							placement === "sheet" && ["rounded-8 pr-3", isActive && "bg-accent-subtle"]
+						)}
+					>
+						{item.text}
+					</a>
+				</li>
+			);
+		});
 
 	return (
 		<>
 			<nav aria-label="목차" className="space-y-4">
-				<h2 className="text-muted-foreground text-xs font-bold tracking-wider uppercase">목차</h2>
+				<h2 className="text-caption-md text-text-tertiary">목차</h2>
 				<ul ref={listRef} className="max-h-toc space-y-1 overflow-y-auto scroll-smooth pr-2">
-					{tocItems}
+					{renderTocItems("rail")}
 				</ul>
 			</nav>
 
 			{mounted &&
 				createPortal(
 					<>
-						<button
-							type="button"
-							onClick={handleOpenMobile}
-							aria-label="목차 열기"
-							aria-expanded={isMobileOpen}
-							aria-controls="mobile-toc-sheet"
-							className="bg-accent text-accent-foreground hover:bg-accent/90 focus-visible:ring-ring z-sticky fixed bottom-4 left-4 flex size-11 cursor-pointer items-center justify-center rounded-full transition duration-100 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none motion-safe:active:scale-98 lg:hidden"
-						>
-							<AlignLeft className="size-5" aria-hidden />
-						</button>
+						<div className="fixed bottom-4 left-4 z-sticky lg:hidden">
+							<FloatingActionButton
+								label="목차 열기"
+								icon={<TextAlignStart />}
+								onClick={handleOpenMobile}
+								aria-expanded={isMobileOpen}
+								aria-controls="mobile-toc-sheet"
+							/>
+						</div>
 
 						<Drawer
 							id="mobile-toc-sheet"
 							open={isMobileOpen}
-							onClose={handleCloseMobile}
+							onClose={handleAfterClose}
 							side="bottom"
 							aria-labelledby={mobileTitleId}
 							panelClassName="flex flex-col"
 						>
-							<div className="border-border-subtle flex shrink-0 items-center justify-between border-b px-6 py-4">
-								<h2 id={mobileTitleId} className="text-lg font-bold">
+							<div className="flex shrink-0 items-center justify-between border-b border-border-subtle px-6 py-4">
+								<h2 id={mobileTitleId} className="text-h3-sm text-text-primary">
 									목차
 								</h2>
-								<button
-									type="button"
-									onClick={handleCloseMobile}
-									aria-label="목차 닫기"
-									className="text-muted-foreground hover:bg-bg-subtle hover:text-foreground focus-visible:ring-ring flex size-11 cursor-pointer items-center justify-center rounded-lg transition-colors focus-visible:ring-2 focus-visible:outline-none"
-								>
-									<X className="size-5" aria-hidden />
-								</button>
+								<IconButton label="목차 닫기" icon={<X />} onClick={handleCloseMobile} />
 							</div>
 
-							<nav
-								aria-label="목차 (모바일)"
-								className="min-h-0 flex-1 overflow-y-auto p-6 [&_a]:border-l-0 [&_a]:pl-0"
-							>
-								<ul>{tocItems}</ul>
+							<nav aria-label="목차 (모바일)" className="min-h-0 flex-1 overflow-y-auto p-6">
+								<ul>{renderTocItems("sheet")}</ul>
 							</nav>
 						</Drawer>
 					</>,

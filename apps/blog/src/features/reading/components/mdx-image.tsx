@@ -1,8 +1,7 @@
 "use client";
 
+import { cn } from "@dev-blog/ui";
 import { type ComponentProps, type MouseEvent, useId } from "react";
-
-import { cn } from "@/shared/lib/cn";
 
 import { type LightboxImage } from "../context/lightbox-context";
 import { useLightbox } from "../hooks/use-lightbox";
@@ -44,19 +43,19 @@ export function MdxImage({ alt, caption, className, src, ...rest }: MdxImageProp
 				onClick={handleOpen}
 				aria-label={`${alt} 확대 보기`}
 				aria-describedby={caption ? captionId : undefined}
-				className="mx-auto block w-fit cursor-zoom-in rounded-lg border-0 bg-transparent p-0"
+				className="mx-auto block w-fit cursor-zoom-in rounded-12 border-0 bg-transparent p-0"
 			>
 				<img
 					alt={alt}
 					loading="lazy"
 					decoding="async"
 					src={imageSrc}
-					className={cn("max-h-mdx-image block h-auto w-auto max-w-full rounded-lg", className)}
+					className={cn("block h-auto max-h-mdx-image w-auto max-w-full rounded-12", className)}
 					{...rest}
 				/>
 			</button>
 			{caption && (
-				<figcaption id={captionId} className="text-muted-foreground mt-2 text-center text-xs italic">
+				<figcaption id={captionId} className="mt-2 text-center text-caption-md text-text-secondary italic">
 					{caption}
 				</figcaption>
 			)}

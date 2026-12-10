@@ -1,11 +1,10 @@
 "use client";
 
+import { cn } from "@dev-blog/ui";
 import type { LucideIcon } from "lucide-react";
 import { Check, Copy, X } from "lucide-react";
 import type { ComponentProps } from "react";
 import { useEffect, useRef, useState } from "react";
-
-import { cn } from "@/shared/lib/cn";
 
 const COPIED_FEEDBACK_MS = 2000;
 
@@ -22,6 +21,13 @@ const COPY_ICON: Record<CopyStatus, LucideIcon> = {
 	copied: Check,
 	failed: X
 };
+
+const COPY_BUTTON_CLASS = cn(
+	"absolute top-2 right-2 inline-flex size-11 cursor-pointer items-center justify-center",
+	"rounded-8 border border-border-control bg-bg-default text-text-secondary",
+	"opacity-0 transition-colors group-hover:opacity-100 focus-visible:opacity-100",
+	"hover:text-text-primary focus-visible:control-focus"
+);
 
 type MdxPreProps = ComponentProps<"pre">;
 
@@ -56,7 +62,7 @@ export function MdxPre({ className, children, ...rest }: MdxPreProps) {
 				<pre
 					ref={preRef}
 					className={cn(
-						"border-border-subtle bg-muted overflow-x-auto rounded-md border p-4 font-mono text-sm leading-relaxed",
+						"overflow-x-auto rounded-12 border border-border-subtle bg-bg-subtle p-4 text-mono-md",
 						className
 					)}
 					{...rest}
@@ -68,8 +74,8 @@ export function MdxPre({ className, children, ...rest }: MdxPreProps) {
 					onClick={handleCopy}
 					aria-label={COPY_LABEL[copyStatus]}
 					className={cn(
-						"bg-card text-muted-foreground hover:text-foreground focus-visible:ring-ring border-border-control hover:border-accent absolute top-2 right-2 inline-flex size-11 cursor-pointer items-center justify-center rounded-lg border opacity-0 shadow-sm transition duration-100 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:outline-none motion-safe:active:scale-98",
-						copyStatus === "failed" && "text-destructive border-destructive hover:text-destructive opacity-100"
+						COPY_BUTTON_CLASS,
+						copyStatus === "failed" && "border-danger text-danger opacity-100 hover:text-danger"
 					)}
 				>
 					<StatusIcon className="size-4" aria-hidden />

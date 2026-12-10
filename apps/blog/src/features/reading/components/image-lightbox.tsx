@@ -1,17 +1,18 @@
 "use client";
 
+import { cn } from "@dev-blog/ui";
+import { Dialog } from "@dev-blog/ui";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { useEffect, useId, useState } from "react";
 
-import { Dialog } from "@/shared/components/dialog";
-import { cn } from "@/shared/lib/cn";
-
 import type { LightboxImage } from "../context/lightbox-context";
 
-const CONTROL_CLASS =
-	"focus-visible:ring-ring absolute inline-flex size-12 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none";
+const CONTROL_CLASS = cn(
+	"absolute inline-flex size-12 cursor-pointer items-center justify-center rounded-full",
+	"bg-white/15 text-white transition-colors hover:bg-white/25 focus-visible:control-focus"
+);
 
 type ImageLightboxProps = {
 	open: boolean;
@@ -89,7 +90,7 @@ export function ImageLightbox({ open, images, index, onNext, onPrev, onClose }: 
 					height={0}
 					sizes="100vw"
 					unoptimized
-					className="max-h-lightbox max-w-lightbox h-auto w-auto"
+					className="h-auto max-h-lightbox w-auto max-w-lightbox"
 				/>
 			</div>
 

@@ -1,12 +1,12 @@
 import NextLink from "next/link";
 import type { ComponentProps } from "react";
 
-import { siteHostname } from "@/shared/config/site";
+import { SITE_HOSTNAME } from "@/shared/config/site";
 
 type MdxLinkProps = ComponentProps<"a">;
 
 const ABSOLUTE_URL_PATTERN = /^https?:\/\//i;
-const SELF_HOSTNAMES = [siteHostname, `www.${siteHostname}`];
+const SELF_HOSTNAMES = [SITE_HOSTNAME, `www.${SITE_HOSTNAME}`];
 
 function resolveInternalHref(href: string) {
 	if (!ABSOLUTE_URL_PATTERN.test(href)) {
