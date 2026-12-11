@@ -25,7 +25,7 @@ feature/{슬러그}    작업 단위 브랜치
 - 무엇을 왜 바꿨는지
 ```
 
-예: `feat: 검색 모달에 키보드 순환 이동 추가`. 틀은 `scripts/commit-template.txt`에 있고 lefthook이 커밋할 때 채운다.
+커밋 제목은 `feat: 검색 모달에 키보드 순환 이동 추가`처럼 쓴다. Lefthook이 `scripts/commit-template.txt`에서 양식을 읽어 채운다.
 
 | 타입     | 용도                                 |
 | -------- | ------------------------------------ |
@@ -39,16 +39,16 @@ feature/{슬러그}    작업 단위 브랜치
 | chore    | 빌드와 설정, 의존성, 서브모듈 포인터 |
 
 - 타입은 소문자 영문, 제목은 한국어로 50자 안에 쓴다
-- 괄호 표기(scope)를 쓰지 않는다. `feat(search):`는 1인 저장소에서 잡음이다
-- 본문에는 어떻게보다 무엇을 왜 했는지를 쓴다. 어떻게는 diff에 있다
+- `feat(search):`처럼 타입 뒤에 범위를 붙이지 않는다
+- 본문에는 무엇을 왜 바꿨는지 쓴다
 - 성격이 다른 변경(기능과 설정, 포맷)을 한 커밋에 섞지 않는다
-- 한자를 쓰지 않는다. 원격에 올라간 커밋 메시지는 고치지 못한다
+- 한자를 쓰지 않는다
 
 ## 커밋 전 확인
 
-lefthook이 커밋할 때 ESLint와 Prettier, 하네스 대조를, 푸시할 때 타입 검사를 돌린다. 검사는 바뀐 파일만이 아니라 저장소 전체를 본다.
+Lefthook은 커밋할 파일에 따라 검사 명령을 고른다. 자바스크립트나 타입스크립트를 고치면 ESLint를 실행하고 Markdown 등 [포맷 검사 대상](../../lefthook.yaml)을 고치면 Prettier로 검사한다. 두 명령 모두 저장소 전체를 검사한다.
 
-한 파일에 스테이징된 변경과 스테이징되지 않은 변경이 함께 있으면(`git status --short`의 `MM`) 훅 처리 중 스테이징되지 않은 변경이 사라질 수 있다. 커밋 전에 정리하고, 커밋 뒤에는 `git status`로 의도한 것만 들어갔는지 본다.
+커밋 전에 하네스 원본과 복사본도 대조한다. 병합과 리베이스 중에는 커밋 전 검사를 건너뛴다. 푸시 전에는 타입을 검사한다.
 
 ## 병합
 
@@ -65,6 +65,8 @@ git fetch origin main
 git merge origin/main
 git push origin develop
 ```
+
+`gh pr create --base main --head develop`으로 PR을 연다. CI와 [릴리스 전 검증](RUNBOOK.md#릴리스-전-검증)을 통과하면 병합하고 주석이 있는 태그를 올린다.
 
 릴리스 버전은 `apps/blog/package.json`의 `version`이고 사이트가 이 값을 읽어 보여 준다. 버전 번호와 `CHANGELOG.md`의 새 절, 태그 이름은 저장소를 운영하는 사람이 정한다. `v*.*.*` 태그를 올리면 `.github/workflows/release.yaml`이 `CHANGELOG.md`의 그 버전 절로 GitHub Release를 만든다.
 

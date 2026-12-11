@@ -1,7 +1,5 @@
 # 개발 가이드
 
-이 저장소에서 코드를 고치거나 글을 추가할 때 필요한 내용을 모았습니다. 프로젝트 소개와 기술 스택은 [README](./README.md)를 보세요.
-
 ## 요구 환경
 
 | 항목    | 버전 | 비고                                |
@@ -69,43 +67,16 @@ git submodule update --init --recursive
 
 ## 프로젝트 구조
 
-pnpm 워크스페이스와 Turborepo로 묶은 저장소입니다. 블로그 앱은 `apps/blog`에 있고, ESLint와 TypeScript 설정은 `tools/`의 패키지를 앱이 가져다 씁니다. 블로그와 포트폴리오가 함께 쓰는 코드는 `packages/`에 둡니다. Prettier 설정은 저장소 루트에 하나만 둡니다.
+블로그의 `apps/blog/src/app/`에는 Next.js가 읽는 파일만 둡니다. 한 라우트에서만 쓰는 코드도 `src/features/`에 두고 여러 기능이 함께 쓰는 코드는 `src/shared/`에 둡니다. 기능끼리 직접 가져오지 않고 라우트에서 연결합니다.
 
-```
-apps/blog/               블로그 앱 (Next.js)
-apps/portfolio/          포트폴리오 (Vite와 React)
-apps/portfolio-lock/     포트폴리오 잠금 화면 (Vite와 React)
-packages/ui/             포트폴리오와 잠금 화면이 함께 쓰는 디자인 시스템
-packages/mdx/            앱이 함께 쓰는 MDX 처리 (frontmatter 검증, 목차, 플러그인)
-tools/
-├── eslint-config/       앱이 함께 쓰는 ESLint flat config
-└── typescript-config/   앱이 함께 쓰는 tsconfig
-contents/                MDX 콘텐츠 (Git 서브모듈, 저장소 루트)
-docs/                    문서 (product, ui, release)
-scripts/                 서브모듈 받기와 커밋 템플릿
-```
-
-블로그의 경로는 `apps/blog/`를 기준으로 읽습니다.
-
-| 경로                 | 역할                                                                                     |
-| -------------------- | ---------------------------------------------------------------------------------------- |
-| `src/app/`           | Next.js App Router 폴더입니다. 라우트 파일에서 여러 기능을 조합해 화면과 응답을 만듭니다 |
-| `src/shared/styles/` | 전역 스타일과 디자인 토큰을 정의합니다                                                   |
-| `src/features/`      | 포스트, 검색, 댓글 등 기능별로 코드를 모읍니다                                           |
-| `src/shared/`        | 여러 기능이 함께 쓰는 컴포넌트와 타입, 설정, 유틸리티를 둡니다                           |
-| `e2e/`               | Playwright로 브라우저 동작을 확인합니다                                                  |
-| `scripts/`           | 빌드 전에 글을 검사하고 이미지를 복사합니다                                              |
-
-`src/app/`에서는 기능과 공용 코드를 모두 가져올 수 있습니다. 기능끼리는 서로 가져오지 않습니다. 여러 기능을 연결할 때는 화면이나 응답을 만드는 곳에서 필요한 값을 넘깁니다. 공용 코드는 앱이나 기능에 의존하지 않습니다.
-
-구현 파일에서 직접 가져옵니다. 예를 들어 버튼은 `@/shared/components/button`에서 가져옵니다. 여러 파일의 내보내기를 모은 배럴 파일은 만들지 않습니다. ESLint가 의존 방향을 검사합니다.
+폴더와 import 규칙은 [블로그](.agents/rules/architecture.md)와 [포트폴리오와 잠금 화면](.agents/rules/portfolio-architecture.md)에서 확인하세요. 공용 버튼은 `@dev-blog/ui`에서 가져옵니다.
 
 ### Next.js와 TypeScript 사용 기준
 
 2026년 12월 21일에 공식 문서와 이 저장소의 설정을 대조했습니다.
 
 - 페이지와 레이아웃은 [서버 컴포넌트](https://nextjs.org/docs/app/getting-started/server-and-client-components)로 작성합니다. 클릭이나 브라우저 API가 필요한 컴포넌트에만 `"use client"`를 붙입니다.
-- `pnpm type:check`는 [`next typegen`](https://nextjs.org/docs/app/api-reference/cli/next#next-typegen-options)으로 라우트 타입을 먼저 만듭니다. 페이지에는 `PageProps`, 레이아웃에는 `LayoutProps`, 라우트 핸들러에는 `RouteContext`를 씁니다. 경로에 맞춰 타입을 지정하고 `params`는 `await`로 읽습니다.
+- 블로그의 `type:check`는 `tsc --noEmit`을 실행합니다. 라우트 타입만 다시 만들려면 [`next typegen`](https://nextjs.org/docs/app/api-reference/cli/next#next-typegen-options)을 씁니다. 페이지에는 `PageProps`, 레이아웃에는 `LayoutProps`, 라우트 핸들러에는 `RouteContext`를 씁니다. 경로에 맞춰 타입을 지정하고 `params`는 `await`로 읽습니다.
 - 글 본문과 [메타데이터](https://nextjs.org/docs/app/api-reference/functions/generate-metadata)가 같은 MDX 파일을 읽을 때는 두 함수가 모듈 최상위에서 정의한 `cache` 함수를 함께 씁니다. 한 요청에서 같은 글을 두 번 파싱하지 않도록 합니다.
 - 프로덕션 빌드에서는 [`compiler.defineServer`](https://nextjs.org/docs/architecture/nextjs-compiler#define-replacing-variables-during-build)로 공개 글 요약만 서버 코드에 넣습니다. 홈은 한 시간마다 인기 글을 갱신할 때 이 목록을 사용합니다. 원문과 비공개 글은 목록에 넣지 않습니다.
 - 목록의 첫 썸네일에는 `loading="eager"`를 지정합니다. 글 상세 화면처럼 본문을 읽기 전부터 불러올 이미지가 정해져 있다면 [`next/image`의 `preload`](https://nextjs.org/docs/app/api-reference/components/image#preload)를 씁니다. Next.js 16부터 `priority`는 사용을 권장하지 않습니다.
@@ -113,9 +84,7 @@ scripts/                 서브모듈 받기와 커밋 템플릿
 
 ## AI 협업 설정
 
-저장소 루트의 `AGENTS.md`와 `.agents/`, `.claude/`, `.codex/`는 AI 코딩 도구가 읽는 파일입니다. 사람이 쓰는 코드는 여기 없습니다.
-
-원본은 `.agents/`에 두고 `.claude/`와 `.codex/`에는 생성기가 만든 복사본을 둡니다. 룰이나 스킬을 고쳤으면 `pnpm harness:sync`로 복사본을 맞추고 같은 커밋에 넣습니다. 커밋할 때 lefthook이 원본과 복사본이 같은지 봅니다. 자세한 규약은 [.agents/README.md](./.agents/README.md)에 있습니다.
+[하네스 안내](.agents/README.md)에 따라 `.agents/` 원본을 고친 뒤 `pnpm harness:sync`로 복사본을 갱신합니다.
 
 ## 코드 규약
 
@@ -139,6 +108,8 @@ scripts/                 서브모듈 받기와 커밋 템플릿
 
 이벤트를 받는 prop은 `onClose`, 직접 처리하는 함수는 `handleClose`처럼 구분합니다. 참과 거짓을 나타내는 이름은 `isPinned`, `hasResults`, `canFocus`처럼 조건을 읽을 수 있게 짓습니다. 시간이나 크기에 단위가 필요하면 `feedbackDurationMs`, `radiusPx`처럼 끝에 붙입니다.
 
+컴포넌트는 `function`으로 선언하고 컴포넌트와 훅 안의 이벤트 처리 함수는 `const handleX = () => {}`처럼 화살표 함수로 선언합니다.
+
 컴포넌트의 props는 같은 파일에서 컴포넌트 바로 위에 `type 컴포넌트명Props`로 선언합니다. 속성이 하나여도 인라인 객체 타입이나 `interface`를 쓰지 않습니다.
 
 ```tsx
@@ -156,26 +127,20 @@ export function PropertyList({ children }: PropertyListProps) {
 - props가 없는 컴포넌트에는 빈 타입을 만들지 않습니다.
 - 여러 컴포넌트가 같은 입력을 받으면 `AppContentProps`처럼 공통 타입을 그대로 씁니다.
 - 기본 HTML 속성을 확장할 때는 `ButtonProps`처럼 교차 타입을 씁니다.
-- 서로 다른 입력 조합을 구분할 때는 유니온 타입을 씁니다. `InputProps`와 이를 구성하는 `PillInputProps`, `InsetInputProps`처럼 함께 읽어야 하는 타입은 파일 위쪽에 모아 선언합니다.
+- 서로 다른 입력 조합을 구분할 때는 유니온 타입을 씁니다. `InputProps`는 `PillInputProps`(`pill-input.tsx`)와 `InsetInputProps`(`inset-input.tsx`)를 묶은 유니온입니다.
 - 일반 데이터 모델에는 기존처럼 `interface`를 쓸 수 있습니다.
+
+컴포넌트 파일 하나에는 `export function` 컴포넌트 하나를 두고 그 바로 위에 props 타입을 선언합니다. 파일 안에서만 쓰는 작은 보조 컴포넌트도 같은 폴더의 다른 파일로 나눕니다. 훅은 `use-*.ts`, 공용 상수와 변환 함수는 따로 둡니다. Tailwind 클래스는 `className`에 인라인으로 씁니다. 화살표 함수 컴포넌트와 `export default`는 쓰지 않습니다. Next.js가 `export default`를 요구하는 라우트 파일과 설정 파일, `.storybook/`만 예외입니다.
+
+공용 컴포넌트의 폴더 구성과 `tv` 사용법은 [UI 패키지](packages/ui/README.md#컴포넌트-폴더)를 따릅니다.
+
+블로그와 `packages/ui`에서는 이 규칙을 lint가 확인합니다(`@dev-blog/eslint-config/conventions`). 파일당 컴포넌트 하나는 `react/no-multi-comp`, 함수 선언 컴포넌트는 `react/function-component-definition`, `export default` 금지는 `import/no-default-export`, 파일과 폴더 이름은 `eslint-plugin-check-file`, 식별자 표기는 `@typescript-eslint/naming-convention`이 봅니다. 모듈 상수가 정말 바뀌지 않는지와 `on`, `handle` 이름, 파일 이름과 내보내는 이름의 대응은 리뷰에서 봅니다. 포트폴리오와 잠금 앱에는 아직 켜지 않았습니다.
 
 ## 커밋 전 확인
 
-커밋하기 전에 `pnpm check`를 통과시킵니다. 타입 검사와 ESLint, Prettier 검사, 테스트, 빌드, 하네스 대조를 차례로 돌리고 하나라도 실패하면 거기서 멈춥니다. UI를 바꿨으면 `pnpm test:e2e`도 돌립니다.
+`pnpm check`를 실행합니다. UI를 바꿨다면 `pnpm test:e2e`도 실행합니다. 검사에 실패하면 테스트나 lint 규칙을 끄지 말고 원인을 고칩니다.
 
-```bash
-pnpm check
-```
-
-하나라도 실패하면 커밋하지 않습니다. 테스트를 건너뛰거나 lint 규칙을 끄는 방식으로 통과시키지 않습니다.
-
-`pnpm install`을 실행하면 Lefthook이 Git 훅을 설치합니다. 커밋할 때는 저장소 전체에서 ESLint와 Prettier 검사를 실행하고 하네스 원본과 복사본을 대조합니다. 푸시할 때는 타입을 검사합니다.
-
-한 파일에 스테이징된 변경과 스테이징되지 않은 변경이 섞여 있으면(`git status --short`에서 `MM`) 훅이 고친 내용이 유실될 수 있으니 커밋 전에 정리하세요.
-
-## Git 워크플로우
-
-`develop`에서 `feature/{슬러그}` 브랜치를 따서 작업하고 `develop`으로 PR을 엽니다. 커밋 메시지는 `<타입>: <제목>` 형식이고 squash 병합은 쓰지 않습니다. 브랜치와 커밋, 병합, `main`으로 올리는 순서는 [docs/release/BRANCHING.md](./docs/release/BRANCHING.md)에 있습니다.
+브랜치와 커밋 메시지, Git 훅, 병합 절차는 [릴리스 규약](docs/release/BRANCHING.md)을 따릅니다.
 
 ## 콘텐츠 작성
 
@@ -198,25 +163,12 @@ private: false # true면 공개 목록에서 제외
 ---
 ```
 
-제목과 설명의 길이는 이 블로그의 편집 기준입니다. 검색 결과에는 검색어에 따라 본문이 나올 수도 있습니다. `pnpm build`는 제목과 설명의 길이, slug 형식과 폴더 이름을 검사합니다. 하나라도 어기면 빌드가 멈춥니다. 빌드 없이 SEO 규칙을 검사하려면 `pnpm --filter @dev-blog/blog validate:seo`를 실행하세요.
-
-`series`와 `seriesOrder`는 둘 다 있거나 둘 다 없어야 합니다. 시리즈를 만들면 `contents/series/{series}.md`에도 `title`과 `description`을 적습니다.
-
-태그와 시리즈 이름에는 한글을 써도 됩니다. 다만 공백은 하이픈으로 바꾸고 특수문자는 넣지 않습니다. 메신저나 SNS에서 링크가 중간에 끊기는 것을 막기 위해서입니다. 포스트 slug에는 한글을 쓰지 않습니다.
+시리즈에는 `series`와 `seriesOrder`를 함께 적고 `contents/series/{series}.md`에 제목과 설명을 씁니다. 태그와 시리즈 이름에는 한글을 써도 됩니다. 공백은 하이픈으로 바꾸고 특수문자는 빼세요. [발행 전 확인](docs/release/SEO.md#발행-전-확인)에 따라 글을 검사합니다.
 
 본문 제목은 `#`부터 씁니다. 블로그가 본문 제목을 한 단계씩 내려 `#`을 h2로 그리고, 페이지의 h1에는 frontmatter의 `title`을 씁니다. 목차에는 `#`부터 `###`까지 들어갑니다. 코드 블록에는 언어를 반드시 표시하고, 이미지에는 대체 텍스트를 넣습니다.
 
 ## 환경 변수
 
-조회수 기능을 로컬에서 켜려면 `apps/blog/.env.local`에 다음을 넣습니다.
+로컬 설정은 `apps/blog/.env.example`을 보고 `apps/blog/.env.local`에 적습니다. 조회수에는 Upstash 변수 두 개가 필요합니다. 블로그에서 포트폴리오 잠금을 풀려면 `PORTFOLIO_PASSWORD`도 설정합니다. [환경 변수 목록](docs/release/RUNBOOK.md#환경-변수)에서 값이 없을 때의 동작을 확인하세요.
 
-```
-UPSTASH_REDIS_REST_URL=
-UPSTASH_REDIS_REST_TOKEN=
-```
-
-없어도 빌드와 렌더는 정상 동작하고 조회수만 0으로 표시됩니다. 조회수를 확인할 일이 없다면 설정하지 않아도 됩니다.
-
-블로그 개발 서버에서 포트폴리오(`localhost:3100/portfolio`)의 잠금을 풀어 보려면 `PORTFOLIO_PASSWORD`도 넣습니다. 틀린 횟수를 Upstash에 세므로 위의 Upstash 두 변수도 있어야 합니다. 하나라도 없으면 비밀번호 확인이 500으로 실패합니다. 포트폴리오 화면만 만들 때는 `pnpm dev:portfolio`를 쓰고 변수는 필요 없습니다. 잠금 화면의 모양은 `pnpm --filter @dev-blog/portfolio-lock dev`(`localhost:3201/portfolio/_lock/`)로 봅니다. 이 서버에는 비밀번호를 확인하는 라우트가 없어 비밀번호를 넣으면 늘 확인하지 못했다는 문구가 뜹니다.
-
-검색 엔진 소유 확인 변수 `NEXT_PUBLIC_NAVER_SITE_VERIFICATION`은 배포 환경에서만 뜻이 있어 로컬에는 넣지 않아도 됩니다. 구글은 DNS TXT 레코드로 확인돼 있어 변수가 필요 없습니다. 전체 변수 목록은 `apps/blog/.env.example`에 있습니다.
+화면만 볼 때는 환경 변수 없이 `pnpm dev:portfolio`를 실행합니다. 잠금 화면은 `pnpm --filter @dev-blog/portfolio-lock dev`로 실행하고 `localhost:3201/portfolio/_lock/`에서 확인합니다. 이 서버에는 비밀번호를 확인하는 라우트가 없습니다.
