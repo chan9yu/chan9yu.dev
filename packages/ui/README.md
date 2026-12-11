@@ -1,10 +1,30 @@
 # @dev-blog/ui
 
-포트폴리오와 잠금 화면이 함께 쓰는 디자인 시스템이다. 파운데이션 토큰과 공용 컴포넌트(Button, Input), 토큰에 맞춰 클래스를 병합하는 `cn`을 내보낸다. 값의 원본은 피그마 파일의 디자인 시스템 페이지(`Foundations`, `Shared components` 보드)다.
-
-빌드 단계가 없는 내부 패키지다. 앱의 번들러가 TS 원본을 그대로 컴파일한다. Next 16의 App Router와 Vite는 워크스페이스 패키지를 따로 설정하지 않아도 변환한다.
+블로그와 포트폴리오, 잠금 화면이 함께 쓰는 디자인 시스템이다.
+<br />
+각 앱의 번들러가 TypeScript 원본을 컴파일한다.
+<br />
+[프리미티브 목록](../../docs/ui/DESIGN.md#프리미티브-목록)에서 쓰임에 맞는 컴포넌트를 찾는다.
 
 파일과 식별자 이름, 컴포넌트 props 선언은 [이름과 props](../../CONTRIBUTING.md#이름과-props)를 따른다.
+
+## 컴포넌트 폴더
+
+`src/components/` 아래에 공개 컴포넌트마다 폴더를 하나씩 둔다.
+<br />
+구현과 스토리는 `button.tsx`, `button.stories.tsx`처럼 이름을 맞춘다.
+<br />
+실패하면 어떤 동작이 깨졌는지 설명할 수 있는 테스트만 `button.test.tsx`로 옆에 둔다.
+
+그 폴더에서만 쓰는 컴포넌트와 훅, 보조 함수는 `internal/`에 둔다.
+<br />
+내부 파일은 직접 가져오고 `index.ts`를 만들지 않는다.
+<br />
+속성이나 상태에 따라 클래스가 달라지면 컴포넌트 파일 위쪽에서 `tv`로 변형을 정의한다.
+<br />
+함께 바뀌는 요소는 `slots`로 묶는다.
+<br />
+`src/utils/cn.ts`의 `tv`와 `cn`은 같은 토큰 병합 설정을 쓰고 앱에는 `cn`만 내보낸다.
 
 ## 진입점
 
@@ -12,53 +32,115 @@
 | --------------------------- | ------------------------------------------------------------------------------------ |
 | `@dev-blog/ui/styles.css`   | 토큰을 CSS 변수와 Tailwind 테마로 내보낸 스타일. 컴포넌트 클래스 탐지                |
 | `@dev-blog/ui/tokens`       | 토큰 값 객체. CSS를 쓸 수 없는 곳(OG 이미지, canvas, `element.animate`)에서 쓴다     |
-| `@dev-blog/ui`              | `Button`, `buttonStyles`, `Input`, `cn`, `useColorScheme`                            |
+| `@dev-blog/ui`              | 공용 컴포넌트와 각 Props 타입, `cn`, `useColorScheme`                                |
 | `@dev-blog/ui/color-scheme` | 화면 모드 저장 키와 `<head>`에 넣는 첫 화면 스크립트. React와 DOM 타입 없이 불러온다 |
+
+- 모달과 시트는 `Dialog`, `Drawer`를 쓴다.
+  <br />
+  네이티브 `dialog`의 `showModal()`에 Tab 가두기와 포커스 복귀, 스크롤 잠금, 바깥 드래그 처리를 더했다.
+  <br />
+  패널 폭과 배치는 `panelClassName`으로 정한다.
+  - 양수 `tabindex`는 작은 값부터 같은 값은 문서 순서로 돌지만 기본 탭 순서를 권장한다.
+    <br />
+    이름과 소속 폼이 같은 라디오 그룹은 초점이 있는 항목, 선택한 항목, 첫 항목 순으로 하나만 순환 경계에 넣는다.
+- `Toast`는 `role="status"`로 결과를 알린다.
+  <br />
+  알림을 띄우는 쪽에서 표시 시간을 정한다.
+- `Tooltip`은 자식 요소 하나를 감싼다.
+  <br />
+  마우스는 0.5초 뒤, 키보드 초점은 바로 열고 Esc로 닫는다.
+  <br />
+  말풍선은 `popover="manual"`로 맨 위 층에 그리고 CSS 앵커 위치(`position-area`, `position-try-fallbacks: flip-block`)로 트리거 위나 아래 4px에 붙인다.
+  <br />
+  자식은 `style`과 `aria-describedby`를 받아 DOM 요소에 넘겨야 한다.
+- `ProgressBar`의 바탕 막대는 장식이다.
+  <br />
+  진행 정도는 채움 부분(바탕과 3:1 이상)과 `aria-valuenow`가 알리므로 바탕 막대는 3:1 대비 대상이 아니다(WCAG 1.4.11).
+- `ProgressBar`는 `value`(0에서 1)로 그린다.
+  <br />
+  스크롤처럼 자주 바뀌는 값은 React 렌더 없이 ref로 요소의 CSS 변수 `--progress`와 `aria-valuenow`를 직접 갱신해도 된다.
+  <br />
+  블로그의 읽기 진행 막대가 그렇게 쓴다.
+- `Button`은 기본으로 버튼을, `Tag`는 정적인 `span`을 그린다.
+  <br />
+  둘 다 링크로 쓸 때는 `as="a"`와 `href`를 함께 주거나 `as={Link}`로 링크 컴포넌트를 넘긴다.
+  <br />
+  Next Link에는 `href`, React Router Link에는 `to`를 준다.
 
 ## 앱에 연결하기
 
-앱의 전역 CSS에서 Tailwind 다음에 가져온다. 패키지 CSS가 자기 컴포넌트 폴더를 `@source`로 등록하므로 앱이 따로 적지 않아도 컴포넌트 클래스가 만들어진다.
+앱의 전역 CSS에서 Tailwind 다음에 가져온다.
+<br />
+패키지 CSS가 자기 컴포넌트 폴더를 `@source`로 등록하므로 앱이 따로 적지 않아도 컴포넌트 클래스가 만들어진다.
 
 ```css
 @import "tailwindcss";
 @import "@dev-blog/ui/styles.css";
 ```
 
-코드에서 토큰 값이 필요하면 CSS 변수를 `getComputedStyle`로 읽지 말고 `@dev-blog/ui/tokens`에서 가져온다. 배포 빌드가 CSS를 줄이면서 `--duration-slow: 400ms`를 `.4s`로 바꿔 써서, `parseFloat`로 읽으면 400이 아니라 0.4가 나온다.
+코드에서 토큰 값이 필요하면 CSS 변수를 `getComputedStyle`로 읽지 말고 `@dev-blog/ui/tokens`에서 가져온다.
+<br />
+배포 빌드가 CSS를 줄이면서 `--duration-slow: 400ms`를 `.4s`로 바꿔 써서, `parseFloat`로 읽으면 0.4로 읽는다.
 
-어두운 화면은 조상 요소에 `dark` 클래스를 붙여 켠다. 색 변수가 바뀌고 `dark:` 변형도 같은 클래스를 따른다.
+어두운 화면은 조상 요소에 `dark` 클래스를 붙여 켠다.
+<br />
+색 변수가 바뀌고 `dark:` 변형도 같은 클래스를 따른다.
 
 ## 화면 모드
 
-`useColorScheme()`이 `<html>`의 `dark` 클래스를 읽고 바꾼다. 돌려주는 `colorScheme`은 `"light"`, `"dark"`이고 서버에서 그릴 때는 `null`이다. 서버 렌더링과 hydration이 같은 값으로 그려진 뒤에 실제 값으로 다시 그린다.
+`useColorScheme()`이 `<html>`의 `dark` 클래스를 읽고 바꾼다.
+<br />
+돌려주는 `colorScheme`은 `"light"`, `"dark"`이고 서버에서 그릴 때는 `null`이다.
+<br />
+서버 렌더링과 hydration이 같은 값으로 그려진 뒤에 실제 값으로 다시 그린다.
 
-- 고른 값은 localStorage `theme`에 `"light"`나 `"dark"`로 저장한다. 블로그가 쓰는 next-themes의 기본 키와 같아서 블로그와 포트폴리오가 같은 화면 모드를 쓴다. 값이 없거나 next-themes가 저장한 `"system"`이면 운영체제 설정을 따르고, 설정이 바뀌면 함께 바뀐다
-- 화면 모드를 바꾸는 동안 CSS transition을 끈다. next-themes의 `disableTransitionOnChange`와 같다
-- `setColorScheme`으로 바꿀 때는 View Transitions로 화면 전체를 크로스페이드한다. 시간은 `@dev-blog/ui/styles.css`가 `--duration-slow`(400ms)로 정하고, 이 CSS를 읽지 않는 앱은 브라우저 기본값으로 바뀐다. 전환하는 400ms 동안은 화면이 클릭을 받지 않는다
-- 브라우저가 View Transitions를 지원하지 않거나 모션 줄이기 설정이면 바로 바뀐다. 다른 탭이나 운영체제 설정을 따라 바뀔 때도 크로스페이드하지 않는다
+- 고른 값은 localStorage `theme`에 `"light"`나 `"dark"`로 저장한다.
+  <br />
+  블로그와 포트폴리오, 잠금 화면이 이 키를 함께 써서 같은 화면 모드를 쓴다.
+  <br />
+  값이 없거나 `"system"`이면 운영체제 설정을 따르고, 설정이 바뀌면 함께 바뀐다
+- 화면 모드를 바꾸는 동안 CSS transition을 끈다
+- `setColorScheme`으로 바꿀 때는 View Transitions로 화면 전체를 크로스페이드한다.
+  <br />
+  시간은 `@dev-blog/ui/styles.css`가 `--duration-slow`(400ms)로 정하고, 이 CSS를 읽지 않는 앱은 브라우저 기본값으로 바뀐다.
+  <br />
+  전환하는 400ms 동안은 화면이 클릭을 받지 않는다
+- 브라우저가 View Transitions를 지원하지 않거나 모션 줄이기 설정이면 바로 바뀐다.
+  <br />
+  다른 탭이나 운영체제 설정을 따라 바뀔 때도 크로스페이드하지 않는다
 - 다른 탭에서 바꾸면 `storage` 이벤트로 따라 바꾼다
-- 첫 화면이 깜박이지 않게 `@dev-blog/ui/color-scheme`의 `colorSchemeScript`를 `<head>`에서 그리기 전에 실행한다. Vite 앱은 `vite.config.ts`의 `transformIndexHtml`로 넣고, Next 앱에서 이 훅을 쓴다면 루트 레이아웃의 `<head>`에 `<script>`로 넣는다
-- next-themes와 다른 점이 하나 있다. `light` 클래스는 붙이지 않는다. 블로그 CSS는 `.dark`만 본다
+- 첫 화면이 깜박이지 않게 `@dev-blog/ui/color-scheme`의 `colorSchemeScript`를 `<head>`에서 그리기 전에 실행한다.
+  <br />
+  Vite 앱은 `vite.config.ts`의 `transformIndexHtml`로 넣고, 블로그는 루트 레이아웃의 `<head>`에 `<script>`로 넣는다
+- `light` 클래스는 붙이지 않는다.
+  <br />
+  앱 CSS는 `.dark`만 본다
 
-블로그는 next-themes를 쓰며 테마 토글에서 직접 300ms 동안 크로스페이드한다.
-
-본문 글꼴 `Pretendard Variable`은 이 CSS가 `pretendard` 패키지에서 불러온다. 코드 글꼴 `JetBrains Mono`는 테마가 이름만 가리키니 쓰는 앱이 불러온다.
+본문 글꼴 `Pretendard Variable`은 이 CSS가 `pretendard` 패키지에서 불러온다.
+<br />
+코드 글꼴 `JetBrains Mono`는 테마가 이름만 가리키니 쓰는 앱이 불러온다.
 
 ## 파운데이션
 
-토큰은 CSS 변수와 Tailwind 클래스, TypeScript 값으로 제공한다. 이름은 피그마 변수 이름(`color/bg/default`)에서 `/`를 `-`로 바꾼 것이다.
+토큰은 CSS 변수와 Tailwind 클래스, TypeScript 값으로 제공한다.
+<br />
+이름은 피그마 변수 이름(`color/bg/default`)에서 `/`를 `-`로 바꾼 것이다.
 
 | 토큰      | CSS 변수                               | Tailwind 클래스                      | TS                               |
 | --------- | -------------------------------------- | ------------------------------------ | -------------------------------- |
-| 색 21개   | `--color-bg-default`                   | `bg-bg-default`, `text-text-primary` | `color.light["bg-default"]`      |
+| 색 22개   | `--color-bg-default`                   | `bg-bg-default`, `text-text-primary` | `color.light["bg-default"]`      |
 | 원시 색   | 없음                                   | 없음                                 | `palette.purple[700]`            |
-| 글자 14개 | `--text-body-md`와 줄 높이, 자간, 굵기 | `text-body-md`                       | `textStyle["body-md"]`           |
+| 글자 28개 | `--text-body-md`와 줄 높이, 자간, 굵기 | `text-body-md`                       | `textStyle["body-md"]`           |
 | 간격      | `--spacing` (4px 단위)                 | `p-4`, `gap-2`                       | `spacingUnitPx`, `spacePx`       |
 | 모서리    | `--radius-12`                          | `rounded-12`, `rounded-full`         | `radiusPx["12"]`                 |
 | 그림자    | `--shadow-window`                      | `shadow-sm`, `shadow-window`         | `shadow.window`                  |
 | 움직임    | `--duration-fast`, `--ease-move`       | `duration-fast`, `ease-move`         | `durationMs.fast`, `easing.move` |
 
-색은 의미 이름만 클래스로 만든다. 원시 색(`palette`)은 의미 색을 정의할 때만 쓴다. `transition-colors`의 기본 시간과 곡선은 `duration-fast`와 `ease-out`이다.
+색은 의미 이름만 클래스로 만든다.
+<br />
+원시 색(`palette`)은 의미 색을 정의할 때만 쓴다.
+<br />
+`transition-colors`의 기본 시간과 곡선은 `duration-fast`와 `ease-out`이다.
 
 ## 컴포넌트
 
@@ -70,10 +152,28 @@
 </Button>
 ```
 
+- `className`은 받지 않는다.
+  <br />
+  모양과 크기는 `kind`와 `size`로 정한다
 - `kind`: `filled`(기본), `tinted`, `gray`, `plain`
 - `size`: `lg`(기본, 높이 50), `md`(40), `sm`(32)
-- `type`을 주지 않으면 `button`이다. 폼을 제출하려면 `type="submit"`을 준다
-- 링크를 버튼 모양으로 만들 때는 `buttonStyles({ kind, size })`를 `className`에 넣는다
+- `type`을 주지 않으면 `button`이다.
+  <br />
+  폼을 제출하려면 `type="submit"`을 준다
+- `loading`과 `disabled`는 기본 버튼에서만 받는다.
+  <br />
+  `loading` 중에는 `disabled` 대신 `aria-disabled`를 붙이고 누름과 제출만 막는다.
+  <br />
+  누른 버튼에 있던 키보드 초점이 사라지지 않게 하려는 것이다.
+  <br />
+  링크에서도 `kind`, `size`, `leadingIcon`을 쓸 수 있다
+
+```tsx
+import Link from "next/link";
+
+<Button as="a" href="mailto:me@example.com">메일 보내기</Button>
+<Button as={Link} href="/posts" kind="gray" size="md">전체 포스트</Button>
+```
 
 ### Input
 
@@ -90,15 +190,90 @@
 <Input variant="inset" label="이메일" />
 ```
 
-- `variant`: `pill`(기본)과 `inset`. inset은 높이 58 하나이고 `label`이 칸 안의 이름표가 된다
-- `size`(pill만): `lg`(기본, 48), `md`(40), `sm`(32). 네이티브 `size` 속성은 받지 않는다
-- pill은 화면에 이름표가 없다. `aria-label`이나 `<label htmlFor>`로 이름을 준다
-- `invalid`가 참이면 테두리가 오류 색이 되고 `aria-invalid`가 붙는다. `errorMessage`는 그때만 칸 아래에 나오고 입력 칸의 설명(`aria-describedby`)에 더해진다
-- `leadingIcon`: 앞 아이콘. 크기와 색은 칸이 정한다. 아이콘은 패키지에 없고 앱이 넣는다. 피그마 아이콘은 크기와 상관없이 선 굵기가 2px이라 Lucide라면 `nonScalingStroke`를 준다
-- `shortcut`: 단축키 표시(`⌘K`). 보조 기술에는 숨긴다. 단축키를 알리려면 `aria-keyshortcuts`를 함께 준다
-- `submitLabel`과 `submitIcon`: 둘을 함께 주면 칸 끝에 제출 버튼을 둔다. `submitLabel`이 버튼의 이름이 되고 버튼은 감싼 폼을 제출한다. 아이콘 크기와 색은 버튼이 정한다
-- `className`은 칸을 감싼 바깥 요소에 들어간다. 나머지 네이티브 속성은 `<input>`에 들어간다
+- `variant`: `pill`(기본)과 `inset`.
+  <br />
+  inset은 높이 58 하나이고 `label`이 칸 안의 이름표가 된다
+- `size`(pill만): `lg`(기본, 48), `md`(40), `sm`(32).
+  <br />
+  네이티브 `size` 속성은 받지 않는다
+- pill은 화면에 이름표가 없다.
+  <br />
+  `aria-label`이나 `<label htmlFor>`로 이름을 준다
+- 입력 칸에 `:focus-visible`이 적용되면 오류 여부와 관계없이 테두리에서 2px 떨어진 곳에 2px 초점선을 그린다.
+  <br />
+  제출 버튼에 초점이 있으면 버튼에만 표시한다
+- `invalid`가 참이면 테두리가 오류 색이 되고 `aria-invalid`가 붙는다.
+  <br />
+  `errorMessage`는 그때만 칸 아래에 나오고 입력 칸의 설명(`aria-describedby`)에 더해진다
+- `invalid`를 켤 때는 무엇이 왜 틀렸는지 글로 알린다.
+  <br />
+  `errorMessage`를 주거나, 칸 밖에 둔 오류 문구를 `aria-describedby`로 잇는다(잠금 화면의 비밀번호 칸이 이 방식이다).
+  <br />
+  테두리 색만으로 오류를 알리지 않는다(WCAG 3.3.1)
+- `leadingIcon`: 앞 아이콘.
+  <br />
+  크기와 색은 칸이 정한다.
+  <br />
+  아이콘은 패키지에 없고 앱이 넣는다.
+  <br />
+  피그마 아이콘은 크기와 상관없이 선 굵기가 2px이라 Lucide라면 `nonScalingStroke`를 준다
+- `shortcut`: 단축키 표시(`⌘K`).
+  <br />
+  보조 기술에는 숨긴다.
+  <br />
+  단축키를 알리려면 `aria-keyshortcuts`를 함께 준다
+- `submitLabel`과 `submitIcon`: 둘을 함께 주면 칸 끝에 제출 버튼을 둔다.
+  <br />
+  `submitLabel`이 버튼의 이름이 되고 버튼은 감싼 폼을 제출한다.
+  <br />
+  아이콘 크기와 색은 버튼이 정한다
+- `className`은 칸을 감싼 바깥 요소에 들어간다.
+  <br />
+  나머지 네이티브 속성은 `<input>`에 들어간다
 
 ## 토큰을 고칠 때
 
-같은 값이 `src/tokens/`의 TS 파일과 `src/styles/theme.css`에 함께 있다. Tailwind 클래스는 `theme.css`를 읽고 `cn`과 `@dev-blog/ui/tokens`는 TS 파일을 읽는다. 토큰을 고치면 두 곳을 함께 고친다. 어긋나도 잡는 검사가 없다.
+같은 값이 `src/tokens/`의 TS 파일과 `src/styles/theme.css`에 함께 있다.
+<br />
+Tailwind 클래스는 `theme.css`를 읽고 `cn`과 `@dev-blog/ui/tokens`는 TS 파일을 읽는다.
+<br />
+토큰을 고치면 두 곳을 함께 고친다.
+<br />
+어긋나도 잡는 검사가 없다.
+
+## Storybook
+
+색과 글자, 간격과 모서리, 그림자, 움직임은 `docs/`의 MDX에 설명한다.
+<br />
+Storybook 11과 CSF 4(`preview.meta`, `meta.story`)를 쓴다.
+
+```bash
+pnpm --filter @dev-blog/ui storybook         # 개발 서버. localhost:3300
+pnpm --filter @dev-blog/ui build:storybook   # 정적 빌드. storybook-static/
+```
+
+첫 페이지는 `docs/introduction.mdx`의 소개다.
+<br />
+사이드바 순서는 `.storybook/main.ts`의 `stories` 목록 순서를 따른다.
+<br />
+`definePreview`의 `storySort`는 정적 빌드의 사이드바 순서에 반영되지 않는다.
+
+Storybook을 처음 열면 운영체제의 화면 모드를 따른다.
+<br />
+도구 막대에서 화면 모드를 바꾸면 사이드바와 도구 막대, 문서 페이지, 컴포넌트 미리보기가 함께 바뀐다.
+
+`.storybook/manager.ts`는 `setOptions`로 사이드바와 도구 막대의 테마를 바꾼다.
+<br />
+`.storybook/color-scheme-global.ts`는 Storybook 채널에서 전역값 이벤트를 받아 미리보기의 `<html>`에 `dark` 클래스를 붙이거나 뗀다.
+<br />
+`.storybook/themed-docs-container.tsx`는 이 값을 구독해 문서에 같은 테마를 적용한다.
+
+이벤트 핸들러는 `fn()`으로 받아 Actions 패널에 남긴다.
+<br />
+접근성 검사(`a11y.test`)는 `todo`라 Accessibility 탭에 경고로만 보인다.
+<br />
+스토리를 테스트로 돌리는 `@storybook/addon-vitest`는 쓰지 않는다.
+<br />
+스토리 파일은 패키지 CSS의 `@source`에서 빠져 앱 번들에 클래스가 섞이지 않는다.
+<br />
+`pnpm check`는 Storybook을 빌드하지 않는다.
