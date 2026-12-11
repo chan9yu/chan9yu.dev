@@ -42,7 +42,7 @@ export function InsetInput({ variant, label, className, ...props }: InsetInputPr
 						"absolute inset-0",
 						"rounded-16 border border-border-control",
 						"pointer-events-none transition-colors peer-focus:border-1.5 peer-focus:border-accent-default",
-						"peer-focus-visible:control-focus peer-aria-invalid:border-1.5 peer-aria-invalid:border-danger"
+						"peer-focus-visible:control-focus peer-aria-invalid:border-1.5 peer-aria-invalid:border-danger peer-aria-invalid:outline-danger"
 					)}
 				/>
 			</label>
