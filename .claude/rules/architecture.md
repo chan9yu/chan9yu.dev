@@ -13,24 +13,24 @@ paths:
 
 `src/app/`이 Next.js App Router 폴더다. 루트에 `app/`을 만들지 않는다. 루트에 `app/`이 있으면 Next.js가 `src/app`을 읽지 않는다.
 
-| 파일                                                          | 역할                                                                                       |
-| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| `layout.tsx`, `page.tsx`, `not-found.tsx`, `global-error.tsx` | 루트 레이아웃과 페이지, 오류 화면이다. 페이지에서 여러 기능을 조합하고 메타데이터를 정한다 |
-| `route.ts`, `route.tsx`                                       | 조회수 API와 RSS, OG 이미지, 배지, 포트폴리오의 응답을 만든다                              |
-| `sitemap.ts`, `robots.ts`, `manifest.ts`                      | Next.js 메타데이터 파일이다                                                                |
-| `providers.tsx`                                               | 앱 전체에 적용할 프로바이더다                                                              |
+| 파일                                                                       | 역할                                                                                       |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `layout.tsx`, `page.tsx`, `not-found.tsx`, `error.tsx`, `global-error.tsx` | 루트 레이아웃과 페이지, 오류 화면이다. 페이지에서 여러 기능을 조합하고 메타데이터를 정한다 |
+| `route.ts`, `route.tsx`                                                    | 조회수 API와 RSS, OG 이미지, 배지, 포트폴리오의 응답을 만든다                              |
+| `sitemap.ts`, `robots.ts`, `manifest.ts`                                   | Next.js 메타데이터 파일이다                                                                |
 
-라우트 파일은 Next.js가 읽는 이름(`default`, `metadata`, `generateMetadata`, `generateStaticParams`, `GET`, `POST`, 라우트 설정)만 내보낸다. 한 라우트에서만 쓰는 조각은 그 라우트 폴더에 함께 둔다. `about/about-profile.tsx`와 `badge/recent/badge-indices.ts`가 그렇다. 입력만으로 계산하는 코드는 `src/shared`에 둔다. RSS XML과 sitemap 항목은 `src/shared/seo`가 만들고 라우트는 글 목록을 읽어 넘긴다. 포트폴리오 파일의 응답과 캐시 헤더는 `src/features/portfolio/server/`가 만든다. `src/app/`에는 테스트 파일을 두지 않는다.
+`src/app/`에는 Next.js가 읽는 파일만 둔다. 라우트가 내보내는 이름도 `default`, `metadata`, `generateMetadata`, `generateStaticParams`, `viewport`, HTTP 메서드와 라우트 설정으로 한정한다. `dynamicParams` 같은 설정은 파일에 직접 선언한다. 라우트를 추가하거나 옮길 때는 `seo.md`에 따라 개발 서버나 빌드 결과에서 메타데이터를 확인한다.
 
-Next.js는 `dynamicParams`와 `revalidate`, `dynamic` 같은 라우트 설정을 정적으로 읽는다. 설정값은 라우트 파일에 직접 선언한다. 페이지를 추가하거나 옮길 때는 `.agents/rules/seo.md`에 따라 메타데이터도 확인한다.
+한 라우트만 쓰는 구현도 `features/`에 둔다. 예를 들어 About 본문은 `features/about/components/about-profile.tsx`, 배지 글 번호는 `features/posts/server/badge-indices.ts`에 둔다. 포트폴리오 응답과 캐시는 `features/portfolio/server/`에서 처리한다. RSS와 sitemap처럼 입력만으로 결과를 만드는 공용 함수는 `shared/seo/`에 두고 라우트에서 글 목록을 넘긴다. `app/`에는 테스트를 두지 않는다.
 
 ## 기능과 공용 코드
 
-파일 이름은 `post-card.tsx`처럼 소문자와 하이픈으로 쓰고 컴포넌트 이름은 `PostCard`처럼 쓴다. `src/app/`의 라우트 파일 이름은 Next.js 규약을 따른다.
+[이름과 props](../../CONTRIBUTING.md#이름과-props)에 따라 파일 이름을 짓고 필요한 폴더만 만든다.
 
-한 기능에서만 쓰는 코드는 `src/features/<기능 이름>/`에 둔다. 컴포넌트는 `components/`, 훅은 `hooks/`, 서버에서만 실행하는 코드는 `server/`, 순수 함수는 `utils/`, 타입은 `types/`, React 컨텍스트는 `context/`, 브라우저에서 블로그 API를 부르는 코드는 `api/`에 둔다. 필요한 폴더만 만든다.
-
-여러 기능이 함께 쓰는 컴포넌트와 훅, 타입, 설정, 함수는 `src/shared/`에 둔다. 전역 스타일과 토큰은 `src/shared/styles/`에 있다. 서로 다른 기능의 결과를 합치는 일은 `src/app/`에서 맡는다. 예를 들어 `src/app/posts/[slug]/page.tsx`는 `posts`에서 글을 읽고 `reading`의 본문에 `comments`의 댓글과 `views`의 조회수를 함께 표시한다.
+- `src/features/<기능>/`에는 한 기능에서만 쓰는 코드를 둔다. 화면은 `components/`, 훅은 `hooks/`, 서버 전용 코드는 `server/`, 순수 함수는 `utils/`, 타입은 `types/`, React 컨텍스트는 `context/`, 브라우저의 블로그 API 호출은 `api/`로 나눈다
+- `features/layout/components/`에 헤더와 푸터, 모바일 메뉴, 탐색 링크와 이동 안내, 화면 모드 버튼을 둔다. 포스트의 절 제목과 보기 전환, 태그 필터 항목은 `features/posts/components/`에 둔다
+- `src/shared/`에는 여러 기능이 쓰는 코드를 둔다. 예를 들어 여러 화면이 쓰는 태그 칩은 `components/tag-chip.tsx`, 날짜 표기는 `lib/format/format-date.ts`에 둔다. 전역 스타일은 `styles/`에 둔다
+- 여러 기능을 조합할 때는 `src/app/`에서 가져온다. 글 상세 페이지가 본문과 댓글, 조회수를 함께 표시하는 방식이다
 
 ## import 규칙
 

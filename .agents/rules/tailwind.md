@@ -6,33 +6,16 @@ paths:
 
 # Tailwind 클래스
 
-## 규칙
+## 값 선택
 
-**`X-[value]` 형태의 임의값을 쓰지 않는다.** `p-[18px]`과 `text-[13px]`, `max-w-[600px]`, `grid-cols-[minmax(0,1fr)_auto]`이 전부 해당한다.
+`p-[18px]`, `text-[13px]`, `max-w-[600px]` 같은 임의값을 쓰지 않는다.
 
-클래스에 값을 직접 쓰지 않고 토큰이나 유틸리티를 쓴다.
+1. 공용 값은 `packages/ui/src/styles/theme.css`에서 찾는다. 블로그 전용 값은 `src/shared/styles/tokens.css`와 `globals.css`의 `@theme inline`을 확인한다. 덮어쓰지 않은 Tailwind 기본 토큰도 쓸 수 있다
+2. 여러 곳에서 쓰는 값이면 토큰을 만든다. 블로그에서는 `tokens.css`에 값을 두고 `globals.css`에서 별칭을 정한다
+3. 그리드 열 구성, 뷰포트 기준 최대 높이, 전환 속성 목록처럼 Tailwind 토큰으로 표현하기 어려운 값은 `@utility`로 정의한다
+4. 한 곳에서만 쓰는 값이면 가까운 토큰을 쓴다. 차이가 눈에 띄면 바꾸기 전에 사용자에게 묻는다
 
-## 이 규칙이 생긴 이유
-
-2026-08-24에 저장소 전체에서 임의값 116건을 걷어냈다. 그 과정에서 임의값이 만든 결함 셋이 드러났다.
-
-**같은 값이 두 이름으로 갈렸다.** `max-w-prose`는 Tailwind 내장 `65ch`인데 저장소 토큰 `--container-prose`는 `44rem`이다. 이름이 같아 보이지만 다른 값이다. About 페이지에 `max-w-prose`를 쓸 뻔했고 그러면 704px이 552px로 줄었다.
-
-**형제 페이지가 1px씩 어긋났다.** `/posts`의 h1만 `text-[26px]`이고 `/series`와 `/tags`, 두 상세 페이지는 `text-2xl`(25px)이었다. 의도해서 만드는 차이가 아니다.
-
-**타입 스케일이 반픽셀 격자에 있어 어떤 정수도 맞지 않았다.** 토큰이 11.5, 12.5, 13.5, 14.5, 15.5px인데 코드에 직접 적은 값은 11, 12, 13, 14, 15px이었다. 같은 계단이 0.5px 어긋난 채로 둘 존재했다. 토큰을 쓰려 해도 맞지 않으니 계속 임의값이 생겼다.
-
-임의값은 이런 어긋남을 브라켓 안에 숨긴다. 이름이 붙으면 중복과 표류가 목록에서 보인다.
-
-## 대신 하는 것
-
-순서대로 본다.
-
-**1. 기존 토큰에 같은 값이 있는지 본다.** `src/shared/styles/tokens.css`와 `globals.css`의 `@theme inline`이 정본이다. Tailwind 기본 토큰도 저장소가 덮어쓰지 않은 것은 살아 있다. `--tracking-tight`가 `-0.025em`이고 `--leading-relaxed`가 `1.625`인 식이다.
-
-**2. 두 곳 이상에서 쓰는 값이면 토큰을 만든다.** 색과 반경, 그림자, 간격, 자간, 줄 높이, 글자 크기가 여기 해당한다. `tokens.css`에 값을 두고 `globals.css`의 `@theme inline`에서 별칭을 건다.
-
-**3. Tailwind 네임스페이스로 표현할 수 없으면 `@utility`를 만든다.** grid 템플릿과 뷰포트 단위 최대 높이, transition 속성 목록이 그렇다. `globals.css` 아래쪽에 모여 있다.
+블로그의 태그 필터 열은 `globals.css`에서 정의한다.
 
 ```css
 @utility grid-tag-rail {
@@ -40,35 +23,19 @@ paths:
 }
 ```
 
-**4. 한 번만 쓰는 값이면 인접 토큰으로 맞춘다.** 한 곳에서만 쓰는 토큰은 이름 붙인 임의값일 뿐이다. 차이가 눈에 띌 만하면 그 사실을 적어 사용자 판단을 받는다.
+## 클래스를 쓰는 곳
 
-## 글자 크기의 함정
+고정 클래스는 JSX의 `className`에 쓴다. 한 줄이 길면 `cn("배치와 크기", "면", "글자", "상태", "반응형")`처럼 역할별로 나누고 조건부 값을 뒤에 둔다. 앱에서는 `@dev-blog/ui`의 `cn`을 가져온다.
 
-`--text-*` 토큰은 짝이 되는 `--text-*--line-height`가 있으면 `line-height`도 함께 낸다.
+- `packages/ui`에서는 컴포넌트 파일 위쪽에 `src/utils/cn.ts`의 `tv`로 변형을 정의한다. 같이 바뀌는 요소는 `slots`로 묶는다. 긴 클래스는 배열로 나누고 외부 클래스는 `cn`으로 합친다
+- VS Code의 `tailwindCSS.classFunctions`와 Prettier의 `tailwindFunctions`에 `cn`과 `tv`를 등록한다. `tailwindStylesheet`는 앱별 스타일시트를 가리킨다
+- `@utility` 안에서 `@apply`로 클래스를 묶지 않는다. `prose.css`에서 MDX 본문처럼 JSX에 클래스를 직접 쓸 수 없는 요소에만 `@apply`를 쓴다
 
-```css
-.text-sm {
-	font-size: 0.84375rem;
-	line-height: var(--tw-leading, var(--text-sm--line-height));
-}
-.text-13 {
-	font-size: 0.8125rem;
-}
-```
+## 글자 크기
 
-저장소가 `--text-sm` 값만 덮어썼고 `--text-sm--line-height`는 Tailwind 기본값이 그대로 살아 있다. 그래서 `text-[13px]`을 `text-sm`으로 바꾸면 크기만 바뀌는 것이 아니라 없던 줄 높이가 새로 걸린다.
+`text-body-md`, `text-caption-md`처럼 공용 글자 스타일 하나로 크기, 줄 높이, 자간, 굵기를 정한다. `text-sm`, `leading-*`, `tracking-*`, `font-bold`를 따로 붙이지 않는다.
 
-줄 높이를 건드리지 않고 크기만 주려면 짝 없는 토큰을 만든다. `--text-13`처럼 `--line-height` 동반 값을 두지 않으면 Tailwind가 `line-height` 선언을 생략한다.
-
-바꾸기 전에 그 요소에 `leading-*`이 함께 있는지 본다. 있으면 `--tw-leading`이 이기므로 어느 토큰을 써도 줄 높이는 안 바뀐다.
-
-## 남아 있는 문제
-
-**글자 크기 계단이 둘이다.** 이름 있는 계단(`text-chip` 11.5px에서 `text-base` 15.5px)과 정수 계단(`text-11`에서 `text-17`)이 0.5px 어긋난 채 공존한다. 각 토큰을 몇 곳에서 쓰는지는 확인하는 법 절의 명령으로 센다.
-
-하나로 합치려면 둘 중 하나를 골라야 한다. 이름이 있는 토큰의 값을 정수로 내리면 글자가 0.5px 작아진다. 정수 토큰을 이름이 있는 토큰으로 바꾸면 글자가 커지고 줄 높이도 달라질 수 있다.
-
-새 코드는 이름 있는 계단을 쓴다. 정수 계단은 2026-08-24 이전에 정해진 값을 그대로 옮긴 것이다.
+`--text-*` 토큰과 짝을 이루는 `--text-*--line-height`가 있으면 Tailwind는 줄 높이도 지정한다. 글자 크기를 바꿀 때는 기본 토큰에서 물려받은 줄 높이와 기존 `leading-*`의 우선순위도 확인한다. 크기만 지정할 토큰에는 줄 높이를 짝지어 두지 않는다.
 
 ## 확인하는 법
 
@@ -78,11 +45,10 @@ paths:
 grep -rnoE "(^|[\" ])[a-z-]+-\[[^]]+\]" apps/blog/src --include="*.tsx" --include="*.ts"
 ```
 
-걸리는 것이 없어야 한다. 걸리면 대신 하는 것 절의 순서대로 옮긴다.
+임의값이 나오면 값 선택 절에 따라 바꾼다.
 
-두 글자 크기 계단이 각각 몇 곳에서 쓰이는지 센다. 앞이 이름 있는 계단, 뒤가 정수 계단이다.
+Tailwind 기본 글자 크기 클래스가 남았는지 찾는다. 걸리는 것이 없어야 한다.
 
 ```bash
-grep -rhoE "(^|[^a-zA-Z0-9-])text-(chip|xs|sm|subtitle|base)([^a-zA-Z0-9-]|$)" apps/blog/src --include='*.tsx' --include='*.ts' | wc -l
-grep -rhoE "(^|[^a-zA-Z0-9-])text-1[1-7]([^a-zA-Z0-9-]|$)" apps/blog/src --include='*.tsx' --include='*.ts' | wc -l
+grep -rnoE "(^|[^a-zA-Z0-9-])text-(xs|sm|base|lg|[2-9]?xl)([^a-zA-Z0-9-]|$)" apps/blog/src --include='*.tsx' --include='*.ts'
 ```
