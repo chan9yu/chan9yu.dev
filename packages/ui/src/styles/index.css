@@ -1,6 +1,7 @@
 @import "./theme.css";
 @import "./dialog.css";
 @import "./tooltip.css";
+@import "./scrollbar.css";
 @import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 
 @source "../components";

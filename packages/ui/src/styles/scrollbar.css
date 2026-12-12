@@ -1,0 +1,21 @@
+* {
+	scrollbar-width: thin;
+	scrollbar-color: var(--color-text-tertiary) transparent;
+}
+
+::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+	background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	border: 3px solid transparent;
+	border-radius: var(--radius-full);
+	background-color: var(--color-text-tertiary);
+	background-clip: content-box;
+}
