@@ -1,5 +1,5 @@
 import type { Linter } from "eslint";
-import prettierConfig from "eslint-config-prettier";
+import prettierConfig from "eslint-config-prettier/flat";
 import simpleImportSort from "eslint-plugin-simple-import-sort";
 
 export function createBaseConfig(): Linter.Config[] {
