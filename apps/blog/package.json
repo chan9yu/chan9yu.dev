@@ -15,7 +15,7 @@
 		"validate:seo": "node scripts/validate-seo.mjs",
 		"sync:external": "node scripts/sync-external-posts.mjs",
 		"copy:images": "node scripts/copy-images.mjs",
-		"type:check": "tsc --noEmit",
+		"type:check": "next typegen && tsc --noEmit",
 		"lint": "eslint .",
 		"test:e2e": "playwright test",
 		"test:e2e:ui": "playwright test --ui",
