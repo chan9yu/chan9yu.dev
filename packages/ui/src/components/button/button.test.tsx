@@ -34,7 +34,7 @@ test("처리 중에는 앞 아이콘을 숨기고 다시 눌러도 제출하지 
 	await user.tab();
 	rerender(
 		<form onSubmit={handleSubmit}>
-			<Button type="submit" loading leadingIcon={<span>아이콘</span>}>
+			<Button type="submit" isLoading leadingIcon={<span>아이콘</span>}>
 				저장
 			</Button>
 		</form>

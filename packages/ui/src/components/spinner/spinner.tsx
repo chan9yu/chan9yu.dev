@@ -1,9 +1,9 @@
-export type SpinnerProps = { size?: "sm" | "md"; label?: string; inheritColor?: boolean };
+export type SpinnerProps = { size?: "sm" | "md"; label?: string; shouldInheritColor?: boolean };
 
-export function Spinner({ size = "sm", label, inheritColor = false }: SpinnerProps) {
-	const small = size === "sm";
-	const diameter = small ? 16 : 24;
-	const stroke = small ? 2 : 2.5;
+export function Spinner({ size = "sm", label, shouldInheritColor = false }: SpinnerProps) {
+	const isSmall = size === "sm";
+	const diameter = isSmall ? 16 : 24;
+	const stroke = isSmall ? 2 : 2.5;
 	const radius = (diameter - stroke) / 2;
 
 	return (
@@ -24,7 +24,7 @@ export function Spinner({ size = "sm", label, inheritColor = false }: SpinnerPro
 					pathLength={4}
 					strokeDasharray="1 3"
 					strokeLinecap="round"
-					stroke={inheritColor ? "currentColor" : "var(--color-accent-default)"}
+					stroke={shouldInheritColor ? "currentColor" : "var(--color-accent-default)"}
 				/>
 			</svg>
 		</span>

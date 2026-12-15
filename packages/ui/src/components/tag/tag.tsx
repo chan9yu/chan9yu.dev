@@ -1,6 +1,7 @@
 import type { ElementType, ReactNode } from "react";
 
 import type { LinkComponent, LinkProps } from "../../types/link-props";
+import type { TagOwnProps } from "../../types/tag";
 import { tv } from "../../utils/cn";
 
 const tag = tv({
@@ -10,7 +11,7 @@ const tag = tv({
 			accent: "bg-accent-subtle text-accent-default",
 			gray: "bg-bg-muted text-text-secondary"
 		},
-		interactive: {
+		isInteractive: {
 			true: ["transition-colors hover:bg-accent-subtle-hover", "hover:text-accent-default focus-visible:control-focus"]
 		}
 	},
@@ -19,16 +20,12 @@ const tag = tv({
 	}
 });
 
-type TagOwnProps = {
-	tone?: "accent" | "gray";
-};
-
 export type TagProps<As extends LinkComponent = never> = TagOwnProps &
 	({ as?: never; children: ReactNode } | LinkProps<As, TagOwnProps>);
 
 export function Tag<As extends LinkComponent = never>({ as, tone, ...props }: TagProps<As>) {
 	const Component: ElementType = as ?? "span";
-	const className = tag({ tone, interactive: as !== undefined });
+	const className = tag({ tone, isInteractive: as !== undefined });
 
 	return <Component {...props} className={className} />;
 }

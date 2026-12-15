@@ -84,7 +84,7 @@ export const LeadingIcon = meta.story({
 
 export const Loading = meta.story({
 	args: {
-		loading: true,
+		isLoading: true,
 		children: "저장"
 	}
 });

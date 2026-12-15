@@ -64,7 +64,7 @@ export const Invalid = meta.story({
 	args: {
 		variant: "inset",
 		label: "이름",
-		invalid: true,
+		isInvalid: true,
 		errorMessage: "이름을 입력해 주세요."
 	}
 });

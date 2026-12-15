@@ -9,7 +9,7 @@ test("오류 상태면 오류 문구를 입력 칸의 설명에 더한다", () =
 	render(
 		<>
 			<p id="password-hint">네 자리 숫자</p>
-			<Input aria-label="비밀번호" aria-describedby="password-hint" invalid errorMessage="다시 입력해 주세요." />
+			<Input aria-label="비밀번호" aria-describedby="password-hint" isInvalid errorMessage="다시 입력해 주세요." />
 		</>
 	);
 
@@ -37,7 +37,7 @@ test("확인 버튼을 누르면 입력한 값으로 폼을 제출한다", async
 });
 
 test("inset 입력 칸은 오류가 사라져도 이름과 기존 설명을 유지한다", () => {
-	const field = (invalid: boolean) => (
+	const field = (isInvalid: boolean) => (
 		<>
 			<p id="hint">회사 주소</p>
 			<Input
@@ -45,7 +45,7 @@ test("inset 입력 칸은 오류가 사라져도 이름과 기존 설명을 유�
 				id="email"
 				label="이메일"
 				aria-describedby="hint"
-				invalid={invalid}
+				isInvalid={isInvalid}
 				errorMessage="형식 오류"
 			/>
 		</>

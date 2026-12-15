@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import type { VariantProps } from "tailwind-variants";
 
+import type { InputSize, SubmitProps } from "../../../types/input";
 import { tv } from "../../../utils/cn";
 import { InputError } from "./input-error";
 import { type InputFieldProps, useInputField } from "./use-input-field";
@@ -62,23 +62,8 @@ const pillInput = tv({
 				error: "pl-3"
 			}
 		}
-	},
-	defaultVariants: { size: "lg" }
+	}
 });
-
-export type InputSize = NonNullable<VariantProps<typeof pillInput>["size"]>;
-
-type WithSubmitProps = {
-	submitLabel: string;
-	submitIcon: ReactNode;
-};
-
-type WithoutSubmitProps = {
-	submitLabel?: never;
-	submitIcon?: never;
-};
-
-type SubmitProps = WithSubmitProps | WithoutSubmitProps;
 
 export type PillInputProps = InputFieldProps &
 	SubmitProps & {
@@ -86,6 +71,10 @@ export type PillInputProps = InputFieldProps &
 		size?: InputSize;
 		leadingIcon?: ReactNode;
 		shortcut?: string;
+		classNames?: {
+			outline?: string;
+			submit?: string;
+		};
 	};
 
 export function PillInput({
@@ -96,6 +85,7 @@ export function PillInput({
 	submitLabel,
 	submitIcon,
 	className,
+	classNames,
 	...props
 }: PillInputProps) {
 	const styles = pillInput({ size });
@@ -110,14 +100,19 @@ export function PillInput({
 					</span>
 				)}
 				<input {...inputProps} className={styles.control()} />
-				<span aria-hidden="true" className={styles.outline()} />
+				<span aria-hidden="true" className={styles.outline({ className: classNames?.outline })} />
 				{shortcut && (
 					<kbd aria-hidden="true" className={styles.shortcut()}>
 						{shortcut}
 					</kbd>
 				)}
 				{submitLabel && (
-					<button type="submit" aria-label={submitLabel} disabled={inputProps.disabled} className={styles.submit()}>
+					<button
+						type="submit"
+						aria-label={submitLabel}
+						disabled={inputProps.disabled}
+						className={styles.submit({ className: classNames?.submit })}
+					>
 						{submitIcon}
 					</button>
 				)}

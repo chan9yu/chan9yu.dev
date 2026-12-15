@@ -10,7 +10,9 @@ const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
 function readStoredColorScheme(): ColorScheme | null {
 	const stored = localStorage.getItem(COLOR_SCHEME_STORAGE_KEY);
-	return stored === "light" || stored === "dark" ? stored : null;
+	const colorScheme = stored === "light" || stored === "dark" ? stored : null;
+
+	return colorScheme;
 }
 
 function applyColorScheme(scheme: ColorScheme) {
@@ -34,12 +36,20 @@ function subscribe(onChange: () => void) {
 	const systemDarkQuery = window.matchMedia(SYSTEM_DARK_QUERY);
 
 	const handleSystemSchemeChange = () => {
-		if (readStoredColorScheme() === null) applyColorScheme(systemDarkQuery.matches ? "dark" : "light");
+		if (readStoredColorScheme() === null) {
+			applyColorScheme(systemDarkQuery.matches ? "dark" : "light");
+		}
 	};
 
 	const handleStorageChange = (event: StorageEvent) => {
-		if (event.storageArea !== localStorage) return;
-		if (event.key !== null && event.key !== COLOR_SCHEME_STORAGE_KEY) return;
+		if (event.storageArea !== localStorage) {
+			return;
+		}
+
+		if (event.key !== null && event.key !== COLOR_SCHEME_STORAGE_KEY) {
+			return;
+		}
+
 		applyColorScheme(readStoredColorScheme() ?? (systemDarkQuery.matches ? "dark" : "light"));
 	};
 
@@ -66,6 +76,7 @@ function setColorScheme(scheme: ColorScheme) {
 
 	const canAnimateTransition =
 		typeof document.startViewTransition === "function" && !window.matchMedia(REDUCED_MOTION_QUERY).matches;
+
 	if (!canAnimateTransition) {
 		applyColorScheme(scheme);
 		return;
@@ -77,6 +88,7 @@ function setColorScheme(scheme: ColorScheme) {
 	const transition = document.startViewTransition(() => {
 		applyColorScheme(scheme);
 	});
+
 	void transition.finished.finally(() => {
 		delete root.dataset.colorSchemeTransition;
 	});

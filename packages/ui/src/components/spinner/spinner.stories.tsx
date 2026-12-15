@@ -28,6 +28,6 @@ export const Medium = meta.story({
 export const Decorative = meta.story({
 	args: {
 		label: undefined,
-		inheritColor: true
+		shouldInheritColor: true
 	}
 });

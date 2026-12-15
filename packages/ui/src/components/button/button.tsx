@@ -1,7 +1,7 @@
-import type { ComponentProps, ElementType, MouseEvent, ReactNode } from "react";
-import type { VariantProps } from "tailwind-variants";
+import type { ElementType, MouseEvent } from "react";
 
-import type { LinkComponent, LinkProps } from "../../types/link-props";
+import type { ButtonActionProps, ButtonAnchorProps, ButtonOwnProps } from "../../types/button";
+import type { LinkComponent } from "../../types/link-props";
 import { tv } from "../../utils/cn";
 import { Spinner } from "../spinner/spinner";
 
@@ -27,19 +27,11 @@ const button = tv({
 			md: { root: "h-10 gap-1.5 px-4.5 text-label-md", icon: "size-4" },
 			sm: { root: "h-8 gap-1.5 px-3.5 text-caption-md", icon: "size-4" }
 		}
-	},
-	defaultVariants: { kind: "filled", size: "lg" }
+	}
 });
 
-export type ButtonKind = NonNullable<VariantProps<typeof button>["kind"]>;
-export type ButtonSize = NonNullable<VariantProps<typeof button>["size"]>;
-
-type ButtonOwnProps = { kind?: ButtonKind; size?: ButtonSize; leadingIcon?: ReactNode };
-type ActionProps = Omit<ComponentProps<"button">, "className"> & { as?: never; loading?: boolean };
-type LinkRestrictions = { loading?: never; disabled?: never };
-type ButtonAnchorProps<As extends LinkComponent> = LinkProps<As, ButtonOwnProps & LinkRestrictions> & LinkRestrictions;
-
-export type ButtonProps<As extends LinkComponent = never> = ButtonOwnProps & (ActionProps | ButtonAnchorProps<As>);
+export type ButtonProps<As extends LinkComponent = never> = ButtonOwnProps &
+	(ButtonActionProps | ButtonAnchorProps<As>);
 
 export function Button<As extends LinkComponent = never>({
 	kind = "filled",
@@ -47,7 +39,7 @@ export function Button<As extends LinkComponent = never>({
 	leadingIcon,
 	children,
 	as,
-	loading,
+	isLoading,
 	disabled,
 	...props
 }: ButtonProps<As>) {
@@ -64,9 +56,9 @@ export function Button<As extends LinkComponent = never>({
 			? {
 					type: props.type ?? "button",
 					disabled,
-					"aria-disabled": loading || props["aria-disabled"],
-					"aria-busy": loading || props["aria-busy"],
-					onClickCapture: loading ? handleLoadingClick : props.onClickCapture,
+					"aria-disabled": isLoading || props["aria-disabled"],
+					"aria-busy": isLoading || props["aria-busy"],
+					onClickCapture: isLoading ? handleLoadingClick : props.onClickCapture,
 					"data-kind": kind,
 					"data-size": size
 				}
@@ -74,8 +66,8 @@ export function Button<As extends LinkComponent = never>({
 
 	return (
 		<Component {...props} {...actionProps} data-slot={as === undefined ? "button" : "button-link"} className={root()}>
-			{loading ? (
-				<Spinner inheritColor />
+			{isLoading ? (
+				<Spinner shouldInheritColor />
 			) : (
 				leadingIcon && (
 					<span aria-hidden className={icon()}>
