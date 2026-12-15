@@ -1,14 +1,16 @@
 "use client";
 
-import type { ComponentProps, KeyboardEvent, MouseEvent, PointerEvent } from "react";
-import { useEffect, useImperativeHandle, useRef } from "react";
+import type { ComponentProps, KeyboardEvent, MouseEvent, PointerEvent, RefObject } from "react";
+import { useEffect, useId, useImperativeHandle, useRef } from "react";
 
+import { DialogTitleContext } from "./internal/dialog-title-context";
 import { getTabbables } from "./internal/get-tabbables";
 import { unlockScroll } from "./internal/unlock-scroll";
 
 export type DialogProps = Omit<ComponentProps<"dialog">, "open" | "onClose"> & {
 	open: boolean;
 	onClose: () => void;
+	finalFocusRef?: RefObject<HTMLElement | null>;
 	panelClassName?: string;
 };
 
@@ -19,28 +21,39 @@ export function Dialog({
 	onClick,
 	onPointerDown,
 	onKeyDown,
+	finalFocusRef,
 	panelClassName,
 	children,
+	"aria-label": label,
+	"aria-labelledby": labelledBy,
 	...rest
 }: DialogProps) {
+	const titleId = useId();
 	const dialogRef = useRef<HTMLDialogElement>(null);
 	const opener = useRef<Element | null>(null);
-	const pressedOnBackdrop = useRef(false);
+	const isPointerDownOnBackdrop = useRef(false);
 
-	useImperativeHandle(ref, () => dialogRef.current!, []);
+	useImperativeHandle(ref, () => {
+		const dialog = dialogRef.current;
+		if (dialog === null) {
+			throw new Error("Dialog가 그려지기 전에 ref를 읽었다");
+		}
+
+		return dialog;
+	}, []);
 
 	useEffect(() => {
-		const el = dialogRef.current;
-		if (!el) {
+		const dialog = dialogRef.current;
+		if (!dialog) {
 			return;
 		}
 
-		if (open && !el.open) {
+		if (open && !dialog.open) {
 			opener.current = document.activeElement;
-			el.showModal();
+			dialog.showModal();
 			document.documentElement.dataset.modalOpen = "";
-		} else if (!open && el.open) {
-			el.close();
+		} else if (!open && dialog.open) {
+			dialog.close();
 		}
 	}, [open]);
 
@@ -49,8 +62,9 @@ export function Dialog({
 	const handleClose = () => {
 		unlockScroll();
 
-		if (opener.current instanceof HTMLElement) {
-			opener.current.focus();
+		const focusTarget = finalFocusRef?.current ?? opener.current;
+		if (focusTarget instanceof HTMLElement) {
+			focusTarget.focus();
 		}
 
 		onClose();
@@ -65,7 +79,7 @@ export function Dialog({
 
 		const tabbables = getTabbables(event.currentTarget);
 		const first = tabbables[0];
-		const last = tabbables[tabbables.length - 1];
+		const last = tabbables.at(-1);
 		if (!first || !last) {
 			return;
 		}
@@ -82,16 +96,16 @@ export function Dialog({
 	// click은 눌린 곳과 뗀 곳의 공통 조상에서 발생해, click의 target만 보면 패널 안에서 시작한 드래그로도 닫힌다
 	const handlePointerDown = (event: PointerEvent<HTMLDialogElement>) => {
 		onPointerDown?.(event);
-		pressedOnBackdrop.current = event.target === event.currentTarget;
+		isPointerDownOnBackdrop.current = event.target === event.currentTarget;
 	};
 
 	const handleClick = (event: MouseEvent<HTMLDialogElement>) => {
 		onClick?.(event);
 
-		const clickedBackdrop = event.target === event.currentTarget && pressedOnBackdrop.current;
-		pressedOnBackdrop.current = false;
+		const isBackdropClick = event.target === event.currentTarget && isPointerDownOnBackdrop.current;
+		isPointerDownOnBackdrop.current = false;
 
-		if (clickedBackdrop && !event.defaultPrevented) {
+		if (isBackdropClick && !event.defaultPrevented) {
 			event.currentTarget.close();
 		}
 	};
@@ -100,6 +114,8 @@ export function Dialog({
 		<dialog
 			ref={dialogRef}
 			data-dialog=""
+			aria-label={label}
+			aria-labelledby={labelledBy ?? (label === undefined ? titleId : undefined)}
 			onClose={handleClose}
 			onPointerDown={handlePointerDown}
 			onClick={handleClick}
@@ -107,7 +123,7 @@ export function Dialog({
 			{...rest}
 		>
 			<div data-dialog-panel="" className={panelClassName}>
-				{children}
+				<DialogTitleContext value={titleId}>{children}</DialogTitleContext>
 			</div>
 		</dialog>
 	);

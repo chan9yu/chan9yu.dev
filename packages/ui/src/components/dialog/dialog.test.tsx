@@ -1,8 +1,10 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { createRef } from "react";
 import { expect, test, vi } from "vitest";
 
 import { Dialog } from "./dialog";
+import { DialogTitle } from "./dialog-title";
 
 function showModal(this: HTMLDialogElement) {
 	this.open = true;
@@ -50,4 +52,34 @@ test("마지막 항목이 summary이면 Tab으로 펼치기 버튼에 도달한 
 	expect(summary).toHaveFocus();
 	await user.tab();
 	expect(close).toHaveFocus();
+});
+
+test("DialogTitle을 넣으면 그 제목이 대화상자의 이름이 된다", () => {
+	render(
+		<Dialog open ref={prepareDialog} onClose={vi.fn()}>
+			<DialogTitle>목차</DialogTitle>
+		</Dialog>
+	);
+
+	expect(screen.getByRole("dialog", { name: "목차" })).toBeInTheDocument();
+});
+
+test("finalFocusRef가 가리키는 요소가 있으면 닫힐 때 열었던 버튼 대신 그 요소로 초점을 옮긴다", () => {
+	const finalFocusRef = createRef<HTMLButtonElement>();
+	const tree = (open: boolean) => (
+		<>
+			<button type="button">목차 열기</button>
+			<button type="button" ref={finalFocusRef}>
+				고른 제목
+			</button>
+			<Dialog open={open} ref={prepareDialog} onClose={vi.fn()} finalFocusRef={finalFocusRef} aria-label="목차" />
+		</>
+	);
+	const { rerender } = render(tree(false));
+	screen.getByRole("button", { name: "목차 열기" }).focus();
+	rerender(tree(true));
+
+	fireEvent(screen.getByRole("dialog", { name: "목차" }), new Event("close"));
+
+	expect(screen.getByRole("button", { name: "고른 제목" })).toHaveFocus();
 });

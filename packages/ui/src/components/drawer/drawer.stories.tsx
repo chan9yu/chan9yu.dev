@@ -3,6 +3,7 @@ import { fn } from "storybook/test";
 
 import preview from "../../../.storybook/preview";
 import { Button } from "../button/button";
+import { DialogTitle } from "../dialog/dialog-title";
 import { Drawer } from "./drawer";
 
 const meta = preview.meta({
@@ -17,7 +18,6 @@ const meta = preview.meta({
 		open: false,
 		onClose: fn(),
 		side: "bottom",
-		"aria-labelledby": "drawer-story-title",
 		children: (
 			<div
 				style={{
@@ -29,9 +29,7 @@ const meta = preview.meta({
 					padding: 24
 				}}
 			>
-				<h2 id="drawer-story-title" className="text-h3-sm text-text-primary">
-					목차
-				</h2>
+				<DialogTitle className="text-h3-sm text-text-primary">목차</DialogTitle>
 				<p className="text-small-md text-text-secondary">화면 가장자리에서 밀려 나오는 Dialog다.</p>
 				<form method="dialog">
 					<Button type="submit" size="sm" kind="gray">

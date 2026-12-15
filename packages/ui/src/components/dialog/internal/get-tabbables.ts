@@ -19,11 +19,13 @@ function isTabbable(element: HTMLElement) {
 		return false;
 	}
 
-	if (element.hasAttribute("tabindex") && element.tabIndex < 0) {
+	const hasTabIndex = element.hasAttribute("tabindex");
+	if (hasTabIndex && element.tabIndex < 0) {
 		return false;
 	}
 
-	if (!element.hasAttribute("tabindex") && element.isContentEditable && element.parentElement?.isContentEditable) {
+	const isNestedEditable = element.isContentEditable && element.parentElement?.isContentEditable;
+	if (!hasTabIndex && isNestedEditable) {
 		return false;
 	}
 
