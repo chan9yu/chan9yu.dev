@@ -1,41 +1,12 @@
 "use client";
 
-import { AnimatePresence, LazyMotion, useReducedMotion, type Variants } from "motion/react";
+import { AnimatePresence, LazyMotion, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import type { ReactNode } from "react";
 
-import { durationMs, EASE_OUT_POINTS } from "../../tokens/motion";
+import { TOAST_VARIANTS } from "../../constants/toast";
 import { cn } from "../../utils/cn";
-
-async function loadMotionFeatures() {
-	const { domAnimation } = await import("motion/react");
-	return domAnimation;
-}
-
-const ENTER_OFFSET_PX = 8;
-
-const TOAST_VARIANTS = {
-	hidden: (reduced: boolean) => ({
-		opacity: 0,
-		y: reduced ? 0 : ENTER_OFFSET_PX
-	}),
-	visible: (reduced: boolean) => ({
-		opacity: 1,
-		y: 0,
-		transition: {
-			duration: reduced ? 0 : durationMs.base / 1000,
-			ease: EASE_OUT_POINTS
-		}
-	}),
-	exit: (reduced: boolean) => ({
-		opacity: 0,
-		y: reduced ? 0 : ENTER_OFFSET_PX,
-		transition: {
-			duration: reduced ? 0 : durationMs.fast / 1000,
-			ease: EASE_OUT_POINTS
-		}
-	})
-} satisfies Variants;
+import { loadMotionFeatures } from "../../utils/load-motion-features";
 
 export type ToastProps = {
 	open: boolean;
@@ -44,16 +15,16 @@ export type ToastProps = {
 };
 
 export function Toast({ open, message, icon }: ToastProps) {
-	const reduced = useReducedMotion() === true;
+	const shouldReduceMotion = useReducedMotion() === true;
 
 	return (
 		<div role="status" aria-live="polite" aria-atomic="true">
 			<LazyMotion features={loadMotionFeatures} strict>
-				<AnimatePresence custom={reduced}>
+				<AnimatePresence custom={shouldReduceMotion}>
 					{open && (
 						<m.div
 							key="toast"
-							custom={reduced}
+							custom={shouldReduceMotion}
 							variants={TOAST_VARIANTS}
 							initial="hidden"
 							animate="visible"

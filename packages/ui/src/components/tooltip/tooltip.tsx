@@ -1,33 +1,17 @@
 "use client";
 
-import {
-	cloneElement,
-	type CSSProperties,
-	type FocusEvent,
-	type ReactElement,
-	useEffect,
-	useId,
-	useLayoutEffect,
-	useRef,
-	useState
-} from "react";
+import { cloneElement, type CSSProperties, type ReactElement, useId, useLayoutEffect, useRef, useState } from "react";
 
 import { cn } from "../../utils/cn";
-
-const OPEN_DELAY_MS = 500;
-const CLOSE_DELAY_MS = 100;
-
-type Side = "top" | "bottom";
-
-type TriggerProps = {
-	"aria-describedby"?: string;
-	style?: CSSProperties;
-};
+import { useTooltipInteraction } from "./internal/use-tooltip-interaction";
 
 export type TooltipProps = {
-	children: ReactElement<TriggerProps>;
+	children: ReactElement<{
+		"aria-describedby"?: string;
+		style?: CSSProperties;
+	}>;
 	message: string;
-	placement?: Side;
+	placement?: "top" | "bottom";
 };
 
 export function Tooltip({ children, message, placement = "top" }: TooltipProps) {
@@ -36,27 +20,15 @@ export function Tooltip({ children, message, placement = "top" }: TooltipProps) 
 
 	const tooltipRef = useRef<HTMLDivElement>(null);
 	const wrapperRef = useRef<HTMLSpanElement>(null);
-	const openTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
-	const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-	const [hovered, setHovered] = useState(false);
-	const [focused, setFocused] = useState(false);
-	const [dismissed, setDismissed] = useState(false);
-	const [side, setSide] = useState<Side>(placement);
-
-	const open = (hovered || focused) && !dismissed;
-
-	useEffect(
-		() => () => {
-			clearTimeout(openTimer.current);
-			clearTimeout(closeTimer.current);
-		},
-		[]
-	);
+	const { isOpen, handlePointerEnter, handlePointerLeave, handleFocus, handleBlur } = useTooltipInteraction();
+	const [side, setSide] = useState(placement);
 
 	useLayoutEffect(() => {
 		const tooltip = tooltipRef.current;
-		if (!open || !tooltip) return;
+		if (!isOpen || !tooltip) {
+			return;
+		}
 
 		tooltip.showPopover();
 		const anchor = wrapperRef.current?.firstElementChild;
@@ -64,54 +36,9 @@ export function Tooltip({ children, message, placement = "top" }: TooltipProps) 
 			const isAbove = tooltip.getBoundingClientRect().bottom <= anchor.getBoundingClientRect().top + 1;
 			setSide(isAbove ? "top" : "bottom");
 		}
-	}, [open]);
+	}, [isOpen]);
 
-	useEffect(() => {
-		if (!open) return;
-
-		const handleEscape = (event: KeyboardEvent) => {
-			if (event.key === "Escape") {
-				event.preventDefault();
-				event.stopPropagation();
-				setDismissed(true);
-			}
-		};
-
-		document.addEventListener("keydown", handleEscape, true);
-
-		return () => {
-			document.removeEventListener("keydown", handleEscape, true);
-		};
-	}, [open]);
-
-	function scheduleClose() {
-		clearTimeout(openTimer.current);
-		clearTimeout(closeTimer.current);
-		closeTimer.current = setTimeout(() => setHovered(false), CLOSE_DELAY_MS);
-	}
-
-	const handlePointerEnter = () => {
-		clearTimeout(closeTimer.current);
-		setDismissed(false);
-		openTimer.current = setTimeout(() => setHovered(true), OPEN_DELAY_MS);
-	};
-
-	const handlePointerLeave = () => {
-		scheduleClose();
-	};
-
-	const handleFocus = (event: FocusEvent<HTMLSpanElement>) => {
-		if (event.target.matches(":focus-visible")) {
-			setDismissed(false);
-			setFocused(true);
-		}
-	};
-
-	const handleBlur = () => {
-		setFocused(false);
-	};
-
-	const description = [children.props["aria-describedby"], open && id].filter(Boolean).join(" ") || undefined;
+	const description = [children.props["aria-describedby"], isOpen && id].filter(Boolean).join(" ") || undefined;
 
 	return (
 		<span
@@ -126,7 +53,7 @@ export function Tooltip({ children, message, placement = "top" }: TooltipProps) 
 				"aria-describedby": description,
 				style: { ...children.props.style, anchorName }
 			})}
-			{open && (
+			{isOpen && (
 				<div
 					ref={tooltipRef}
 					id={id}
