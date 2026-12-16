@@ -1,12 +1,7 @@
 import { GLOBALS_UPDATED, SET_GLOBALS } from "storybook/internal/core-events";
 import { addons } from "storybook/manager-api";
 
-import { createTheme, getSystemColorScheme } from "./theme";
-
-const THEMES = {
-	light: createTheme("light"),
-	dark: createTheme("dark")
-};
+import { getSystemColorScheme, THEMES } from "./theme";
 
 addons.setConfig({
 	theme: THEMES[getSystemColorScheme()]

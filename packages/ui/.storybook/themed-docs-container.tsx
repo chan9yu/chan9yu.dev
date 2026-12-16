@@ -2,12 +2,7 @@ import { DocsContainer, type DocsContainerProps } from "@storybook/addon-docs/bl
 import { useSyncExternalStore } from "react";
 
 import { getColorScheme, subscribeColorScheme } from "./color-scheme-global";
-import { createTheme } from "./theme";
-
-const THEMES = {
-	light: createTheme("light"),
-	dark: createTheme("dark")
-};
+import { THEMES } from "./theme";
 
 export function ThemedDocsContainer(props: DocsContainerProps) {
 	const colorScheme = useSyncExternalStore(subscribeColorScheme, getColorScheme);

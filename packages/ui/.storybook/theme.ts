@@ -18,41 +18,46 @@ function createBrandTitle(accent: string) {
 	].join("");
 }
 
-export function createTheme(scheme: ColorScheme) {
-	const c = color[scheme];
+function createTheme(scheme: ColorScheme) {
+	const themeColors = color[scheme];
 
 	return create({
 		base: scheme,
-		brandTitle: createBrandTitle(c["accent-default"]),
+		brandTitle: createBrandTitle(themeColors["accent-default"]),
 		brandUrl: "https://chan9yu.dev",
 		brandTarget: "_blank",
-		colorPrimary: c["accent-default"],
-		colorSecondary: c["accent-default"],
-		appBg: c["bg-subtle"],
-		appContentBg: c["bg-default"],
-		appPreviewBg: c["bg-default"],
-		appHoverBg: c["accent-subtle"],
-		appBorderColor: c["border-subtle"],
+		colorPrimary: themeColors["accent-default"],
+		colorSecondary: themeColors["accent-default"],
+		appBg: themeColors["bg-subtle"],
+		appContentBg: themeColors["bg-default"],
+		appPreviewBg: themeColors["bg-default"],
+		appHoverBg: themeColors["accent-subtle"],
+		appBorderColor: themeColors["border-subtle"],
 		appBorderRadius: 12,
 		fontBase: toFontStack(fontFamily.sans),
 		fontCode: toFontStack(fontFamily.mono),
-		textColor: c["text-primary"],
-		textInverseColor: c["text-inverse"],
-		textMutedColor: c["text-secondary"],
-		barTextColor: c["text-secondary"],
-		barHoverColor: c["accent-default"],
-		barSelectedColor: c["accent-default"],
-		barBg: c["bg-default"],
-		buttonBg: c["bg-default"],
-		buttonBorder: c["border-default"],
-		booleanBg: c["bg-muted"],
-		booleanSelectedBg: c["bg-default"],
-		inputBg: c["bg-default"],
-		inputBorder: c["border-default"],
-		inputTextColor: c["text-primary"],
+		textColor: themeColors["text-primary"],
+		textInverseColor: themeColors["text-inverse"],
+		textMutedColor: themeColors["text-secondary"],
+		barTextColor: themeColors["text-secondary"],
+		barHoverColor: themeColors["accent-default"],
+		barSelectedColor: themeColors["accent-default"],
+		barBg: themeColors["bg-default"],
+		buttonBg: themeColors["bg-default"],
+		buttonBorder: themeColors["border-default"],
+		booleanBg: themeColors["bg-muted"],
+		booleanSelectedBg: themeColors["bg-default"],
+		inputBg: themeColors["bg-default"],
+		inputBorder: themeColors["border-default"],
+		inputTextColor: themeColors["text-primary"],
 		inputBorderRadius: 8
 	});
 }
+
+export const THEMES = {
+	light: createTheme("light"),
+	dark: createTheme("dark")
+};
 
 export function getSystemColorScheme(): ColorScheme {
 	return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
