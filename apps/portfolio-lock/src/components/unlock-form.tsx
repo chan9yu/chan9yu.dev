@@ -1,14 +1,9 @@
 import { cn, Input } from "@dev-blog/ui";
 import { ArrowRight } from "lucide-react";
-import type { ChangeEvent, SubmitEvent } from "react";
-import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { flushSync } from "react-dom";
 
-import { shake } from "../utils/shake";
+import { useUnlockForm } from "../hooks/use-unlock-form";
 import type { UnlockResult } from "../utils/unlock";
-import { requestUnlock } from "../utils/unlock";
-import type { LockMessage, PasswordSource } from "../utils/unlock-form";
-import { MESSAGE_ID, PASSWORD_INPUT_ID, toLockMessage } from "../utils/unlock-form";
+import { MESSAGE_ID, PASSWORD_INPUT_ID } from "../utils/unlock-form";
 import { UnlockMessage } from "./unlock-message";
 
 type UnlockFormProps = {
@@ -17,73 +12,7 @@ type UnlockFormProps = {
 };
 
 export function UnlockForm({ linkUnlockRequest, onUnlock }: UnlockFormProps) {
-	const passwordFieldRef = useRef<HTMLDivElement>(null);
-	const passwordInputRef = useRef<HTMLInputElement>(null);
-
-	const [password, setPassword] = useState("");
-	const [message, setMessage] = useState<LockMessage | null>(null);
-	const [isCheckingPassword, setIsCheckingPassword] = useState(linkUnlockRequest !== null);
-
-	const isBlocked = message === "blocked";
-	const isInvalid = message === "wrong" || message === "linkRejected";
-
-	const handleUnlockResult = (result: UnlockResult, source: PasswordSource) => {
-		if (result === "unlocked") {
-			onUnlock();
-			return;
-		}
-
-		const nextMessage = toLockMessage(result, source);
-		flushSync(() => {
-			setIsCheckingPassword(false);
-			setMessage(nextMessage);
-			if (nextMessage === "wrong" || nextMessage === "blocked") {
-				setPassword("");
-			}
-		});
-
-		if (nextMessage === "wrong" && passwordFieldRef.current) {
-			shake(passwordFieldRef.current);
-		}
-
-		if (nextMessage !== "blocked") {
-			passwordInputRef.current?.focus();
-		}
-	};
-
-	const handleLinkUnlockResult = useEffectEvent((result: UnlockResult) => handleUnlockResult(result, "link"));
-
-	useEffect(() => {
-		if (linkUnlockRequest === null) {
-			return;
-		}
-
-		let isCurrent = true;
-		linkUnlockRequest.then((result) => {
-			if (isCurrent) {
-				handleLinkUnlockResult(result);
-			}
-		});
-
-		return () => {
-			isCurrent = false;
-		};
-	}, [linkUnlockRequest]);
-
-	const handlePasswordChange = (event: ChangeEvent<HTMLInputElement>) => {
-		setPassword(event.target.value);
-	};
-
-	const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
-		event.preventDefault();
-
-		if (password === "") {
-			return;
-		}
-
-		setIsCheckingPassword(true);
-		handleUnlockResult(await requestUnlock(password), "typed");
-	};
+	const { passwordFieldRef, message, isBlocked, handleSubmit, inputProps } = useUnlockForm(linkUnlockRequest, onUnlock);
 
 	return (
 		<form onSubmit={handleSubmit} className="flex flex-col items-center gap-5 desktop:gap-3">
@@ -92,7 +21,7 @@ export function UnlockForm({ linkUnlockRequest, onUnlock }: UnlockFormProps) {
 			</label>
 			<div ref={passwordFieldRef} className={cn("w-70", isBlocked && "opacity-50")}>
 				<Input
-					ref={passwordInputRef}
+					{...inputProps}
 					id={PASSWORD_INPUT_ID}
 					name="password"
 					type="password"
@@ -100,17 +29,13 @@ export function UnlockForm({ linkUnlockRequest, onUnlock }: UnlockFormProps) {
 					autoComplete="current-password"
 					autoFocus
 					required
-					value={password}
-					onChange={handlePasswordChange}
-					disabled={isCheckingPassword || isBlocked}
-					invalid={isInvalid}
 					aria-describedby={MESSAGE_ID}
 					submitLabel="확인"
 					submitIcon={<ArrowRight aria-hidden size={16} nonScalingStroke />}
-					className={cn(
-						isBlocked && "input-submit:disabled:opacity-100",
-						message === "linkRejected" && "input-invalid-outline:border-accent-default"
-					)}
+					classNames={{
+						submit: isBlocked ? "disabled:opacity-100" : undefined,
+						outline: message === "linkRejected" ? "peer-aria-invalid:border-accent-default" : undefined
+					}}
 				/>
 			</div>
 			<UnlockMessage id={MESSAGE_ID} message={message} />
