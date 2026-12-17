@@ -7,7 +7,7 @@ import { useFormFactor } from "../../shared/hooks/use-form-factor";
 import type { ActiveApp } from "../../shared/types/app";
 import { desktopLayout, mobileHome, tabletHome } from "../config/layouts";
 import { portfolioApps } from "../config/portfolio-apps";
-import { PageLoading } from "../loading/page-load-state";
+import { PageLoading } from "../loading/page-loading";
 
 export function PortfolioRoot() {
 	const formFactor = useFormFactor();
@@ -24,7 +24,11 @@ export function PortfolioRoot() {
 		return <Navigate to="/" replace />;
 	}
 
-	const active: ActiveApp = { app, params: leafMatch.params, title };
+	const active: ActiveApp = {
+		app,
+		params: leafMatch.params,
+		title
+	};
 
 	if (formFactor === "desktop") {
 		return <DesktopShell apps={portfolioApps} active={active} layout={desktopLayout} />;

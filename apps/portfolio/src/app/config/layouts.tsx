@@ -1,6 +1,8 @@
-import { RemoteViewWidget, RemoteVsWidget } from "../../features/work/components/product-widgets";
+import { ReadmeWidget } from "../../features/readme/components/readme-widget";
+import { HomeWidgetProjectLinks } from "../../features/work/components/home-widget-project-links";
+import { ProductWidget } from "../../features/work/components/product-widget";
+import { REMOTE_VIEW, REMOTE_VS } from "../../features/work/content/products";
 import type { DesktopLayout, HomeLayout, Launcher } from "../../shared/types/layout";
-import { ReadmeHomeWidget } from "../routes/readme-content";
 
 const LAUNCHERS = {
 	work: {
@@ -75,9 +77,14 @@ const HOME_DOCK = [LAUNCHERS.work, LAUNCHERS.about, LAUNCHERS.mail, LAUNCHERS.re
 function createHomeLayout(readmeSize: "medium" | "large"): HomeLayout {
 	return {
 		widgets: [
-			{ id: "readme", size: readmeSize, label: "README", Widget: ReadmeHomeWidget },
-			{ id: "remotevs", size: "small", label: "RemoteVS", Widget: RemoteVsWidget },
-			{ id: "remote-view", size: "small", label: "Remote View", Widget: RemoteViewWidget }
+			{
+				id: "readme",
+				size: readmeSize,
+				label: "README",
+				content: <ReadmeWidget size={readmeSize} projects={<HomeWidgetProjectLinks />} />
+			},
+			{ id: "remotevs", size: "small", label: "RemoteVS", content: <ProductWidget product={REMOTE_VS} /> },
+			{ id: "remote-view", size: "small", label: "Remote View", content: <ProductWidget product={REMOTE_VIEW} /> }
 		],
 		apps: HOME_APPS,
 		dock: HOME_DOCK

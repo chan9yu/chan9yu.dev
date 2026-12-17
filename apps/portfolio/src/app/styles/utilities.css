@@ -61,3 +61,8 @@
 	padding-left: env(safe-area-inset-left);
 	padding-right: env(safe-area-inset-right);
 }
+
+@utility scrollbar-terminal {
+	--scrollbar-thumb: var(--color-terminal-dim);
+	--scrollbar-thumb-hover: var(--color-terminal-text);
+}
