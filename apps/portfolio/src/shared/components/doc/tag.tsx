@@ -1,10 +1,9 @@
 import { cn } from "@dev-blog/ui";
-import type { ReactNode } from "react";
+import type { PropsWithChildren } from "react";
 
-type TagProps = {
+type TagProps = PropsWithChildren<{
 	tone: "accent" | "gray";
-	children: ReactNode;
-};
+}>;
 
 export function Tag({ tone, children }: TagProps) {
 	return (

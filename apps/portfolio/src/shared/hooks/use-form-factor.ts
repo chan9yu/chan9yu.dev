@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-export type FormFactor = "desktop" | "tablet" | "mobile";
+type FormFactor = "desktop" | "tablet" | "mobile";
 
 const desktopQuery = window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)");
 const tabletQuery = window.matchMedia("(min-width: 768px)");

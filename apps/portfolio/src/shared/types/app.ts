@@ -24,25 +24,38 @@ export type AppContentProps = {
 	params: AppParams;
 };
 
-export type DesktopPresentation =
-	| { kind: "window"; width: number; height: number; x: number; y: number; surface?: "terminal" }
-	| { kind: "palette"; width: number; top: number };
+export type WindowPresentation = {
+	kind: "window";
+	width: number;
+	height: number;
+	x: number;
+	y: number;
+	surface?: "terminal";
+};
 
-export type ScreenHeader = "large-title" | "none";
+export type PalettePresentation = {
+	kind: "palette";
+	width: number;
+	top: number;
+};
 
-export interface PortfolioApp {
+type DesktopPresentation = WindowPresentation | PalettePresentation;
+
+type ScreenHeader = "large-title" | "none";
+
+export type PortfolioApp = {
 	id: AppId;
 	path: string | null;
 	getTitle: (params: AppParams) => string | null;
 	desktop: DesktopPresentation;
 	Content: ComponentType<AppContentProps>;
 	parent?: AppId;
-	splitOnTablet?: boolean;
+	shouldSplitOnTablet?: boolean;
 	screenHeader?: ScreenHeader;
-}
+};
 
-export interface ActiveApp {
+export type ActiveApp = {
 	title: string;
 	app: PortfolioApp;
 	params: AppParams;
-}
+};

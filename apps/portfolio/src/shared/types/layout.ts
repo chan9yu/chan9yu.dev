@@ -1,43 +1,55 @@
-import type { ComponentType } from "react";
+import type { ReactNode } from "react";
 
 import type { AppIconName } from "./app";
 
-export type LaunchTarget =
-	| { kind: "route"; to: string }
-	| { kind: "window"; appId: "terminal" }
-	| { kind: "external"; href: string; newTab: boolean }
-	| { kind: "unavailable" };
+type RouteTarget = {
+	kind: "route";
+	to: string;
+};
 
-export interface MenuItem {
+export type WindowTarget = {
+	kind: "window";
+	appId: "terminal";
+};
+
+type ExternalTarget = {
+	kind: "external";
+	href: string;
+	newTab: boolean;
+};
+
+type UnavailableTarget = {
+	kind: "unavailable";
+};
+
+export type LaunchTarget = RouteTarget | WindowTarget | ExternalTarget | UnavailableTarget;
+
+export type MenuItem = {
 	label: string;
 	target: LaunchTarget;
-}
+};
 
-export interface Launcher extends MenuItem {
+export type Launcher = MenuItem & {
 	icon: AppIconName;
-}
+};
 
 export type WidgetSize = "small" | "medium" | "large";
 
-export type WidgetContentProps = {
-	size: WidgetSize;
-};
-
-export interface WidgetSlot {
+export type WidgetSlot = {
 	id: string;
 	size: WidgetSize;
 	label: string;
-	Widget: ComponentType<WidgetContentProps>;
-}
+	content: ReactNode;
+};
 
-export interface DesktopLayout {
+export type DesktopLayout = {
 	menuBar: readonly MenuItem[];
 	dockGroups: readonly (readonly Launcher[])[];
 	files: readonly Launcher[];
-}
+};
 
-export interface HomeLayout {
+export type HomeLayout = {
 	widgets: readonly WidgetSlot[];
 	apps: readonly Launcher[];
 	dock: readonly Launcher[];
-}
+};

@@ -1,32 +1,27 @@
-import type { ReactNode } from "react";
+import { cn } from "@dev-blog/ui";
+import type { PropsWithChildren } from "react";
 
-import { usePresentation } from "../../lib/presentation";
+import { usePresentation } from "../../hooks/use-presentation";
 
-type DocSectionProps = {
+type DocSectionProps = PropsWithChildren<{
 	id?: string;
 	title: string;
-	children: ReactNode;
-};
+}>;
 
 export function DocSection({ id, title, children }: DocSectionProps) {
-	const presentation = usePresentation();
-	const anchorProps = id === undefined ? {} : { id, tabIndex: -1 };
-
-	if (presentation === "screen") {
-		return (
-			<section
-				{...anchorProps}
-				className="flex flex-col gap-2.5 rounded-24 bg-bg-default p-5 text-body-md text-text-primary outline-none"
-			>
-				<h2 className="text-h3-sm">{title}</h2>
-				{children}
-			</section>
-		);
-	}
+	const isScreen = usePresentation() === "screen";
 
 	return (
-		<section {...anchorProps} className="flex flex-col gap-2.5 pt-9 text-body-md text-text-primary outline-none">
-			<h2 className="text-h3-md">{title}</h2>
+		<section
+			id={id}
+			tabIndex={id === undefined ? undefined : -1}
+			className={cn(
+				"flex flex-col gap-2.5",
+				"text-body-md text-text-primary outline-none",
+				isScreen ? "rounded-24 bg-bg-default p-5" : "pt-9"
+			)}
+		>
+			<h2 className={isScreen ? "text-h3-sm" : "text-h3-md"}>{title}</h2>
 			{children}
 		</section>
 	);

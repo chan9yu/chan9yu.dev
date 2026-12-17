@@ -1,4 +1,4 @@
-import { useMemo, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 
 const MINUTE_MS = 60_000;
 
@@ -28,7 +28,5 @@ function getMinute() {
 
 export function useClock() {
 	const minute = useSyncExternalStore(subscribe, getMinute);
-	const now = useMemo(() => new Date(minute * MINUTE_MS), [minute]);
-
-	return { now };
+	return { now: new Date(minute * MINUTE_MS) };
 }

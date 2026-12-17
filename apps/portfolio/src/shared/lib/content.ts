@@ -6,16 +6,16 @@ if (import.meta.env.DEV || import.meta.env.SSR) {
 	z.config(z.locales.en());
 }
 
-export interface MdxModule {
+export type MdxModule = {
 	default: MDXContent;
 	frontmatter: unknown;
-}
+};
 
-export interface ContentEntry<Frontmatter, Module extends MdxModule> {
+type ContentEntry<Frontmatter, Module extends MdxModule> = {
 	slug: string;
 	frontmatter: Frontmatter;
 	module: Module;
-}
+};
 
 function toSlug(path: string) {
 	const slug = path.split("/").at(-2);
@@ -41,9 +41,10 @@ export function parseEntry<Schema extends z.ZodMiniType, Module extends MdxModul
 	modules: Record<string, Module>,
 	schema: Schema
 ) {
-	const [entry, ...rest] = parseEntries(modules, schema);
-	if (entry === undefined || rest.length > 0) {
-		throw new Error(`MDX 파일 하나를 읽어야 하는데 ${Object.keys(modules).length}개를 찾았다`);
+	const entries = parseEntries(modules, schema);
+	const [entry] = entries;
+	if (entry === undefined || entries.length > 1) {
+		throw new Error(`MDX 파일 하나를 읽어야 하는데 ${entries.length}개를 찾았다`);
 	}
 
 	return entry;
@@ -51,6 +52,7 @@ export function parseEntry<Schema extends z.ZodMiniType, Module extends MdxModul
 
 export function sortByOrder<Entry extends { slug: string; frontmatter: { order: number } }>(entries: readonly Entry[]) {
 	const slugByOrder = new Map<number, string>();
+
 	for (const { slug, frontmatter } of entries) {
 		const existingSlug = slugByOrder.get(frontmatter.order);
 		if (existingSlug !== undefined) {

@@ -1,15 +1,14 @@
-import type { ReactNode } from "react";
+import type { PropsWithChildren, ReactNode } from "react";
 
-import { usePresentation } from "../../lib/presentation";
+import { usePresentation } from "../../hooks/use-presentation";
 import type { AppIconName } from "../../types/app";
 import { AppIcon } from "../shell/app-icon";
 
-type PageHeaderProps = {
+type PageHeaderProps = PropsWithChildren<{
 	icon: AppIconName;
 	title: string;
 	summary?: ReactNode;
-	children?: ReactNode;
-};
+}>;
 
 export function PageHeader({ icon, title, summary, children }: PageHeaderProps) {
 	const presentation = usePresentation();

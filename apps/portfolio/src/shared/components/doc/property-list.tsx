@@ -1,40 +1,7 @@
-import { cn } from "@dev-blog/ui";
-import type { LucideIcon } from "lucide-react";
-import type { ReactNode } from "react";
+import type { PropsWithChildren } from "react";
 
-import { usePresentation } from "../../lib/presentation";
-
-type PropertyListProps = {
-	children: ReactNode;
-};
+type PropertyListProps = PropsWithChildren;
 
 export function PropertyList({ children }: PropertyListProps) {
 	return <dl className="flex flex-col pt-3.5">{children}</dl>;
-}
-
-type PropertyProps = {
-	icon: LucideIcon;
-	name: string;
-	children: ReactNode;
-};
-
-export function Property({ icon: Icon, name, children }: PropertyProps) {
-	const presentation = usePresentation();
-
-	return (
-		<div className="flex items-start gap-2">
-			<dt
-				className={cn(
-					"flex shrink-0 items-center gap-2 text-small-md text-text-tertiary",
-					presentation === "screen" ? "w-24" : "w-37"
-				)}
-			>
-				<Icon aria-hidden className="shrink-0" size={16} nonScalingStroke strokeWidth={1.6} />
-				{name}
-			</dt>
-			<dd className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5 py-1.25 text-small-md text-text-primary">
-				{children}
-			</dd>
-		</div>
-	);
 }

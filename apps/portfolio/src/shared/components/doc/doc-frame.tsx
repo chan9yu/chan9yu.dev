@@ -1,13 +1,12 @@
 import { cn } from "@dev-blog/ui";
-import type { ReactNode } from "react";
+import type { PropsWithChildren, ReactNode } from "react";
 
-import { usePresentation } from "../../lib/presentation";
+import { usePresentation } from "../../hooks/use-presentation";
 
-type DocFrameProps = {
+type DocFrameProps = PropsWithChildren<{
 	measure: "wide" | "narrow";
 	aside?: ReactNode;
-	children: ReactNode;
-};
+}>;
 
 export function DocFrame({ measure, aside, children }: DocFrameProps) {
 	const presentation = usePresentation();

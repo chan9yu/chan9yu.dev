@@ -1,9 +1,9 @@
 import * as z from "zod/mini";
 
-export interface YearMonth {
+type YearMonth = {
 	year: number;
 	month: number;
-}
+};
 
 export const yearMonthSchema = z.pipe(
 	z.string().check(z.regex(/^\d{4}-(0[1-9]|1[0-2])$/, "YYYY-MM 모양이어야 한다")),
