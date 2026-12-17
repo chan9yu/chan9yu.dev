@@ -1,18 +1,13 @@
-import { cn } from "@dev-blog/ui";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useNavigate } from "react-router";
 
-import { useAppWindow } from "../../../shared/lib/app-window";
-import { SHORTCUT_COMMANDS } from "../content/commands";
-import type { TerminalDocument, TerminalEntry as TerminalEntryData } from "../types/terminal";
-import { runCommand } from "../utils/run-command";
+import { useAppWindow } from "../../../shared/hooks/use-app-window";
+import { SHORTCUT_COMMANDS } from "../services/terminal-commands";
+import { TerminalService } from "../services/terminal-service";
+import type { TerminalDocument } from "../types/terminal";
+import { TerminalButton } from "./terminal-button";
 import { TerminalEntry } from "./terminal-entry";
 import { TerminalPrompt } from "./terminal-prompt";
-
-const INITIAL_ENTRIES: readonly TerminalEntryData[] = [
-	{ id: 0, command: "help", output: { kind: "help" }, isAnimated: false },
-	{ id: 1, command: "whoami", output: { kind: "whoami" }, isAnimated: false }
-];
 
 type TerminalProps = {
 	documents: readonly TerminalDocument[];
@@ -21,9 +16,11 @@ type TerminalProps = {
 export function Terminal({ documents }: TerminalProps) {
 	const navigate = useNavigate();
 	const appWindow = useAppWindow();
-	const [entries, setEntries] = useState(INITIAL_ENTRIES);
+
+	const [service] = useState(() => new TerminalService(documents));
+	const { entries, history, isGameRunning } = useSyncExternalStore(service.subscribe, service.getSnapshot);
+
 	const scrollRef = useRef<HTMLDivElement>(null);
-	const history = entries.map((entry) => entry.command.trim()).filter((command) => command !== "");
 
 	useLayoutEffect(() => {
 		const scroller = scrollRef.current;
@@ -33,30 +30,31 @@ export function Terminal({ documents }: TerminalProps) {
 	}, [entries]);
 
 	const handleCommand = (command: string) => {
-		const { output, action } = runCommand(command, documents);
-		setEntries((previous) => [...previous, { id: previous.length, command, output, isAnimated: true }]);
+		const action = service.run(command);
 
-		if (action?.kind === "navigate") {
-			void navigate(action.to);
-		}
-		if (action?.kind === "href") {
-			window.location.assign(action.href);
-		}
-		if (action?.kind === "close") {
-			appWindow.close();
+		switch (action?.kind) {
+			case "navigate":
+				void navigate(action.to);
+				break;
+			case "href":
+				window.location.assign(action.href);
+				break;
+			case "close":
+				appWindow.close();
+				break;
 		}
 	};
 
 	return (
 		<div className="flex h-full flex-col bg-terminal-bg font-mono text-mono-md text-terminal-text scheme-dark">
-			<div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
+			<div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto scrollbar-terminal">
 				<div className="flex flex-col gap-3.5 px-5 py-4">
 					<div role="log" aria-label="터미널 출력" className="flex flex-col gap-3.5">
 						{entries.map((entry) => (
 							<TerminalEntry key={entry.id} entry={entry} />
 						))}
 					</div>
-					<TerminalPrompt history={history} onSubmit={handleCommand} />
+					{!isGameRunning && <TerminalPrompt history={history} onSubmit={handleCommand} />}
 				</div>
 			</div>
 			<div className="flex flex-wrap items-center gap-2 border-t border-terminal-line px-5 py-2.5">
@@ -65,18 +63,9 @@ export function Terminal({ documents }: TerminalProps) {
 					const handleClick = () => handleCommand(command);
 
 					return (
-						<button
-							key={command}
-							type="button"
-							onClick={handleClick}
-							className={cn(
-								"h-7 cursor-pointer px-2.5",
-								"rounded-8 border border-terminal-line",
-								"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal-accent"
-							)}
-						>
+						<TerminalButton key={command} disabled={isGameRunning} onClick={handleClick}>
 							{command}
-						</button>
+						</TerminalButton>
 					);
 				})}
 			</div>
