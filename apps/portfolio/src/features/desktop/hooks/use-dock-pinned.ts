@@ -6,9 +6,9 @@ export function useDockPinned() {
 	const [isPinned, setIsPinned] = useState(() => localStorage.getItem(STORAGE_KEY) !== "false");
 
 	function togglePinned() {
-		const nextPinned = !isPinned;
-		localStorage.setItem(STORAGE_KEY, String(nextPinned));
-		setIsPinned(nextPinned);
+		const shouldPin = !isPinned;
+		localStorage.setItem(STORAGE_KEY, String(shouldPin));
+		setIsPinned(shouldPin);
 	}
 
 	return {

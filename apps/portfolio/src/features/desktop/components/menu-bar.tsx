@@ -5,27 +5,10 @@ import { Link } from "react-router";
 
 import blogFavicon from "../../../shared/assets/images/blog-favicon.png";
 import { ThemeButton } from "../../../shared/components/shell/theme-button";
-import { useClock } from "../../../shared/hooks/use-clock";
-import { formatDateTime } from "../../../shared/lib/time";
 import type { MenuItem } from "../../../shared/types/layout";
-import type { OpenWindowHandler } from "./launch-control";
+import type { OpenWindowHandler } from "../types/window";
 import { LaunchControl } from "./launch-control";
-
-const SEARCH_BUTTON_CLASS = cn(
-	"relative flex h-8 w-42 items-center gap-1.5 pr-1.5 pl-3",
-	"rounded-full bg-bg-default",
-	"cursor-pointer focus-visible:control-focus"
-);
-
-function MenuClock() {
-	const { now } = useClock();
-
-	return (
-		<time dateTime={now.toISOString()} className="px-1 text-caption-md text-desktop-text-dim">
-			{formatDateTime(now)}
-		</time>
-	);
-}
+import { MenuClock } from "./menu-clock";
 
 type MenuBarProps = {
 	items: readonly MenuItem[];
@@ -61,7 +44,7 @@ export function MenuBar({ items, currentPath, toRouteHref, onOpenSearch, onOpenW
 							<li key={item.label}>
 								<LaunchControl
 									target={item.target}
-									current={isCurrent}
+									isCurrent={isCurrent}
 									toRouteHref={toRouteHref}
 									onOpenWindow={onOpenWindow}
 									className={cn(
@@ -82,7 +65,11 @@ export function MenuBar({ items, currentPath, toRouteHref, onOpenSearch, onOpenW
 					aria-haspopup="dialog"
 					aria-keyshortcuts="Meta+K Control+K"
 					onClick={handleSearchClick}
-					className={SEARCH_BUTTON_CLASS}
+					className={cn(
+						"relative flex h-8 w-42 items-center gap-1.5 pr-1.5 pl-3",
+						"rounded-full bg-bg-default",
+						"cursor-pointer focus-visible:control-focus"
+					)}
 				>
 					<Search aria-hidden className="shrink-0 text-text-tertiary" size={15} nonScalingStroke />
 					<span className="min-w-0 flex-1 text-left text-caption-md text-text-tertiary">검색</span>
