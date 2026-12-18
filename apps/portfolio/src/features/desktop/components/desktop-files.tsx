@@ -2,7 +2,7 @@ import { cn } from "@dev-blog/ui";
 
 import { AppIcon } from "../../../shared/components/shell/app-icon";
 import type { Launcher } from "../../../shared/types/layout";
-import type { OpenWindowHandler } from "./launch-control";
+import type { OpenWindowHandler } from "../types/window";
 import { LaunchControl } from "./launch-control";
 
 type DesktopFilesProps = {

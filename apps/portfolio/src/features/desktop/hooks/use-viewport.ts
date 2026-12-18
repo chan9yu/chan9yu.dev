@@ -1,9 +1,9 @@
 import { useSyncExternalStore } from "react";
 
-export interface Viewport {
+export type Viewport = {
 	width: number;
 	height: number;
-}
+};
 
 let snapshot: Viewport = {
 	width: window.innerWidth,
@@ -13,7 +13,9 @@ let snapshot: Viewport = {
 function subscribe(onChange: () => void) {
 	window.addEventListener("resize", onChange);
 
-	return () => window.removeEventListener("resize", onChange);
+	return () => {
+		window.removeEventListener("resize", onChange);
+	};
 }
 
 function getViewport() {

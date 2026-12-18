@@ -7,12 +7,11 @@ import { AppWindowContext } from "../../../shared/lib/app-window";
 import { PresentationContext } from "../../../shared/lib/presentation";
 import type { Viewport } from "../hooks/use-viewport";
 import { useWindowDrag } from "../hooks/use-window-drag";
-import type { WindowAction, WindowEntry } from "../hooks/use-window-manager";
-import { isWindowVisible } from "../hooks/use-window-manager";
+import type { WindowAction, WindowEntry, WindowParent } from "../types/window";
 import { toWindowHref } from "../utils/launcher-links";
 import type { Rect } from "../utils/window-geometry";
 import { animateWindowPhase, animateWindowZoom } from "../utils/window-motion";
-import type { WindowParent } from "./window-title-bar";
+import { isWindowVisible } from "../utils/window-stack";
 import { WindowTitleBar } from "./window-title-bar";
 
 type DesktopWindowProps = {
@@ -45,10 +44,14 @@ export function DesktopWindow({
 	dispatch
 }: DesktopWindowProps) {
 	const titleId = useId();
+
 	const sectionRef = useRef<HTMLElement>(null);
 	const zoomFromRef = useRef<DOMRect>(null);
+	const handlersRef = useRef({ onClose, onReplaceAddress });
+
 	const { key, phase, app, params, search, hash, isMaximized } = entry;
 	const isTerminal = app.desktop.kind === "window" && app.desktop.surface === "terminal";
+
 	const drag = useWindowDrag({
 		sectionRef,
 		rect,
@@ -57,7 +60,6 @@ export function DesktopWindow({
 		onMove: (point) => dispatch({ type: "move", key, point })
 	});
 
-	const handlersRef = useRef({ onClose, onReplaceAddress });
 	useLayoutEffect(() => {
 		handlersRef.current = { onClose, onReplaceAddress };
 	});
@@ -87,6 +89,7 @@ export function DesktopWindow({
 			dockPoint: entry.dockPoint,
 			isMotionAllowed
 		});
+
 		if (animation !== null) {
 			animation.onfinish = () => dispatch({ type: phase === "closing" ? "remove" : "settle", key });
 		}
@@ -101,19 +104,26 @@ export function DesktopWindow({
 		}
 
 		const animation = startPhaseMotion(section);
-		return () => animation?.cancel();
+
+		return () => {
+			animation?.cancel();
+		};
 	}, [phase]);
 
 	useLayoutEffect(() => {
 		const section = sectionRef.current;
 		const from = zoomFromRef.current;
 		zoomFromRef.current = null;
+
 		if (section === null || from === null || !isMotionAllowed) {
 			return;
 		}
 
 		const animation = animateWindowZoom(section, from);
-		return () => animation.cancel();
+
+		return () => {
+			animation.cancel();
+		};
 	}, [isMaximized, isMotionAllowed]);
 
 	const handleFocus = () => {
@@ -133,6 +143,7 @@ export function DesktopWindow({
 		if (section !== null) {
 			zoomFromRef.current = section.getBoundingClientRect();
 		}
+
 		dispatch({ type: "toggleMaximize", key });
 	};
 

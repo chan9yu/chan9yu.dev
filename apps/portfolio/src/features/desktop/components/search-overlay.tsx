@@ -3,11 +3,11 @@ import type { ComponentType, SyntheticEvent } from "react";
 import { useEffect, useRef } from "react";
 
 import { PresentationContext } from "../../../shared/lib/presentation";
-import type { AppContentProps, AppParams, DesktopPresentation } from "../../../shared/types/app";
+import type { AppContentProps, AppParams, PalettePresentation } from "../../../shared/types/app";
 
 type SearchOverlayProps = {
 	title: string;
-	placement: Extract<DesktopPresentation, { kind: "palette" }>;
+	placement: PalettePresentation;
 	Content: ComponentType<AppContentProps>;
 	params: AppParams;
 	onClose: () => void;
@@ -23,7 +23,10 @@ export function SearchOverlay({ title, placement, Content, params, onClose }: Se
 		}
 
 		dialog.showModal();
-		return () => dialog.close();
+
+		return () => {
+			dialog.close();
+		};
 	}, []);
 
 	const handleCancel = (event: SyntheticEvent<HTMLDialogElement>) => {

@@ -1,24 +1,22 @@
-import type { ReactNode } from "react";
+import type { PropsWithChildren } from "react";
 import { Link } from "react-router";
 
 import type { LaunchTarget } from "../../../shared/types/layout";
+import type { OpenWindowHandler } from "../types/window";
 
-export type OpenWindowHandler = (appId: Extract<LaunchTarget, { kind: "window" }>["appId"]) => void;
-
-type LaunchControlProps = {
+type LaunchControlProps = PropsWithChildren<{
 	target: LaunchTarget;
 	label?: string;
-	current?: boolean;
+	isCurrent?: boolean;
 	className: string;
 	toRouteHref: (to: string) => string;
 	onOpenWindow: OpenWindowHandler;
-	children: ReactNode;
-};
+}>;
 
 export function LaunchControl({
 	target,
 	label,
-	current,
+	isCurrent,
 	className,
 	toRouteHref,
 	onOpenWindow,
@@ -30,7 +28,7 @@ export function LaunchControl({
 				<Link
 					to={toRouteHref(target.to)}
 					aria-label={label}
-					aria-current={current ? "page" : undefined}
+					aria-current={isCurrent ? "page" : undefined}
 					className={className}
 				>
 					{children}

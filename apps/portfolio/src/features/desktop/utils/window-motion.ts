@@ -1,6 +1,6 @@
 import { durationMs, easing } from "@dev-blog/ui/tokens";
 
-import type { WindowPhase } from "../hooks/use-window-manager";
+import type { WindowPhase } from "../types/window";
 import type { Point, Rect } from "./window-geometry";
 
 const EXIT_EASING = "cubic-bezier(0.4, 0, 1, 1)";
@@ -12,13 +12,13 @@ const OPEN_SCALE = 0.96;
 const CLOSE_SCALE = 0.98;
 const DOCK_SCALE = 0.04;
 
-interface WindowMotionInput {
+type WindowMotionInput = {
 	phase: WindowPhase;
 	rect: Rect;
 	launchPoint: Point | null;
 	dockPoint: Point | null;
 	isMotionAllowed: boolean;
-}
+};
 
 function toOrigin(rect: Rect, point: Point | null) {
 	if (point === null) {

@@ -1,12 +1,12 @@
 import { useEffect, useEffectEvent } from "react";
 
-interface DesktopShortcuts {
+type DesktopShortcuts = {
 	isSearchOpen: boolean;
 	frontKey: string | undefined;
 	onOpenSearch: (opener: HTMLElement | null) => void;
 	onCloseSearch: () => void;
 	onCloseWindow: (key: string) => void;
-}
+};
 
 function findFocusedElement() {
 	const focused = document.activeElement;
@@ -28,11 +28,13 @@ export function useDesktopShortcuts({
 		const isSearchShortcut = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k";
 		if (isSearchShortcut) {
 			event.preventDefault();
+
 			if (isSearchOpen) {
 				onCloseSearch();
 			} else {
 				onOpenSearch(findFocusedElement());
 			}
+
 			return;
 		}
 
@@ -52,6 +54,8 @@ export function useDesktopShortcuts({
 		const listener = (event: KeyboardEvent) => handleDocumentKeyDown(event);
 		document.addEventListener("keydown", listener);
 
-		return () => document.removeEventListener("keydown", listener);
+		return () => {
+			document.removeEventListener("keydown", listener);
+		};
 	}, []);
 }

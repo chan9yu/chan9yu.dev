@@ -1,21 +1,19 @@
-import type { DesktopPresentation } from "../../../shared/types/app";
+import type { WindowPresentation } from "../../../shared/types/app";
 import type { Viewport } from "../hooks/use-viewport";
 
-export interface Point {
+export type Point = {
 	x: number;
 	y: number;
-}
+};
 
-export interface Rect extends Point {
+export type Rect = Point & {
 	width: number;
 	height: number;
-}
-
-export type WindowPresentation = Extract<DesktopPresentation, { kind: "window" }>;
+};
 
 const DESIGN_VIEWPORT: Viewport = { width: 1440, height: 810 };
 
-export const MENU_BAR_HEIGHT = 44;
+const MENU_BAR_HEIGHT = 44;
 const WORK_AREA_TOP = 48;
 const EDGE_GAP = 8;
 const DOCK_HEIGHT = 83;
@@ -79,4 +77,15 @@ export function keepReachable(rect: Rect, viewport: Viewport) {
 		x: clamp(rect.x, MIN_VISIBLE_SIZE - rect.width, viewport.width - MIN_VISIBLE_SIZE),
 		y: clamp(rect.y, MENU_BAR_HEIGHT, viewport.height - TITLE_BAR_HEIGHT)
 	};
+}
+
+export function getVisibleRect(rect: Rect, isMaximized: boolean, workArea: Rect, viewport: Viewport) {
+	if (isMaximized) {
+		return workArea;
+	}
+
+	const width = Math.min(rect.width, workArea.width);
+	const height = Math.min(rect.height, workArea.height);
+
+	return keepReachable({ ...rect, width, height }, viewport);
 }

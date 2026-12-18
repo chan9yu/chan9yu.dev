@@ -4,7 +4,6 @@ const motionQuery = window.matchMedia("(prefers-reduced-motion: no-preference)")
 
 function subscribe(onChange: () => void) {
 	motionQuery.addEventListener("change", onChange);
-
 	return () => motionQuery.removeEventListener("change", onChange);
 }
 

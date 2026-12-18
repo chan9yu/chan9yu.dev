@@ -5,19 +5,19 @@ import type { Point, Rect } from "../utils/window-geometry";
 import { keepReachable } from "../utils/window-geometry";
 import type { Viewport } from "./use-viewport";
 
-interface WindowDrag {
+type WindowDrag = {
 	pointerId: number;
 	offset: Point;
 	position: Point;
-}
+};
 
-interface WindowDragOptions {
+type WindowDragOptions = {
 	sectionRef: RefObject<HTMLElement | null>;
 	rect: Rect;
 	viewport: Viewport;
 	isMaximized: boolean;
 	onMove: (point: Point) => void;
-}
+};
 
 export function useWindowDrag({ sectionRef, rect, viewport, isMaximized, onMove }: WindowDragOptions) {
 	const dragRef = useRef<WindowDrag>(null);
@@ -30,7 +30,10 @@ export function useWindowDrag({ sectionRef, rect, viewport, isMaximized, onMove 
 		event.currentTarget.setPointerCapture(event.pointerId);
 		dragRef.current = {
 			pointerId: event.pointerId,
-			offset: { x: event.clientX - rect.x, y: event.clientY - rect.y },
+			offset: {
+				x: event.clientX - rect.x,
+				y: event.clientY - rect.y
+			},
 			position: rect
 		};
 	};
@@ -66,5 +69,9 @@ export function useWindowDrag({ sectionRef, rect, viewport, isMaximized, onMove 
 		}
 	};
 
-	return { handlePointerDown, handlePointerMove, handlePointerEnd };
+	return {
+		handlePointerDown,
+		handlePointerMove,
+		handlePointerEnd
+	};
 }
