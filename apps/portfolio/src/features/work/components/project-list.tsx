@@ -2,7 +2,7 @@ import { cn } from "@dev-blog/ui";
 import { ChevronRight } from "lucide-react";
 import { NavLink } from "react-router";
 
-import { useAppAddress } from "../../../shared/lib/app-window";
+import { useAppAddress } from "../../../shared/hooks/use-app-address";
 import type { Project } from "../content/projects";
 import { toProjectPath } from "../content/projects";
 

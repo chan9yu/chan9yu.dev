@@ -1,7 +1,7 @@
 import { cn } from "@dev-blog/ui";
 
 import { Tag } from "../../../shared/components/doc/tag";
-import { usePresentation } from "../../../shared/lib/presentation";
+import { usePresentation } from "../../../shared/hooks/use-presentation";
 import type { ProductMilestone } from "../content/products";
 
 type ProductStoryProps = {

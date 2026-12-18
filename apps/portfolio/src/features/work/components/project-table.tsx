@@ -1,27 +1,11 @@
 import { cn } from "@dev-blog/ui";
-import type { LucideIcon } from "lucide-react";
 import { FileText, Gauge, Star, Tag as TagIcon, Type } from "lucide-react";
 import { Link } from "react-router";
 
 import type { Project } from "../content/projects";
 import { toProjectFileName, toProjectPath } from "../content/projects";
+import { ColumnHead } from "./column-head";
 import { ProductTag } from "./product-tag";
-
-type ColumnHeadProps = {
-	icon: LucideIcon;
-	label: string;
-};
-
-function ColumnHead({ icon: Icon, label }: ColumnHeadProps) {
-	return (
-		<th scope="col" className="px-2 font-medium">
-			<span className="flex items-center gap-1.5 text-caption-md text-text-tertiary">
-				<Icon aria-hidden className="shrink-0" size={14} nonScalingStroke strokeWidth={1.6} />
-				{label}
-			</span>
-		</th>
-	);
-}
 
 type ProjectTableProps = {
 	projects: readonly Project[];

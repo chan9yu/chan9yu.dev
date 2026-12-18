@@ -1,19 +1,14 @@
 import { cn } from "@dev-blog/ui";
 import { Link } from "react-router";
 
-import type { Product, ProductSlug } from "../content/products";
-import { REMOTE_VIEW, REMOTE_VS, toProductPath } from "../content/products";
-
-const WIDGET_TONE: Record<ProductSlug, string> = {
-	remotevs: "from-desktop-widget-vs-from to-desktop-widget-vs-to text-accent-foreground",
-	"remote-view": "from-desktop-widget-rv-from to-desktop-widget-rv-to text-text-inverse"
-};
+import type { Product } from "../content/products";
+import { toProductPath } from "../content/products";
 
 type ProductWidgetProps = {
 	product: Product;
 };
 
-function ProductWidget({ product }: ProductWidgetProps) {
+export function ProductWidget({ product }: ProductWidgetProps) {
 	return (
 		<Link
 			to={toProductPath(product)}
@@ -22,7 +17,9 @@ function ProductWidget({ product }: ProductWidgetProps) {
 				"rounded-widget bg-linear-to-br from-8% to-92% break-keep",
 				"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
 				"md:px-5 md:py-4.5",
-				WIDGET_TONE[product.slug]
+				product.slug === "remotevs"
+					? "from-desktop-widget-vs-from to-desktop-widget-vs-to text-accent-foreground"
+					: "from-desktop-widget-rv-from to-desktop-widget-rv-to text-text-inverse"
 			)}
 		>
 			<span className="text-label-md">{product.name}</span>
@@ -32,12 +29,4 @@ function ProductWidget({ product }: ProductWidgetProps) {
 			</span>
 		</Link>
 	);
-}
-
-export function RemoteVsWidget() {
-	return <ProductWidget product={REMOTE_VS} />;
-}
-
-export function RemoteViewWidget() {
-	return <ProductWidget product={REMOTE_VIEW} />;
 }

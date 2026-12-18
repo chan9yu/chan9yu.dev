@@ -1,16 +1,14 @@
 import { useId } from "react";
 
 import { AppIcon } from "../../../shared/components/shell/app-icon";
-import { usePresentation } from "../../../shared/lib/presentation";
+import { usePresentation } from "../../../shared/hooks/use-presentation";
 import { useProjectView } from "../hooks/use-project-view";
 import { toViewPanelId, toViewTabId } from "../utils/view-tab-ids";
 import { ProjectList } from "./project-list";
 import { ProjectTable } from "./project-table";
 import { ProjectViewTabs } from "./project-view-tabs";
 
-const FOLDER_TITLE = "알서포트";
-
-export default function WorkPage() {
+export function WorkPage() {
 	const isScreen = usePresentation() === "screen";
 	const idPrefix = useId();
 	const { view, selectView } = useProjectView();
@@ -33,7 +31,7 @@ export default function WorkPage() {
 		<div className="flex flex-col px-16 pt-6 pb-2 break-keep">
 			<header className="flex items-center gap-3">
 				<AppIcon name="folder-rsupport" size={40} />
-				<h1 className="text-h1-md text-text-primary">{FOLDER_TITLE}</h1>
+				<h1 className="text-h1-md text-text-primary">알서포트</h1>
 			</header>
 			<div className="pt-5">{tabs}</div>
 			<div {...panelProps}>

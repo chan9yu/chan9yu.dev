@@ -79,7 +79,10 @@ function getProduct(slug: ProductSlug) {
 export const REMOTE_VS = getProduct("remotevs");
 export const REMOTE_VIEW = getProduct("remote-view");
 
-export const PRODUCT_BY_SLUG: Record<ProductSlug, Product> = { remotevs: REMOTE_VS, "remote-view": REMOTE_VIEW };
+export const PRODUCT_BY_SLUG: Record<ProductSlug, Product> = {
+	remotevs: REMOTE_VS,
+	"remote-view": REMOTE_VIEW
+};
 
 export function findProduct(slug: string | undefined) {
 	return PRODUCTS.find((product) => product.slug === slug);

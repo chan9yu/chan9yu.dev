@@ -6,14 +6,14 @@ import { parseEntries, sortByOrder } from "../../../shared/lib/content";
 import type { ProductSlug } from "./products";
 import { PRODUCT_SLUGS } from "./products";
 
-export interface SectionHeading {
+export type SectionHeading = {
 	id: string;
 	title: string;
-}
+};
 
-interface ProjectModule extends MdxModule {
+type ProjectModule = MdxModule & {
 	sections: readonly SectionHeading[];
-}
+};
 
 const projectSchema = z.strictObject({
 	name: z.string(),

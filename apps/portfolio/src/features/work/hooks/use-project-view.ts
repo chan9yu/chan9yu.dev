@@ -1,4 +1,4 @@
-import { useAppAddress } from "../../../shared/lib/app-window";
+import { useAppAddress } from "../../../shared/hooks/use-app-address";
 import type { ProjectView } from "../content/project-views";
 import { ALL_PROJECTS_VIEW, PROJECT_VIEWS } from "../content/project-views";
 
@@ -6,6 +6,7 @@ const VIEW_PARAM = "view";
 
 export function useProjectView() {
 	const { search, replaceAddress } = useAppAddress();
+
 	const searchParams = new URLSearchParams(search);
 	const requestedViewId = searchParams.get(VIEW_PARAM);
 	const view = PROJECT_VIEWS.find((candidate) => candidate.id === requestedViewId) ?? ALL_PROJECTS_VIEW;
@@ -22,5 +23,8 @@ export function useProjectView() {
 		replaceAddress({ search: query === "" ? "" : `?${query}` });
 	};
 
-	return { view, selectView };
+	return {
+		view,
+		selectView
+	};
 }

@@ -2,44 +2,9 @@ import { cn } from "@dev-blog/ui";
 import { ChevronRight } from "lucide-react";
 import { Link } from "react-router";
 
-import folderRemoteView from "../../../shared/assets/svgs/folder-remote-view.svg";
-import folderRemoteVs from "../../../shared/assets/svgs/folder-remotevs.svg";
-import { PageLink } from "../../../shared/components/doc/page-link";
-import type { ProductSlug } from "../content/products";
-import { PRODUCTS, toProductPath } from "../content/products";
-import type { Project } from "../content/projects";
-import { PROJECTS, PROJECTS_BY_PRODUCT, toProjectPath } from "../content/projects";
-
-const PRODUCT_FOLDER_ICONS: Record<ProductSlug, string> = { remotevs: folderRemoteVs, "remote-view": folderRemoteView };
-
-type ReadmeProject = Project & { readmeLine: string };
-
-function hasReadmeLine(project: Project): project is ReadmeProject {
-	return project.readmeLine !== undefined;
-}
-
-const PRODUCT_SHORTCUTS = PRODUCTS.map((product) => {
-	const projects = PROJECTS_BY_PRODUCT[product.slug];
-	return { product, projectCount: projects.length, readmeProjects: projects.filter(hasReadmeLine) };
-});
-
-const HOME_WIDGET_PROJECTS = PROJECTS.filter(hasReadmeLine).filter((project) => project.onHomeWidget);
-
-type ReadmeLinksProps = {
-	projects: readonly ReadmeProject[];
-};
-
-function ReadmeLinks({ projects }: ReadmeLinksProps) {
-	return (
-		<ul>
-			{projects.map((project) => (
-				<li key={project.slug}>
-					<PageLink to={toProjectPath(project)}>{project.readmeLine}</PageLink>
-				</li>
-			))}
-		</ul>
-	);
-}
+import { PRODUCT_FOLDER_ICONS, PRODUCT_SHORTCUTS } from "../constants/product-shortcuts";
+import { toProductPath } from "../content/products";
+import { ReadmeLinks } from "./readme-links";
 
 export function ProductShortcuts() {
 	return (
@@ -74,14 +39,6 @@ export function ProductShortcuts() {
 					<ReadmeLinks projects={readmeProjects} />
 				</section>
 			))}
-		</div>
-	);
-}
-
-export function HomeWidgetProjectLinks() {
-	return (
-		<div className="-ml-2">
-			<ReadmeLinks projects={HOME_WIDGET_PROJECTS} />
 		</div>
 	);
 }

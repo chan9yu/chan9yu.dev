@@ -1,6 +1,6 @@
 import { useEffectEvent, useLayoutEffect } from "react";
 
-import { useAppAddress } from "../../../shared/lib/app-window";
+import { useAppAddress } from "../../../shared/hooks/use-app-address";
 import type { SectionHeading } from "../content/projects";
 import { getSectionElement } from "../utils/section-anchor";
 
