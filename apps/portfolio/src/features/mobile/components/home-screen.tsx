@@ -1,29 +1,14 @@
 import { cn } from "@dev-blog/ui";
 import { Search } from "lucide-react";
-import { useId } from "react";
 import { Link } from "react-router";
 
 import { AppIcon } from "../../../shared/components/shell/app-icon";
-import type { HomeLayout, Launcher, WidgetSize, WidgetSlot } from "../../../shared/types/layout";
+import type { HomeLayout } from "../../../shared/types/layout";
+import { HomeApp } from "./home-app";
 import { HomeIndicator } from "./home-indicator";
+import { HomeWidget } from "./home-widget";
 import { LaunchLink } from "./launch-link";
 import { StatusBar } from "./status-bar";
-
-const WIDGET_CLASSES: Record<WidgetSize, { cell: string; frame: string }> = {
-	small: { cell: "col-span-2", frame: "aspect-square" },
-	medium: { cell: "col-span-4", frame: "h-38.5" },
-	large: { cell: "col-span-4 row-span-2", frame: "flex-1" }
-};
-
-const HOME_GRID_CLASSES = {
-	mobile: "grid-home-mobile gap-y-4.5 px-6 pt-2.5",
-	tablet: "grid-home-tablet gap-y-6 px-12 pt-6"
-} as const;
-
-const DOCK_CLASSES = {
-	mobile: "w-full justify-between px-7",
-	tablet: "gap-11 px-6.5"
-} as const;
 
 type HomeScreenProps = {
 	layout: HomeLayout;
@@ -32,18 +17,25 @@ type HomeScreenProps = {
 };
 
 export function HomeScreen({ layout, formFactor, searchPath }: HomeScreenProps) {
+	const isTablet = formFactor === "tablet";
+
 	return (
 		<div className="flex min-h-dvh flex-col px-safe-area">
 			<StatusBar />
 			<main className="relative isolate flex flex-1 flex-col">
 				<div aria-hidden className="absolute inset-0 -z-10 bg-home-cells" />
 				<h1 className="sr-only">홈</h1>
-				<div className={cn("grid justify-between", HOME_GRID_CLASSES[formFactor])}>
+				<div
+					className={cn(
+						"grid justify-between",
+						isTablet ? "grid-home-tablet gap-y-6 px-12 pt-6" : "grid-home-mobile gap-y-4.5 px-6 pt-2.5"
+					)}
+				>
 					{layout.widgets.map((slot) => (
 						<HomeWidget key={slot.id} slot={slot} />
 					))}
 					{layout.apps.map((app) => (
-						<HomeApp key={app.label} app={app} iconSize={formFactor === "tablet" ? 64 : 60} />
+						<HomeApp key={app.label} app={app} iconSize={isTablet ? 64 : 60} />
 					))}
 				</div>
 				<div className="sticky bottom-0 mt-auto flex flex-col items-center pt-8">
@@ -63,7 +55,7 @@ export function HomeScreen({ layout, formFactor, searchPath }: HomeScreenProps) 
 							aria-label="독"
 							className={cn(
 								"flex rounded-32 border border-dock-edge bg-dock-glass py-3.5 shadow-dock backdrop-blur-md",
-								DOCK_CLASSES[formFactor]
+								isTablet ? "gap-11 px-6.5" : "w-full justify-between px-7"
 							)}
 						>
 							{layout.dock.map((item) => (
@@ -82,43 +74,5 @@ export function HomeScreen({ layout, formFactor, searchPath }: HomeScreenProps) 
 				</div>
 			</main>
 		</div>
-	);
-}
-
-type HomeWidgetProps = {
-	slot: WidgetSlot;
-};
-
-function HomeWidget({ slot }: HomeWidgetProps) {
-	const labelId = useId();
-	const { Widget } = slot;
-	const { cell, frame } = WIDGET_CLASSES[slot.size];
-
-	return (
-		<div role="group" aria-labelledby={labelId} className={cn("flex flex-col items-center gap-1.5", cell)}>
-			<div className={cn("w-full", frame)}>
-				<Widget size={slot.size} />
-			</div>
-			<span id={labelId} className="text-caption-md text-desktop-text">
-				{slot.label}
-			</span>
-		</div>
-	);
-}
-
-type HomeAppProps = {
-	app: Launcher;
-	iconSize: 60 | 64;
-};
-
-function HomeApp({ app, iconSize }: HomeAppProps) {
-	return (
-		<LaunchLink
-			launch={app.target}
-			className={cn("flex flex-col items-center gap-1.5 justify-self-center", "rounded-12 focus-visible:control-focus")}
-		>
-			<AppIcon name={app.icon} size={iconSize} />
-			<span className="text-caption-md whitespace-nowrap text-desktop-text">{app.label}</span>
-		</LaunchLink>
 	);
 }

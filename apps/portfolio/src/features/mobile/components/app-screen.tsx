@@ -1,6 +1,6 @@
 import type { ActiveApp } from "../../../shared/types/app";
+import type { BackTarget } from "../types/navigation";
 import { HomeIndicator } from "./home-indicator";
-import type { BackTarget } from "./navigation-bar";
 import { NavigationBar } from "./navigation-bar";
 import { ScreenContent } from "./screen-content";
 import { StatusBar } from "./status-bar";

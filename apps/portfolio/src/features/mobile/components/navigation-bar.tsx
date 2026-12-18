@@ -2,10 +2,7 @@ import { cn } from "@dev-blog/ui";
 import { ArrowLeft, Search } from "lucide-react";
 import { Link } from "react-router";
 
-export interface BackTarget {
-	to: string;
-	label: string;
-}
+import type { BackTarget } from "../types/navigation";
 
 type NavigationBarProps = {
 	back?: BackTarget;

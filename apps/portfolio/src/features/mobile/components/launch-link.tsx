@@ -1,14 +1,13 @@
-import type { ReactNode } from "react";
+import type { PropsWithChildren } from "react";
 import { Link } from "react-router";
 
 import type { LaunchTarget } from "../../../shared/types/layout";
 
-type LaunchLinkProps = {
+type LaunchLinkProps = PropsWithChildren<{
 	launch: LaunchTarget;
 	label?: string;
 	className: string;
-	children: ReactNode;
-};
+}>;
 
 export function LaunchLink({ launch, label, className, children }: LaunchLinkProps) {
 	switch (launch.kind) {
