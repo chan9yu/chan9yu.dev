@@ -7,7 +7,7 @@ export function getEmptySearchTitle(word: string) {
 	const lastCode = word.charCodeAt(word.length - 1);
 	const isHangul = lastCode >= HANGUL_START && lastCode <= HANGUL_END;
 	const finalConsonant = (lastCode - HANGUL_START) % FINAL_CONSONANT_COUNT;
-	const needsExtraSyllable = isHangul && finalConsonant !== 0 && finalConsonant !== FINAL_RIEUL;
+	const shouldUseLongParticle = isHangul && finalConsonant !== 0 && finalConsonant !== FINAL_RIEUL;
 
-	return `${word}${needsExtraSyllable ? "으로" : "로"} 찾은 것이 없습니다`;
+	return `${word}${shouldUseLongParticle ? "으로" : "로"} 찾은 것이 없습니다`;
 }

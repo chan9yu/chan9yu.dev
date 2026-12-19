@@ -1,9 +1,9 @@
 import type { SearchItem } from "../types/search";
 
-interface ResultGroup {
+type ResultGroup = {
 	label: string;
 	entries: { item: SearchItem; index: number }[];
-}
+};
 
 export function groupResults(results: readonly SearchItem[]) {
 	const groups: ResultGroup[] = [];

@@ -1,8 +1,7 @@
 import type { KeyboardEvent } from "react";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useState } from "react";
 import { useNavigate } from "react-router";
 
-import { usePresentation } from "../../../shared/lib/presentation";
 import type { SearchItem } from "../types/search";
 import { groupResults } from "../utils/search-results";
 
@@ -10,17 +9,14 @@ function matchesQuery(item: SearchItem, normalizedQuery: string) {
 	return [item.title, item.detail].join(" ").toLowerCase().includes(normalizedQuery);
 }
 
-export function useSearchCombobox(items: readonly SearchItem[], initialActiveIndex: number) {
+export function useSearchCombobox(items: readonly SearchItem[], isScreen: boolean) {
 	const navigate = useNavigate();
-	const shouldReplaceHistory = usePresentation() === "window";
+	const initialActiveIndex = isScreen ? -1 : 0;
 	const [query, setQuery] = useState("");
 	const [activeIndex, setActiveIndex] = useState(initialActiveIndex);
 
 	const normalizedQuery = query.trim().toLowerCase();
-	const { results, groups } = useMemo(() => {
-		const results = normalizedQuery === "" ? items : items.filter((item) => matchesQuery(item, normalizedQuery));
-		return { results, groups: groupResults(results) };
-	}, [items, normalizedQuery]);
+	const results = normalizedQuery === "" ? items : items.filter((item) => matchesQuery(item, normalizedQuery));
 	const activeItem = results[activeIndex];
 
 	function changeQuery(nextQuery: string) {
@@ -31,13 +27,13 @@ export function useSearchCombobox(items: readonly SearchItem[], initialActiveInd
 	const openItem = useCallback(
 		(item: SearchItem) => {
 			if (item.target.kind === "route") {
-				navigate(item.target.to, { replace: shouldReplaceHistory });
+				navigate(item.target.to, { replace: !isScreen });
 				return;
 			}
 
 			window.open(item.target.href, "_blank", "noreferrer");
 		},
-		[navigate, shouldReplaceHistory]
+		[navigate, isScreen]
 	);
 
 	const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
@@ -61,8 +57,9 @@ export function useSearchCombobox(items: readonly SearchItem[], initialActiveInd
 
 	return {
 		query,
-		results,
-		groups,
+		resultCount: results.length,
+		hasActiveOption: activeItem !== undefined,
+		groups: groupResults(results),
 		activeIndex,
 		changeQuery,
 		openItem,

@@ -1,13 +1,23 @@
-export type SearchTarget = { kind: "route"; to: string } | { kind: "external"; href: string };
+type RouteSearchTarget = {
+	kind: "route";
+	to: string;
+};
 
-export interface SearchItem {
+type ExternalSearchTarget = {
+	kind: "external";
+	href: string;
+};
+
+type SearchTarget = RouteSearchTarget | ExternalSearchTarget;
+
+export type SearchItem = {
 	group: string;
 	title: string;
 	detail?: string;
 	target: SearchTarget;
-}
+};
 
-export interface SearchMoreLink {
+export type SearchMoreLink = {
 	label: string;
 	to: string;
-}
+};

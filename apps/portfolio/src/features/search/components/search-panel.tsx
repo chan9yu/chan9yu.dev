@@ -1,113 +1,16 @@
 import { cn, Input } from "@dev-blog/ui";
-import { ArrowUpRight, ChevronRight, FileText, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import type { ChangeEvent } from "react";
-import { memo, useId, useLayoutEffect, useRef } from "react";
-import { Link, useLocation, useNavigate } from "react-router";
+import { useId, useLayoutEffect, useRef } from "react";
+import { useLocation, useNavigate } from "react-router";
 
-import { usePresentation } from "../../../shared/lib/presentation";
+import { usePresentation } from "../../../shared/hooks/use-presentation";
 import { useSearchCombobox } from "../hooks/use-search-combobox";
 import type { SearchItem, SearchMoreLink } from "../types/search";
 import { getEmptySearchTitle } from "../utils/search-message";
-
-const KEY_CAP_CLASS = cn(
-	"flex h-5 shrink-0 items-center px-1.5",
-	"rounded-6 border border-border-default bg-bg-default",
-	"font-sans text-key-md text-text-secondary"
-);
-
-type ResultIconProps = {
-	item: SearchItem;
-	size: number;
-};
-
-function ResultIcon({ item, size }: ResultIconProps) {
-	const Icon = item.target.kind === "route" ? FileText : ArrowUpRight;
-	return <Icon aria-hidden className="shrink-0 text-text-secondary" size={size} nonScalingStroke />;
-}
-
-type ResultOptionProps = {
-	id: string;
-	item: SearchItem;
-	isActive: boolean;
-	isScreen: boolean;
-	onOpen: (item: SearchItem) => void;
-};
-
-const ResultOption = memo(function ResultOption({ id, item, isActive, isScreen, onOpen }: ResultOptionProps) {
-	const handleClick = () => {
-		onOpen(item);
-	};
-
-	if (isScreen) {
-		return (
-			<div
-				id={id}
-				role="option"
-				aria-selected={isActive}
-				onClick={handleClick}
-				className={cn(
-					"flex items-center gap-3 py-3",
-					"border-b border-border-subtle",
-					"cursor-pointer last:border-b-0 aria-selected:bg-bg-subtle"
-				)}
-			>
-				<ResultIcon item={item} size={20} />
-				<span className="flex min-w-0 flex-1 flex-col">
-					<span className="text-small-strong text-text-primary">{item.title}</span>
-					{item.detail && <span className="truncate text-small-md text-text-secondary">{item.detail}</span>}
-				</span>
-			</div>
-		);
-	}
-
-	return (
-		<div
-			id={id}
-			role="option"
-			aria-selected={isActive}
-			onClick={handleClick}
-			className="flex h-12 cursor-pointer items-center gap-3 rounded-8 px-3 aria-selected:bg-bg-subtle"
-		>
-			<ResultIcon item={item} size={18} />
-			<span className="min-w-0 truncate text-small-strong text-text-primary">{item.title}</span>
-			<span className="min-w-0 flex-1 truncate text-small-md text-text-secondary">{item.detail}</span>
-			{isActive && (
-				<span aria-hidden className="flex shrink-0 items-center gap-1.5">
-					<span className="text-caption-md text-text-secondary">열기</span>
-					<kbd className={KEY_CAP_CLASS}>Enter</kbd>
-				</span>
-			)}
-		</div>
-	);
-});
-
-type EmptyResultProps = {
-	title: string;
-	moreLink: SearchMoreLink;
-	isScreen: boolean;
-};
-
-function EmptyResult({ title, moreLink, isScreen }: EmptyResultProps) {
-	return (
-		<div className={cn("flex flex-col", isScreen ? "rounded-24 bg-bg-default px-5 pt-4 pb-1" : "px-3 pt-4")}>
-			<p className="text-small-strong text-text-primary">{title}</p>
-			<p className="pt-1 text-small-md text-text-secondary">다른 말로 찾아보거나 작업 전체를 열어 보세요.</p>
-			<div className="pt-2 pb-1">
-				<Link
-					to={moreLink.to}
-					replace={!isScreen}
-					className={cn(
-						"inline-flex h-11 items-center gap-0.5 rounded-6",
-						"text-label-lg text-text-primary focus-visible:control-focus"
-					)}
-				>
-					{moreLink.label}
-					<ChevronRight aria-hidden size={18} nonScalingStroke />
-				</Link>
-			</div>
-		</div>
-	);
-}
+import { EmptyResult } from "./empty-result";
+import { KeyCap } from "./key-cap";
+import { ResultOption } from "./result-option";
 
 type SearchPanelProps = {
 	items: readonly SearchItem[];
@@ -116,7 +19,7 @@ type SearchPanelProps = {
 
 export function SearchPanel({ items, moreLink }: SearchPanelProps) {
 	const isScreen = usePresentation() === "screen";
-	const search = useSearchCombobox(items, isScreen ? -1 : 0);
+	const search = useSearchCombobox(items, isScreen);
 	const navigate = useNavigate();
 	const location = useLocation();
 	const baseId = useId();
@@ -124,8 +27,7 @@ export function SearchPanel({ items, moreLink }: SearchPanelProps) {
 
 	const listboxId = `${baseId}-listbox`;
 	const toOptionId = (index: number) => `${baseId}-option-${index}`;
-	const hasResults = search.results.length > 0;
-	const hasActiveOption = search.results[search.activeIndex] !== undefined;
+	const hasResults = search.resultCount > 0;
 	const emptyTitle = getEmptySearchTitle(search.query.trim());
 
 	useLayoutEffect(() => {
@@ -154,7 +56,7 @@ export function SearchPanel({ items, moreLink }: SearchPanelProps) {
 		"aria-expanded": hasResults,
 		"aria-controls": listboxId,
 		"aria-autocomplete": "list",
-		"aria-activedescendant": hasActiveOption ? toOptionId(search.activeIndex) : undefined,
+		"aria-activedescendant": search.hasActiveOption ? toOptionId(search.activeIndex) : undefined,
 		placeholder: "프로젝트와 글 검색",
 		autoComplete: "off",
 		spellCheck: false,
@@ -196,7 +98,7 @@ export function SearchPanel({ items, moreLink }: SearchPanelProps) {
 
 	const status = (
 		<p role="status" className="sr-only">
-			{hasResults ? `결과 ${search.results.length}개` : emptyTitle}
+			{hasResults ? `결과 ${search.resultCount}개` : emptyTitle}
 		</p>
 	);
 
@@ -241,12 +143,10 @@ export function SearchPanel({ items, moreLink }: SearchPanelProps) {
 					className={cn(
 						"min-w-0 flex-1 bg-transparent",
 						"text-body-md text-text-primary",
-						"caret-text-primary outline-none placeholder:text-text-tertiary"
+						"caret-text-primary placeholder:text-text-tertiary focus:outline-hidden"
 					)}
 				/>
-				<kbd aria-hidden className={KEY_CAP_CLASS}>
-					esc
-				</kbd>
+				<KeyCap aria-hidden>esc</KeyCap>
 			</div>
 			<div ref={resultsRef} className="max-h-120 min-h-0 overflow-y-auto px-2 pt-1 pb-2">
 				{listbox}
