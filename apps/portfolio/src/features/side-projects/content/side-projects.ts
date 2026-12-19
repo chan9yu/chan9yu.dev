@@ -53,8 +53,8 @@ const featuredEntries = entries.flatMap(({ slug, frontmatter }) =>
 );
 
 function toFeaturedProject() {
-	const [entry, ...rest] = featuredEntries;
-	if (entry === undefined || rest.length > 0) {
+	const [entry] = featuredEntries;
+	if (entry === undefined || featuredEntries.length > 1) {
 		throw new Error(`featured: true인 사이드 프로젝트가 하나여야 하는데 ${featuredEntries.length}개다`);
 	}
 
