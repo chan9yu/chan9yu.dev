@@ -1,16 +1,7 @@
-import { cn } from "@dev-blog/ui";
+import { cn, useClipboard } from "@dev-blog/ui";
 import { Check, Copy } from "lucide-react";
 
-import type { CopyStatus } from "../../../shared/hooks/use-clipboard";
-import { useClipboard } from "../../../shared/hooks/use-clipboard";
-
-const FEEDBACK_DURATION_MS = 2000;
-
-const STATUS_MESSAGE: Record<CopyStatus, string> = {
-	idle: "",
-	copied: "복사했습니다",
-	failed: "복사하지 못했습니다"
-};
+import { FEEDBACK_DURATION_MS, STATUS_MESSAGE } from "../constants/copy-email-button";
 
 type CopyEmailButtonProps = {
 	email: string;

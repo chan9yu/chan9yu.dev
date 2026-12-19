@@ -1,14 +1,7 @@
 import { Fragment } from "react";
 
-import { formatCareerLength } from "../../../shared/lib/career";
-import { profile } from "../../../shared/lib/profile";
 import { readme } from "../content/readme";
-
-const careerLength = formatCareerLength(profile.joined, new Date());
-
-function CareerLength() {
-	return careerLength;
-}
+import { CareerLength } from "./career-length";
 
 type ReadmeLeadProps = {
 	className: string;
