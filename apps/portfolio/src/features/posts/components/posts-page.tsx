@@ -2,69 +2,12 @@ import { cn } from "@dev-blog/ui";
 import { ArrowUpRight } from "lucide-react";
 
 import { PageHeader } from "../../../shared/components/doc/page-header";
-import { usePresentation } from "../../../shared/lib/presentation";
-import { allPostsLink, type BlogPost, posts } from "../content/posts";
+import { usePresentation } from "../../../shared/hooks/use-presentation";
+import { allPostsLink, posts } from "../content/posts";
+import { ScreenPost } from "./screen-post";
+import { WindowPost } from "./window-post";
 
-type PostDateProps = {
-	date: string;
-	className: string;
-};
-
-function PostDate({ date, className }: PostDateProps) {
-	return (
-		<time dateTime={date.replaceAll(".", "-")} className={className}>
-			{date}
-		</time>
-	);
-}
-
-type WindowPostProps = {
-	post: BlogPost;
-};
-
-function WindowPost({ post }: WindowPostProps) {
-	return (
-		<a
-			href={post.href}
-			target="_blank"
-			rel="noreferrer"
-			className="flex gap-2.5 rounded-8 p-2 focus-visible:control-focus"
-		>
-			<span className="flex h-5 w-4 shrink-0 items-center justify-center">
-				<ArrowUpRight aria-hidden className="text-text-tertiary" size={16} nonScalingStroke />
-			</span>
-			<span className="flex min-w-0 flex-1 flex-col gap-0.5">
-				<span className="text-label-md text-text-primary">{post.title}</span>
-				<PostDate date={post.date} className="text-caption-md text-text-tertiary" />
-			</span>
-		</a>
-	);
-}
-
-type ScreenPostProps = {
-	post: BlogPost;
-};
-
-function ScreenPost({ post }: ScreenPostProps) {
-	return (
-		<a
-			href={post.href}
-			target="_blank"
-			rel="noreferrer"
-			className="flex gap-3 rounded-8 py-3.5 focus-visible:control-focus"
-		>
-			<span className="flex min-w-0 flex-1 flex-col gap-0.5">
-				<span className="text-small-strong text-text-primary">{post.title}</span>
-				<PostDate date={post.date} className="text-caption-md text-text-secondary" />
-			</span>
-			<span className="shrink-0 pt-1">
-				<ArrowUpRight aria-hidden className="text-text-tertiary" size={16} nonScalingStroke />
-			</span>
-		</a>
-	);
-}
-
-export default function PostsPage() {
+export function PostsPage() {
 	const isScreen = usePresentation() === "screen";
 
 	return (

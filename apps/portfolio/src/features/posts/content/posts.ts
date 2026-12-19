@@ -1,8 +1,8 @@
-export interface BlogPost {
+export type BlogPost = {
 	title: string;
 	date: string;
 	href: string;
-}
+};
 
 export const posts: readonly BlogPost[] = [
 	{ title: "AI를 오너십 있게 쓴다는 것", date: "2026.10.23", href: "/posts/ai-ownership" },
