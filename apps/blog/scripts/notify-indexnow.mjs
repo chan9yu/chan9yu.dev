@@ -7,13 +7,13 @@ const POSTS_DIR = "../../contents/posts";
 const PUBLIC_DIR = "public";
 const INDEXNOW_KEY = "6bac183b5f6519f851dec941bff4131bc5e72a4ecc691a83491f0e39b4a18182";
 const INDEXNOW_ENDPOINT = "https://searchadvisor.naver.com/indexnow";
-const RECENT_WINDOW_DAYS = 7;
-const DAY_MS = 24 * 60 * 60 * 1000;
+const RECENT_POST_WINDOW_DAYS = 7;
+const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000;
 const DEFAULT_SITE_URL = "https://chan9yu.dev";
 
-function readVerifiedKey() {
+function readIndexNowKey() {
 	const keyPath = join(PUBLIC_DIR, `${INDEXNOW_KEY}.txt`);
-	const content = readFileSync(keyPath, "utf-8").trim();
+	const content = readFileSync(keyPath, "utf8").trim();
 
 	if (content !== INDEXNOW_KEY) {
 		throw new Error(`${keyPath}의 내용이 INDEXNOW_KEY 상수와 다르다. 검색 엔진이 소유 확인에 실패한다`);
@@ -22,61 +22,42 @@ function readVerifiedKey() {
 	return INDEXNOW_KEY;
 }
 
-function resolveBaseUrl() {
-	const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-	return (explicit || DEFAULT_SITE_URL).replace(/\/+$/, "");
+function getSiteUrl() {
+	const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+	return (configuredUrl || DEFAULT_SITE_URL).replace(/\/+$/, "");
 }
 
-export function collectRecentPostUrls({ postsDir, baseUrl, now, windowDays }) {
-	const since = now - windowDays * DAY_MS;
+function isRecentPublicPost({ filePath, frontmatter }, cutoffMs) {
+	if (frontmatter.private === true) return false;
 
-	return listSlugs(postsDir)
+	const date = frontmatter.updated ?? frontmatter.date;
+	const timestampMs = Date.parse(date);
+	if (Number.isNaN(timestampMs)) {
+		throw new Error(`${filePath}의 날짜 "${date}"를 읽을 수 없다`);
+	}
+
+	return timestampMs >= cutoffMs;
+}
+
+function getRecentPostUrls(siteUrl) {
+	const cutoffMs = Date.now() - RECENT_POST_WINDOW_DAYS * MILLISECONDS_PER_DAY;
+
+	return listSlugs(POSTS_DIR)
 		.map((slug) => {
-			const filePath = join(postsDir, slug, "index.mdx");
+			const filePath = join(POSTS_DIR, slug, "index.mdx");
 			return { slug, filePath, frontmatter: readFrontmatter(filePath) };
 		})
-		.filter(({ filePath, frontmatter }) => {
-			if (frontmatter.private === true) return false;
-
-			const raw = frontmatter.updated ?? frontmatter.date;
-			const stamp = Date.parse(raw);
-			if (Number.isNaN(stamp)) {
-				throw new Error(`${filePath}의 날짜 "${raw}"를 읽을 수 없다`);
-			}
-
-			return stamp >= since;
-		})
-		.map(({ slug }) => `${baseUrl}/posts/${slug}`)
+		.filter((post) => isRecentPublicPost(post, cutoffMs))
+		.map(({ slug }) => `${siteUrl}/posts/${slug}`)
 		.sort();
 }
 
-async function main() {
-	const key = readVerifiedKey();
-	const baseUrl = resolveBaseUrl();
-	const postUrls = collectRecentPostUrls({
-		postsDir: POSTS_DIR,
-		baseUrl,
-		now: Date.now(),
-		windowDays: RECENT_WINDOW_DAYS
-	});
-
-	console.log(`[indexnow] 최근 ${RECENT_WINDOW_DAYS}일 안에 발행하거나 고친 공개 글 ${postUrls.length}개`);
-
-	if (process.env.VERCEL_ENV !== "production") {
-		console.log(`[indexnow] 건너뜀(비프로덕션). VERCEL_ENV=${process.env.VERCEL_ENV ?? "없음"}`);
-		return;
-	}
-
-	if (postUrls.length === 0) {
-		console.log("[indexnow] 보낼 URL 없음");
-		return;
-	}
-
-	const urlList = [baseUrl, `${baseUrl}/posts`, ...postUrls];
+async function sendIndexNowRequest(siteUrl, key, postUrls) {
+	const urlList = [siteUrl, `${siteUrl}/posts`, ...postUrls];
 	const payload = {
-		host: new URL(baseUrl).hostname,
+		host: new URL(siteUrl).hostname,
 		key,
-		keyLocation: `${baseUrl}/${key}.txt`,
+		keyLocation: `${siteUrl}/${key}.txt`,
 		urlList
 	};
 
@@ -100,6 +81,26 @@ async function main() {
 	}
 }
 
+async function notifyIndexNow() {
+	const key = readIndexNowKey();
+	const siteUrl = getSiteUrl();
+	const postUrls = getRecentPostUrls(siteUrl);
+
+	console.log(`[indexnow] 최근 ${RECENT_POST_WINDOW_DAYS}일 안에 발행하거나 고친 공개 글 ${postUrls.length}개`);
+
+	if (process.env.VERCEL_ENV !== "production") {
+		console.log(`[indexnow] 건너뜀(비프로덕션). VERCEL_ENV=${process.env.VERCEL_ENV ?? "없음"}`);
+		return;
+	}
+
+	if (postUrls.length === 0) {
+		console.log("[indexnow] 보낼 URL 없음");
+		return;
+	}
+
+	await sendIndexNowRequest(siteUrl, key, postUrls);
+}
+
 if (import.meta.main) {
-	await main();
+	await notifyIndexNow();
 }

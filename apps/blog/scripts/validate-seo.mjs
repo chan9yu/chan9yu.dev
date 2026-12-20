@@ -3,99 +3,140 @@ import { join } from "node:path";
 
 import { listSlugs, readFrontmatter } from "@dev-blog/mdx/node";
 
+import { SLUG_MAX_LENGTH, validateSlug } from "../src/shared/lib/slug.ts";
+
 const POSTS_DIR = "../../contents/posts";
 const SERIES_DIR = "../../contents/series";
-const TITLE_MAX = 60;
-const DESC_MIN = 120;
-const DESC_MAX = 160;
-const SLUG_REGEX = /^[a-z0-9-]+$/;
+const TITLE_MAX_LENGTH = 60;
+const DESCRIPTION_MIN_LENGTH = 120;
+const DESCRIPTION_MAX_LENGTH = 160;
 
-const slugs = listSlugs(POSTS_DIR).sort();
+function isMissingText(value) {
+	return typeof value !== "string" || !value.trim();
+}
 
-const violations = [];
-const seriesNames = new Set();
-
-for (const slug of slugs) {
-	const filePath = join(POSTS_DIR, slug, "index.mdx");
-	let fm;
-	try {
-		fm = readFrontmatter(filePath);
-	} catch (e) {
-		violations.push({ slug, errors: [`파일을 읽지 못했습니다. ${e.message}`] });
-		continue;
-	}
-
-	if (fm.series) {
-		seriesNames.add(fm.series);
-	}
-
+function validatePostFrontmatter({ title, description, slug }, directoryName) {
 	const errors = [];
 
-	if (typeof fm.title !== "string" || !fm.title.trim()) {
+	if (isMissingText(title)) {
 		errors.push("title 누락");
-	} else if (fm.title.length > TITLE_MAX) {
-		errors.push(`title ${fm.title.length}자, 한도 ${TITLE_MAX}자 초과`);
+	} else if (title.length > TITLE_MAX_LENGTH) {
+		errors.push(`title ${title.length}자, 한도 ${TITLE_MAX_LENGTH}자 초과`);
 	}
 
-	if (typeof fm.description !== "string" || !fm.description.trim()) {
+	if (isMissingText(description)) {
 		errors.push("description 누락");
-	} else if (fm.description.length < DESC_MIN) {
-		errors.push(`description ${fm.description.length}자, 최소 ${DESC_MIN}자 미달`);
-	} else if (fm.description.length > DESC_MAX) {
-		errors.push(`description ${fm.description.length}자, 최대 ${DESC_MAX}자 초과`);
+	} else if (description.length < DESCRIPTION_MIN_LENGTH) {
+		errors.push(`description ${description.length}자, 최소 ${DESCRIPTION_MIN_LENGTH}자 미달`);
+	} else if (description.length > DESCRIPTION_MAX_LENGTH) {
+		errors.push(`description ${description.length}자, 최대 ${DESCRIPTION_MAX_LENGTH}자 초과`);
 	}
 
-	if (typeof fm.slug !== "string" || !fm.slug.trim()) {
+	if (isMissingText(slug)) {
 		errors.push("slug 누락");
-	} else if (!SLUG_REGEX.test(fm.slug)) {
-		errors.push(`slug "${fm.slug}"는 영문 소문자와 숫자, 하이픈만 허용`);
-	} else if (fm.slug !== slug) {
-		errors.push(`slug "${fm.slug}"와 디렉토리명 "${slug}"이 다르다`);
+	} else if (slug.length > SLUG_MAX_LENGTH) {
+		errors.push(`slug ${slug.length}자, 한도 ${SLUG_MAX_LENGTH}자 초과`);
+	} else if (!validateSlug(slug)) {
+		errors.push(`slug "${slug}"는 영문 소문자와 숫자, 하이픈만 허용`);
+	} else if (slug !== directoryName) {
+		errors.push(`slug "${slug}"와 디렉토리명 "${directoryName}"이 다르다`);
 	}
 
-	if (errors.length > 0) {
-		violations.push({ slug, errors });
-	}
+	return errors;
 }
 
-const seriesMetaFiles = new Set(
-	readdirSync(SERIES_DIR, { withFileTypes: true })
-		.filter((d) => d.isFile() && d.name.endsWith(".md"))
-		.map((d) => d.name.replace(/\.md$/, ""))
-);
-
-for (const name of seriesNames) {
-	if (!seriesMetaFiles.has(name)) {
-		violations.push({ slug: `series/${name}`, errors: [`${SERIES_DIR}/${name}.md 파일이 없습니다.`] });
-		continue;
-	}
-
-	let meta;
-	try {
-		meta = readFrontmatter(join(SERIES_DIR, `${name}.md`));
-	} catch (e) {
-		violations.push({ slug: `series/${name}`, errors: [`파일을 읽지 못했습니다. ${e.message}`] });
-		continue;
-	}
-
+function validateSeriesFrontmatter({ title, description }) {
 	const errors = [];
-
-	if (typeof meta.title !== "string" || !meta.title.trim()) errors.push("title 누락");
-	if (typeof meta.description !== "string" || !meta.description.trim()) errors.push("description 누락");
-
-	if (errors.length > 0) violations.push({ slug: `series/${name}`, errors });
+	if (isMissingText(title)) errors.push("title 누락");
+	if (isMissingText(description)) errors.push("description 누락");
+	return errors;
 }
 
-if (violations.length > 0) {
+function validatePosts(slugs) {
+	const violations = [];
+	const seriesNames = new Set();
+
+	for (const slug of slugs) {
+		const filePath = join(POSTS_DIR, slug, "index.mdx");
+		let frontmatter;
+		try {
+			frontmatter = readFrontmatter(filePath);
+		} catch (error) {
+			violations.push({ slug, errors: [`파일을 읽지 못했습니다. ${error.message}`] });
+			continue;
+		}
+
+		if (frontmatter.series) {
+			seriesNames.add(frontmatter.series);
+		}
+
+		const errors = validatePostFrontmatter(frontmatter, slug);
+		if (errors.length > 0) violations.push({ slug, errors });
+	}
+
+	return {
+		violations,
+		seriesNames
+	};
+}
+
+function validateSeries(seriesNames) {
+	const violations = [];
+	const availableSeriesNames = new Set(
+		readdirSync(SERIES_DIR, { withFileTypes: true })
+			.filter((entry) => entry.isFile() && entry.name.endsWith(".md"))
+			.map((entry) => entry.name.replace(/\.md$/, ""))
+	);
+
+	for (const name of seriesNames) {
+		const slug = `series/${name}`;
+		if (!availableSeriesNames.has(name)) {
+			violations.push({ slug, errors: [`${SERIES_DIR}/${name}.md 파일이 없습니다.`] });
+			continue;
+		}
+
+		let frontmatter;
+		try {
+			frontmatter = readFrontmatter(join(SERIES_DIR, `${name}.md`));
+		} catch (error) {
+			violations.push({ slug, errors: [`파일을 읽지 못했습니다. ${error.message}`] });
+			continue;
+		}
+
+		const errors = validateSeriesFrontmatter(frontmatter);
+		if (errors.length > 0) {
+			violations.push({ slug, errors });
+		}
+	}
+
+	return violations;
+}
+
+function reportViolations(violations) {
 	console.error("\n[validate-seo] FAIL: 검색용 제목과 설명, 주소를 확인하세요.\n");
-	for (const v of violations) {
-		console.error(`  ${v.slug}:`);
-		for (const e of v.errors) console.error(`    - ${e}`);
+	for (const violation of violations) {
+		console.error(`  ${violation.slug}:`);
+		for (const error of violation.errors) console.error(`    - ${error}`);
 	}
 	console.error(
-		`\n총 ${violations.length}개 항목 위반. .agents/rules/seo.md 기준 (description ${DESC_MIN}~${DESC_MAX}자, title ${TITLE_MAX}자 이하).\n`
+		`\n총 ${violations.length}개 항목 위반. .agents/rules/seo.md 기준 (description ${DESCRIPTION_MIN_LENGTH}~${DESCRIPTION_MAX_LENGTH}자, title ${TITLE_MAX_LENGTH}자 이하).\n`
 	);
-	process.exit(1);
 }
 
-console.log(`[validate-seo] PASS: 포스트 ${slugs.length}개, 시리즈 ${seriesNames.size}개 검증 통과`);
+function validateSeo() {
+	const slugs = listSlugs(POSTS_DIR).sort();
+	const { violations, seriesNames } = validatePosts(slugs);
+	violations.push(...validateSeries(seriesNames));
+
+	if (violations.length > 0) {
+		reportViolations(violations);
+		process.exitCode = 1;
+		return;
+	}
+
+	console.log(`[validate-seo] PASS: 포스트 ${slugs.length}개, 시리즈 ${seriesNames.size}개 검증 통과`);
+}
+
+if (import.meta.main) {
+	validateSeo();
+}

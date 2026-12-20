@@ -1,81 +1,95 @@
-#!/usr/bin/env node
-
 import { cpSync, mkdirSync, readdirSync, rmSync, statSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 
-const CONTENTS_DIR = join(process.cwd(), "..", "..", "contents", "posts");
-const PUBLIC_DIR = join(process.cwd(), "public", "posts");
+import { listSlugs } from "@dev-blog/mdx/node";
 
-function collectFiles(dir) {
-	const result = [];
-	const entries = readdirSync(dir, { withFileTypes: true });
+const POSTS_DIR = join(process.cwd(), "..", "..", "contents", "posts");
+const PUBLIC_POSTS_DIR = join(process.cwd(), "public", "posts");
 
-	for (const entry of entries) {
-		const fullPath = join(dir, entry.name);
+function listFiles(directory) {
+	const files = [];
+
+	for (const entry of readdirSync(directory, { withFileTypes: true })) {
+		const filePath = join(directory, entry.name);
 		if (entry.isDirectory()) {
-			result.push(...collectFiles(fullPath));
+			files.push(...listFiles(filePath));
 		} else {
-			result.push(fullPath);
+			files.push(filePath);
 		}
 	}
 
-	return result;
+	return files;
 }
 
-function main() {
-	let copied = 0;
-	let skipped = 0;
-	let pruned = 0;
+function isImageUpToDate(sourcePath, destinationPath) {
+	const source = statSync(sourcePath);
+	const destination = statSync(destinationPath, { throwIfNoEntry: false });
 
-	if (!statSync(CONTENTS_DIR, { throwIfNoEntry: false })) {
+	// 이름만 바꾼 파일은 수정 시각이 그대로라 크기도 비교한다
+	return !!destination && destination.mtimeMs >= source.mtimeMs && destination.size === source.size;
+}
+
+function copyChangedImages(slugs) {
+	let copiedCount = 0;
+	let skippedCount = 0;
+
+	for (const slug of slugs) {
+		const sourceDir = join(POSTS_DIR, slug, "images");
+		const destinationDir = join(PUBLIC_POSTS_DIR, slug, "images");
+		if (!statSync(sourceDir, { throwIfNoEntry: false })?.isDirectory()) continue;
+
+		for (const sourcePath of listFiles(sourceDir)) {
+			const relativePath = relative(sourceDir, sourcePath);
+			const destinationPath = join(destinationDir, relativePath);
+			if (isImageUpToDate(sourcePath, destinationPath)) {
+				skippedCount++;
+				continue;
+			}
+
+			mkdirSync(dirname(destinationPath), { recursive: true });
+			cpSync(sourcePath, destinationPath);
+			copiedCount++;
+			console.log(`  복사 ${slug}/images/${relativePath}`);
+		}
+	}
+
+	return {
+		copiedCount,
+		skippedCount
+	};
+}
+
+function removeOrphanedImageDirs(sourceSlugs) {
+	let removedCount = 0;
+	mkdirSync(PUBLIC_POSTS_DIR, { recursive: true });
+
+	for (const entry of readdirSync(PUBLIC_POSTS_DIR, { withFileTypes: true })) {
+		if (!entry.isDirectory() || sourceSlugs.has(entry.name)) continue;
+
+		const imagesDir = join(PUBLIC_POSTS_DIR, entry.name, "images");
+		if (!statSync(imagesDir, { throwIfNoEntry: false })?.isDirectory()) continue;
+
+		rmSync(imagesDir, { recursive: true, force: true });
+		removedCount++;
+		console.log(`  제거 public/posts/${entry.name}/images`);
+	}
+
+	return removedCount;
+}
+
+function copyImages() {
+	if (!statSync(POSTS_DIR, { throwIfNoEntry: false })) {
 		console.log("[copy-images] contents/posts/ 폴더가 없어 건너뜁니다.");
 		return;
 	}
 
-	const sourceSlugs = new Set(
-		readdirSync(CONTENTS_DIR, { withFileTypes: true })
-			.filter((entry) => entry.isDirectory() && !entry.name.startsWith("@"))
-			.map((entry) => entry.name)
-	);
+	const sourceSlugs = new Set(listSlugs(POSTS_DIR));
+	const { copiedCount, skippedCount } = copyChangedImages(sourceSlugs);
+	const removedCount = removeOrphanedImageDirs(sourceSlugs);
 
-	for (const slug of sourceSlugs) {
-		const srcImagesDir = join(CONTENTS_DIR, slug, "images");
-		const destImagesDir = join(PUBLIC_DIR, slug, "images");
-
-		if (!statSync(srcImagesDir, { throwIfNoEntry: false })?.isDirectory()) continue;
-
-		for (const srcFile of collectFiles(srcImagesDir)) {
-			const relPath = relative(srcImagesDir, srcFile);
-			const destFile = join(destImagesDir, relPath);
-			const srcStat = statSync(srcFile);
-			const destStat = statSync(destFile, { throwIfNoEntry: false });
-
-			// 이름만 바꾼 파일은 수정 시각이 그대로라 크기도 비교한다
-			if (destStat && destStat.mtimeMs >= srcStat.mtimeMs && destStat.size === srcStat.size) {
-				skipped++;
-				continue;
-			}
-
-			mkdirSync(dirname(destFile), { recursive: true });
-			cpSync(srcFile, destFile);
-			copied++;
-			console.log(`  복사 ${slug}/images/${relPath}`);
-		}
-	}
-
-	mkdirSync(PUBLIC_DIR, { recursive: true });
-	for (const entry of readdirSync(PUBLIC_DIR, { withFileTypes: true })) {
-		if (!entry.isDirectory() || sourceSlugs.has(entry.name)) continue;
-
-		const destImagesDir = join(PUBLIC_DIR, entry.name, "images");
-		if (!statSync(destImagesDir, { throwIfNoEntry: false })?.isDirectory()) continue;
-
-		rmSync(destImagesDir, { recursive: true, force: true });
-		pruned++;
-		console.log(`  제거 public/posts/${entry.name}/images`);
-	}
-
-	console.log(`\n[copy-images] 완료. 복사 ${copied}개, 스킵 ${skipped}개, 제거 ${pruned}개`);
+	console.log(`\n[copy-images] 완료. 복사 ${copiedCount}개, 스킵 ${skippedCount}개, 제거 ${removedCount}개`);
 }
 
-main();
+if (import.meta.main) {
+	copyImages();
+}
