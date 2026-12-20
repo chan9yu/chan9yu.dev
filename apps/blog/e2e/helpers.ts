@@ -20,7 +20,7 @@ async function collectPostPaths(page: Page) {
 	await expect(postLinks.first()).toBeVisible({ timeout: HYDRATION_TIMEOUT_MS });
 
 	const hrefs = await postLinks.evaluateAll((anchors) => anchors.map((anchor) => anchor.getAttribute("href")));
-	const paths = hrefs.filter((href): href is string => typeof href === "string");
+	const paths = hrefs.filter((href) => typeof href === "string");
 
 	return [...new Set(paths)].slice(0, POST_SCAN_LIMIT);
 }

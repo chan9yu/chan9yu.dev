@@ -1,7 +1,7 @@
 import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
 
-import { findPostWhere, gotoAndWaitForHydration } from "./helpers";
+import { findPostWhere, gotoAndWaitForHydration } from "../helpers";
 
 async function denyClipboard(page: Page) {
 	await page.addInitScript(() => {

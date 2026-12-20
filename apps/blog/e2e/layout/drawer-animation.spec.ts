@@ -1,39 +1,35 @@
 import { expect, test } from "@playwright/test";
 
-import { HYDRATION_TIMEOUT_MS } from "./helpers";
+import { gotoAndWaitForHydration } from "../helpers";
 
 const MOBILE_VIEWPORT = { width: 390, height: 844 };
-const CAPTURE_MS = 700;
-
-type Frame = { t: number; x: number };
 
 test.describe("모바일 서랍 등장 애니메이션", () => {
 	test.use({ viewport: MOBILE_VIEWPORT });
 
 	test("패널이 화면 밖에서 제자리로 미끄러져 들어온다", async ({ page }) => {
-		await page.goto("/");
-		await expect(page.getByRole("button", { name: "메뉴 열기" })).toBeVisible({ timeout: HYDRATION_TIMEOUT_MS });
+		await gotoAndWaitForHydration(page, "/");
 
-		await page.evaluate(() => {
-			(window as unknown as { __frames: Frame[] }).__frames = [];
+		const capture = await page.evaluateHandle(() => {
+			const positions = new Promise<number[]>((resolve) => {
+				const samples: number[] = [];
+				const measure = () => {
+					const panel = document.querySelector("dialog[open] > *");
+					if (panel) {
+						samples.push(Math.round(panel.getBoundingClientRect().x));
+						if (panel.getAnimations().length === 0) {
+							resolve(samples);
+							return;
+						}
+					}
+					requestAnimationFrame(measure);
+				};
+				requestAnimationFrame(measure);
+			});
+			return { positions };
 		});
 
 		await page.getByRole("button", { name: "메뉴 열기" }).click();
-
-		await page.evaluate((captureMs) => {
-			const frames = (window as unknown as { __frames: Frame[] }).__frames;
-			const start = performance.now();
-			const tick = () => {
-				const panel = document.querySelector("dialog[open] > *");
-				if (panel) {
-					frames.push({ t: Math.round(performance.now() - start), x: Math.round(panel.getBoundingClientRect().x) });
-				}
-				if (performance.now() - start < captureMs) requestAnimationFrame(tick);
-			};
-			requestAnimationFrame(tick);
-		}, CAPTURE_MS);
-
-		await page.waitForTimeout(CAPTURE_MS + 300);
 
 		const drawer = page.getByRole("dialog", { name: "메뉴" });
 		await expect(drawer).toBeVisible();
@@ -41,10 +37,7 @@ test.describe("모바일 서랍 등장 애니메이션", () => {
 		const navLinkCount = await drawer.getByRole("link").count();
 		expect(navLinkCount, "서랍에 네비게이션 링크가 없다").toBeGreaterThan(0);
 
-		const frames = await page.evaluate(() => (window as unknown as { __frames: Frame[] }).__frames);
-		expect(frames.length, "프레임을 하나도 캡처하지 못했다").toBeGreaterThan(5);
-
-		const positions = frames.map((frame) => frame.x);
+		const positions = await capture.evaluate(({ positions }) => positions);
 		const distinct = new Set(positions);
 		expect(
 			distinct.size,

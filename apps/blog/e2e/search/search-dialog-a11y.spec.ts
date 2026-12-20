@@ -1,4 +1,4 @@
-import { defineDialogA11yTests } from "./dialog-a11y";
+import { defineDialogA11yTests } from "../dialog-a11y";
 
 defineDialogA11yTests({
 	describeTitle: "검색 모달 대화상자 접근성",

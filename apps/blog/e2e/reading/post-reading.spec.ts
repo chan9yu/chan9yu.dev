@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
 
-import { findPostWhere, loadAllArticleImages } from "./helpers";
+import { findPostWhere, loadAllArticleImages } from "../helpers";
 
 test.describe("M7-06 글 읽기 파이프라인", () => {
 	test("읽기 진행률이 스크롤 위치에 따라 바뀐다", async ({ page }) => {
 		await findPostWhere(
 			page,
-			(p) => p.evaluate(() => document.documentElement.scrollHeight > window.innerHeight * 2),
+			(postPage) => postPage.evaluate(() => document.documentElement.scrollHeight > window.innerHeight * 2),
 			"스크롤할 수 있는 긴 글이 없다"
 		);
 		const progress = page.getByRole("progressbar", { name: "읽기 진행률" });
@@ -26,7 +26,7 @@ test.describe("M7-06 글 읽기 파이프라인", () => {
 		// 첫 블록 대신 하이라이트 토큰이 있는 블록을 찾아야 글 내용과 무관하게 안정적이다
 		await findPostWhere(
 			page,
-			async (p) => (await p.locator("article pre code span[style]").count()) > 0,
+			async (postPage) => (await postPage.locator("article pre code span[style]").count()) > 0,
 			"하이라이트된 코드 블록이 있는 글이 없다"
 		);
 
@@ -36,8 +36,6 @@ test.describe("M7-06 글 읽기 파이프라인", () => {
 			.first();
 		await expect(codeBlock).toBeVisible();
 
-		await expect(codeBlock.locator("code span[style]").first()).toBeAttached();
-
 		const codeText = (await codeBlock.innerText()).trim();
 		expect(codeText).not.toBe("");
 	});
@@ -46,7 +44,8 @@ test.describe("M7-06 글 읽기 파이프라인", () => {
 		const imageButtonName = /확대 보기/;
 		await findPostWhere(
 			page,
-			async (p) => (await p.locator("article").getByRole("button", { name: imageButtonName }).count()) > 0,
+			async (postPage) =>
+				(await postPage.locator("article").getByRole("button", { name: imageButtonName }).count()) > 0,
 			"본문 이미지가 있는 글이 없다"
 		);
 
@@ -63,7 +62,11 @@ test.describe("M7-06 글 읽기 파이프라인", () => {
 	});
 
 	test("표가 있는 글에서 table이 헤더 행과 함께 렌더된다", async ({ page }) => {
-		await findPostWhere(page, async (p) => (await p.locator("article table").count()) > 0, "표가 있는 글이 없다");
+		await findPostWhere(
+			page,
+			async (postPage) => (await postPage.locator("article table").count()) > 0,
+			"표가 있는 글이 없다"
+		);
 
 		const table = page.locator("article").getByRole("table").first();
 		await expect(table).toBeVisible();

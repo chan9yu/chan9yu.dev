@@ -13,8 +13,8 @@ const EXTRA_FORWARD_TABS = 2;
 const REVERSE_TABS = 3;
 
 async function expectFocusInside(dialog: Locator, step?: string) {
-	const inside = await dialog.evaluate((el) => el.contains(document.activeElement));
-	expect(inside, step).toBe(true);
+	const isFocusInside = await dialog.evaluate((element) => element.contains(document.activeElement));
+	expect(isFocusInside, step).toBe(true);
 }
 
 export function defineDialogA11yTests({ describeTitle, triggerName, dialogName }: DialogA11yTarget) {
@@ -37,18 +37,18 @@ export function defineDialogA11yTests({ describeTitle, triggerName, dialogName }
 			const { dialog } = await openDialog(page);
 
 			const focusableCount = await dialog.evaluate(
-				(el) => el.querySelectorAll("a[href], button, input, [tabindex]").length
+				(element) => element.querySelectorAll("a[href], button, input, [tabindex]").length
 			);
 			expect(focusableCount).toBeGreaterThan(0);
 
-			for (let i = 0; i < focusableCount + EXTRA_FORWARD_TABS; i += 1) {
+			for (let index = 0; index < focusableCount + EXTRA_FORWARD_TABS; index += 1) {
 				await page.keyboard.press("Tab");
-				await expectFocusInside(dialog, `Tab ${i + 1}회 뒤 포커스가 대화상자 안에 있어야 한다`);
+				await expectFocusInside(dialog, `Tab ${index + 1}회 뒤 포커스가 대화상자 안에 있어야 한다`);
 			}
 
-			for (let i = 0; i < REVERSE_TABS; i += 1) {
+			for (let index = 0; index < REVERSE_TABS; index += 1) {
 				await page.keyboard.press("Shift+Tab");
-				await expectFocusInside(dialog, `Shift+Tab ${i + 1}회 뒤 포커스가 대화상자 안에 있어야 한다`);
+				await expectFocusInside(dialog, `Shift+Tab ${index + 1}회 뒤 포커스가 대화상자 안에 있어야 한다`);
 			}
 		});
 
@@ -76,11 +76,11 @@ export function defineDialogA11yTests({ describeTitle, triggerName, dialogName }
 		test("열린 동안 배경 요소가 포커스를 받지 못한다", async ({ page }) => {
 			const { trigger, dialog } = await openDialog(page);
 
-			const backgroundFocused = await trigger.evaluate((el) => {
-				el.focus();
-				return document.activeElement === el;
+			const isBackgroundFocused = await trigger.evaluate((element) => {
+				element.focus();
+				return document.activeElement === element;
 			});
-			expect(backgroundFocused).toBe(false);
+			expect(isBackgroundFocused).toBe(false);
 
 			await expectFocusInside(dialog);
 		});

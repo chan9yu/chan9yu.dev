@@ -1,23 +1,26 @@
 import { expect, test } from "@playwright/test";
 
-import { gotoAndWaitForHydration, HYDRATION_TIMEOUT_MS } from "./helpers";
+import { gotoAndWaitForHydration, HYDRATION_TIMEOUT_MS } from "../helpers";
 
 test.describe("M7-02 Cmd+K 검색 스모크", () => {
 	test("검색 단축키로 검색 모달이 열리고 결과 클릭 시 상세로 이동한다", async ({ page }) => {
-		await gotoAndWaitForHydration(page, "/");
+		await gotoAndWaitForHydration(page, "/posts");
+		const post = page.locator('main a[href^="/posts/"]').first();
+		const href = await post.getAttribute("href");
+		if (!href) throw new Error("내부 글의 주소가 없습니다.");
+		const title = await post.getByRole("heading").innerText();
 
 		await page.keyboard.press("ControlOrMeta+k");
 
 		const dialog = page.getByRole("dialog");
 		await expect(dialog).toBeVisible({ timeout: HYDRATION_TIMEOUT_MS });
 
-		await dialog.getByLabel("검색어").fill("react");
+		await dialog.getByLabel("검색어").fill(title);
 
-		const firstResult = dialog.getByRole("list", { name: "검색 결과" }).getByRole("link").first();
-		const href = await firstResult.getAttribute("href");
-		await firstResult.click();
+		const results = dialog.getByRole("list", { name: "검색 결과" });
+		await results.locator(`a[href="${href}"]`).click();
 
-		await expect(page).toHaveURL(href ?? /\/posts\//);
+		await expect(page).toHaveURL(href);
 	});
 });
 

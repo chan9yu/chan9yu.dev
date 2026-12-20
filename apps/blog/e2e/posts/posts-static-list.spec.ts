@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { gotoAndWaitForHydration, HYDRATION_TIMEOUT_MS } from "./helpers";
+import { gotoAndWaitForHydration, HYDRATION_TIMEOUT_MS } from "../helpers";
 
 const MIN_STATIC_POST_LINKS = 20;
 
