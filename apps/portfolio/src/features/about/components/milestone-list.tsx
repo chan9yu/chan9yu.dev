@@ -1,6 +1,6 @@
 import { cn } from "@dev-blog/ui";
 
-import { usePresentation } from "../../../shared/lib/presentation";
+import { usePresentation } from "../../../shared/hooks/use-presentation";
 import type { Milestone } from "../content/about";
 
 type MilestoneListProps = {

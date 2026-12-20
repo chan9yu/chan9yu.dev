@@ -5,23 +5,23 @@ import { Fragment } from "react";
 import { DocFrame } from "../../../shared/components/doc/doc-frame";
 import { DocSection } from "../../../shared/components/doc/doc-section";
 import { PageHeader } from "../../../shared/components/doc/page-header";
-import { Property, PropertyList } from "../../../shared/components/doc/property-list";
-import { Quote } from "../../../shared/components/doc/quote";
+import { Property } from "../../../shared/components/doc/property";
+import { PropertyList } from "../../../shared/components/doc/property-list";
 import { Tag } from "../../../shared/components/doc/tag";
 import { profile } from "../../../shared/lib/profile";
 import { about } from "../content/about";
 import { MilestoneList } from "./milestone-list";
 
-export default function AboutPage() {
+export function AboutPage() {
 	return (
 		<DocFrame measure="narrow">
 			<PageHeader
 				icon="about"
 				title={profile.name}
 				summary={
-					<Quote>
+					<blockquote className="border-l-3 border-text-primary py-0.5 pl-4.5 text-body-md text-text-primary">
 						<about.WorkingStyle components={{ p: Fragment }} />
-					</Quote>
+					</blockquote>
 				}
 			>
 				<p className="pt-1.5 text-body-md text-text-secondary">{profile.role}</p>
