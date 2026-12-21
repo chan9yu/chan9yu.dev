@@ -17,7 +17,9 @@ export function MdxImage({ alt, caption, className, src, ...rest }: MdxImageProp
 	const imageSrc = typeof src === "string" ? src : undefined;
 
 	const handleOpen = (event: MouseEvent<HTMLButtonElement>) => {
-		if (!imageSrc) return;
+		if (!imageSrc) {
+			return;
+		}
 
 		const article = event.currentTarget.closest("article");
 		const root: ParentNode = article ?? document;
@@ -27,7 +29,9 @@ export function MdxImage({ alt, caption, className, src, ...rest }: MdxImageProp
 			.map((img) => ({ src: img.currentSrc || img.src, alt: img.alt }))
 			.filter((image) => Boolean(image.src));
 
-		if (images.length === 0) return;
+		if (images.length === 0) {
+			return;
+		}
 
 		const triggerImg = event.currentTarget.querySelector<HTMLImageElement>("img");
 		const triggerIndex = triggerImg ? imgs.indexOf(triggerImg) : -1;

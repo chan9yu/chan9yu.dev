@@ -1,18 +1,14 @@
 "use client";
 
-import { cn } from "@dev-blog/ui";
-import { Dialog } from "@dev-blog/ui";
+import { Dialog, DialogTitle } from "@dev-blog/ui";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useState } from "react";
 
+import { SLIDE_DISTANCE_PX } from "../constants/image-lightbox";
 import type { LightboxImage } from "../context/lightbox-context";
-
-const CONTROL_CLASS = cn(
-	"absolute inline-flex size-12 cursor-pointer items-center justify-center rounded-full",
-	"bg-white/15 text-white transition-colors hover:bg-white/25 focus-visible:control-focus"
-);
+import { LightboxControl } from "./lightbox-control";
 
 type ImageLightboxProps = {
 	open: boolean;
@@ -23,13 +19,10 @@ type ImageLightboxProps = {
 	onClose: () => void;
 };
 
-const SLIDE_DISTANCE_PX = 100;
-
 export function ImageLightbox({ open, images, index, onNext, onPrev, onClose }: ImageLightboxProps) {
 	const current = images[index];
 	const hasMultiple = images.length > 1;
 	const [direction, setDirection] = useState(0);
-	const titleId = useId();
 
 	useEffect(() => {
 		if (!open || !hasMultiple) {
@@ -67,19 +60,13 @@ export function ImageLightbox({ open, images, index, onNext, onPrev, onClose }: 
 		return null;
 	}
 
-	const slideStyle = { "--slide-from": `${direction * SLIDE_DISTANCE_PX}px` } as CSSProperties;
+	const slideStyle = {
+		"--slide-from": `${direction * SLIDE_DISTANCE_PX}px`
+	} as CSSProperties;
 
 	return (
-		<Dialog
-			open={open}
-			onClose={onClose}
-			data-lightbox=""
-			aria-labelledby={titleId}
-			panelClassName="flex items-center justify-center"
-		>
-			<h2 id={titleId} className="sr-only">
-				이미지 확대
-			</h2>
+		<Dialog open={open} onClose={onClose} data-lightbox="" panelClassName="flex items-center justify-center">
+			<DialogTitle className="sr-only">이미지 확대</DialogTitle>
 			<p className="sr-only">{current.alt}</p>
 
 			<div key={index} data-lightbox-slide="" style={slideStyle} className="flex items-center justify-center">
@@ -96,33 +83,18 @@ export function ImageLightbox({ open, images, index, onNext, onPrev, onClose }: 
 
 			{hasMultiple && (
 				<>
-					<button
-						type="button"
-						onClick={handlePrev}
-						aria-label="이전 이미지"
-						className={cn(CONTROL_CLASS, "top-1/2 left-6 -translate-y-1/2")}
-					>
+					<LightboxControl onClick={handlePrev} aria-label="이전 이미지" className="top-1/2 left-6 -translate-y-1/2">
 						<ChevronLeft className="size-6" aria-hidden />
-					</button>
-					<button
-						type="button"
-						onClick={handleNext}
-						aria-label="다음 이미지"
-						className={cn(CONTROL_CLASS, "top-1/2 right-6 -translate-y-1/2")}
-					>
+					</LightboxControl>
+					<LightboxControl onClick={handleNext} aria-label="다음 이미지" className="top-1/2 right-6 -translate-y-1/2">
 						<ChevronRight className="size-6" aria-hidden />
-					</button>
+					</LightboxControl>
 				</>
 			)}
 
-			<button
-				type="button"
-				onClick={onClose}
-				aria-label="이미지 확대 닫기"
-				className={cn(CONTROL_CLASS, "top-6 right-6")}
-			>
+			<LightboxControl onClick={onClose} aria-label="이미지 확대 닫기" className="top-6 right-6">
 				<X className="size-5" aria-hidden />
-			</button>
+			</LightboxControl>
 		</Dialog>
 	);
 }

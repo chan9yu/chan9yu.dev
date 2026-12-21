@@ -24,7 +24,7 @@ export function MdxHeading({ level, id, children, className, ...rest }: MdxHeadi
 				className={cn(
 					"absolute top-1/2 -left-6 -translate-y-1/2 text-text-tertiary",
 					"opacity-0 transition-opacity group-hover:opacity-100 hover:text-accent-default",
-					"focus-visible:text-accent-default focus-visible:opacity-100 focus-visible:outline-none pointer-coarse:hidden"
+					"focus-visible:text-accent-default focus-visible:opacity-100 focus-visible:outline-hidden pointer-coarse:hidden"
 				)}
 			>
 				<Link className="size-4" aria-hidden />

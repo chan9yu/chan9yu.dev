@@ -18,7 +18,9 @@ export function PostTocAside({ items }: PostTocAsideProps) {
 	const handleOpen = () => setIsOpen(true);
 	const handleClose = () => setIsOpen(false);
 
-	if (items.length === 0) return null;
+	if (items.length === 0) {
+		return null;
+	}
 
 	return (
 		<div

@@ -1,60 +1,26 @@
 "use client";
 
-import { cn } from "@dev-blog/ui";
-import type { LucideIcon } from "lucide-react";
+import { cn, useClipboard } from "@dev-blog/ui";
 import { Check, Copy, X } from "lucide-react";
 import type { ComponentProps } from "react";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 
-const COPIED_FEEDBACK_MS = 2000;
-
-type CopyStatus = "idle" | "copied" | "failed";
-
-const COPY_LABEL: Record<CopyStatus, string> = {
-	idle: "코드 복사",
-	copied: "복사됨",
-	failed: "복사 실패"
-};
-
-const COPY_ICON: Record<CopyStatus, LucideIcon> = {
-	idle: Copy,
-	copied: Check,
-	failed: X
-};
-
-const COPY_BUTTON_CLASS = cn(
-	"absolute top-2 right-2 inline-flex size-11 cursor-pointer items-center justify-center",
-	"rounded-8 border border-border-control bg-bg-default text-text-secondary",
-	"opacity-0 transition-colors group-hover:opacity-100 focus-visible:opacity-100",
-	"hover:text-text-primary focus-visible:control-focus"
-);
+import { COPIED_FEEDBACK_MS, COPY_LABEL } from "../constants/mdx-pre";
 
 type MdxPreProps = ComponentProps<"pre">;
 
 export function MdxPre({ className, children, ...rest }: MdxPreProps) {
 	const preRef = useRef<HTMLPreElement>(null);
-	const [copyStatus, setCopyStatus] = useState<CopyStatus>("idle");
+	const { copy, status: copyStatus } = useClipboard(COPIED_FEEDBACK_MS);
 
-	useEffect(() => {
-		if (copyStatus === "idle") return;
-		const timerId = window.setTimeout(() => setCopyStatus("idle"), COPIED_FEEDBACK_MS);
-		return () => window.clearTimeout(timerId);
-	}, [copyStatus]);
-
-	const handleCopy = async () => {
+	const handleCopy = () => {
 		const pre = preRef.current;
-		if (!pre) return;
-
-		try {
-			await navigator.clipboard.writeText(pre.innerText);
-			setCopyStatus("copied");
-		} catch (error) {
-			console.warn("[mdx-pre] clipboard write failed", error);
-			setCopyStatus("failed");
+		if (!pre) {
+			return;
 		}
-	};
 
-	const StatusIcon = COPY_ICON[copyStatus];
+		void copy(pre.innerText);
+	};
 
 	return (
 		<div className="group relative my-6">
@@ -74,11 +40,16 @@ export function MdxPre({ className, children, ...rest }: MdxPreProps) {
 					onClick={handleCopy}
 					aria-label={COPY_LABEL[copyStatus]}
 					className={cn(
-						COPY_BUTTON_CLASS,
+						"absolute top-2 right-2 inline-flex size-11 cursor-pointer items-center justify-center",
+						"rounded-8 border border-border-control bg-bg-default text-text-secondary",
+						"opacity-0 transition-colors group-hover:opacity-100 focus-visible:opacity-100",
+						"hover:text-text-primary focus-visible:control-focus",
 						copyStatus === "failed" && "border-danger text-danger opacity-100 hover:text-danger"
 					)}
 				>
-					<StatusIcon className="size-4" aria-hidden />
+					{copyStatus === "idle" && <Copy className="size-4" aria-hidden />}
+					{copyStatus === "copied" && <Check className="size-4" aria-hidden />}
+					{copyStatus === "failed" && <X className="size-4" aria-hidden />}
 				</button>
 			</div>
 			<span role="status" aria-live="polite" className="sr-only">

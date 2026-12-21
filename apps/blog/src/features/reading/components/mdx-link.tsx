@@ -1,25 +1,9 @@
 import NextLink from "next/link";
 import type { ComponentProps } from "react";
 
-import { SITE_HOSTNAME } from "@/shared/config/site";
+import { resolveInternalHref } from "../utils/resolve-internal-href";
 
 type MdxLinkProps = ComponentProps<"a">;
-
-const ABSOLUTE_URL_PATTERN = /^https?:\/\//i;
-const SELF_HOSTNAMES = [SITE_HOSTNAME, `www.${SITE_HOSTNAME}`];
-
-function resolveInternalHref(href: string) {
-	if (!ABSOLUTE_URL_PATTERN.test(href)) {
-		return href;
-	}
-
-	const url = new URL(href);
-	if (!SELF_HOSTNAMES.includes(url.hostname)) {
-		return null;
-	}
-
-	return `${url.pathname}${url.search}${url.hash}`;
-}
 
 export function MdxLink({ href, children, ...rest }: MdxLinkProps) {
 	if (!href) {
