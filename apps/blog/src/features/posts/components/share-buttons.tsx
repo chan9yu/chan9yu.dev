@@ -1,22 +1,9 @@
 "use client";
 
-import { Button, Toast } from "@dev-blog/ui";
+import { Button, Toast, useClipboard } from "@dev-blog/ui";
 import { Check, Share2, X } from "lucide-react";
-import { useEffect, useState } from "react";
 
-const TOAST_DURATION_MS = 2000;
-
-const TOAST_MESSAGE = {
-	copied: "링크가 복사되었습니다",
-	failed: "링크를 복사하지 못했습니다"
-} as const;
-
-type ToastKind = keyof typeof TOAST_MESSAGE;
-
-type ToastState = {
-	kind: ToastKind;
-	id: number;
-};
+import { TOAST_DURATION_MS, TOAST_MESSAGE } from "../constants/share-buttons";
 
 type ShareButtonsProps = {
 	title: string;
@@ -24,18 +11,7 @@ type ShareButtonsProps = {
 };
 
 export function ShareButtons({ title, url }: ShareButtonsProps) {
-	const [toast, setToast] = useState<ToastState | null>(null);
-	const toastId = toast?.id;
-
-	useEffect(() => {
-		if (toastId === undefined) return;
-		const timerId = window.setTimeout(() => setToast(null), TOAST_DURATION_MS);
-		return () => window.clearTimeout(timerId);
-	}, [toastId]);
-
-	function showToast(kind: ToastKind) {
-		setToast((previous) => ({ kind, id: (previous?.id ?? 0) + 1 }));
-	}
+	const { copy, status } = useClipboard(TOAST_DURATION_MS);
 
 	const handleShare = async () => {
 		if (typeof navigator.share === "function") {
@@ -47,13 +23,7 @@ export function ShareButtons({ title, url }: ShareButtonsProps) {
 			}
 		}
 
-		try {
-			await navigator.clipboard.writeText(url);
-			showToast("copied");
-		} catch (error) {
-			console.warn("[share] clipboard write failed", error);
-			showToast("failed");
-		}
+		await copy(url);
 	};
 
 	return (
@@ -64,9 +34,9 @@ export function ShareButtons({ title, url }: ShareButtonsProps) {
 
 			<div className="pointer-events-none fixed bottom-20 left-1/2 z-toast w-max -translate-x-1/2 sm:bottom-8">
 				<Toast
-					open={toast !== null}
-					message={toast ? TOAST_MESSAGE[toast.kind] : ""}
-					icon={toast?.kind === "failed" ? <X /> : <Check />}
+					open={status !== "idle"}
+					message={status === "idle" ? "" : TOAST_MESSAGE[status]}
+					icon={status === "failed" ? <X /> : <Check />}
 				/>
 			</div>
 		</>

@@ -26,15 +26,29 @@ export function publicFilePath(routePath: string) {
 }
 
 export function resolveThumbnail(thumbnail: string | null, slug: string) {
-	if (!thumbnail) return { src: null, shareImage: undefined };
+	if (!thumbnail) {
+		return {
+			src: null,
+			shareImage: undefined
+		};
+	}
 
 	const file = fs.statSync(publicFilePath(thumbnail), { throwIfNoEntry: false });
-	if (file?.isFile()) return { src: thumbnail, shareImage: thumbnail };
+	if (file?.isFile()) {
+		return {
+			src: thumbnail,
+			shareImage: thumbnail
+		};
+	}
 
 	console.warn(
 		`[resolveThumbnail] "${thumbnail}" 파일이 없어 글에는 대체 이미지를 표시하고 공유 카드는 제목으로 만듭니다.`
 	);
-	return { src: placeholderForSlug(slug), shareImage: undefined };
+
+	return {
+		src: placeholderForSlug(slug),
+		shareImage: undefined
+	};
 }
 
 export function resolvePostThumbnails<TPost extends ListedPost>(posts: TPost[]): TPost[] {

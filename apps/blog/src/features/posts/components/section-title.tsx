@@ -1,13 +1,12 @@
 import { cn } from "@dev-blog/ui";
-import type { ReactNode } from "react";
+import type { PropsWithChildren, ReactNode } from "react";
 
-type SectionTitleProps = {
+type SectionTitleProps = PropsWithChildren<{
 	id?: string;
-	children: ReactNode;
 	as?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 	action?: ReactNode;
 	size?: "md" | "sm";
-};
+}>;
 
 export function SectionTitle({ as: Heading = "h2", id, children, action, size = "md" }: SectionTitleProps) {
 	return (
@@ -18,7 +17,7 @@ export function SectionTitle({ as: Heading = "h2", id, children, action, size = 
 			>
 				<span
 					aria-hidden
-					className={cn("w-0.75 shrink-0 rounded-xs bg-accent-default", size === "md" ? "h-5" : "h-4.5")}
+					className={cn("w-accent-bar shrink-0 rounded-xs bg-accent-default", size === "md" ? "h-5" : "h-4.5")}
 				/>
 				{children}
 			</Heading>

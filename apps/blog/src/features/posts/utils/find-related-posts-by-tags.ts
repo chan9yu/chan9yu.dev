@@ -1,13 +1,11 @@
 import type { PostSummary, RelatedPost } from "@/shared/types/post";
 
-const DEFAULT_LIMIT = 3;
+const RELATED_POST_LIMIT = 3;
 
-export function findRelatedPostsByTags(
-	posts: PostSummary[],
-	target: PostSummary,
-	limit = DEFAULT_LIMIT
-): RelatedPost[] {
-	if (target.tags.length === 0) return [];
+export function findRelatedPostsByTags(posts: PostSummary[], target: PostSummary): RelatedPost[] {
+	if (target.tags.length === 0) {
+		return [];
+	}
 
 	return posts
 		.filter((post) => post.slug !== target.slug)
@@ -17,5 +15,5 @@ export function findRelatedPostsByTags(
 		}))
 		.filter((post) => post.overlapScore > 0)
 		.sort((a, b) => b.overlapScore - a.overlapScore)
-		.slice(0, limit);
+		.slice(0, RELATED_POST_LIMIT);
 }

@@ -3,10 +3,10 @@ import type { CSSProperties } from "react";
 
 import type { ListedPost } from "@/shared/types/post";
 
+import { EAGER_THUMBNAIL_COUNT } from "../constants/post-list";
+import type { ViewMode } from "../types/view-mode";
 import { PostCard } from "./post-card";
 import { PostRow } from "./post-row";
-
-export type ViewMode = "list" | "grid";
 
 type PostViewSwapProps = {
 	posts: ListedPost[];
@@ -28,7 +28,7 @@ export function PostViewSwap({ posts, view }: PostViewSwapProps) {
 			>
 				{posts.map((post, index) => (
 					<div key={post.slug} data-card-reveal="" style={{ "--card-index": index } as CSSProperties}>
-						<PostItem post={post} eager={index === 0} />
+						<PostItem post={post} isEager={index < EAGER_THUMBNAIL_COUNT} />
 					</div>
 				))}
 			</div>

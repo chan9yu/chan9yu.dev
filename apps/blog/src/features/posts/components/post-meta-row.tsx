@@ -4,7 +4,7 @@ import { TagChip } from "@/shared/components/tag-chip";
 import { isExternalPost } from "@/shared/lib/post-link";
 import type { ListedPost } from "@/shared/types/post";
 
-const MAX_TAGS = 2;
+import { MAX_TAGS } from "../constants/post-meta-row";
 
 type PostMetaRowProps = {
 	post: ListedPost;

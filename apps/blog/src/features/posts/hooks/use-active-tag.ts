@@ -1,59 +1,21 @@
 import { useSyncExternalStore } from "react";
 
-const TAG_PARAM = "tag";
-
-const listeners = new Set<() => void>();
-
-function notifyListeners() {
-	for (const listener of listeners) {
-		listener();
-	}
-}
-
-function scheduleNotify() {
-	queueMicrotask(notifyListeners);
-}
-
-let watching = false;
-
-function watchUrlChanges() {
-	if (watching) {
-		return;
-	}
-	watching = true;
-
-	const { pushState, replaceState } = window.history;
-
-	window.history.pushState = function (this: History, ...args: Parameters<History["pushState"]>) {
-		pushState.apply(this, args);
-		scheduleNotify();
-	};
-
-	window.history.replaceState = function (this: History, ...args: Parameters<History["replaceState"]>) {
-		replaceState.apply(this, args);
-		scheduleNotify();
-	};
-
-	window.addEventListener("popstate", scheduleNotify);
-}
+import { getActiveTag } from "../utils/active-tag";
 
 const subscribe = (listener: () => void) => {
-	watchUrlChanges();
-	listeners.add(listener);
+	// Next 라우터는 useInsertionEffect 안에서 history를 고친다. 그 안에서 바로 알리면 React가 상태 변경을 막는다
+	const handleEntryChange = () => queueMicrotask(listener);
+	window.navigation.addEventListener("currententrychange", handleEntryChange);
 
 	return () => {
-		listeners.delete(listener);
+		window.navigation.removeEventListener("currententrychange", handleEntryChange);
 	};
 };
 
-const getSnapshot = () => new URLSearchParams(window.location.search).get(TAG_PARAM);
-const getServerSnapshot = () => null;
+const getServerSnapshot = () => {
+	return null;
+};
 
 export function useActiveTag() {
-	return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-}
-
-export function pushActiveTag(tag: string | null) {
-	const url = tag === null ? "/posts" : `/posts?${TAG_PARAM}=${encodeURIComponent(tag)}`;
-	window.history.pushState(null, "", url);
+	return useSyncExternalStore(subscribe, getActiveTag, getServerSnapshot);
 }

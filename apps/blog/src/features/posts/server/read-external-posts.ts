@@ -16,9 +16,11 @@ export function readExternalPosts() {
 		if (slugs.has(slug)) {
 			throw new Error(`${EXTERNAL_POSTS_FILE}에 slug "${slug}"가 두 번 있다`);
 		}
+
 		if (existsSync(join(POSTS_DIR, slug))) {
 			throw new Error(`${EXTERNAL_POSTS_FILE}의 slug "${slug}"가 블로그 글 폴더와 겹친다`);
 		}
+
 		slugs.add(slug);
 	}
 

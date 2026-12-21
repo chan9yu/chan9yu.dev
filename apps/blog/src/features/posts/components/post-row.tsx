@@ -10,10 +10,10 @@ import { PostMetaRow } from "./post-meta-row";
 
 type PostRowProps = {
 	post: ListedPost;
-	eager?: boolean;
+	isEager?: boolean;
 };
 
-export function PostRow({ post, eager = false }: PostRowProps) {
+export function PostRow({ post, isEager = false }: PostRowProps) {
 	return (
 		<Link
 			{...getPostLinkProps(post)}
@@ -21,15 +21,15 @@ export function PostRow({ post, eager = false }: PostRowProps) {
 				"grid grid-post-row items-stretch gap-5 p-4.5",
 				"rounded-16 border border-border-subtle bg-bg-default",
 				"transition-colors hover:border-border-strong",
-				"focus-visible:border-focus-ring focus-visible:ring-1",
-				"focus-visible:ring-focus-ring focus-visible:outline-none focus-visible:ring-inset"
+				"focus-visible:border-focus-ring focus-visible:inset-ring-1",
+				"focus-visible:inset-ring-focus-ring focus-visible:outline-hidden"
 			)}
 		>
 			<Thumbnail
 				src={post.thumbnail}
 				sizes="(max-width: 1023px) 100vw, 260px"
-				eager={eager}
-				rounded
+				isEager={isEager}
+				isRounded
 				className="lg:aspect-auto lg:h-full"
 			/>
 

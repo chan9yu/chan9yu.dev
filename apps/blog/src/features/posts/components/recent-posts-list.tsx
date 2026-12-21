@@ -5,7 +5,7 @@ import { useState } from "react";
 
 import type { ListedPost } from "@/shared/types/post";
 
-import type { ViewMode } from "./post-view-swap";
+import type { ViewMode } from "../types/view-mode";
 import { PostViewSwap } from "./post-view-swap";
 import { SectionTitle } from "./section-title";
 import { ViewToggle } from "./view-toggle";

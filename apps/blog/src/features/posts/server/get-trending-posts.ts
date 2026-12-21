@@ -6,16 +6,21 @@ import type { PostSummary } from "@/shared/types/post";
 
 import { sortPostsByDateDescending } from "../utils/sort-posts-by-date-descending";
 
-const DEFAULT_LIMIT = 5;
 const VIEWS_REVALIDATE_SECONDS = 3600;
 
-export async function getTrendingPosts(posts: PostSummary[], limit = DEFAULT_LIMIT) {
+export async function getTrendingPosts(posts: PostSummary[], limit: number) {
 	if (posts.length === 0) {
-		return { posts: [], fallback: false };
+		return {
+			posts: [],
+			fallback: false
+		};
 	}
 
 	if (!hasRedisCredentials()) {
-		return { posts: pickRecentPosts(posts, limit), fallback: true };
+		return {
+			posts: pickRecentPosts(posts, limit),
+			fallback: true
+		};
 	}
 
 	try {
@@ -25,11 +30,19 @@ export async function getTrendingPosts(posts: PostSummary[], limit = DEFAULT_LIM
 			if (viewDiff !== 0) return viewDiff;
 			return b.date.localeCompare(a.date);
 		});
-		return { posts: sorted.slice(0, limit), fallback: false };
+
+		return {
+			posts: sorted.slice(0, limit),
+			fallback: false
+		};
 	} catch (error) {
 		unstable_rethrow(error);
 		console.warn("[getTrendingPosts] Redis fetch failed, falling back to date-desc:", error);
-		return { posts: pickRecentPosts(posts, limit), fallback: true };
+
+		return {
+			posts: pickRecentPosts(posts, limit),
+			fallback: true
+		};
 	}
 }
 
@@ -44,5 +57,6 @@ const getCachedViewsMap = unstable_cache(fetchViewsMap, ["post-views-map"], {
 async function fetchViewsMap(slugs: string[]) {
 	const keys = slugs.map(postViewsKey);
 	const values = await getRedis().mget<Array<number | null>>(...keys);
+
 	return Object.fromEntries(slugs.map((slug, index) => [slug, values[index] ?? 0]));
 }

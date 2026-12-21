@@ -5,11 +5,10 @@ import { useEffect, useRef, useState } from "react";
 import { EmptyState } from "@/shared/components/empty-state";
 import type { ListedPost } from "@/shared/types/post";
 
-import type { ViewMode } from "./post-view-swap";
+import { PAGE_SIZE } from "../constants/post-list";
+import type { ViewMode } from "../types/view-mode";
 import { PostViewSwap } from "./post-view-swap";
 import { ViewToggle } from "./view-toggle";
-
-const PAGE_SIZE = 30;
 
 type PostListProps = {
 	posts: ListedPost[];
@@ -59,9 +58,7 @@ export function PostList({ posts, countLabel }: PostListProps) {
 					<ViewToggle value={view} onChange={setView} />
 				</div>
 			</div>
-
 			<PostViewSwap posts={visiblePosts} view={view} />
-
 			{hasMore && <div ref={sentinelRef} aria-hidden className="h-1" />}
 		</div>
 	);

@@ -2,13 +2,9 @@
 
 import { LayoutGrid, List } from "lucide-react";
 
-import type { ViewMode } from "./post-view-swap";
+import type { ViewMode } from "../types/view-mode";
 import { SegmentedControl } from "./segmented-control";
-
-const VIEW_OPTIONS = [
-	{ value: "list", label: "리스트 보기", icon: <List /> },
-	{ value: "grid", label: "격자 보기", icon: <LayoutGrid /> }
-] as const;
+import { SegmentedControlOption } from "./segmented-control-option";
 
 type ViewToggleProps = {
 	value: ViewMode;
@@ -16,5 +12,22 @@ type ViewToggleProps = {
 };
 
 export function ViewToggle({ value, onChange }: ViewToggleProps) {
-	return <SegmentedControl label="뷰 모드" options={VIEW_OPTIONS} value={value} onValueChange={onChange} />;
+	const handleSelectList = () => {
+		onChange("list");
+	};
+
+	const handleSelectGrid = () => {
+		onChange("grid");
+	};
+
+	return (
+		<SegmentedControl label="뷰 모드">
+			<SegmentedControlOption label="리스트 보기" isSelected={value === "list"} onSelect={handleSelectList}>
+				<List />
+			</SegmentedControlOption>
+			<SegmentedControlOption label="격자 보기" isSelected={value === "grid"} onSelect={handleSelectGrid}>
+				<LayoutGrid />
+			</SegmentedControlOption>
+		</SegmentedControl>
+	);
 }

@@ -10,7 +10,10 @@ import { readExternalPosts } from "./read-external-posts";
 declare const BLOG_EXTERNAL_POSTS: string;
 
 function getExternalPosts(): ExternalPost[] {
-	if (process.env.NODE_ENV === "production") return JSON.parse(BLOG_EXTERNAL_POSTS);
+	if (process.env.NODE_ENV === "production") {
+		return JSON.parse(BLOG_EXTERNAL_POSTS);
+	}
+
 	return readExternalPosts();
 }
 
