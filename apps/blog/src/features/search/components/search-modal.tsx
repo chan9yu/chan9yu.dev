@@ -1,9 +1,8 @@
 "use client";
 
-import { cn, Dialog, IconButton, Spinner } from "@dev-blog/ui";
+import { cn, Dialog, DialogTitle, IconButton, Spinner } from "@dev-blog/ui";
 import { Search, X } from "lucide-react";
 import type { ChangeEvent, KeyboardEvent } from "react";
-import { useId } from "react";
 
 import { EmptyState } from "@/shared/components/empty-state";
 
@@ -18,15 +17,8 @@ type SearchModalProps = {
 	posts: SearchPost[];
 };
 
-type SearchPhase = "idle" | "pending" | "empty" | "results";
-
 export function SearchModal({ open, onOpenChange, posts }: SearchModalProps) {
-	const { query, debouncedQuery, setQuery, results } = useSearch({ posts });
-	const titleId = useId();
-
-	const trimmed = debouncedQuery.trim();
-	const phase: SearchPhase =
-		trimmed === "" ? (query.trim() === "" ? "idle" : "pending") : results.length ? "results" : "empty";
+	const { query, setQuery, searchTerm, phase, results } = useSearch(posts);
 
 	const handleQueryChange = (event: ChangeEvent<HTMLInputElement>) => {
 		setQuery(event.target.value);
@@ -38,13 +30,19 @@ export function SearchModal({ open, onOpenChange, posts }: SearchModalProps) {
 	};
 
 	const handleKeyDown = (event: KeyboardEvent<HTMLDialogElement>) => {
-		if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+		if (event.key !== "ArrowDown" && event.key !== "ArrowUp") {
+			return;
+		}
 
 		const links = Array.from(event.currentTarget.querySelectorAll<HTMLAnchorElement>("a[href]"));
-		if (links.length === 0) return;
+		if (links.length === 0) {
+			return;
+		}
 
 		const activeIndex = links.findIndex((link) => link === document.activeElement);
-		if (event.key === "ArrowUp" && activeIndex < 0) return;
+		if (event.key === "ArrowUp" && activeIndex < 0) {
+			return;
+		}
 
 		event.preventDefault();
 		const step = event.key === "ArrowDown" ? 1 : -1;
@@ -57,13 +55,10 @@ export function SearchModal({ open, onOpenChange, posts }: SearchModalProps) {
 			open={open}
 			onClose={handleClose}
 			onKeyDown={handleKeyDown}
-			aria-labelledby={titleId}
 			data-align="start"
 			panelClassName="flex w-full max-w-150 flex-col overflow-hidden rounded-20 bg-bg-default shadow-lg"
 		>
-			<h2 id={titleId} className="sr-only">
-				포스트 검색
-			</h2>
+			<DialogTitle className="sr-only">포스트 검색</DialogTitle>
 			<p className="sr-only">제목과 설명, 태그로 포스트를 검색합니다.</p>
 
 			<div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
@@ -84,7 +79,7 @@ export function SearchModal({ open, onOpenChange, posts }: SearchModalProps) {
 					className={cn(
 						"min-h-11 min-w-0 flex-1 bg-transparent",
 						"text-body-md text-text-primary",
-						"outline-none placeholder:text-text-tertiary"
+						"placeholder:text-text-tertiary focus:outline-hidden"
 					)}
 				/>
 				<span
@@ -113,13 +108,13 @@ export function SearchModal({ open, onOpenChange, posts }: SearchModalProps) {
 				{phase === "empty" && (
 					<div className="p-4">
 						<EmptyState
-							title={`"${trimmed}"에 해당하는 글이 없습니다.`}
+							title={`"${searchTerm}"에 해당하는 글이 없습니다.`}
 							description="태그 목록에서 주제별로 찾아보세요."
 						/>
 					</div>
 				)}
 				{phase === "results" && (
-					<ul key={trimmed} className="animate-fade-in" aria-label="검색 결과">
+					<ul key={searchTerm} className="animate-fade-in" aria-label="검색 결과">
 						{results.map((result) => (
 							<li key={result.item.slug}>
 								<SearchResultItem result={result} onSelect={handleClose} />

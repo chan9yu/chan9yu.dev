@@ -5,8 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import type { SearchPost } from "../types/search-post";
 
-const SEARCH_THRESHOLD = 0.4;
-const DEFAULT_LIMIT = 10;
+const RESULT_LIMIT = 10;
 const DEBOUNCE_MS = 200;
 
 const FUSE_OPTIONS: IFuseOptions<SearchPost> = {
@@ -18,15 +17,18 @@ const FUSE_OPTIONS: IFuseOptions<SearchPost> = {
 	includeMatches: true,
 	ignoreLocation: true,
 	minMatchCharLength: 2,
-	threshold: SEARCH_THRESHOLD
+	threshold: 0.4
 };
 
-type UseSearchOptions = {
-	posts: SearchPost[];
-	limit?: number;
-};
+function getSearchPhase(query: string, searchTerm: string, resultCount: number) {
+	if (searchTerm === "") {
+		return query.trim() === "" ? "idle" : "pending";
+	}
 
-export function useSearch({ posts, limit = DEFAULT_LIMIT }: UseSearchOptions) {
+	return resultCount > 0 ? "results" : "empty";
+}
+
+export function useSearch(posts: SearchPost[]) {
 	const [query, setQueryState] = useState("");
 	const [debouncedQuery, setDebouncedQuery] = useState("");
 
@@ -46,19 +48,26 @@ export function useSearch({ posts, limit = DEFAULT_LIMIT }: UseSearchOptions) {
 		timerRef.current = setTimeout(() => setDebouncedQuery(next), DEBOUNCE_MS);
 	};
 
-	useEffect(() => () => clearTimeout(timerRef.current), []);
+	useEffect(() => {
+		return () => {
+			clearTimeout(timerRef.current);
+		};
+	}, []);
 
+	const searchTerm = debouncedQuery.trim();
 	const results = useMemo(() => {
-		const trimmed = debouncedQuery.trim();
-		if (trimmed === "") return [];
+		if (searchTerm === "") {
+			return [];
+		}
 
-		return fuse.search(trimmed, { limit });
-	}, [debouncedQuery, fuse, limit]);
+		return fuse.search(searchTerm, { limit: RESULT_LIMIT });
+	}, [fuse, searchTerm]);
 
 	return {
 		query,
-		debouncedQuery,
 		setQuery,
+		searchTerm,
+		phase: getSearchPhase(query, searchTerm, results.length),
 		results
 	};
 }

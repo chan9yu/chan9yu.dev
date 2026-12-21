@@ -9,10 +9,8 @@ import { formatLocalizedSlug } from "@/shared/lib/format/format-localized-slug";
 import { getPostLinkProps } from "@/shared/lib/post-link";
 import { getTrendingTags } from "@/shared/lib/tags/get-trending-tags";
 
+import { RECENT_POSTS_LIMIT, TRENDING_TAGS_LIMIT } from "../constants/search-suggestions";
 import type { SearchPost } from "../types/search-post";
-
-const RECENT_POSTS_LIMIT = 3;
-const TRENDING_TAGS_LIMIT = 5;
 
 type SearchSuggestionsProps = {
 	posts: SearchPost[];
