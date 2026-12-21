@@ -14,7 +14,7 @@ type BuildMetadataInput = {
 	modifiedAt?: string;
 	author?: { name: string; url: string };
 	tags?: string[];
-	noIndex?: boolean;
+	isIndexBlocked?: boolean;
 	follow?: boolean;
 };
 
@@ -88,7 +88,7 @@ export function buildMetadata(input: BuildMetadataInput) {
 		}
 	};
 
-	if (input.noIndex) {
+	if (input.isIndexBlocked) {
 		meta.robots = {
 			index: false,
 			follow: input.follow ?? false
@@ -101,8 +101,13 @@ export function buildMetadata(input: BuildMetadataInput) {
 export const NOT_FOUND_METADATA: Metadata = {
 	title: "페이지를 찾을 수 없습니다",
 	description: "요청하신 페이지를 찾을 수 없습니다.",
-	robots: { index: false, follow: false },
-	alternates: { canonical: null },
+	robots: {
+		index: false,
+		follow: false
+	},
+	alternates: {
+		canonical: null
+	},
 	openGraph: null,
 	twitter: null
 };

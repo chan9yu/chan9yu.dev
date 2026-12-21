@@ -4,16 +4,15 @@ import { cn } from "@dev-blog/ui";
 import { ArrowUp } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { SCROLL_THRESHOLD } from "../constants/scroll-to-top";
 import { FloatingActionButton } from "./floating-action-button";
 
-const SCROLL_THRESHOLD = 300;
-
 export function ScrollToTop() {
-	const [visible, setVisible] = useState(false);
+	const [isVisible, setIsVisible] = useState(false);
 
 	useEffect(() => {
 		const handleScroll = () => {
-			setVisible(window.scrollY > SCROLL_THRESHOLD);
+			setIsVisible(window.scrollY > SCROLL_THRESHOLD);
 		};
 
 		handleScroll();
@@ -31,10 +30,10 @@ export function ScrollToTop() {
 
 	return (
 		<div
-			inert={!visible}
+			inert={!isVisible}
 			className={cn(
 				"fixed right-4 bottom-4 z-floating transition-opacity duration-base print:hidden",
-				visible ? "opacity-100" : "pointer-events-none opacity-0"
+				isVisible ? "opacity-100" : "pointer-events-none opacity-0"
 			)}
 		>
 			<FloatingActionButton label="맨 위로 이동" onClick={handleClick} icon={<ArrowUp />} />

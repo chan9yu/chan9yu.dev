@@ -11,11 +11,26 @@ export const BADGE_CARD = {
 
 export const BADGE_CACHE_CONTROL = "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400";
 
-type BadgePalette = { bg: string; title: string; muted: string; border: string };
+type BadgePalette = {
+	bg: string;
+	title: string;
+	muted: string;
+	border: string;
+};
 
 export const BADGE_PALETTE: Record<BadgeTheme, BadgePalette> = {
-	dark: { bg: "#09090b", title: "#818cf8", muted: "#a1a1aa", border: "#27272a" },
-	light: { bg: "#ffffff", title: "#4f46e5", muted: "#475569", border: "#e2e8f0" }
+	dark: {
+		bg: "#09090b",
+		title: "#818cf8",
+		muted: "#a1a1aa",
+		border: "#27272a"
+	},
+	light: {
+		bg: "#ffffff",
+		title: "#4f46e5",
+		muted: "#475569",
+		border: "#e2e8f0"
+	}
 };
 
 export function isBadgeTheme(value: string): value is BadgeTheme {
@@ -23,8 +38,14 @@ export function isBadgeTheme(value: string): value is BadgeTheme {
 }
 
 export function parseBadgeIndex(raw: string) {
-	if (!/^\d+$/.test(raw)) return null;
+	if (!/^\d+$/.test(raw)) {
+		return null;
+	}
+
 	const index = Number(raw);
-	if (index >= BADGE_RECENT_COUNT) return null;
+	if (index >= BADGE_RECENT_COUNT) {
+		return null;
+	}
+
 	return index;
 }

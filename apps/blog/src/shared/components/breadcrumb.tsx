@@ -1,9 +1,6 @@
 import Link from "next/link";
 
-type BreadcrumbItem = {
-	label: string;
-	href?: string;
-};
+import type { BreadcrumbItem } from "../types/breadcrumb";
 
 type BreadcrumbProps = {
 	items: BreadcrumbItem[];

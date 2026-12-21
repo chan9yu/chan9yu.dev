@@ -1,17 +1,13 @@
 import { Button } from "@dev-blog/ui";
 import type { ReactNode } from "react";
 
-type SocialLinkItem = {
-	label: string;
-	href: string;
-	icon: ReactNode;
-};
-
-type SocialLinksSize = "default" | "compact";
-
 type SocialLinksProps = {
-	items: SocialLinkItem[];
-	size?: SocialLinksSize;
+	items: {
+		label: string;
+		href: string;
+		icon: ReactNode;
+	}[];
+	size?: "default" | "compact";
 };
 
 export function SocialLinks({ items, size = "default" }: SocialLinksProps) {

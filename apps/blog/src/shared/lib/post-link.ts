@@ -7,7 +7,9 @@ export function isExternalPost(post: ListedPost): post is ExternalPost {
 
 export function getPostLinkProps(post: { slug: string; url?: string }) {
 	if (post.url === undefined) {
-		return { href: `/posts/${post.slug}` };
+		return {
+			href: `/posts/${post.slug}`
+		};
 	}
 
 	return {

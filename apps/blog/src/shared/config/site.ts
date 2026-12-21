@@ -8,11 +8,26 @@ type NavItem = {
 };
 
 export const SITE_NAV: NavItem[] = [
-	{ href: "/", label: "홈" },
-	{ href: "/posts", label: "포스트" },
-	{ href: "/series", label: "시리즈" },
-	{ href: "/tags", label: "태그" },
-	{ href: "/about", label: "About" }
+	{
+		href: "/",
+		label: "홈"
+	},
+	{
+		href: "/posts",
+		label: "포스트"
+	},
+	{
+		href: "/series",
+		label: "시리즈"
+	},
+	{
+		href: "/tags",
+		label: "태그"
+	},
+	{
+		href: "/about",
+		label: "About"
+	}
 ];
 
 export const SITE_METADATA = {
@@ -48,9 +63,21 @@ type SocialLinkConfig = {
 };
 
 export const SITE_SOCIALS: SocialLinkConfig[] = [
-	{ label: "GitHub", href: "https://github.com/chan9yu", iconName: "Github" },
-	{ label: "LinkedIn", href: "https://linkedin.com/in/chan9yu", iconName: "Linkedin" },
-	{ label: "Email", href: "mailto:dev.cgyeo@gmail.com", iconName: "Mail" }
+	{
+		label: "GitHub",
+		href: "https://github.com/chan9yu",
+		iconName: "Github"
+	},
+	{
+		label: "LinkedIn",
+		href: "https://linkedin.com/in/chan9yu",
+		iconName: "Linkedin"
+	},
+	{
+		label: "Email",
+		href: "mailto:dev.cgyeo@gmail.com",
+		iconName: "Mail"
+	}
 ];
 
 export function getSiteUrl() {
@@ -61,6 +88,7 @@ export function getSiteUrl() {
 			if (process.env.NODE_ENV === "production" && parsed.protocol !== "https:") {
 				throw new Error(`NEXT_PUBLIC_SITE_URL must use https:// in production (got "${parsed.protocol}//")`);
 			}
+
 			return explicit.replace(/\/+$/, "");
 		} catch (error) {
 			if (process.env.NODE_ENV === "production") {

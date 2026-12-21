@@ -7,13 +7,13 @@ type TagChipProps = {
 	tag: string;
 	slug?: string;
 	count?: number;
-	active?: boolean;
+	isActive?: boolean;
 	href?: string | null;
 };
 
-export function TagChip({ tag, slug, count, active = false, href }: TagChipProps) {
+export function TagChip({ tag, slug, count, isActive = false, href }: TagChipProps) {
 	const display = formatLocalizedSlug(tag);
-	const tone = active ? "accent" : "gray";
+	const tone = isActive ? "accent" : "gray";
 	const label = (
 		<>
 			<span className="truncate">
