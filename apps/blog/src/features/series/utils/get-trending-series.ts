@@ -2,9 +2,7 @@ import type { DatedPost, SeriesMembership } from "@/shared/types/series";
 
 import { getAllSeries } from "./get-all-series";
 
-const DEFAULT_LIMIT = 3;
-
-export function getTrendingSeries<TPost extends SeriesMembership & DatedPost>(posts: TPost[], limit = DEFAULT_LIMIT) {
+export function getTrendingSeries<TPost extends SeriesMembership & DatedPost>(posts: TPost[], limit: number) {
 	return getAllSeries(posts)
 		.map((series) => ({
 			series,

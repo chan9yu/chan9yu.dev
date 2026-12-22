@@ -3,7 +3,10 @@ import type { SeriesMembership } from "@/shared/types/series";
 
 import type { SeriesMeta } from "../types/series-meta";
 
-type SeriesPost<TPost> = TPost & { series: string; seriesOrder: number };
+type SeriesPost<TPost> = TPost & {
+	series: string;
+	seriesOrder: number;
+};
 
 function isSeriesPost<TPost extends SeriesMembership>(post: TPost): post is SeriesPost<TPost> {
 	return post.series !== null && post.seriesOrder !== null;
@@ -13,7 +16,10 @@ export function getAllSeries<TPost extends SeriesMembership>(posts: TPost[], met
 	const seriesMap = new Map<string, SeriesPost<TPost>[]>();
 
 	for (const post of posts) {
-		if (!isSeriesPost(post)) continue;
+		if (!isSeriesPost(post)) {
+			continue;
+		}
+
 		const existing = seriesMap.get(post.series) ?? [];
 		existing.push(post);
 		seriesMap.set(post.series, existing);

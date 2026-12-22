@@ -5,7 +5,12 @@ export function getAdjacentInSeries<TPost extends SeriesOrderedPost>(series: Ser
 	const index = ordered.findIndex((post) => post.slug === currentSlug);
 
 	if (index === -1) {
-		return { prev: null, next: null, order: null, total: ordered.length };
+		return {
+			prev: null,
+			next: null,
+			order: null,
+			total: ordered.length
+		};
 	}
 
 	return {

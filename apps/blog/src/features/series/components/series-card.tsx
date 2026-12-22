@@ -1,23 +1,19 @@
-import { Badge } from "@dev-blog/ui";
-import { cn } from "@dev-blog/ui";
+import { Badge, cn } from "@dev-blog/ui";
 import { ArrowRight, Layers } from "lucide-react";
 import Link from "next/link";
 
+import { PREVIEW_COUNT } from "../constants/series-card";
 import { stripSeriesPrefix } from "../utils/strip-series-prefix";
-
-const PREVIEW_COUNT = 3;
-
-type SeriesCardPost = {
-	slug: string;
-	title: string;
-	readingTimeMinutes: number;
-};
 
 type SeriesCardProps = {
 	name: string;
 	slug: string;
 	description: string | null;
-	posts: SeriesCardPost[];
+	posts: {
+		slug: string;
+		title: string;
+		readingTimeMinutes: number;
+	}[];
 };
 
 export function SeriesCard({ name, slug, description, posts }: SeriesCardProps) {

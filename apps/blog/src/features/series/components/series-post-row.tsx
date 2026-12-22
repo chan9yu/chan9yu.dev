@@ -12,10 +12,10 @@ type SeriesPostRowProps = {
 	description: string;
 	date: string;
 	thumbnail: string | null;
-	eager: boolean;
+	isEager: boolean;
 };
 
-export function SeriesPostRow({ order, slug, title, description, date, thumbnail, eager }: SeriesPostRowProps) {
+export function SeriesPostRow({ order, slug, title, description, date, thumbnail, isEager }: SeriesPostRowProps) {
 	return (
 		<li className="flex gap-4">
 			<span
@@ -38,8 +38,8 @@ export function SeriesPostRow({ order, slug, title, description, date, thumbnail
 				<Thumbnail
 					src={thumbnail}
 					sizes="(max-width: 1023px) 100vw, 260px"
-					eager={eager}
-					rounded
+					isEager={isEager}
+					isRounded
 					className="lg:aspect-auto lg:h-full"
 				/>
 				<div className="flex min-w-0 flex-col gap-1.5">

@@ -2,25 +2,16 @@ import { cn } from "@dev-blog/ui";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
 
-const EMPTY_LABEL = {
-	prev: "첫 번째 글입니다",
-	next: "마지막 글입니다"
-} as const;
-
 type SeriesNavigationLinkProps = {
 	direction: "prev" | "next";
-	post: { slug: string; title: string } | null;
+	post: {
+		slug: string;
+		title: string;
+	} | null;
 };
 
 export function SeriesNavigationLink({ direction, post }: SeriesNavigationLinkProps) {
 	const isNext = direction === "next";
-	const label = (
-		<span className="flex items-center gap-1 text-caption-md text-text-tertiary">
-			{!isNext && <ArrowLeft className="size-3" aria-hidden />}
-			{isNext ? "다음 글" : "이전 글"}
-			{isNext && <ArrowRight className="size-3" aria-hidden />}
-		</span>
-	);
 
 	if (!post) {
 		return (
@@ -30,8 +21,12 @@ export function SeriesNavigationLink({ direction, post }: SeriesNavigationLinkPr
 					isNext && "items-end text-right"
 				)}
 			>
-				{label}
-				<span className="text-small-md text-text-secondary">{EMPTY_LABEL[direction]}</span>
+				<span className="flex items-center gap-1 text-caption-md text-text-tertiary">
+					{!isNext && <ArrowLeft className="size-3" aria-hidden />}
+					{isNext ? "다음 글" : "이전 글"}
+					{isNext && <ArrowRight className="size-3" aria-hidden />}
+				</span>
+				<span className="text-small-md text-text-secondary">{isNext ? "마지막 글입니다" : "첫 번째 글입니다"}</span>
 			</div>
 		);
 	}
@@ -45,7 +40,11 @@ export function SeriesNavigationLink({ direction, post }: SeriesNavigationLinkPr
 				"transition-colors hover:border-border-strong focus-visible:control-focus"
 			)}
 		>
-			{label}
+			<span className="flex items-center gap-1 text-caption-md text-text-tertiary">
+				{!isNext && <ArrowLeft className="size-3" aria-hidden />}
+				{isNext ? "다음 글" : "이전 글"}
+				{isNext && <ArrowRight className="size-3" aria-hidden />}
+			</span>
 			<span className="line-clamp-1 text-label-md text-text-primary">{post.title}</span>
 		</Link>
 	);
