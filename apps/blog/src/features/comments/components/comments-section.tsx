@@ -1,96 +1,20 @@
 "use client";
 
-import { cn, useColorScheme } from "@dev-blog/ui";
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { cn } from "@dev-blog/ui";
+
+import { useGiscus } from "../hooks/use-giscus";
 
 type CommentsSectionProps = {
 	slug: string;
-	isPrivate?: boolean;
+	isPrivate: boolean;
 };
 
-const GISCUS_ORIGIN = "https://giscus.app";
-const GISCUS_SCRIPT_SRC = `${GISCUS_ORIGIN}/client.js`;
+export function CommentsSection({ slug, isPrivate }: CommentsSectionProps) {
+	const { containerRef, isConfigured, shouldLoad } = useGiscus(slug, isPrivate);
 
-function readGiscusConfig() {
-	const repo = process.env.NEXT_PUBLIC_GISCUS_REPO;
-	const repoId = process.env.NEXT_PUBLIC_GISCUS_REPO_ID;
-	const category = process.env.NEXT_PUBLIC_GISCUS_CATEGORY;
-	const categoryId = process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID;
-
-	if (!repo || !repoId || !category || !categoryId) return null;
-	if (!repo.includes("/")) return null;
-
-	return { repo, repoId, category, categoryId };
-}
-
-export function CommentsSection({ slug, isPrivate = false }: CommentsSectionProps) {
-	const containerRef = useRef<HTMLElement>(null);
-	const [shouldLoad, setShouldLoad] = useState(false);
-	const { colorScheme } = useColorScheme();
-	const [config] = useState(readGiscusConfig);
-	const getInitialTheme = useEffectEvent(() => colorScheme ?? "light");
-
-	useEffect(() => {
-		const container = containerRef.current;
-		if (isPrivate || !container || !config) return;
-
-		const observer = new IntersectionObserver(
-			(entries) => {
-				if (entries[0]?.isIntersecting) {
-					setShouldLoad(true);
-					observer.disconnect();
-				}
-			},
-			{ rootMargin: "200px" }
-		);
-
-		observer.observe(container);
-
-		return () => {
-			observer.disconnect();
-		};
-	}, [config, isPrivate]);
-
-	useEffect(() => {
-		if (!shouldLoad || !config) return;
-		const container = containerRef.current;
-		if (!container) return;
-
-		const script = document.createElement("script");
-		script.src = GISCUS_SCRIPT_SRC;
-		script.async = true;
-		script.crossOrigin = "anonymous";
-		script.dataset.repo = config.repo;
-		script.dataset.repoId = config.repoId;
-		script.dataset.category = config.category;
-		script.dataset.categoryId = config.categoryId;
-		script.dataset.mapping = "specific";
-		script.dataset.term = `posts/${slug}`;
-		script.dataset.strict = "1";
-		script.dataset.reactionsEnabled = "1";
-		script.dataset.emitMetadata = "0";
-		script.dataset.inputPosition = "bottom";
-		script.dataset.theme = getInitialTheme();
-		script.dataset.lang = "ko";
-		script.dataset.loading = "lazy";
-
-		container.appendChild(script);
-
-		return () => {
-			script.remove();
-			container.querySelector("iframe.giscus-frame")?.remove();
-		};
-	}, [shouldLoad, slug, config]);
-
-	useEffect(() => {
-		if (!shouldLoad || !config) return;
-		const iframe = containerRef.current?.querySelector<HTMLIFrameElement>("iframe.giscus-frame");
-		if (!iframe?.contentWindow) return;
-
-		iframe.contentWindow.postMessage({ giscus: { setConfig: { theme: colorScheme ?? "light" } } }, GISCUS_ORIGIN);
-	}, [colorScheme, shouldLoad, config]);
-
-	if (isPrivate) return null;
+	if (isPrivate) {
+		return null;
+	}
 
 	return (
 		<section
@@ -103,7 +27,7 @@ export function CommentsSection({ slug, isPrivate = false }: CommentsSectionProp
 				댓글
 			</h2>
 
-			{!config && (
+			{!isConfigured && (
 				<div
 					role="status"
 					className={cn(
@@ -116,7 +40,7 @@ export function CommentsSection({ slug, isPrivate = false }: CommentsSectionProp
 				</div>
 			)}
 
-			{config && !shouldLoad && (
+			{isConfigured && !shouldLoad && (
 				<div
 					role="status"
 					aria-live="polite"
