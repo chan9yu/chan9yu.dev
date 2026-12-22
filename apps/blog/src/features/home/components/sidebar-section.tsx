@@ -1,12 +1,11 @@
-import type { ReactNode } from "react";
+import type { PropsWithChildren } from "react";
 
 import { SidebarTitle } from "@/shared/components/sidebar-title";
 
-type SidebarSectionProps = {
+type SidebarSectionProps = PropsWithChildren<{
 	title: string;
 	titleId: string;
-	children: ReactNode;
-};
+}>;
 
 export function SidebarSection({ title, titleId, children }: SidebarSectionProps) {
 	return (

@@ -60,7 +60,11 @@ export async function verifyPassword(request: NextRequest) {
 	}
 
 	const submitted = await readSubmittedPassword(request);
-	if (submitted === null) return { status: "invalid" } as const;
+	if (submitted === null) {
+		return {
+			status: "invalid"
+		} as const;
+	}
 
 	const redis = getRedis();
 	const key = failedAttemptsKey(request);
@@ -70,16 +74,23 @@ export async function verifyPassword(request: NextRequest) {
 	}
 
 	if (attempt > MAX_FAILED_ATTEMPTS) {
-		return { status: "blocked" } as const;
+		return {
+			status: "blocked"
+		} as const;
 	}
 
 	if (!matches(submitted, password)) {
 		if (attempt < MAX_FAILED_ATTEMPTS) {
-			return { status: "wrong" } as const;
+			return {
+				status: "wrong"
+			} as const;
 		}
 
 		await redis.expire(key, BLOCK_SECONDS);
-		return { status: "blocked" } as const;
+
+		return {
+			status: "blocked"
+		} as const;
 	}
 
 	await redis.del(key);

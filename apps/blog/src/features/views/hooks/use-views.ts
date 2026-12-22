@@ -10,7 +10,7 @@ function sessionKey(slug: string) {
 	return `${SESSION_KEY_PREFIX}${slug}`;
 }
 
-function wasIncrementedThisSession(slug: string) {
+function hasIncrementedThisSession(slug: string) {
 	try {
 		return sessionStorage.getItem(sessionKey(slug)) === "1";
 	} catch (error) {
@@ -35,24 +35,24 @@ export function useViews(slug: string) {
 	const [state, setState] = useState<UseViewsState>(INITIAL_STATE);
 
 	useEffect(() => {
-		let cancelled = false;
+		let isCancelled = false;
 
-		const load = async () => {
-			if (!wasIncrementedThisSession(slug)) {
+		const loadViews = async () => {
+			if (!hasIncrementedThisSession(slug)) {
 				markIncrementedThisSession(slug);
 				await incrementPostViews(slug);
 			}
 
 			const value = await fetchPostViewsOrNull(slug);
-			if (cancelled) return;
+			if (isCancelled) return;
 
 			setState(value === null ? { status: "failed" } : { status: "loaded", views: value });
 		};
 
-		void load();
+		void loadViews();
 
 		return () => {
-			cancelled = true;
+			isCancelled = true;
 		};
 	}, [slug]);
 

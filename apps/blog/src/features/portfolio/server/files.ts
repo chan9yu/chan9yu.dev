@@ -6,9 +6,19 @@ import type { NextRequest } from "next/server";
 
 const MISSING_FILE_CODES = new Set(["ENOENT", "ENOTDIR", "EISDIR"]);
 
-const BASE_HEADERS = { "x-robots-tag": "noindex, nofollow" } as const;
-export const NO_STORE_HEADERS = { ...BASE_HEADERS, "cache-control": "private, no-store" } as const;
-const REVALIDATE_HEADERS = { ...BASE_HEADERS, "cache-control": "private, no-cache" } as const;
+const BASE_HEADERS = {
+	"x-robots-tag": "noindex, nofollow"
+} as const;
+
+export const NO_STORE_HEADERS = {
+	...BASE_HEADERS,
+	"cache-control": "private, no-store"
+} as const;
+
+const REVALIDATE_HEADERS = {
+	...BASE_HEADERS,
+	"cache-control": "private, no-cache"
+} as const;
 
 const CONTENT_TYPES: Record<string, string> = {
 	".html": "text/html; charset=utf-8",
@@ -38,7 +48,6 @@ export function isSafeSegment(segment: string) {
 
 export function isFileRequest(segments: readonly string[]) {
 	const last = segments.at(-1);
-
 	return last !== undefined && last.includes(".");
 }
 
@@ -73,7 +82,9 @@ function entityTag(body: Uint8Array) {
 
 function matchesEntityTag(request: NextRequest, etag: string) {
 	const ifNoneMatch = request.headers.get("if-none-match");
-	if (ifNoneMatch === null) return false;
+	if (ifNoneMatch === null) {
+		return false;
+	}
 
 	return ifNoneMatch.split(",").some((value) => {
 		const candidate = value.trim();
@@ -83,13 +94,24 @@ function matchesEntityTag(request: NextRequest, etag: string) {
 
 function fileResponse(request: NextRequest, filePath: string, body: Uint8Array, status: number) {
 	const etag = entityTag(body);
+
 	if (status === 200 && matchesEntityTag(request, etag)) {
-		return new Response(null, { status: 304, headers: { ...REVALIDATE_HEADERS, etag } });
+		return new Response(null, {
+			status: 304,
+			headers: {
+				...REVALIDATE_HEADERS,
+				etag
+			}
+		});
 	}
 
 	return new Response(new Uint8Array(body), {
 		status,
-		headers: { ...REVALIDATE_HEADERS, etag, "content-type": contentTypeOf(filePath) }
+		headers: {
+			...REVALIDATE_HEADERS,
+			etag,
+			"content-type": contentTypeOf(filePath)
+		}
 	});
 }
 

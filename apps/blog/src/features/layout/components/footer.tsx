@@ -1,24 +1,9 @@
 import { cn } from "@dev-blog/ui";
-import { Rss } from "lucide-react";
-import type { ReactNode } from "react";
 
 import { Container } from "@/shared/components/container";
 import { APP_VERSION } from "@/shared/config/site";
 
-type FooterLink = {
-	href: string;
-	label: string;
-	external: boolean;
-	icon?: ReactNode;
-};
-
-const FOOTER_LINKS: ReadonlyArray<FooterLink> = [
-	{ href: "/rss", label: "RSS", external: true, icon: <Rss className="size-4" aria-hidden /> },
-	{ href: "https://github.com/chan9yu", label: "GitHub", external: true },
-	{ href: "mailto:dev.cgyeo@gmail.com", label: "Email", external: false }
-];
-
-const BUILD_YEAR = new Date().getFullYear();
+import { FOOTER_LINKS } from "../constants/footer";
 
 export function Footer() {
 	return (
@@ -40,8 +25,8 @@ export function Footer() {
 								<a
 									key={link.href}
 									href={link.href}
-									target={link.external ? "_blank" : undefined}
-									rel={link.external ? "noopener noreferrer" : undefined}
+									target={link.isExternal ? "_blank" : undefined}
+									rel={link.isExternal ? "noopener noreferrer" : undefined}
 									className={cn(
 										"-my-1 inline-flex items-center gap-1.5 py-1",
 										"rounded-6 text-label-md text-text-secondary",
@@ -50,7 +35,7 @@ export function Footer() {
 								>
 									{link.icon}
 									{link.label}
-									{link.external && <span className="sr-only"> (새 창에서 열림)</span>}
+									{link.isExternal && <span className="sr-only"> (새 창에서 열림)</span>}
 								</a>
 							))}
 						</nav>
@@ -59,7 +44,7 @@ export function Footer() {
 					<div
 						className={cn("mt-8 border-t border-border-subtle pt-6", "text-center text-caption-md text-text-secondary")}
 					>
-						<span>© {BUILD_YEAR} chan9yu. All rights reserved.</span>
+						<span>© {new Date().getFullYear()} chan9yu. All rights reserved.</span>
 					</div>
 				</Container>
 			</footer>
