@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
 
+import { LOCK_SEGMENT, PASSWORD_PARAM, UNLOCK_HTTP_STATUS } from "@/features/portfolio/constants/route";
 import { isUnlocked, SESSION_COOKIE, verifyPassword } from "@/features/portfolio/server/access";
 import {
 	isFileRequest,
@@ -11,13 +12,7 @@ import {
 	serveHtml
 } from "@/features/portfolio/server/files";
 
-type PortfolioRouteContext = { params: Promise<{ path?: string[] }> };
-
-const LOCK_SEGMENT = "_lock";
-const PASSWORD_PARAM = "password";
-const UNLOCK_HTTP_STATUS = { unlocked: 200, wrong: 401, blocked: 429 } as const;
-
-export async function GET(request: NextRequest, { params }: PortfolioRouteContext) {
+export async function GET(request: NextRequest, { params }: RouteContext<"/portfolio/[[...path]]">) {
 	const segments = (await params).path ?? [];
 	if (!segments.every(isSafeSegment)) {
 		return new Response(null, { status: 404, headers: NO_STORE_HEADERS });

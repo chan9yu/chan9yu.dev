@@ -25,13 +25,16 @@ export function generateStaticParams() {
 
 export async function GET(request: Request, { params }: { params: Promise<{ index: string; theme: string }> }) {
 	const { index: rawIndex, theme } = await params;
+
 	const index = parseBadgeIndex(rawIndex);
 	if (index === null || !isBadgeTheme(theme)) {
 		return new Response("Not Found", { status: 404 });
 	}
 
 	const post = getPublicPosts()[index];
-	if (!post) return new Response("Not Found", { status: 404 });
+	if (!post) {
+		return new Response("Not Found", { status: 404 });
+	}
 
 	const palette = BADGE_PALETTE[theme];
 	const imageDataUri = resolveCardImageDataUri(post);
@@ -47,7 +50,14 @@ export async function GET(request: Request, { params }: { params: Promise<{ inde
 				fontFamily: PRETENDARD_FAMILY
 			}}
 		>
-			<div style={{ display: "flex", width: "100%", height: BADGE_CARD.thumbHeight, backgroundColor: palette.border }}>
+			<div
+				style={{
+					display: "flex",
+					width: "100%",
+					height: BADGE_CARD.thumbHeight,
+					backgroundColor: palette.border
+				}}
+			>
 				<img
 					src={imageDataUri ?? BADGE_PLACEHOLDER_DATA_URI[theme]}
 					alt=""
@@ -80,7 +90,15 @@ export async function GET(request: Request, { params }: { params: Promise<{ inde
 				>
 					{post.title}
 				</div>
-				<div style={{ display: "flex", fontSize: 20, color: palette.muted }}>{formatDate(post.date)}</div>
+				<div
+					style={{
+						display: "flex",
+						fontSize: 20,
+						color: palette.muted
+					}}
+				>
+					{formatDate(post.date)}
+				</div>
 			</div>
 		</div>,
 		{

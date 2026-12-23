@@ -1,35 +1,21 @@
 import { notFound } from "next/navigation";
-import { cache } from "react";
 
 import { PostList } from "@/features/posts/components/post-list";
 import { getListedPosts } from "@/features/posts/server/get-listed-posts";
 import { resolvePostThumbnails } from "@/features/posts/server/resolve-thumbnail";
+import { findPostsByTag } from "@/features/tags/server/find-posts-by-tag";
 import { getAllTags } from "@/features/tags/utils/get-all-tags";
+import { buildTagDescription } from "@/features/tags/utils/tag-description";
 import { Container } from "@/shared/components/container";
 import { DetailHeader } from "@/shared/components/detail-header";
 import { getSiteUrl, SITE_METADATA } from "@/shared/config/site";
 import { formatLocalizedSlug } from "@/shared/lib/format/format-localized-slug";
-import { getPostsByTag } from "@/shared/lib/tags/get-posts-by-tag";
 import { buildMetadata, NOT_FOUND_METADATA } from "@/shared/seo/build-metadata";
 import { buildBreadcrumbJsonLd } from "@/shared/seo/json-ld";
 import { JsonLdScript } from "@/shared/seo/json-ld-script";
 import { TAG_INDEX_MIN_POSTS } from "@/shared/types/tag";
 
-type TagDetailPageProps = {
-	params: Promise<{ tag: string }>;
-};
-
-const findPostsByTag = cache((decoded: string) => getPostsByTag(getListedPosts(), decoded));
-
-const DESCRIPTION_MAX_LENGTH = 160;
-
-function buildTagDescription(tag: string, count: number, latestTitle: string) {
-	const description =
-		count === 1
-			? `${tag} 태그로 쓴 글은 “${latestTitle}”입니다.`
-			: `“${latestTitle}” 등 ${tag} 관련 글 ${count}편을 최신순으로 모았습니다.`;
-	return description.length <= DESCRIPTION_MAX_LENGTH ? description : `${tag} 관련 글 ${count}편입니다.`;
-}
+type TagDetailPageProps = PageProps<"/tags/[tag]">;
 
 export const dynamicParams = false;
 
@@ -40,11 +26,15 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: TagDetailPageProps) {
 	const { tag } = await params;
 	const decoded = decodeURIComponent(tag);
-	if (!decoded) return NOT_FOUND_METADATA;
+	if (!decoded) {
+		return NOT_FOUND_METADATA;
+	}
 
-	const matched = findPostsByTag(decoded);
+	const matched = findPostsByTag(getListedPosts(), decoded);
 	const latest = matched[0];
-	if (!latest) return NOT_FOUND_METADATA;
+	if (!latest) {
+		return NOT_FOUND_METADATA;
+	}
 
 	const display = formatLocalizedSlug(decoded);
 	const isThin = matched.length < TAG_INDEX_MIN_POSTS;
@@ -53,7 +43,7 @@ export async function generateMetadata({ params }: TagDetailPageProps) {
 		title: `${display} 관련 글`,
 		description: buildTagDescription(display, matched.length, latest.title),
 		path: `/tags/${encodeURIComponent(decoded)}`,
-		noIndex: isThin,
+		isIndexBlocked: isThin,
 		follow: isThin
 	});
 }
@@ -64,7 +54,7 @@ export default async function TagDetailPage({ params }: TagDetailPageProps) {
 	const decoded = decodeURIComponent(tag);
 	if (!decoded) notFound();
 
-	const filtered = resolvePostThumbnails(findPostsByTag(decoded));
+	const filtered = resolvePostThumbnails(findPostsByTag(getListedPosts(), decoded));
 	if (filtered.length === 0) {
 		notFound();
 	}

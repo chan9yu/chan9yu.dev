@@ -1,12 +1,12 @@
 import { BookOpen } from "lucide-react";
 import { notFound } from "next/navigation";
-import { cache } from "react";
 
 import { getPublicPosts } from "@/features/posts/server/get-public-posts";
 import { SeriesPostRow } from "@/features/series/components/series-post-row";
+import { EAGER_THUMBNAIL_COUNT } from "@/features/series/constants/series-detail";
+import { findSeriesBySlug } from "@/features/series/server/find-series-by-slug";
 import { getAllSeriesMeta } from "@/features/series/server/get-all-series-meta";
 import { getAllSeries } from "@/features/series/utils/get-all-series";
-import { getSeriesDetail } from "@/features/series/utils/get-series-detail";
 import { stripSeriesPrefix } from "@/features/series/utils/strip-series-prefix";
 import { Container } from "@/shared/components/container";
 import { DetailHeader } from "@/shared/components/detail-header";
@@ -15,13 +15,7 @@ import { buildMetadata, NOT_FOUND_METADATA } from "@/shared/seo/build-metadata";
 import { buildBreadcrumbJsonLd } from "@/shared/seo/json-ld";
 import { JsonLdScript } from "@/shared/seo/json-ld-script";
 
-type SeriesDetailPageProps = {
-	params: Promise<{ slug: string }>;
-};
-
-const findSeriesBySlug = cache((slug: string) => getSeriesDetail(getPublicPosts(), slug, getAllSeriesMeta()));
-
-const EAGER_THUMBNAIL_COUNT = 3;
+type SeriesDetailPageProps = PageProps<"/series/[slug]">;
 
 export const dynamicParams = false;
 
@@ -31,8 +25,10 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: SeriesDetailPageProps) {
 	const { slug } = await params;
-	const series = findSeriesBySlug(decodeURIComponent(slug));
-	if (!series) return NOT_FOUND_METADATA;
+	const series = findSeriesBySlug(getPublicPosts(), decodeURIComponent(slug));
+	if (!series) {
+		return NOT_FOUND_METADATA;
+	}
 
 	return buildMetadata({
 		title: series.name,
@@ -44,8 +40,10 @@ export async function generateMetadata({ params }: SeriesDetailPageProps) {
 
 export default async function SeriesDetailPage({ params }: SeriesDetailPageProps) {
 	const { slug } = await params;
-	const series = findSeriesBySlug(decodeURIComponent(slug));
-	if (!series) notFound();
+	const series = findSeriesBySlug(getPublicPosts(), decodeURIComponent(slug));
+	if (!series) {
+		notFound();
+	}
 
 	const breadcrumbLd = buildBreadcrumbJsonLd({
 		siteUrl: getSiteUrl(),
@@ -82,7 +80,7 @@ export default async function SeriesDetailPage({ params }: SeriesDetailPageProps
 								description={post.description}
 								date={post.date}
 								thumbnail={post.thumbnail}
-								eager={index < EAGER_THUMBNAIL_COUNT}
+								isEager={index < EAGER_THUMBNAIL_COUNT}
 							/>
 						))}
 					</ol>

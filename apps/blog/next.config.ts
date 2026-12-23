@@ -84,15 +84,18 @@ const nextConfig: NextConfig = {
 };
 
 export default async function config(phase: string): Promise<NextConfig> {
-	if (phase !== PHASE_PRODUCTION_BUILD) return nextConfig;
+	if (phase !== PHASE_PRODUCTION_BUILD) {
+		return nextConfig;
+	}
 
 	const { getAllPosts } = await import("./src/features/posts/server/get-all-posts.ts");
 	const { readExternalPosts } = await import("./src/features/posts/server/read-external-posts.ts");
+
 	return {
 		...nextConfig,
 		compiler: {
 			defineServer: {
-				BLOG_PUBLIC_POSTS: JSON.stringify(getAllPosts({ includePrivate: false })),
+				BLOG_PUBLIC_POSTS: JSON.stringify(getAllPosts({ shouldIncludePrivate: false })),
 				BLOG_EXTERNAL_POSTS: JSON.stringify(readExternalPosts())
 			}
 		}

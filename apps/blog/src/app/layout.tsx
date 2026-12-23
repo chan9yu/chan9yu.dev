@@ -2,28 +2,21 @@ import "@/shared/styles/globals.css";
 
 import { cn } from "@dev-blog/ui";
 import { colorSchemeScript } from "@dev-blog/ui/color-scheme";
+import { color } from "@dev-blog/ui/tokens";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
-import type { ReactNode } from "react";
 import { Suspense } from "react";
 
 import { Footer } from "@/features/layout/components/footer";
 import { Header } from "@/features/layout/components/header";
+import { VERIFICATION } from "@/features/layout/constants/verification";
 import { getListedPosts } from "@/features/posts/server/get-listed-posts";
 import { LightboxProvider } from "@/features/reading/components/lightbox-provider";
 import { SearchTrigger } from "@/features/search/components/search-trigger";
 import { ScrollToTop } from "@/shared/components/scroll-to-top";
 import { getSiteUrl, OG_DEFAULT_IMAGE, SITE_METADATA } from "@/shared/config/site";
 import { isExternalPost } from "@/shared/lib/post-link";
-
-const GOOGLE_SITE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
-const NAVER_SITE_VERIFICATION = process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION?.trim();
-
-const verification: Metadata["verification"] = {
-	...(GOOGLE_SITE_VERIFICATION ? { google: GOOGLE_SITE_VERIFICATION } : {}),
-	...(NAVER_SITE_VERIFICATION ? { other: { "naver-site-verification": NAVER_SITE_VERIFICATION } } : {})
-};
 
 export const metadata: Metadata = {
 	metadataBase: new URL(getSiteUrl()),
@@ -43,7 +36,7 @@ export const metadata: Metadata = {
 			"max-video-preview": -1
 		}
 	},
-	verification,
+	verification: VERIFICATION,
 	alternates: {
 		canonical: "/",
 		types: {
@@ -77,14 +70,12 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
 	themeColor: [
-		{ media: "(prefers-color-scheme: light)", color: "#ffffff" },
-		{ media: "(prefers-color-scheme: dark)", color: "#14161c" }
+		{ media: "(prefers-color-scheme: light)", color: color.light["bg-default"] },
+		{ media: "(prefers-color-scheme: dark)", color: color.dark["bg-default"] }
 	]
 };
 
-type RootLayoutProps = {
-	children: ReactNode;
-};
+type RootLayoutProps = LayoutProps<"/">;
 
 export default function RootLayout({ children }: RootLayoutProps) {
 	const searchablePosts = getListedPosts().map((post) => ({

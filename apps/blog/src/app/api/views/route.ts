@@ -1,9 +1,8 @@
 import type { NextRequest } from "next/server";
 
+import { NO_STORE_HEADERS } from "@/features/views/constants/headers";
 import { getRedis, hasRedisCredentials, postViewsKey } from "@/shared/lib/redis";
 import { validateSlug } from "@/shared/lib/slug";
-
-const NO_STORE_HEADERS = { "cache-control": "no-store" } as const;
 
 export async function GET(req: NextRequest) {
 	const slug = validateSlug(new URL(req.url).searchParams.get("slug"));

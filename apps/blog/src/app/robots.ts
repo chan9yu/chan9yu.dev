@@ -7,12 +7,19 @@ export default function robots(): MetadataRoute.Robots {
 
 	if (!isProduction) {
 		return {
-			rules: { userAgent: "*", disallow: "/" }
+			rules: {
+				userAgent: "*",
+				disallow: "/"
+			}
 		};
 	}
 
 	return {
-		rules: { userAgent: "*", allow: "/", disallow: ["/api/", "/badge/"] },
+		rules: {
+			userAgent: "*",
+			allow: "/",
+			disallow: ["/api/", "/badge/"]
+		},
 		sitemap: `${getSiteUrl()}/sitemap.xml`
 	};
 }

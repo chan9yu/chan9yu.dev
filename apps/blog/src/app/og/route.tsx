@@ -1,30 +1,10 @@
 import { ImageResponse } from "next/og";
 
+import { CACHE_HEADERS, MARK_SIZE, MAX_TAG, MAX_TITLE } from "@/features/posts/constants/og-image";
+import { isAllowedThumbnailUrl, truncate } from "@/features/posts/utils/og-image";
 import { LOGO_MARK_WHITE_DATA_URI, OG_BACKGROUND_DATA_URI } from "@/shared/config/brand";
 import { loadPretendardFonts, PRETENDARD_FAMILY } from "@/shared/config/fonts";
 import { OG_IMAGE_SIZE, SITE_HOSTNAME, SITE_METADATA } from "@/shared/config/site";
-
-const MAX_TITLE = 80;
-const MAX_TAG = 32;
-const MARK_SIZE = 44;
-const CACHE_HEADERS: HeadersInit = {
-	"Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800"
-};
-
-function truncate(input: string, max: number) {
-	return input.length <= max ? input : `${input.slice(0, max - 1).trimEnd()}…`;
-}
-
-function isAllowedThumbnailUrl(thumbnail: string, requestHostname: string) {
-	try {
-		const target = new URL(thumbnail);
-		return target.protocol !== "https:" && target.protocol !== "http:"
-			? false
-			: target.hostname === requestHostname || target.hostname === SITE_HOSTNAME;
-	} catch {
-		return false;
-	}
-}
 
 export const dynamic = "force-dynamic";
 
@@ -69,7 +49,13 @@ export function GET(req: Request) {
 				padding: "72px 88px"
 			}}
 		>
-			<div style={{ display: "flex", alignItems: "center", height: MARK_SIZE }}>
+			<div
+				style={{
+					display: "flex",
+					alignItems: "center",
+					height: MARK_SIZE
+				}}
+			>
 				{tag ? (
 					<span
 						style={{
@@ -101,7 +87,15 @@ export function GET(req: Request) {
 				{title}
 			</div>
 
-			<div style={{ display: "flex", fontSize: 22, color: "#a1a1aa" }}>{SITE_HOSTNAME}</div>
+			<div
+				style={{
+					display: "flex",
+					fontSize: 22,
+					color: "#a1a1aa"
+				}}
+			>
+				{SITE_HOSTNAME}
+			</div>
 		</div>,
 		{
 			...OG_IMAGE_SIZE,

@@ -7,6 +7,13 @@ import { PopularPosts } from "@/features/home/components/popular-posts";
 import { SidebarSection } from "@/features/home/components/sidebar-section";
 import { TrendingSeries } from "@/features/home/components/trending-series";
 import { TrendingTags } from "@/features/home/components/trending-tags";
+import {
+	POPULAR_POSTS_LIMIT,
+	RECENT_POSTS_LIMIT,
+	TRENDING_SERIES_LIMIT,
+	TRENDING_TAGS_LIMIT,
+	WEBSITE_JSON_LD
+} from "@/features/home/constants/home";
 import { RecentPostsList } from "@/features/posts/components/recent-posts-list";
 import { getListedPosts } from "@/features/posts/server/get-listed-posts";
 import { getPublicPosts } from "@/features/posts/server/get-public-posts";
@@ -14,10 +21,9 @@ import { getTrendingPosts } from "@/features/posts/server/get-trending-posts";
 import { resolvePostThumbnails } from "@/features/posts/server/resolve-thumbnail";
 import { getTrendingSeries } from "@/features/series/utils/get-trending-series";
 import { Container } from "@/shared/components/container";
-import { getSiteUrl, OG_DEFAULT_IMAGE, SITE_METADATA } from "@/shared/config/site";
+import { OG_DEFAULT_IMAGE, SITE_METADATA } from "@/shared/config/site";
 import { getTrendingTags } from "@/shared/lib/tags/get-trending-tags";
 import { buildMetadata } from "@/shared/seo/build-metadata";
-import { buildWebSiteJsonLd } from "@/shared/seo/json-ld";
 import { JsonLdScript } from "@/shared/seo/json-ld-script";
 
 export const metadata: Metadata = buildMetadata({
@@ -27,20 +33,7 @@ export const metadata: Metadata = buildMetadata({
 	image: OG_DEFAULT_IMAGE
 });
 
-const WEBSITE_JSON_LD = buildWebSiteJsonLd({
-	siteUrl: getSiteUrl(),
-	siteName: SITE_METADATA.siteName,
-	alternateName: SITE_METADATA.name,
-	description: SITE_METADATA.description,
-	authorName: SITE_METADATA.author
-});
-
 export const revalidate = 3600;
-
-const RECENT_POSTS_LIMIT = 6;
-const POPULAR_POSTS_LIMIT = 5;
-const TRENDING_SERIES_LIMIT = 3;
-const TRENDING_TAGS_LIMIT = 10;
 
 export default async function HomePage() {
 	const allPosts = getPublicPosts();

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { cache, Suspense } from "react";
+import { Suspense } from "react";
 
 import { CommentsSection } from "@/features/comments/components/comments-section";
 import { PostMetaHeader } from "@/features/posts/components/post-meta-header";
@@ -9,9 +9,8 @@ import { ReadingProgress } from "@/features/posts/components/reading-progress";
 import { RelatedPosts } from "@/features/posts/components/related-posts";
 import { ShareButtons } from "@/features/posts/components/share-buttons";
 import { getAllPosts } from "@/features/posts/server/get-all-posts";
-import { getPostDetail } from "@/features/posts/server/get-post-detail";
 import { getPublicPosts } from "@/features/posts/server/get-public-posts";
-import { resolveThumbnail } from "@/features/posts/server/resolve-thumbnail";
+import { loadPostDetail } from "@/features/posts/server/load-post-detail";
 import { findAdjacentPosts } from "@/features/posts/utils/find-adjacent-posts";
 import { findRelatedPostsByTags } from "@/features/posts/utils/find-related-posts-by-tags";
 import { CustomMdx } from "@/features/reading/components/custom-mdx";
@@ -26,24 +25,12 @@ import { buildMetadata, NOT_FOUND_METADATA } from "@/shared/seo/build-metadata";
 import { buildBlogPostingJsonLd, buildBreadcrumbJsonLd } from "@/shared/seo/json-ld";
 import { JsonLdScript } from "@/shared/seo/json-ld-script";
 
-type PostDetailPageProps = {
-	params: Promise<{ slug: string }>;
-};
-
-const loadPostDetail = cache((slug: string) => {
-	const post = getPostDetail(slug);
-	if (!post) return null;
-
-	return {
-		...post,
-		image: resolveThumbnail(post.thumbnail, slug)
-	};
-});
+type PostDetailPageProps = PageProps<"/posts/[slug]">;
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-	return getAllPosts({ includePrivate: true }).map((post) => ({ slug: post.slug }));
+	return getAllPosts({ shouldIncludePrivate: true }).map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({ params }: PostDetailPageProps) {
@@ -65,7 +52,7 @@ export async function generateMetadata({ params }: PostDetailPageProps) {
 		modifiedAt: post.updated,
 		author: { name: SITE_METADATA.author, url: `${getSiteUrl()}/about` },
 		tags: post.tags,
-		noIndex: post.private
+		isIndexBlocked: post.private
 	});
 }
 
@@ -130,7 +117,6 @@ export default async function PostDetailPage({ params }: PostDetailPageProps) {
 						/>
 
 						{currentSeries && <SeriesNavigation series={currentSeries} currentSlug={detail.slug} />}
-
 						{thumbnailSrc && (
 							<div className="relative aspect-2/1 w-full overflow-hidden rounded-16 bg-bg-muted">
 								<Image

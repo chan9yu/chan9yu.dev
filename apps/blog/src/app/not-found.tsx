@@ -1,14 +1,13 @@
 import { Button, cn } from "@dev-blog/ui";
 import Link from "next/link";
 
+import { RECENT_POST_LIMIT } from "@/features/layout/constants/not-found";
 import { getPublicPosts } from "@/features/posts/server/get-public-posts";
 import { Container } from "@/shared/components/container";
 import { SidebarTitle } from "@/shared/components/sidebar-title";
 import { formatDate } from "@/shared/lib/format/format-date";
 
 export { NOT_FOUND_METADATA as metadata } from "@/shared/seo/build-metadata";
-
-const RECENT_POST_LIMIT = 5;
 
 export default function NotFound() {
 	const recentPosts = getPublicPosts().slice(0, RECENT_POST_LIMIT);

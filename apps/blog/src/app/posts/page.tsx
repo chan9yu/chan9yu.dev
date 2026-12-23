@@ -23,7 +23,7 @@ export default function PostsPage() {
 	return (
 		<Container>
 			<div className="pt-10 w420:pt-16 short:pt-6">
-				<PageHeader title="포스트" description="개발하면서 배운 것들을 기록합니다" underlined />
+				<PageHeader title="포스트" description="개발하면서 배운 것들을 기록합니다" isUnderlined />
 				<TagFilteredPosts posts={resolvedPosts} tags={allTags} />
 			</div>
 		</Container>

@@ -12,6 +12,7 @@ export function generateStaticParams() {
 
 export async function GET(request: Request, { params }: { params: Promise<{ index: string }> }) {
 	const { index: raw } = await params;
+
 	const index = parseBadgeIndex(raw);
 	if (index === null) return new Response("Not Found", { status: 404 });
 
