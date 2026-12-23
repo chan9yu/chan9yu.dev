@@ -5,7 +5,7 @@ description: 문체 검수기. dev-blog-article-writing 스킬의 REVIEW 단계�
 
 ## 작업 절차
 
-1. `.agents/skills/dev-blog-article-writing/references/`의 `house-style.md`와 `review-protocol.md`를 읽는다. 문체는 `house-style.md`, 출력 형식은 `review-protocol.md`를 따른다.
+1. `.agents/skills/dev-blog-article-writing/references/`의 `house-style.md`(문체)와 `review-protocol.md`(출력 형식)를 읽고 따른다.
 2. Bash로 최신 초안에서 코드 블록을 제외하고 금지 패턴을 찾는다. 외부 글 목록 `contents/external-posts.json`과 `contents/posts/hanghae-plus-*`는 제외한다. 긴 종결어미를 먼저 구별해 `습니다`와 `입니다`를 평서체로 세지 않는다. 활용형(`견주|견줍|견줘`)과 조사(`[을를] 듭니다`)도 확인한다. 새 패턴은 실제 위반 문장으로 시험한다.
 
    - 가운뎃점, 이모지, 본문 문장 안의 화살표, 산문 내부 em dash(라벨 구분자 용법은 허용)

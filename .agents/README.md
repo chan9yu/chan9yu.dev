@@ -1,16 +1,10 @@
 # .agents
 
-`rules/`, `skills/`, `agents/`에 원본을 둔다.
-<br />
-`scripts/agents-sync.mjs`가 도구별 파일과 루트 `AGENTS.md`의 규칙 목록을 만든다.
-
 ## 원본과 생성물
 
-원본과 `AGENTS.md`의 표식 밖만 직접 고친다.
+`rules/`, `skills/`, `agents/`의 원본과 루트 `AGENTS.md`의 표식 밖만 직접 고친다.
 <br />
-원본을 고치면 생성기도 돌린다.
-<br />
-커밋할 때는 생성물을 함께 넣는다.
+`scripts/agents-sync.mjs`가 만든 도구별 파일과 규칙 목록도 원본과 함께 커밋한다.
 
 ```bash
 pnpm harness:sync    # 원본을 고친 뒤. 생성물을 맞춘다
@@ -23,9 +17,7 @@ pnpm harness:check   # 원본과 생성물이 같은지 본다. 커밋할 때 le
 
 ## 공통 지침을 정하는 기준
 
-이 저장소에서만 필요한 지침을 적는다.
-
-- 공통 지침은 루트 `AGENTS.md`에 적고 개별 규칙에는 `paths`로 적용 범위를 지정한다
+- 이 저장소에만 필요한 공통 지침은 루트 `AGENTS.md`에 적고 개별 규칙에는 `paths`로 적용 범위를 지정한다
 - lint와 포맷, 문서가 이미 정한 것은 다시 적지 않고 가리킨다
 - 에이전트 전용 훅을 두지 않는다.
   <br />
@@ -34,13 +26,13 @@ pnpm harness:check   # 원본과 생성물이 같은지 본다. 커밋할 때 le
 
 ## 도구마다 읽는 것
 
-|              | Claude Code                                         | Codex                                    |
-| ------------ | --------------------------------------------------- | ---------------------------------------- |
-| 진입 파일    | `CLAUDE.md`. `@AGENTS.md`로 `AGENTS.md`를 끌어온다  | `AGENTS.md`                              |
-| 규칙         | `.claude/rules/*.md`를 `paths`에 맞춰 스스로 읽는다 | `AGENTS.md`의 규칙 목록을 보고 직접 연다 |
-| 스킬         | `.claude/skills/<이름>/SKILL.md`                    | `.agents/skills/<이름>/SKILL.md`         |
-| 서브에이전트 | `.claude/agents/*.md`                               | `.codex/agents/*.toml`                   |
-| MCP 서버     | 루트 `.mcp.json`                                    | `.codex/config.toml`                     |
+|              | Claude Code                                        | Codex                                    |
+| ------------ | -------------------------------------------------- | ---------------------------------------- |
+| 진입 파일    | `CLAUDE.md`. `@AGENTS.md`로 `AGENTS.md`를 끌어온다 | `AGENTS.md`                              |
+| 규칙         | `.claude/rules/*.md`를 `paths`에 맞춰 읽는다       | `AGENTS.md`의 규칙 목록을 보고 직접 연다 |
+| 스킬         | `.claude/skills/<이름>/SKILL.md`                   | `.agents/skills/<이름>/SKILL.md`         |
+| 서브에이전트 | `.claude/agents/*.md`                              | `.codex/agents/*.toml`                   |
+| MCP 서버     | 루트 `.mcp.json`                                   | `.codex/config.toml`                     |
 
 ## 더하는 법
 

@@ -5,37 +5,18 @@ description: chan9yu 블로그 아티클을 기획하고 쓰고 리뷰해 발행
 
 # 블로그 아티클 작성
 
-저자의 경험과 자료로 글을 쓰고 독자 리뷰와 문체 검수를 거쳐 발행한다.
-
 ## 지킬 것
 
 - `contents/posts/`의 발행본을 고치거나 옮기는 일, git 커밋과 푸시는 사용자가 그때 승인할 때만 한다
-- 다른 곳에 먼저 올린 글은 `contents/external-posts.json`에 원본 주소와 메타데이터를 둔다. 제목과 설명은 동기화 스크립트가 원본에서 가져오므로 고치지 않고 문체 검수와 전수 스캔에서도 뺀다
+- 다른 곳에 먼저 올린 글은 `contents/external-posts.json`에 원본 주소와 메타데이터를 둔다. `pnpm --filter @dev-blog/blog sync:external`이 원본에서 제목과 설명을 가져와 검증한 뒤 저장한다. 제목과 설명은 직접 고치지 않고 문체 검수와 전수 스캔에서도 뺀다
 - 소재에 없는 사실과 수치, 의견을 지어내지 않는다. 확인해야 할 내용은 `[확인 필요]`로 남기고 저자에게 묻는다
 
 ## 에이전트와 참조 문서
 
-| 에이전트                          | 맡는 일                                             | 단계               |
-| --------------------------------- | --------------------------------------------------- | ------------------ |
-| dev-blog-article-writer           | 초안 작성, 리뷰를 반영한 수정                       | DRAFT, 수정 라운드 |
-| dev-blog-article-visual-designer  | mermaid 검증과 개선, 이미지 프롬프트 파일           | VISUAL             |
-| dev-blog-article-reviewer-senior  | 독자 패널. 기술 정확성과 깊이. WebSearch로 검증한다 | REVIEW             |
-| dev-blog-article-reviewer-junior  | 독자 패널. 이해할 수 있는지, 용어 비약              | REVIEW             |
-| dev-blog-article-reviewer-backend | 독자 패널. 전제 지식과 흥미 곡선                    | REVIEW             |
-| dev-blog-article-style-guardian   | 문체와 구조 규칙 검수. 점수 없이 위반 목록만 낸다   | REVIEW             |
-
-참조 문서는 `references/`에 있다.
-
-| 문서                        | 다루는 것                                    |
-| --------------------------- | -------------------------------------------- |
-| `house-style.md`            | 문체 규약. 아티클 문장의 단일 기준           |
-| `writing-principles.md`     | 주제 필터와 글 유형, 구조                    |
-| `visuals.md`                | 도식과 이미지                                |
-| `review-protocol.md`        | 패널 운영과 리뷰 형식, 외부 리뷰 결과 다루기 |
-| `frontmatter.md`            | frontmatter 작성 관례와 FINALIZE 체크리스트  |
-| `external-review-prompt.md` | 저자가 외부 모델에 맡길 적대적 리뷰 프롬프트 |
-
-오케스트레이터는 PLAN 단계에서 `writing-principles.md`를, FINALIZE 단계에서 `frontmatter.md`와 `visuals.md`의 보고 절을 읽는다. 나머지는 에이전트가 스스로 읽는다.
+- DRAFT와 수정은 `dev-blog-article-writer`, VISUAL은 `dev-blog-article-visual-designer`에게 맡긴다.
+- REVIEW는 [패널 구성](references/review-protocol.md#패널-구성)에 따라 독자 세 명과 문체 검수자를 함께 부른다. 시니어는 WebSearch로 기술 내용을 검증하고 문체 검수자는 점수 없이 위반 목록만 낸다.
+- `references/`에서 글의 문체는 `house-style.md`, 리뷰 운영과 외부 의견 검토는 `review-protocol.md`를 따른다. 저자가 외부 모델에 적대적 리뷰를 맡기면 `external-review-prompt.md`를 쓴다.
+- 오케스트레이터는 PLAN에서 주제와 구성을 정할 때 `writing-principles.md`를 읽는다. FINALIZE에서는 `frontmatter.md`와 `visuals.md`의 보고 절을 읽는다. 나머지는 에이전트가 직접 읽는다.
 
 ## 실행 방식
 
@@ -70,7 +51,7 @@ description: chan9yu 블로그 아티클을 기획하고 쓰고 리뷰해 발행
 
 ## Phase 1. PLAN
 
-오케스트레이터가 `writing-principles.md`를 읽고 저자와 함께 계획을 세운다.
+오케스트레이터가 저자와 함께 계획을 세운다.
 
 1. 주제 필터를 통과하는지 본다. 1년 전의 나에게 도움이 됐을지, 직접 겪은 것이 들어 있는지 묻는다. 애매하면 저자에게 그대로 알린다
 2. 저자와의 대화, 지정받은 코드와 문서, 경험담에서 실측 수치와 실제 사건, 저자의 판단과 이유, 기각한 대안을 목록으로 만든다. 모자라면 "기각한 대안이 있었나요? 왜 기각했나요?", "측정한 숫자가 있나요?"처럼 구체적으로 묻는다. 기술 사실을 보태야 하면 WebSearch로 찾고 출처와 날짜를 적는다
@@ -100,7 +81,7 @@ dev-blog-article-visual-designer를 부른다. 초안의 mermaid를 검증하고
 
 ## Phase 5. FINALIZE
 
-1. `frontmatter.md`의 체크리스트를 돌린다. slug와 폴더명, 시리즈 순번, `private: true`, description 규격을 본다
+1. `frontmatter.md`의 검증 체크리스트를 따른다
 2. `grep -ri mermaid apps/blog/src apps/blog/package.json packages/mdx/src packages/mdx/package.json`으로 mermaid 렌더러가 들어왔는지 본다. 없으면 보고에 적는다
 3. 저자에게 다음 내용을 보고한다.
    - 라운드 수와 최종 점수, 반영한 지적과 제외한 지적, 제외한 이유를 적는다
@@ -118,7 +99,7 @@ dev-blog-article-visual-designer를 부른다. 초안의 mermaid를 검증하고
 
 ## Phase 6. 저자 첨삭
 
-리뷰 라운드가 끝난 뒤나 발행한 뒤 저자가 문장을 하나씩 붙여 넣으며 다듬는 단계다. 서브에이전트 없이 오케스트레이터가 직접 한다.
+리뷰나 발행 뒤에 저자가 붙여 넣은 문장은 오케스트레이터가 직접 다듬는다.
 
 1. 저자가 요청한 문장만 고친다. 원문이 한 번만 나오는지 확인한 뒤 바꾼다. 저장소 루트에서 `pnpm --filter @dev-blog/blog validate:seo`가 통과하는지 본 뒤 바뀐 문장과 이유를 짧게 알린다
 2. 저자가 준 문장은 뜻을 지키고 규칙에만 맞춘다. `~죠`와 `~고요` 종결, 맞춤법("거에요"는 "거예요"), 외래어 표기("릴리즈"는 "릴리스", "안드레"는 "안드레이")만 고치고 고친 곳마다 이유를 한 줄 단다. 저자가 원래대로 다시 고쳐 넣으면 그것이 결정이니 되돌리지 않는다

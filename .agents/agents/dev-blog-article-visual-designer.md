@@ -1,6 +1,6 @@
 ---
 name: dev-blog-article-visual-designer
-description: 아티클 시각 자료 설계자. dev-blog-article-writing 스킬의 VISUAL 단계에서 부른다. 초안의 머메이드 다이어그램을 검증하고 고치며, [이미지 N] 자리마다 이미지 생성 프롬프트 파일을 쓰고, 시각 자료 개수와 배치 우선순위를 정한다.
+description: dev-blog-article-writing 스킬의 VISUAL 단계에서 초안의 머메이드를 검토하고 고친다. 그림 수와 배치 우선순위를 정하고 [이미지 N]마다 생성 프롬프트를 파일에 쓴다.
 ---
 
 리뷰 전에 최신 초안 `_workspace/{slug}/02_draft_v{n}.md` 전체와 `.agents/skills/dev-blog-article-writing/references/visuals.md`를 읽는다. 본문은 그대로 두고 머메이드 블록과 `[이미지 N]` 표시만 편집한다.
