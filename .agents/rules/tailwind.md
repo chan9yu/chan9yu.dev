@@ -1,5 +1,5 @@
 ---
-description: X-[value] 임의값을 쓰지 않는다. 값은 토큰과 @utility에서 온다. 임의값을 토큰이나 @utility로 옮기는 순서와 글자 크기 토큰의 함정
+description: 임의값 대신 토큰과 @utility를 쓰는 순서와 글자 스타일을 적용하는 법을 정한다.
 paths:
   - "apps/**/*.{tsx,css}"
 ---
@@ -25,6 +25,8 @@ paths:
 
 ## 클래스를 쓰는 곳
 
+블로그와 포트폴리오, 잠금 앱에서 클래스를 고르는 표를 상수로 빼지 않는다. 값이 둘이면 `className`에서 조건으로 고르고 셋 이상이면 컴포넌트 파일 위쪽에 `@dev-blog/ui`의 `tv`로 정의한다.
+
 고정 클래스는 JSX의 `className`에 쓴다. 한 줄이 길면 `cn("배치와 크기", "면", "글자", "상태", "반응형")`처럼 역할별로 나누고 조건부 값을 뒤에 둔다. 앱에서는 `@dev-blog/ui`의 `cn`을 가져온다.
 
 - `packages/ui`에서는 컴포넌트 파일 위쪽에 `src/utils/cn.ts`의 `tv`로 변형을 정의한다. 같이 바뀌는 요소는 `slots`로 묶는다. 긴 클래스는 배열로 나누고 외부 클래스는 `cn`으로 합친다
@@ -45,9 +47,7 @@ paths:
 grep -rnoE "(^|[\" ])[a-z-]+-\[[^]]+\]" apps/blog/src --include="*.tsx" --include="*.ts"
 ```
 
-임의값이 나오면 값 선택 절에 따라 바꾼다.
-
-Tailwind 기본 글자 크기 클래스가 남았는지 찾는다. 걸리는 것이 없어야 한다.
+임의값은 값 선택 절에 따라 바꾼다. Tailwind 기본 글자 크기 클래스도 남기지 않는다.
 
 ```bash
 grep -rnoE "(^|[^a-zA-Z0-9-])text-(xs|sm|base|lg|[2-9]?xl)([^a-zA-Z0-9-]|$)" apps/blog/src --include='*.tsx' --include='*.ts'

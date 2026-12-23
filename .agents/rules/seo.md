@@ -1,5 +1,5 @@
 ---
-description: 메타데이터와 JSON-LD, sitemap, RSS, OG 이미지, frontmatter 게이트를 코드에서 다룰 때 지키는 것. 운영 절차는 docs/release/SEO.md
+description: 메타데이터와 JSON-LD, sitemap, RSS, OG 이미지, frontmatter를 구현하고 검증하는 기준을 정한다.
 paths:
   - "apps/blog/src/shared/seo/**"
   - "apps/blog/src/shared/config/**"
@@ -37,9 +37,9 @@ Next.js는 페이지가 `openGraph`나 `alternates`를 지정하면 상위 레�
 
 ### 페이지 파일에서 메타데이터를 내보낸다
 
-`src/app/`의 `page.tsx`마다 `metadata`나 `generateMetadata`를 내보낸다. 빠뜨리면 타입 검사와 빌드는 통과하지만 페이지 제목에 루트 기본값이 쓰인다. 이것을 잡는 자동 검사는 없다. 페이지를 추가하거나 옮기면 개발 서버(포트 3100)나 빌드 결과에서 페이지를 열어 `head`의 `title`과 `canonical`, `og:title` 값을 확인한다.
+`src/app/`의 `page.tsx`마다 `metadata`나 `generateMetadata`를 내보낸다. 빠뜨려도 자동 검사는 통과하고 페이지 제목에 루트 기본값이 들어간다. 페이지를 추가하거나 옮기면 개발 서버(포트 3100)나 빌드 결과에서 페이지를 열어 `head`의 `title`과 `canonical`, `og:title` 값을 확인한다.
 
-Next.js는 `dynamicParams` 같은 설정을 라우트 파일에서 직접 읽는다. 다른 파일에서 가져와 다시 내보내면 빌드가 실패한다. 동적 라우트 파일에 `export const dynamicParams = false;`를 직접 선언한다.
+Next.js는 `dynamicParams` 같은 설정을 라우트 파일에서 직접 읽는다. 다른 파일에서 다시 내보내면 빌드가 실패한다. 동적 라우트 파일에 `export const dynamicParams = false;`를 직접 선언한다.
 
 글과 태그, 시리즈 상세 및 최근 글 배지의 두 라우트에서 `generateStaticParams` 목록에 없는 주소가 404인지 빌드 결과로 확인한다. 운영 중에 `contents/`를 읽지 않도록 한다. 글 상세 목록에는 비공개 글도 넣어 직접 주소로 열면 200을 반환하게 한다.
 
@@ -78,13 +78,13 @@ Next.js는 `dynamicParams` 같은 설정을 라우트 파일에서 직접 읽는
 
 `src/shared/seo/build-rss-feed.ts`에서 최신 공개 글을 `RSS_ITEM_LIMIT`만큼 RSS 2.0 XML로 내보낸다. `src/app/rss/route.ts`는 `force-static`이고 응답에 `s-maxage=3600` 캐시를 건다. 편수를 적을 때는 상수를 확인한다.
 
-저자는 `dc:creator`에 이름만 적는다. RSS 2.0의 `<author>`는 이메일 주소를 요구하는 필드라 그대로 쓰면 피드에 이메일이 공개된다. `dc` 네임스페이스는 채널 여는 태그에 이미 선언돼 있다.
+저자는 `dc:creator`에 이름만 적는다. RSS 2.0의 `<author>`는 이메일 주소를 요구하는 필드라 그대로 쓰면 피드에 이메일이 공개된다. `dc` 네임스페이스는 `<rss>` 여는 태그에 선언한다.
 
 `lastBuildDate`는 실어 보낸 글들의 `updated ?? date` 중 가장 최근 값이다. 공개 글이 없으면 이 항목을 생략한다. 응답 시각을 수정일로 쓰지 않는다.
 
 ## /og 이미지
 
-`src/app/og/route.tsx`는 `force-dynamic`이고 **런타임은 Node.js다.** runtime 지정이 없는 데다 폰트를 `node:fs`의 readFileSync로 `src/shared/assets/fonts`에서 읽는다. edge 런타임으로 바꾸면 폰트 로딩이 깨진다.
+`src/app/og/route.tsx`는 `force-dynamic`이고 기본 런타임인 Node.js를 쓴다. `node:fs`로 `src/shared/assets/fonts`를 읽으므로 Edge 런타임에서는 폰트를 불러올 수 없다.
 
 - 폰트는 Pretendard Regular(400)와 Bold(700) 2종이다. `src/shared/config/fonts.ts`가 모듈 로드 시점에 읽는다
 - 크기는 `OG_IMAGE_SIZE`(1200x630) 하나에서 나온다. 라우트와 `buildMetadata`, 기본 이미지가 같은 상수를 본다. 숫자를 다시 적지 않는다
@@ -106,13 +106,15 @@ Next.js는 `dynamicParams` 같은 설정을 라우트 파일에서 직접 읽는
 
 블로그의 `prebuild`가 `apps/blog/scripts/validate-seo.mjs`를 돌린다. 위반이 하나라도 있으면 빌드가 멈춘다.
 
-| 항목        | 기준                                                        |
-| ----------- | ----------------------------------------------------------- |
-| title       | 필수, 60자 이하                                             |
-| description | 필수, 120자 이상 160자 이하                                 |
-| slug        | 필수, 영문 소문자와 숫자, 하이픈만, 디렉토리명과 일치       |
-| series 참조 | `contents/series/{이름}.md`가 있고 title과 description 필수 |
+| 항목        | 기준                                                                  |
+| ----------- | --------------------------------------------------------------------- |
+| title       | 필수, 60자 이하                                                       |
+| description | 필수, 120자 이상 160자 이하                                           |
+| slug        | 필수, 120자 이하, 영문 소문자와 숫자, 하이픈만 허용, 폴더 이름과 일치 |
+| series 참조 | `contents/series/{이름}.md`가 있고 title과 description 필수           |
 
-`pnpm --filter @dev-blog/blog build:strict`(배포 `build:vercel`과 같은 조건)는 여기에 `STRICT_FRONTMATTER=1`을 더한다. `getAllPosts`가 frontmatter 파싱에 실패하면 예외를 일으켜 빌드를 멈춘다. 일반 빌드에서는 경고 로그를 남기고 건너뛴다.
+`src/shared/types/frontmatter.ts`는 `date`와 선택 필드 `updated`에 ISO 날짜나 시각을 받는다. 한 글에서 태그가 중복되면 검증에 실패한다. 외부 글은 `apps/blog/scripts/sync-external-posts.mjs`가 모든 항목을 `ExternalPostSchema`로 검증한 뒤 저장한다.
+
+`getAllPosts`는 글을 읽지 못하면 경고를 남기고 건너뛴다. `pnpm --filter @dev-blog/blog build:strict`에서는 `STRICT_FRONTMATTER=1`을 설정해 오류가 나면 빌드를 멈춘다. 배포용 `build:vercel`도 이 명령을 실행한다.
 
 제목과 설명의 길이는 이 블로그의 편집 기준이다. 기준을 바꾸면 검사 스크립트와 이 문서, 두 저장소의 `CONTRIBUTING.md`, 글쓰기 스킬의 `frontmatter.md`, `docs/product/SPEC.md`와 `docs/release/SEO.md`를 함께 고친다.

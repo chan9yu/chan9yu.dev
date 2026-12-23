@@ -1,5 +1,5 @@
 ---
-description: 블로그의 라우트와 기능별 폴더, 공용 코드의 역할과 import 규칙
+description: 블로그 라우트와 기능별 폴더, 공용 코드의 역할과 import 방향을 정한다.
 paths:
   - "apps/blog/src/**"
   - "apps/blog/eslint.config.mts"
@@ -11,7 +11,7 @@ paths:
 
 ## 라우트
 
-`src/app/`이 Next.js App Router 폴더다. 루트에 `app/`을 만들지 않는다. 루트에 `app/`이 있으면 Next.js가 `src/app`을 읽지 않는다.
+Next.js가 `src/app/`을 읽도록 앱 루트에 `app/`을 만들지 않는다. 글과 태그, 시리즈 상세 페이지는 `PageProps`, 루트 레이아웃은 `LayoutProps`를 쓴다.
 
 | 파일                                                                       | 역할                                                                                       |
 | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
@@ -27,7 +27,8 @@ paths:
 
 [이름과 props](../../CONTRIBUTING.md#이름과-props)에 따라 파일 이름을 짓고 필요한 폴더만 만든다.
 
-- `src/features/<기능>/`에는 한 기능에서만 쓰는 코드를 둔다. 화면은 `components/`, 훅은 `hooks/`, 서버 전용 코드는 `server/`, 순수 함수는 `utils/`, 타입은 `types/`, React 컨텍스트는 `context/`, 브라우저의 블로그 API 호출은 `api/`로 나눈다
+- `src/features/<기능>/`에는 한 기능에서만 쓰는 코드를 둔다. 화면은 `components/`, 훅은 `hooks/`, 서버 전용 코드는 `server/`, 순수 함수는 `utils/`, 타입은 `types/`, 상수는 `constants/`, React 컨텍스트는 `context/`, 브라우저의 블로그 API 호출은 `api/`로 나눈다
+- 컴포넌트 파일에는 props 타입과 export 함수 컴포넌트 하나만 둔다. 그 파일에서만 쓰는 상수와 보조 함수, 다른 타입도 `constants/`, `utils/`, `types/`로 옮긴다. 클래스 선택은 [Tailwind 규칙](tailwind.md#클래스를-쓰는-곳)을 따른다. 유틸 파일 하나만 쓰는 상수는 그 유틸 파일에 둔다
 - `features/layout/components/`에 헤더와 푸터, 모바일 메뉴, 탐색 링크와 이동 안내, 화면 모드 버튼을 둔다. 포스트의 절 제목과 보기 전환, 태그 필터 항목은 `features/posts/components/`에 둔다
 - `src/shared/`에는 여러 기능이 쓰는 코드를 둔다. 예를 들어 여러 화면이 쓰는 태그 칩은 `components/tag-chip.tsx`, 날짜 표기는 `lib/format/format-date.ts`에 둔다. 전역 스타일은 `styles/`에 둔다
 - 여러 기능을 조합할 때는 `src/app/`에서 가져온다. 글 상세 페이지가 본문과 댓글, 조회수를 함께 표시하는 방식이다
@@ -40,7 +41,7 @@ paths:
 | `src/features/<기능 이름>/` | 같은 기능과 공용 코드                     |
 | `src/shared/`               | 공용 코드                                 |
 
-다른 기능을 직접 import하지 않는다. ESLint의 `import/no-restricted-paths`가 `@/` 경로와 상대 경로를 모두 검사한다. 저장소 루트에서 `pnpm lint`로 확인한다.
+다른 기능을 직접 import하지 않는다. 루트에서 `pnpm lint`를 돌리면 ESLint의 `import/no-restricted-paths`가 `@/` 경로와 상대 경로를 모두 검사한다.
 
 배럴 파일을 만들지 않는다. `import { getPostDetail } from "@/features/posts/server/get-post-detail"`처럼 구현 파일에서 직접 가져온다. 클라이언트 코드에서 `node:fs` 같은 서버 전용 모듈을 가져오지 않는다.
 
