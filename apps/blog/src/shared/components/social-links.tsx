@@ -21,7 +21,7 @@ export function SocialLinks({ items, size = "default" }: SocialLinksProps) {
 				const shouldOpenInNewTab = isExternal || item.shouldOpenInNewTab;
 
 				return (
-					<li key={item.href}>
+					<li key={item.href} className="group transition-transform duration-base motion-safe:hover:scale-105">
 						<Button
 							as="a"
 							href={item.href}
@@ -29,7 +29,11 @@ export function SocialLinks({ items, size = "default" }: SocialLinksProps) {
 							rel={shouldOpenInNewTab ? "noopener noreferrer" : undefined}
 							kind="gray"
 							size={buttonSize}
-							leadingIcon={item.icon}
+							leadingIcon={
+								<span className="inline-flex transition-transform duration-base motion-safe:group-hover:rotate-12">
+									{item.icon}
+								</span>
+							}
 						>
 							{item.label}
 						</Button>
