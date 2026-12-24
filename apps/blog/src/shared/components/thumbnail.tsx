@@ -21,7 +21,14 @@ export function Thumbnail({ src, alt = "", sizes, isEager = false, isRounded = f
 			)}
 		>
 			{src && (
-				<Image src={src} alt={alt} fill loading={isEager ? "eager" : "lazy"} sizes={sizes} className="object-cover" />
+				<Image
+					src={src}
+					alt={alt}
+					fill
+					loading={isEager ? "eager" : "lazy"}
+					sizes={sizes}
+					className="object-cover transition-transform duration-slow motion-safe:group-hover:scale-105"
+				/>
 			)}
 		</div>
 	);
