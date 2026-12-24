@@ -21,6 +21,25 @@ Vercel 대시보드에서 Root Directory를 `apps/blog`로 지정한다. Install
 
 SEO 규칙을 어기면 로컬 `pnpm build`도 실패한다. SEO 검사를 통과한 글이 스키마 검증에서 실패하면 로컬 일반 빌드는 경고를 남기고 그 글만 건너뛴다. 발행 전에는 저장소 루트에서 `pnpm --filter @chan9yu/blog build:strict`로 배포와 같은 기준을 적용한다.
 
+### Storybook 배포
+
+디자인 시스템(`packages/ui`)의 Storybook은 GitHub Pages에 배포한다. 주소는 [chan9yu.github.io/chan9yu.dev](https://chan9yu.github.io/chan9yu.dev/)다.
+
+`.github/workflows/storybook.yaml`은 두 경우에 실행된다.
+
+- `packages/ui/` 아래 파일이나 이 워크플로 파일을 고친 커밋이 `main`에 푸시될 때
+- GitHub의 Actions 화면에서 직접 실행할 때
+
+글만 발행하는 병합은 `packages/ui/`를 바꾸지 않아 Storybook을 다시 빌드하지 않는다.
+
+빌드 작업이 `pnpm --filter @chan9yu/ui build:storybook`으로 `packages/ui/storybook-static`을 만들어 올리고 배포 작업이 그 파일을 `github-pages` 환경에 배포한다. Storybook 빌드는 contents 서브모듈을 읽지 않는다. 그래서 워크플로는 서브모듈과 `REPO_CLONE_TOKEN` 없이 저장소를 받는다.
+
+다시 배포하려면 저장소의 Actions 화면에서 Storybook 워크플로를 고르고 Run workflow에서 `main` 브랜치로 실행한다. 명령줄에서는 `gh workflow run storybook.yaml --ref main`을 쓴다. `github-pages` 환경이 `main`의 배포만 받으므로 다른 브랜치에서 실행하면 배포 작업이 실패한다.
+
+PR 검사(`.github/workflows/ci.yaml`)는 Storybook을 빌드하지 않는다. 빌드가 실패하면 배포 작업이 실행되지 않고 Pages에는 직전 배포가 남는다.
+
+Pages 주소에는 저장소 이름이 들어간다. 저장소 이름을 바꾸면 주소가 `https://chan9yu.github.io/<새 이름>/`으로 바뀌고 GitHub는 옛 주소를 새 주소로 넘겨 주지 않는다. GitHub 문서 [Renaming a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository)에서 2026년 12월 24일에 확인했다. 이름을 바꿀 때는 이 문서와 `README.md`, `CONTRIBUTING.md`, `packages/ui/README.md`에 적은 주소를 함께 고친다.
+
 ## 환경 변수
 
 | 키                                                                                                                        | 없을 때 벌어지는 일                                                                                                                                  |
