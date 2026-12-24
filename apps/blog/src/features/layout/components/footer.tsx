@@ -14,9 +14,9 @@ export function Footer() {
 						<div className="space-y-2">
 							<p className="text-label-md text-text-primary">@chan9yu&apos;s dev blog</p>
 							<p className="text-small-md text-text-secondary">
-								프론트엔드 개발의 아이디어와 경험을 기록하는 개발 블로그
+								개발하면서 얻은 아이디어와 경험을 기록하는 블로그
 								<br />
-								코드와 디자인, 사용자 경험을 아우르는 인사이트를 담습니다.
+								사용자 경험과 AI와 함께 개발하는 방식에 대한 생각을 담습니다.
 							</p>
 						</div>
 

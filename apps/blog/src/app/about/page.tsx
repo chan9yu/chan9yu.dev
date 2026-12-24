@@ -11,7 +11,7 @@ import { JsonLdScript } from "@/shared/seo/json-ld-script";
 export const metadata: Metadata = buildMetadata({
 	title: "프론트엔드 개발자 여찬규 소개",
 	description:
-		"프론트엔드 개발자 여찬규입니다. React와 TypeScript로 웹 앱을 만들고 WebRTC와 WebSocket으로 실시간 통신을 구현합니다. 관심 분야와 연락처를 소개합니다.",
+		"사용자가 실제로 겪는 경험을 책임지는 프론트엔드 개발자 여찬규입니다. 코드는 AI와 함께 쓰고 무엇을 만들지는 직접 판단합니다. 사용하는 기술과 관심 분야, 연락처를 소개합니다.",
 	path: "/about"
 });
 

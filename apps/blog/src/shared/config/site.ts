@@ -35,7 +35,7 @@ export const SITE_METADATA = {
 	siteName: "chan9yu 기술블로그",
 	title: "여찬규의 프론트엔드 개발 블로그 | chan9yu",
 	description:
-		"프론트엔드 개발자 여찬규의 기술 블로그입니다. React 앱의 렌더링을 줄이고 WebRTC 통화와 HLS 재생 문제를 해결한 과정을 코드와 함께 기록합니다.",
+		"프론트엔드 개발자 여찬규의 기술 블로그입니다. 사용자 경험과 웹 성능, AI와 함께 개발하는 방식을 다루고, 개발하면서 겪은 문제와 그때 내린 판단을 기록합니다.",
 	url: "https://chan9yu.dev",
 	author: "여찬규",
 	locale: "ko_KR",
