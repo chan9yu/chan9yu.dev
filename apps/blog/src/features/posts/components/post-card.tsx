@@ -18,7 +18,7 @@ export function PostCard({ post, isEager = false }: PostCardProps) {
 		<Link
 			{...getPostLinkProps(post)}
 			className={cn(
-				"flex h-full flex-col overflow-hidden",
+				"group flex h-full flex-col overflow-hidden",
 				"rounded-16 border border-border-subtle bg-bg-default",
 				"transition-colors hover:border-border-strong",
 				"focus-visible:border-focus-ring focus-visible:inset-ring-1",

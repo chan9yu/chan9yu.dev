@@ -18,7 +18,7 @@ export function PostRow({ post, isEager = false }: PostRowProps) {
 		<Link
 			{...getPostLinkProps(post)}
 			className={cn(
-				"grid grid-post-row items-stretch gap-5 p-4.5",
+				"group grid grid-post-row items-stretch gap-5 p-4.5",
 				"rounded-16 border border-border-subtle bg-bg-default",
 				"transition-colors hover:border-border-strong",
 				"focus-visible:border-focus-ring focus-visible:inset-ring-1",

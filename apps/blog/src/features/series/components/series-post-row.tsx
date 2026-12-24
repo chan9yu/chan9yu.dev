@@ -30,7 +30,7 @@ export function SeriesPostRow({ order, slug, title, description, date, thumbnail
 			<Link
 				href={`/posts/${slug}`}
 				className={cn(
-					"grid flex-1 grid-post-row items-stretch gap-5 p-5",
+					"group grid flex-1 grid-post-row items-stretch gap-5 p-5",
 					"rounded-16 border border-border-subtle bg-bg-default",
 					"transition-colors hover:border-border-strong focus-visible:control-focus"
 				)}
