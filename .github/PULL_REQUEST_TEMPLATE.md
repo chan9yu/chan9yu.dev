@@ -24,4 +24,4 @@ UI를 바꿨다면 다음 항목도 확인한다.
 
 ## 병합 방법
 
-[병합 규칙](https://github.com/chan9yu/dev-blog/blob/develop/docs/release/BRANCHING.md#병합)에 따라 merge commit이나 rebase merge를 쓴다.
+[병합 규칙](https://github.com/chan9yu/chan9yu.dev/blob/develop/docs/release/BRANCHING.md#병합)에 따라 merge commit이나 rebase merge를 쓴다.

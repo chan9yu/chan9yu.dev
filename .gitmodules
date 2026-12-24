@@ -1,4 +1,4 @@
 [submodule "contents"]
 	path = contents
-	url = https://github.com/chan9yu/dev-blog-archive.git
+	url = https://github.com/chan9yu/chan9yu.dev-contents.git
 	branch = main

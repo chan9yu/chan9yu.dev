@@ -50,7 +50,7 @@ export function Footer() {
 			</footer>
 
 			<a
-				href={`https://github.com/chan9yu/dev-blog/releases/tag/v${APP_VERSION}`}
+				href={`https://github.com/chan9yu/chan9yu.dev/releases/tag/v${APP_VERSION}`}
 				target="_blank"
 				rel="noopener noreferrer"
 				className={cn(
