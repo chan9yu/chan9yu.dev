@@ -67,6 +67,21 @@ git submodule update --init --recursive
 | `sync:external` | 외부 글 목록의 제목과 설명, 날짜를 원본에서 다시 읽기 |
 | `copy:images`   | 글의 이미지를 `public/posts`로 복사                   |
 
+## Storybook
+
+`packages/ui`의 토큰과 컴포넌트는 [배포된 Storybook](https://chan9yu.github.io/chan9yu.dev/)에서 확인합니다.
+<br />
+로컬에서는 다음 명령으로 띄웁니다.
+
+```bash
+pnpm --filter @chan9yu/ui storybook         # 개발 서버. localhost:3300
+pnpm --filter @chan9yu/ui build:storybook   # 정적 빌드. packages/ui/storybook-static/
+```
+
+`packages/ui`를 고친 커밋이 `main`에 들어가면 `.github/workflows/storybook.yaml`이 Storybook을 빌드해 GitHub Pages에 배포합니다.
+<br />
+GitHub의 Actions 화면에서 Storybook 워크플로를 `main` 브랜치로 직접 실행해도 배포합니다.
+
 ## 프로젝트 구조
 
 블로그의 `apps/blog/src/app/`에는 Next.js가 읽는 파일만 둡니다.

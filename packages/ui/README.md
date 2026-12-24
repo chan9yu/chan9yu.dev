@@ -256,6 +256,12 @@ pnpm --filter @chan9yu/ui storybook         # 개발 서버. localhost:3300
 pnpm --filter @chan9yu/ui build:storybook   # 정적 빌드. storybook-static/
 ```
 
+`packages/ui`를 고친 커밋이 `main`에 들어가면 `.github/workflows/storybook.yaml`이 정적 빌드를 GitHub Pages에 배포한다. 주소는 [chan9yu.github.io/chan9yu.dev](https://chan9yu.github.io/chan9yu.dev/)다.
+<br />
+GitHub Pages는 `/chan9yu.dev/` 아래에서 파일을 주므로 `.storybook/main.ts`의 글꼴과 파비콘 주소는 `./`로 시작하는 상대 경로로 쓴다.
+<br />
+다시 배포하는 방법은 [Storybook 배포](../../docs/release/RUNBOOK.md#storybook-배포)에 있다.
+
 첫 페이지는 `docs/introduction.mdx`의 소개다.
 <br />
 사이드바 순서는 `.storybook/main.ts`의 `stories` 목록 순서를 따른다.
