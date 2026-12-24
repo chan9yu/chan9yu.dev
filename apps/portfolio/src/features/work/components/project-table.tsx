@@ -1,4 +1,4 @@
-import { cn } from "@dev-blog/ui";
+import { cn } from "@chan9yu/ui";
 import { FileText, Gauge, Star, Tag as TagIcon, Type } from "lucide-react";
 import { Link } from "react-router";
 

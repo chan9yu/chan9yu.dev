@@ -1,6 +1,6 @@
 "use client";
 
-import { cn, useClipboard } from "@dev-blog/ui";
+import { cn, useClipboard } from "@chan9yu/ui";
 import { Check, Copy, X } from "lucide-react";
 import type { ComponentProps } from "react";
 import { useRef } from "react";

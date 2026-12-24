@@ -1,4 +1,4 @@
-# @dev-blog/ui
+# @chan9yu/ui
 
 블로그와 포트폴리오, 잠금 화면이 함께 쓰는 디자인 시스템이다.
 <br />
@@ -32,12 +32,12 @@ props를 구성하는 타입은 `src/types/`, 상수는 `src/constants/`, 공용
 
 ## 진입점
 
-| 가져오는 곳                 | 들어 있는 것                                                                                                                                           |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `@dev-blog/ui/styles.css`   | 토큰을 CSS 변수와 Tailwind 테마로 내보낸 스타일. 컴포넌트 클래스 탐지                                                                                  |
-| `@dev-blog/ui/tokens`       | 토큰 값 객체. CSS를 쓸 수 없는 곳(OG 이미지, canvas, `element.animate`)에서 쓴다                                                                       |
-| `@dev-blog/ui`              | 공용 컴포넌트와 각 Props 타입, `cn`, `tv`, `useColorScheme`, `useClipboard`. 타입 `ButtonKind`, `ButtonSize`, `InputSize`, `ColorScheme`, `CopyStatus` |
-| `@dev-blog/ui/color-scheme` | 화면 모드 저장 키와 `<head>`에 넣는 첫 화면 스크립트. React와 DOM 타입 없이 불러온다                                                                   |
+| 가져오는 곳                | 들어 있는 것                                                                                                                                           |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `@chan9yu/ui/styles.css`   | 토큰을 CSS 변수와 Tailwind 테마로 내보낸 스타일. 컴포넌트 클래스 탐지                                                                                  |
+| `@chan9yu/ui/tokens`       | 토큰 값 객체. CSS를 쓸 수 없는 곳(OG 이미지, canvas, `element.animate`)에서 쓴다                                                                       |
+| `@chan9yu/ui`              | 공용 컴포넌트와 각 Props 타입, `cn`, `tv`, `useColorScheme`, `useClipboard`. 타입 `ButtonKind`, `ButtonSize`, `InputSize`, `ColorScheme`, `CopyStatus` |
+| `@chan9yu/ui/color-scheme` | 화면 모드 저장 키와 `<head>`에 넣는 첫 화면 스크립트. React와 DOM 타입 없이 불러온다                                                                   |
 
 - 모달과 시트는 `Dialog`, `Drawer`를 쓴다.
   <br />
@@ -94,10 +94,10 @@ props를 구성하는 타입은 `src/types/`, 상수는 `src/constants/`, 공용
 
 ```css
 @import "tailwindcss";
-@import "@dev-blog/ui/styles.css";
+@import "@chan9yu/ui/styles.css";
 ```
 
-코드에서 토큰 값이 필요하면 CSS 변수를 `getComputedStyle`로 읽지 말고 `@dev-blog/ui/tokens`에서 가져온다.
+코드에서 토큰 값이 필요하면 CSS 변수를 `getComputedStyle`로 읽지 말고 `@chan9yu/ui/tokens`에서 가져온다.
 <br />
 배포 빌드가 CSS를 줄이면서 `--duration-slow: 400ms`를 `.4s`로 바꿔 써서, `parseFloat`로 읽으면 0.4로 읽는다.
 
@@ -117,14 +117,14 @@ props를 구성하는 타입은 `src/types/`, 상수는 `src/constants/`, 공용
 - 화면 모드를 바꾸는 동안 CSS transition을 끈다
 - `setColorScheme`으로 바꿀 때는 View Transitions로 화면 전체를 크로스페이드한다.
   <br />
-  시간은 `@dev-blog/ui/styles.css`가 `--duration-slow`(400ms)로 정하고, 이 CSS를 읽지 않는 앱은 브라우저 기본값으로 바뀐다.
+  시간은 `@chan9yu/ui/styles.css`가 `--duration-slow`(400ms)로 정하고, 이 CSS를 읽지 않는 앱은 브라우저 기본값으로 바뀐다.
   <br />
   전환하는 400ms 동안은 화면이 클릭을 받지 않는다
 - 브라우저가 View Transitions를 지원하지 않거나 모션 줄이기 설정이면 바로 바뀐다.
   <br />
   다른 탭이나 운영체제 설정을 따라 바뀔 때도 크로스페이드하지 않는다
 - 다른 탭에서 바꾸면 `storage` 이벤트로 따라 바꾼다
-- 첫 화면이 깜박이지 않게 `@dev-blog/ui/color-scheme`의 `colorSchemeScript`를 `<head>`에서 그리기 전에 실행한다.
+- 첫 화면이 깜박이지 않게 `@chan9yu/ui/color-scheme`의 `colorSchemeScript`를 `<head>`에서 그리기 전에 실행한다.
   <br />
   Vite 앱은 `vite.config.ts`의 `transformIndexHtml`로 넣고, 블로그는 루트 레이아웃의 `<head>`에 `<script>`로 넣는다
 - `light` 클래스는 붙이지 않는다
@@ -243,7 +243,7 @@ import Link from "next/link";
 
 토큰을 바꾸면 `src/tokens/`의 TypeScript 파일과 `src/styles/theme.css`를 함께 고친다.
 <br />
-Tailwind 클래스는 CSS를, `cn`과 `@dev-blog/ui/tokens`는 TypeScript 파일을 읽는다. 두 값이 일치하는지 자동으로 검사하지 않는다.
+Tailwind 클래스는 CSS를, `cn`과 `@chan9yu/ui/tokens`는 TypeScript 파일을 읽는다. 두 값이 일치하는지 자동으로 검사하지 않는다.
 
 ## Storybook
 
@@ -252,9 +252,15 @@ Tailwind 클래스는 CSS를, `cn`과 `@dev-blog/ui/tokens`는 TypeScript 파일
 Storybook 11과 CSF 4(`preview.meta`, `meta.story`)를 쓴다.
 
 ```bash
-pnpm --filter @dev-blog/ui storybook         # 개발 서버. localhost:3300
-pnpm --filter @dev-blog/ui build:storybook   # 정적 빌드. storybook-static/
+pnpm --filter @chan9yu/ui storybook         # 개발 서버. localhost:3300
+pnpm --filter @chan9yu/ui build:storybook   # 정적 빌드. storybook-static/
 ```
+
+`packages/ui`를 고친 커밋이 `main`에 들어가면 `.github/workflows/storybook.yaml`이 정적 빌드를 GitHub Pages에 배포한다. 주소는 [chan9yu.github.io/chan9yu.dev](https://chan9yu.github.io/chan9yu.dev/)다.
+<br />
+GitHub Pages는 `/chan9yu.dev/` 아래에서 파일을 주므로 `.storybook/main.ts`의 글꼴과 파비콘 주소는 `./`로 시작하는 상대 경로로 쓴다.
+<br />
+다시 배포하는 방법은 [Storybook 배포](../../docs/release/RUNBOOK.md#storybook-배포)에 있다.
 
 첫 페이지는 `docs/introduction.mdx`의 소개다.
 <br />

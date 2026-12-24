@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { parseFrontmatter } from "@dev-blog/mdx";
+import { parseFrontmatter } from "@chan9yu/mdx";
 import { z } from "zod";
 
 import { ExternalPostSchema } from "../../../shared/types/frontmatter.ts";

@@ -1,4 +1,4 @@
-import { Button } from "@dev-blog/ui";
+import { Button } from "@chan9yu/ui";
 import type { Metadata } from "next";
 import Link from "next/link";
 

@@ -117,6 +117,6 @@ Next.js는 `dynamicParams` 같은 설정을 라우트 파일에서 직접 읽는
 
 `src/shared/types/frontmatter.ts`는 `date`와 선택 필드 `updated`에 ISO 날짜나 시각을 받는다. 한 글에서 태그가 중복되면 검증에 실패한다. 외부 글은 `apps/blog/scripts/sync-external-posts.mjs`가 모든 항목을 `ExternalPostSchema`로 검증한 뒤 저장한다.
 
-`getAllPosts`는 글을 읽지 못하면 경고를 남기고 건너뛴다. `pnpm --filter @dev-blog/blog build:strict`에서는 `STRICT_FRONTMATTER=1`을 설정해 오류가 나면 빌드를 멈춘다. 배포용 `build:vercel`도 이 명령을 실행한다.
+`getAllPosts`는 글을 읽지 못하면 경고를 남기고 건너뛴다. `pnpm --filter @chan9yu/blog build:strict`에서는 `STRICT_FRONTMATTER=1`을 설정해 오류가 나면 빌드를 멈춘다. 배포용 `build:vercel`도 이 명령을 실행한다.
 
 제목과 설명의 길이는 이 블로그의 편집 기준이다. 기준을 바꾸면 검사 스크립트와 이 문서, 두 저장소의 `CONTRIBUTING.md`, 글쓰기 스킬의 `frontmatter.md`, `docs/product/SPEC.md`와 `docs/release/SEO.md`를 함께 고친다.

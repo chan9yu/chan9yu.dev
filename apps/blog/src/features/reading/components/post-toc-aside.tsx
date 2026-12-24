@@ -1,8 +1,8 @@
 "use client";
 
-import type { TocItem } from "@dev-blog/mdx/plugins";
-import { IconButton } from "@dev-blog/ui";
-import { cn } from "@dev-blog/ui";
+import type { TocItem } from "@chan9yu/mdx/plugins";
+import { IconButton } from "@chan9yu/ui";
+import { cn } from "@chan9yu/ui";
 import { ChevronLeft, X } from "lucide-react";
 import { useState } from "react";
 

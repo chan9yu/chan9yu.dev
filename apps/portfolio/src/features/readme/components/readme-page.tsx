@@ -1,4 +1,4 @@
-import { Button } from "@dev-blog/ui";
+import { Button } from "@chan9yu/ui";
 import type { ReactNode } from "react";
 
 import { AppIcon } from "../../../shared/components/shell/app-icon";

@@ -1,4 +1,4 @@
-import { cn } from "@dev-blog/ui";
+import { cn } from "@chan9yu/ui";
 import type { ComponentProps } from "react";
 
 import { LINE_DELAY_MS } from "../constants/terminal-line";

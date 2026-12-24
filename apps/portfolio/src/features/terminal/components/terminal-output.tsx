@@ -1,4 +1,4 @@
-import { cn } from "@dev-blog/ui";
+import { cn } from "@chan9yu/ui";
 
 import { WHOAMI_ROWS } from "../content/profile";
 import { HELP_ROWS } from "../services/terminal-commands";

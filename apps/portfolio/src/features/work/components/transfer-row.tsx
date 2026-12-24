@@ -1,4 +1,4 @@
-import { cn, tv } from "@dev-blog/ui";
+import { cn, tv } from "@chan9yu/ui";
 
 import type { TransferBar } from "../types/transfer";
 import { formatKilobytes } from "../utils/format-kilobytes";

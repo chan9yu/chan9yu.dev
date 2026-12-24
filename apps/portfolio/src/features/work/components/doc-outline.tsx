@@ -1,4 +1,4 @@
-import { cn } from "@dev-blog/ui";
+import { cn } from "@chan9yu/ui";
 import type { MouseEvent } from "react";
 
 import { useAppAddress } from "../../../shared/hooks/use-app-address";

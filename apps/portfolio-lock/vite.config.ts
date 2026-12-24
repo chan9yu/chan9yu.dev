@@ -1,4 +1,4 @@
-import { colorSchemeScript } from "@dev-blog/ui/color-scheme";
+import { colorSchemeScript } from "@chan9yu/ui/color-scheme";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import type { Plugin } from "vite";

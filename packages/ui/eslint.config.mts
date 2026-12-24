@@ -1,6 +1,6 @@
-import { createBaseConfig } from "@dev-blog/eslint-config/base";
-import { createConventionsConfig } from "@dev-blog/eslint-config/conventions";
-import { createReactConfig } from "@dev-blog/eslint-config/react";
+import { createBaseConfig } from "@chan9yu/eslint-config/base";
+import { createConventionsConfig } from "@chan9yu/eslint-config/conventions";
+import { createReactConfig } from "@chan9yu/eslint-config/react";
 import type { Linter } from "eslint";
 import { defineConfig, globalIgnores } from "eslint/config";
 

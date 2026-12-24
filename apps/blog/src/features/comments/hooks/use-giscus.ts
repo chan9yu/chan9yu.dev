@@ -1,6 +1,6 @@
 "use client";
 
-import { useColorScheme } from "@dev-blog/ui";
+import { useColorScheme } from "@chan9yu/ui";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { GISCUS_ORIGIN, GISCUS_SCRIPT_SRC } from "../constants/giscus";

@@ -1,4 +1,4 @@
-import { cn } from "@dev-blog/ui";
+import { cn } from "@chan9yu/ui";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 
 import { DIRECTION_BUTTONS, TOGGLE_LABEL } from "../constants/snake-game";

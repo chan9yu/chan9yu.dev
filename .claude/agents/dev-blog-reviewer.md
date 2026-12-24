@@ -1,6 +1,6 @@
 ---
 name: dev-blog-reviewer
-description: 바뀐 코드를 dev-blog의 기준 문서와 룰에 비춰 보는 읽기 전용 리뷰어. 구현을 끝내고 커밋하기 전에 부른다.
+description: 바뀐 코드를 chan9yu.dev의 기준 문서와 룰에 비춰 보는 읽기 전용 리뷰어. 구현을 끝내고 커밋하기 전에 부른다.
 tools: Read, Grep, Glob, Bash
 ---
 

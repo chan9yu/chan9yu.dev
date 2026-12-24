@@ -1,4 +1,4 @@
-import { durationMs, easing } from "@dev-blog/ui/tokens";
+import { durationMs, easing } from "@chan9yu/ui/tokens";
 
 import type { WindowPhase } from "../types/window";
 import type { Point, Rect } from "./window-geometry";

@@ -1,4 +1,4 @@
-import { cn, Input } from "@dev-blog/ui";
+import { cn, Input } from "@chan9yu/ui";
 import { ArrowRight } from "lucide-react";
 
 import { useUnlockForm } from "../hooks/use-unlock-form";

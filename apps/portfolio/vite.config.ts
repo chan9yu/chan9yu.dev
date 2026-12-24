@@ -1,7 +1,7 @@
 import { resolve } from "node:path";
 
-import { remarkPlugins } from "@dev-blog/mdx/plugins";
-import { colorSchemeScript } from "@dev-blog/ui/color-scheme";
+import { remarkPlugins } from "@chan9yu/mdx/plugins";
+import { colorSchemeScript } from "@chan9yu/ui/color-scheme";
 import mdx from "@mdx-js/rollup";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";

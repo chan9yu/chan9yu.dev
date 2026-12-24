@@ -19,15 +19,15 @@ chan9yu.dev는 한국어권 프론트엔드 엔지니어를 위해 혼자 쓰는
 
 ## 구조
 
-| 경로                                    | 역할                                                        |
-| --------------------------------------- | ----------------------------------------------------------- |
-| `apps/blog`                             | Next.js 16 App Router로 블로그와 `/portfolio` 응답을 만든다 |
-| `apps/portfolio`, `apps/portfolio-lock` | Vite와 React로 포트폴리오와 잠금 화면을 따로 빌드한다       |
-| `packages/ui`                           | 세 앱이 디자인 토큰, 컴포넌트, 화면 모드 훅을 공유한다      |
-| `packages/mdx`                          | 블로그와 포트폴리오가 MDX를 읽고 검증한다                   |
-| `tools/`                                | ESLint와 TypeScript 설정을 공유한다                         |
-| `contents/`                             | 비공개 글 저장소 `chan9yu/dev-blog-archive`의 서브모듈이다  |
-| `scripts/`                              | 서브모듈을 받는 스크립트와 커밋 템플릿을 둔다               |
+| 경로                                    | 역할                                                           |
+| --------------------------------------- | -------------------------------------------------------------- |
+| `apps/blog`                             | Next.js 16 App Router로 블로그와 `/portfolio` 응답을 만든다    |
+| `apps/portfolio`, `apps/portfolio-lock` | Vite와 React로 포트폴리오와 잠금 화면을 따로 빌드한다          |
+| `packages/ui`                           | 세 앱이 디자인 토큰, 컴포넌트, 화면 모드 훅을 공유한다         |
+| `packages/mdx`                          | 블로그와 포트폴리오가 MDX를 읽고 검증한다                      |
+| `tools/`                                | ESLint와 TypeScript 설정을 공유한다                            |
+| `contents/`                             | 비공개 글 저장소 `chan9yu/chan9yu.dev-contents`의 서브모듈이다 |
+| `scripts/`                              | 서브모듈을 받는 스크립트와 커밋 템플릿을 둔다                  |
 
 문서와 규칙에서 `src/`, `public/`, `e2e/`는 별도 표시가 없으면 `apps/blog/` 기준이다.
 
@@ -72,7 +72,7 @@ pnpm format          # Prettier로 고쳐 쓴다
 pnpm harness:sync    # .agents 원본으로 도구별 파일을 만든다
 ```
 
-루트에 없는 스크립트는 `pnpm --filter <패키지 이름> <스크립트>`로 돌린다. 배포 때와 같은 기준으로 글을 검증하려면 `pnpm --filter @dev-blog/blog build:strict`를 돌린다. 블로그의 `type:check`는 `next typegen && tsc --noEmit`으로 라우트 타입부터 만든다.
+루트에 없는 스크립트는 `pnpm --filter <패키지 이름> <스크립트>`로 돌린다. 배포 때와 같은 기준으로 글을 검증하려면 `pnpm --filter @chan9yu/blog build:strict`를 돌린다. 블로그의 `type:check`는 `next typegen && tsc --noEmit`으로 라우트 타입부터 만든다.
 
 ## 기준 문서
 

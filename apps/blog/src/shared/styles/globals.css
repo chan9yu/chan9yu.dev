@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@dev-blog/ui/styles.css";
+@import "@chan9yu/ui/styles.css";
 
 @import "./tokens.css";
 @import "./motion.css";

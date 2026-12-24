@@ -6,8 +6,8 @@
 
 블로그 편집 기준에 맞춰 제목은 60자 이내로, 설명은 120자에서 160자로 쓴다. 검색 엔진은 검색어에 따라 본문 일부를 설명으로 쓰기도 한다. 화면 너비에 따라 표시하는 길이도 달라진다. [구글의 설명문 안내](https://developers.google.com/search/docs/appearance/snippet)와 [네이버의 콘텐츠 마크업 안내](https://searchadvisor.naver.com/guide/markup-content)를 2026년 12월 21일에 확인했다.
 
-- `pnpm --filter @dev-blog/blog validate:seo`로 제목과 설명, 글 주소와 시리즈 소개를 검사한다.
-- `pnpm --filter @dev-blog/blog build:strict`로 빌드한 뒤 글의 제목과 본문 첫 화면, 공유 카드가 같은 내용을 설명하는지 확인한다. 제목에 같은 단어를 반복하지 않는다. [구글의 제목 작성 안내](https://developers.google.com/search/docs/appearance/title-link)
+- `pnpm --filter @chan9yu/blog validate:seo`로 제목과 설명, 글 주소와 시리즈 소개를 검사한다.
+- `pnpm --filter @chan9yu/blog build:strict`로 빌드한 뒤 글의 제목과 본문 첫 화면, 공유 카드가 같은 내용을 설명하는지 확인한다. 제목에 같은 단어를 반복하지 않는다. [구글의 제목 작성 안내](https://developers.google.com/search/docs/appearance/title-link)
 - 글에 적힌 발행일을 유지한다. 내용을 고쳐 실제 수정일을 기록할 때만 `updated`를 넣는다. [구글의 발행일 안내](https://developers.google.com/search/docs/appearance/publication-dates)
 - 대표 이미지는 글의 내용을 보여 주는 그림을 고른다. 배포한 이미지 주소가 로그인 없이 열리는지 확인한다. [구글의 글 구조화 데이터 안내](https://developers.google.com/search/docs/appearance/structured-data/article)
 

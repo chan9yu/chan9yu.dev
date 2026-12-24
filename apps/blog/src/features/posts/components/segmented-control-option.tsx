@@ -1,4 +1,4 @@
-import { cn } from "@dev-blog/ui";
+import { cn } from "@chan9yu/ui";
 import { type KeyboardEvent, type PropsWithChildren, useId } from "react";
 
 import { useSegmentedControl } from "../hooks/use-segmented-control";

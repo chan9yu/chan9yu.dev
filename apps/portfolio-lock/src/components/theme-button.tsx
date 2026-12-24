@@ -1,4 +1,4 @@
-import { cn, useColorScheme } from "@dev-blog/ui";
+import { cn, useColorScheme } from "@chan9yu/ui";
 import { Moon } from "lucide-react";
 
 export function ThemeButton() {

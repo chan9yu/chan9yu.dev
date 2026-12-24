@@ -1,8 +1,8 @@
 import { readdirSync } from "node:fs";
 
-import { createBaseConfig } from "@dev-blog/eslint-config/base";
-import { createConventionsConfig } from "@dev-blog/eslint-config/conventions";
-import { createNextConfig } from "@dev-blog/eslint-config/next";
+import { createBaseConfig } from "@chan9yu/eslint-config/base";
+import { createConventionsConfig } from "@chan9yu/eslint-config/conventions";
+import { createNextConfig } from "@chan9yu/eslint-config/next";
 import type { Linter } from "eslint";
 import { defineConfig, globalIgnores } from "eslint/config";
 

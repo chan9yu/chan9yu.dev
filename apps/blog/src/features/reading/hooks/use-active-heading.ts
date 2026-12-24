@@ -1,4 +1,4 @@
-import type { TocItem } from "@dev-blog/mdx/plugins";
+import type { TocItem } from "@chan9yu/mdx/plugins";
 import { useEffect, useRef, useState } from "react";
 
 import { ACTIVE_LINK_MARGIN_PX, INTERSECTION_ROOT_MARGIN, SCROLL_TOP_THRESHOLD_PX } from "../constants/toc";

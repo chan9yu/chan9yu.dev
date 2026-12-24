@@ -1,4 +1,4 @@
-import { cn, tv } from "@dev-blog/ui";
+import { cn, tv } from "@chan9yu/ui";
 import { ChevronRight, Maximize2, Minimize2, Minus, X } from "lucide-react";
 import type { MouseEvent, PointerEvent } from "react";
 import { Link } from "react-router";

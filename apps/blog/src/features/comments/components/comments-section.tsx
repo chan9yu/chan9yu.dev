@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@dev-blog/ui";
+import { cn } from "@chan9yu/ui";
 
 import { useGiscus } from "../hooks/use-giscus";
 

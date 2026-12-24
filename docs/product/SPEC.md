@@ -21,7 +21,7 @@
 
 ### 콘텐츠 파이프라인
 
-**동작 규칙.** 저자는 비공개 글 저장소 `dev-blog-archive`의 `blog/posts/{slug}/index.mdx`에 글을 써서 푸시한다. 블로그 저장소에서 `contents` 서브모듈이 새 커밋을 가리키도록 갱신하고 배포한다.
+**동작 규칙.** 저자는 비공개 글 저장소 `chan9yu.dev-contents`의 `blog/posts/{slug}/index.mdx`에 글을 써서 푸시한다. 블로그 저장소에서 `contents` 서브모듈이 새 커밋을 가리키도록 갱신하고 배포한다.
 
 빌드 전에 `validate-seo.mjs`가 제목과 설명 길이, slug 형식과 폴더 이름 일치 여부를 검사한다. 시리즈에 속한 글은 `contents/blog/series/{series}.md`에 제목과 설명이 있는지도 확인한다. 규칙을 어기면 로컬과 배포 환경 모두 빌드를 멈춘다. `copy-images.mjs`는 `contents/blog/posts/{slug}/images/`에서 바뀐 파일만 `public/posts/{slug}/images/`로 복사하고 원본이 사라진 폴더를 정리한다.
 
@@ -43,7 +43,7 @@
 
 **데이터.** 빌드할 때 파일을 읽는다. 파일 읽기와 frontmatter 검증, 목차와 읽기 시간 계산, MDX 플러그인은 포트폴리오와 함께 쓰는 `packages/mdx`가 맡고, 공개 여부와 정렬은 블로그 `src/features/posts/server/`에서 정한다. 프로덕션 빌드에서 `next.config.ts`가 공개 글 요약을 서버 코드에 포함한다. `getPublicPosts()`는 이 목록을 읽고 개발 중에는 글 파일에서 목록을 만든다. React의 `cache`로 한 번의 렌더링에서 목록을 재사용한다. 홈을 재생성할 때도 `contents/`를 읽지 않는다.
 
-**외부 글.** 다른 곳에 먼저 올린 글은 본문을 옮기지 않고 `contents/blog/external-posts.json`에 원본 주소로 등록한다. 저자가 `slug`와 `url`, `tags`를 적고 `pnpm --filter @dev-blog/blog sync:external`을 돌리면 스크립트가 원본 페이지의 `og:title`, `og:description`, `og:image`, `article:published_time`을 읽어 `title`, `description`, `thumbnail`, `date`를 채운다. 스크립트는 각 글을 `ExternalPostSchema`로 검증한 뒤 파일을 저장한다. 빌드는 원본 사이트에 접속하지 않고 이 파일을 다시 검증한다. 스키마에 맞지 않거나 외부 글끼리 slug가 겹치거나 블로그 글 폴더와 slug가 같으면 빌드가 멈춘다.
+**외부 글.** 다른 곳에 먼저 올린 글은 본문을 옮기지 않고 `contents/blog/external-posts.json`에 원본 주소로 등록한다. 저자가 `slug`와 `url`, `tags`를 적고 `pnpm --filter @chan9yu/blog sync:external`을 돌리면 스크립트가 원본 페이지의 `og:title`, `og:description`, `og:image`, `article:published_time`을 읽어 `title`, `description`, `thumbnail`, `date`를 채운다. 스크립트는 각 글을 `ExternalPostSchema`로 검증한 뒤 파일을 저장한다. 빌드는 원본 사이트에 접속하지 않고 이 파일을 다시 검증한다. 스키마에 맞지 않거나 외부 글끼리 slug가 겹치거나 블로그 글 폴더와 slug가 같으면 빌드가 멈춘다.
 
 외부 글은 글 목록과 홈 최근 글, 태그, 검색에 블로그 글과 날짜순으로 섞여 나오고 카드를 누르면 새 창에서 원본이 열린다. 읽기 시간 자리에는 원본 도메인을 보여 준다. 글 상세 페이지, 시리즈, RSS, 인기 글, 관련 글, 이전과 다음 글에는 들어가지 않는다. 시리즈는 원본 사이트가 관리해서 블로그는 외부 글을 시리즈로 묶지 않는다. `/posts/{slug}`로 들어오면 `next.config.ts`의 `redirects()`가 원본 주소로 308 이동시킨다. 항해 플러스 시리즈 페이지(`/series/항해-플러스-프론트엔드-6기`)도 velog 시리즈 페이지로 308 이동시킨다. 목록 화면은 `getListedPosts()`로 공개 글과 외부 글을 합친 목록을 받는다. `next.config.ts`는 외부 글 목록도 공개 글처럼 프로덕션 빌드에서 서버 코드에 포함한다.
 
@@ -204,5 +204,5 @@ RSS 2.0 피드에는 최근 공개 글을 최대 50편까지 담고 `dc:creator`
 | 2026-06-30 | 배지 라우트에서 `dynamicParams`를 끈다                        | 빌드할 때 만든 순번과 테마만 받는다                                                      |
 | 2026-12-15 | 포트폴리오와 잠금 화면을 따로 빌드해 같은 라우트에서 제공한다 | 잠금을 풀기 전에는 포트폴리오 파일을 보내지 않는다                                       |
 | 2026-12-20 | 블로그와 포트폴리오가 MDX 처리 코드를 공유한다                | 두 앱은 같은 문법으로 본문을 읽고 각자 스키마를 정한다                                   |
-| 2026-12-21 | 블로그와 포트폴리오가 `@dev-blog/ui`를 쓴다                   | 두 앱의 화면 모드와 글꼴, 컴포넌트를 맞춘다                                              |
+| 2026-12-21 | 블로그와 포트폴리오가 `@chan9yu/ui`를 쓴다                    | 두 앱의 화면 모드와 글꼴, 컴포넌트를 맞춘다                                              |
 | 2026-12-21 | Cache Components를 켜지 않는다                                | 목록에 없는 주소에서 서버가 `contents/`를 읽지 않도록 `dynamicParams = false`를 유지한다 |

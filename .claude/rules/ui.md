@@ -20,7 +20,7 @@ paths:
 
 ## 대화상자 계열
 
-블로그와 포트폴리오에서 새 대화상자는 `@dev-blog/ui`의 `Dialog`로 만든다(`packages/ui/src/components/dialog/`). `Dialog`는 네이티브 `dialog`의 `showModal()`을 호출하고 Tab 순환과 포커스 복원, 스크롤 잠금을 처리한다. `Drawer`는 이 동작을 그대로 쓰고 열리는 방향을 지정한다.
+블로그와 포트폴리오에서 새 대화상자는 `@chan9yu/ui`의 `Dialog`로 만든다(`packages/ui/src/components/dialog/`). `Dialog`는 네이티브 `dialog`의 `showModal()`을 호출하고 Tab 순환과 포커스 복원, 스크롤 잠금을 처리한다. `Drawer`는 이 동작을 그대로 쓰고 열리는 방향을 지정한다.
 
 브라우저가 이미 주는 것은 다시 확인하지 않는다. 모달 의미와 역할(`aria-modal`이 DOM에 없어도 정상), ESC 닫기, top layer 밖의 포커스 차단이다.
 

@@ -1,8 +1,8 @@
 import "@/shared/styles/globals.css";
 
-import { cn } from "@dev-blog/ui";
-import { colorSchemeScript } from "@dev-blog/ui/color-scheme";
-import { color } from "@dev-blog/ui/tokens";
+import { cn } from "@chan9yu/ui";
+import { colorSchemeScript } from "@chan9yu/ui/color-scheme";
+import { color } from "@chan9yu/ui/tokens";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";

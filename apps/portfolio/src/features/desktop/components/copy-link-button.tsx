@@ -1,4 +1,4 @@
-import { cn, useClipboard } from "@dev-blog/ui";
+import { cn, useClipboard } from "@chan9yu/ui";
 import { Check, CircleAlert, LinkIcon } from "lucide-react";
 import { useHref } from "react-router";
 
