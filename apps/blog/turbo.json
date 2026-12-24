@@ -1,0 +1,32 @@
+{
+	"$schema": "https://turborepo.dev/schema.json",
+	"extends": ["//"],
+	"tasks": {
+		"dev": {
+			"dependsOn": ["^build"],
+			"passThroughEnv": ["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN", "PORTFOLIO_PASSWORD"]
+		},
+		"copy:images": {
+			"cache": false
+		},
+		"build": {
+			"dependsOn": ["^build", "copy:images"],
+			"inputs": ["$TURBO_DEFAULT$", ".env*", "$TURBO_ROOT$/contents/blog/**"],
+			"outputs": [".next/**", "!.next/cache/**", "!.next/dev/**", "next-env.d.ts"],
+			"env": [
+				"STRICT_FRONTMATTER",
+				"VERCEL",
+				"VERCEL_ENV",
+				"VERCEL_URL",
+				"UPSTASH_REDIS_REST_URL",
+				"UPSTASH_REDIS_REST_TOKEN"
+			]
+		},
+		"type:check": {
+			"inputs": ["$TURBO_DEFAULT$", "next-env.d.ts", ".next/types/**", ".next/dev/types/**"]
+		},
+		"test:e2e": {
+			"passThroughEnv": ["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN", "PLAYWRIGHT_PORT"]
+		}
+	}
+}

@@ -10,3 +10,19 @@ jsxSingleQuote: false
 bracketSameLine: false
 plugins:
   - prettier-plugin-tailwindcss
+tailwindFunctions:
+  - cn
+  - tv
+overrides:
+  - files: "apps/blog/**"
+    options:
+      tailwindStylesheet: ./apps/blog/src/shared/styles/globals.css
+  - files: "apps/portfolio/**"
+    options:
+      tailwindStylesheet: ./apps/portfolio/src/app/styles/index.css
+  - files: "apps/portfolio-lock/**"
+    options:
+      tailwindStylesheet: ./apps/portfolio-lock/src/styles/index.css
+  - files: "packages/ui/**"
+    options:
+      tailwindStylesheet: ./packages/ui/.storybook/preview.css

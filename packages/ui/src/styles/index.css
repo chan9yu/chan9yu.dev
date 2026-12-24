@@ -1,0 +1,19 @@
+@import "./theme.css";
+@import "./dialog.css";
+@import "./tooltip.css";
+@import "./scrollbar.css";
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+
+@source "../components";
+@source not "../**/*.test.tsx";
+@source not "../**/*.stories.tsx";
+
+@utility border-1.5 {
+	border-width: 1.5px;
+}
+
+:root[data-color-scheme-transition]::view-transition-old(root),
+:root[data-color-scheme-transition]::view-transition-new(root) {
+	animation-duration: var(--duration-slow);
+	animation-timing-function: var(--ease-move);
+}

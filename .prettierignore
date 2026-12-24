@@ -3,14 +3,16 @@ node_modules
 
 # 빌드 결과물
 .next
+.turbo
 build
 coverage
 dist
 next-env.d.ts
 out
+storybook-static
 
 # 정적 자산
-public/posts
+apps/blog/public/posts
 
 # 서브모듈
 contents

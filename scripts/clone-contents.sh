@@ -1,15 +1,12 @@
 #!/usr/bin/env bash
-# Vercel은 private 서브모듈을 clone하지 못한다. 그 제약을 우회해 contents 서브모듈을 받는다.
-# .gitmodules의 주소를 GITHUB_REPO_CLONE_TOKEN(fine-grained PAT, Contents Read 권한)이 붙은
-# 형태로 바꿔 받은 뒤 원본을 복원한다. Vercel Install Command는 pnpm install:vercel을 쓴다.
 
 set -Eeuo pipefail
 
-# Vercel은 대시보드 환경 변수를 자동 주입하지만 로컬 bash는 아니라서 .env를 직접 읽는다
-if [[ -f .env ]]; then
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+if [[ -f apps/blog/.env ]]; then
   set -a
-  # shellcheck disable=SC1091
-  source .env
+  source apps/blog/.env
   set +a
   echo "[info] .env 로드 완료 (로컬 환경)"
 fi

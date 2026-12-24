@@ -1,0 +1,63 @@
+import { ColorItem, ColorPalette, Meta } from "@storybook/addon-docs/blocks";
+
+import { color } from "../src/tokens";
+
+export const GROUPS = [
+	{
+		title: "바탕",
+		names: ["bg-default", "bg-subtle", "bg-muted", "bg-inverse"]
+	},
+	{
+		title: "글자",
+		names: ["text-primary", "text-secondary", "text-tertiary", "text-inverse"]
+	},
+	{
+		title: "테두리",
+		names: ["border-subtle", "border-default", "border-strong", "border-control"]
+	},
+	{
+		title: "강조",
+		names: ["accent-default", "accent-hover", "accent-subtle", "accent-subtle-hover", "accent-foreground"]
+	},
+	{
+		title: "상태와 초점",
+		names: ["success", "warning", "danger", "focus-ring", "overlay-scrim"]
+	}
+];
+
+<Meta title="Foundations/색" />
+
+# 색
+
+피그마 변수 모음 `Color`와 같은 22개다.<br />
+이름은 피그마 변수 이름의 `/`를 `-`로 바꾼 것이고 CSS 변수는 `--color-<이름>`, Tailwind 클래스는 `bg-<이름>`, `text-<이름>`, `border-<이름>`이다.
+
+- 회색 바탕(`bg-subtle`, `bg-muted`) 위의 글자는 `text-secondary`를 쓴다.<br />`text-tertiary`는 흰 바탕에서만 쓴다
+- 원시 색(`palette`)은 의미 색을 정의할 때만 쓰고 화면에 바로 쓰지 않는다
+- `overlay-scrim`은 모달과 시트 뒤의 막이다.<br />투명도 0.5로 쓴다
+
+## 밝은 화면
+
+<ColorPalette>
+	{GROUPS.map((group) => (
+		<ColorItem
+			key={group.title}
+			title={group.title}
+			subtitle={group.names.join(", ")}
+			colors={Object.fromEntries(group.names.map((name) => [name, color.light[name]]))}
+		/>
+	))}
+</ColorPalette>
+
+## 어두운 화면
+
+<ColorPalette>
+	{GROUPS.map((group) => (
+		<ColorItem
+			key={group.title}
+			title={group.title}
+			subtitle={group.names.join(", ")}
+			colors={Object.fromEntries(group.names.map((name) => [name, color.dark[name]]))}
+		/>
+	))}
+</ColorPalette>

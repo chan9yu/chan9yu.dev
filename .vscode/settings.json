@@ -1,3 +1,10 @@
 {
-	"css.lint.unknownAtRules": "ignore"
+	"css.lint.unknownAtRules": "ignore",
+	"tailwindCSS.classFunctions": ["cn", "tv"],
+	"tailwindCSS.experimental.configFile": {
+		"apps/blog/src/shared/styles/globals.css": "apps/blog/**",
+		"apps/portfolio/src/app/styles/index.css": "apps/portfolio/**",
+		"apps/portfolio-lock/src/styles/index.css": "apps/portfolio-lock/**",
+		"packages/ui/.storybook/preview.css": "packages/ui/**"
+	}
 }

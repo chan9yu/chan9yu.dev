@@ -1,0 +1,18 @@
+{
+	"$schema": "https://json.schemastore.org/tsconfig",
+	"extends": "./tsconfig.strict.json",
+	"compilerOptions": {
+		"target": "es2022",
+		"lib": ["dom", "dom.iterable", "es2023"],
+		"jsx": "react-jsx",
+		"module": "preserve",
+		"resolveJsonModule": true,
+		"allowArbitraryExtensions": true,
+		"isolatedModules": true,
+		"noEmit": true,
+		"incremental": true,
+		"allowJs": true,
+		"skipLibCheck": true,
+		"plugins": [{ "name": "next" }]
+	}
+}
