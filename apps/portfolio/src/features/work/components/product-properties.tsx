@@ -1,4 +1,4 @@
-import { cn } from "@dev-blog/ui";
+import { cn } from "@chan9yu/ui";
 import { ArrowUpRight, Calendar, Code, Link as LinkIcon, User } from "lucide-react";
 
 import { Property } from "../../../shared/components/doc/property";

@@ -1,4 +1,4 @@
-import { Tag } from "@dev-blog/ui";
+import { Tag } from "@chan9yu/ui";
 import Link from "next/link";
 
 import { formatLocalizedSlug } from "@/shared/lib/format/format-localized-slug";

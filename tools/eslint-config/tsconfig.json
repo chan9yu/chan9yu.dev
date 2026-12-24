@@ -1,6 +1,6 @@
 {
 	"$schema": "https://json.schemastore.org/tsconfig",
-	"extends": "@dev-blog/typescript-config/tsconfig.base.json",
+	"extends": "@chan9yu/typescript-config/tsconfig.base.json",
 	"compilerOptions": {
 		"types": ["node"]
 	},

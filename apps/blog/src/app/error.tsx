@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@dev-blog/ui";
+import { Button } from "@chan9yu/ui";
 import Link from "next/link";
 
 import { Container } from "@/shared/components/container";

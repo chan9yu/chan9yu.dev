@@ -8,7 +8,7 @@ description: chan9yu 블로그 아티클을 기획하고 쓰고 리뷰해 발행
 ## 지킬 것
 
 - `contents/blog/posts/`의 발행본을 고치거나 옮기는 일, git 커밋과 푸시는 사용자가 그때 승인할 때만 한다
-- 다른 곳에 먼저 올린 글은 `contents/blog/external-posts.json`에 원본 주소와 메타데이터를 둔다. `pnpm --filter @dev-blog/blog sync:external`이 원본에서 제목과 설명을 가져와 검증한 뒤 저장한다. 제목과 설명은 직접 고치지 않고 문체 검수와 전수 스캔에서도 뺀다
+- 다른 곳에 먼저 올린 글은 `contents/blog/external-posts.json`에 원본 주소와 메타데이터를 둔다. `pnpm --filter @chan9yu/blog sync:external`이 원본에서 제목과 설명을 가져와 검증한 뒤 저장한다. 제목과 설명은 직접 고치지 않고 문체 검수와 전수 스캔에서도 뺀다
 - 소재에 없는 사실과 수치, 의견을 지어내지 않는다. 확인해야 할 내용은 `[확인 필요]`로 남기고 저자에게 묻는다
 
 ## 에이전트와 참조 문서
@@ -92,7 +92,7 @@ dev-blog-article-visual-designer를 부른다. 초안의 mermaid를 검증하고
 4. AskUserQuestion으로 발행할지 묻는다. 승인하면 `contents/blog/posts/{slug}/`와 `images/`를 만들고 초안을 `index.mdx`로 옮긴다. `private` 값은 저자가 말할 때만 바꾼다. 커밋과 푸시는 저자가 따로 요청할 때만 한다
 5. 저자가 "커밋해서 배포해 줘"처럼 요청하면 다음 순서로 배포한다.
    - contents 저장소에서는 그 글 폴더와 새 시리즈 파일만 파일 단위로 스테이징한다. 다른 글의 커밋하지 않은 수정은 넣지 않는다. 앞 편의 series 두 줄처럼 일부만 필요하면 `git update-index --cacheinfo`로 그 줄만 넣는다. 범위가 애매하면 AskUserQuestion으로 묻는다. 커밋하고 contents의 main에 푸시한다
-   - dev-blog에서는 원격 develop에서 기능 브랜치를 따서 `contents` 서브모듈 포인터만 커밋하고 develop으로 PR을 열어 merge commit으로 병합한다. 이어서 develop에서 main으로 PR을 열어 merge commit으로 병합한다. 병합 전 확인 항목은 `docs/release/BRANCHING.md`를 따른다. dev-blog 작업 트리의 다른 변경은 건드리지 않는다
+   - chan9yu.dev에서는 원격 develop에서 기능 브랜치를 따서 `contents` 서브모듈 포인터만 커밋하고 develop으로 PR을 열어 merge commit으로 병합한다. 이어서 develop에서 main으로 PR을 열어 merge commit으로 병합한다. 병합 전 확인 항목은 `docs/release/BRANCHING.md`를 따른다. chan9yu.dev 작업 트리의 다른 변경은 건드리지 않는다
    - Vercel 배포는 main 커밋의 상태(`gh api repos/{owner}/{repo}/commits/{sha}/status`)로 끝날 때까지 본다. 성공하면 운영 주소에서 글과 시리즈 페이지가 200인지 확인한다
    - 마감 시각이 있으면 병합 시각과 배포가 끝난 시각을 따로 알린다
    - 끝나면 기능 브랜치를 로컬과 원격에서 지우고 로컬을 develop으로 돌려 둔다
@@ -101,7 +101,7 @@ dev-blog-article-visual-designer를 부른다. 초안의 mermaid를 검증하고
 
 리뷰나 발행 뒤에 저자가 붙여 넣은 문장은 오케스트레이터가 직접 다듬는다.
 
-1. 저자가 요청한 문장만 고친다. 원문이 한 번만 나오는지 확인한 뒤 바꾼다. 저장소 루트에서 `pnpm --filter @dev-blog/blog validate:seo`가 통과하는지 본 뒤 바뀐 문장과 이유를 짧게 알린다
+1. 저자가 요청한 문장만 고친다. 원문이 한 번만 나오는지 확인한 뒤 바꾼다. 저장소 루트에서 `pnpm --filter @chan9yu/blog validate:seo`가 통과하는지 본 뒤 바뀐 문장과 이유를 짧게 알린다
 2. 저자가 준 문장은 뜻을 지키고 규칙에만 맞춘다. `~죠`와 `~고요` 종결, 맞춤법("거에요"는 "거예요"), 외래어 표기("릴리즈"는 "릴리스", "안드레"는 "안드레이")만 고치고 고친 곳마다 이유를 한 줄 단다. 저자가 원래대로 다시 고쳐 넣으면 그것이 결정이니 되돌리지 않는다
 3. "굳이 있어야 해?"에는 판단으로 답한다. 지워도 잃는 것이 없으면 지우고 같은 내용이 어디에 이미 있는지 짚는다. 남길 이유가 있으면 이유를 대고 저자에게 넘긴다. 지울 때는 그 문장을 받던 앞뒤 문장(지시어, "그다음에야" 같은 연결어)도 함께 고친다
 4. 같은 문제가 다른 곳에도 있으면 목록으로 알리고 묻는다. 저자가 "다 바꿔"라고 하면 한꺼번에 고친다. 제안했는데 저자가 다른 문장으로 넘어가면 반영하지 않고 두었다가 나중에 한 번만 다시 알린다

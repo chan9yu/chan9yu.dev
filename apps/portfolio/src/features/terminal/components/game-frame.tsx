@@ -1,4 +1,4 @@
-import { cn } from "@dev-blog/ui";
+import { cn } from "@chan9yu/ui";
 import { type KeyboardEvent, type PropsWithChildren, type RefObject, useEffect } from "react";
 
 import type { GameKey } from "../services/game-service";

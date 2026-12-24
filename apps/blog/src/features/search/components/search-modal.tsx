@@ -1,6 +1,6 @@
 "use client";
 
-import { cn, Dialog, DialogTitle, IconButton, Spinner } from "@dev-blog/ui";
+import { cn, Dialog, DialogTitle, IconButton, Spinner } from "@chan9yu/ui";
 import { Search, X } from "lucide-react";
 import type { ChangeEvent, KeyboardEvent } from "react";
 

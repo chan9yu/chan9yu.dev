@@ -1,4 +1,4 @@
-import { useColorScheme } from "@dev-blog/ui";
+import { useColorScheme } from "@chan9yu/ui";
 import type { PointerEvent } from "react";
 import { useEffect, useEffectEvent, useRef } from "react";
 

@@ -1,5 +1,5 @@
 "use client";
-import { DialogTitle, Drawer, IconButton } from "@dev-blog/ui";
+import { DialogTitle, Drawer, IconButton } from "@chan9yu/ui";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 

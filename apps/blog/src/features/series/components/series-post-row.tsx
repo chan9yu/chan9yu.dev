@@ -1,4 +1,4 @@
-import { cn } from "@dev-blog/ui";
+import { cn } from "@chan9yu/ui";
 import { Calendar } from "lucide-react";
 import Link from "next/link";
 

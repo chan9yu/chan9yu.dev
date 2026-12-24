@@ -1,4 +1,4 @@
-import { Button } from "@dev-blog/ui";
+import { Button } from "@chan9yu/ui";
 import type { ReactNode } from "react";
 
 import { EmptyState } from "./empty-state";

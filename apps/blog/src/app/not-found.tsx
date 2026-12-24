@@ -1,4 +1,4 @@
-import { Button, cn } from "@dev-blog/ui";
+import { Button, cn } from "@chan9yu/ui";
 import Link from "next/link";
 
 import { RECENT_POST_LIMIT } from "@/features/layout/constants/not-found";

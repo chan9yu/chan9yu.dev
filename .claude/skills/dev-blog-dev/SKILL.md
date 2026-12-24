@@ -1,6 +1,6 @@
 ---
 name: dev-blog-dev
-description: dev-blog에서 화면, 컴포넌트, 라우트, 콘텐츠 처리, SEO 산출물, 빌드 설정을 만들거나 바꿀 때 따른다.
+description: chan9yu.dev에서 화면, 컴포넌트, 라우트, 콘텐츠 처리, SEO 산출물, 빌드 설정을 만들거나 바꿀 때 따른다.
 ---
 
 # 개발 순서

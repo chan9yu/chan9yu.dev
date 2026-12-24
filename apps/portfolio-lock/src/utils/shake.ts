@@ -1,4 +1,4 @@
-import { durationMs, easing } from "@dev-blog/ui/tokens";
+import { durationMs, easing } from "@chan9yu/ui/tokens";
 
 const SHAKE_KEYFRAMES = [0, -6, 6, -6, 6, -6, 6, 0].map((x) => ({ transform: `translateX(${x}px)` }));
 

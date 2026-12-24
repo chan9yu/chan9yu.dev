@@ -1,5 +1,5 @@
-import { getReadingTimeMinutes } from "@dev-blog/mdx";
-import { extractToc } from "@dev-blog/mdx/plugins";
+import { getReadingTimeMinutes } from "@chan9yu/mdx";
+import { extractToc } from "@chan9yu/mdx/plugins";
 
 import { readPost } from "./read-post";
 

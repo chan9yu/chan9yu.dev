@@ -1,4 +1,4 @@
-import { cn, tv } from "@dev-blog/ui";
+import { cn, tv } from "@chan9yu/ui";
 import type { ComponentProps } from "react";
 
 import { ICON_MAP } from "../constants/callout";

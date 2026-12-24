@@ -1,4 +1,4 @@
-import { cn } from "@dev-blog/ui";
+import { cn } from "@chan9yu/ui";
 import type { CSSProperties } from "react";
 
 import type { ListedPost } from "@/shared/types/post";

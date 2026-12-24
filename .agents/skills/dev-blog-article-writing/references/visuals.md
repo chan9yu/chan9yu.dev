@@ -122,7 +122,7 @@ ai-ownership의 기준 그림은 `contents/blog/posts/ai-ownership/images/image-
 
 - 저자가 준 이미지는 확대해 읽고 같은 용어로 설명한 문장 바로 뒤에 넣는다
 - 크기를 줄여 달라고 하면 원본을 임시 폴더에 백업하고 `sips --resampleWidth 400 image.png`처럼 파일을 줄인다. 표시 크기만 바꾸지 않는다
-- 개발 서버에서 확인하기 전에 `pnpm --filter @dev-blog/blog copy:images`로 `apps/blog/public/posts/`에 다시 복사한다
+- 개발 서버에서 확인하기 전에 `pnpm --filter @chan9yu/blog copy:images`로 `apps/blog/public/posts/`에 다시 복사한다
 - 이미지를 지우면 본문 참조와 소개 문장도 지운다. 같은 번호로 바꿨으면 새 그림이 나오는 위치를 확인한다
 - 외부 이미지의 출처 표기와 모자이크는 `house-style.md`의 "코드, 표, 콜아웃, 링크" 절을 따른다
 

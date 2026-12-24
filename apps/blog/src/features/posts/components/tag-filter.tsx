@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@dev-blog/ui";
+import { cn } from "@chan9yu/ui";
 
 import { SidebarTitle } from "@/shared/components/sidebar-title";
 import { formatLocalizedSlug } from "@/shared/lib/format/format-localized-slug";

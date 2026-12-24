@@ -1,4 +1,4 @@
-import { cn } from "@dev-blog/ui";
+import { cn } from "@chan9yu/ui";
 import type { ReactNode } from "react";
 
 type EmptyStateProps = { title: string; description?: string; action?: ReactNode };

@@ -1,6 +1,6 @@
 {
 	"$schema": "https://json.schemastore.org/package.json",
-	"name": "@dev-blog/mdx",
+	"name": "@chan9yu/mdx",
 	"version": "0.0.0",
 	"private": true,
 	"description": "블로그와 포트폴리오가 함께 쓰는 MDX 처리. frontmatter 검증과 문서 읽기, 목차와 읽기 시간, remark와 rehype 플러그인",
@@ -34,8 +34,8 @@
 		"vfile-matter": "^5.0.1"
 	},
 	"devDependencies": {
-		"@dev-blog/eslint-config": "workspace:*",
-		"@dev-blog/typescript-config": "workspace:*",
+		"@chan9yu/eslint-config": "workspace:*",
+		"@chan9yu/typescript-config": "workspace:*",
 		"@types/node": "^26.6.12",
 		"eslint": "^9.39.5",
 		"jiti": "^2.7.0",

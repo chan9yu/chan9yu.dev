@@ -1,4 +1,4 @@
-import { Button, cn } from "@dev-blog/ui";
+import { Button, cn } from "@chan9yu/ui";
 import type { ReactNode } from "react";
 
 import blogFavicon from "../../../shared/assets/images/blog-favicon.png";

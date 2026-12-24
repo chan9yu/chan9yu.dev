@@ -1,5 +1,5 @@
-import { createBaseConfig } from "@dev-blog/eslint-config/base";
-import { createTypeScriptConfig } from "@dev-blog/eslint-config/typescript";
+import { createBaseConfig } from "@chan9yu/eslint-config/base";
+import { createTypeScriptConfig } from "@chan9yu/eslint-config/typescript";
 import type { Linter } from "eslint";
 import { defineConfig } from "eslint/config";
 

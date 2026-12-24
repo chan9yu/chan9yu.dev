@@ -1,4 +1,4 @@
-import { cn, Input } from "@dev-blog/ui";
+import { cn, Input } from "@chan9yu/ui";
 import { Search } from "lucide-react";
 import type { ChangeEvent } from "react";
 import { useId, useLayoutEffect, useRef } from "react";

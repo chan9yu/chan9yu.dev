@@ -1,10 +1,10 @@
 {
 	"$schema": "https://json.schemastore.org/package.json",
-	"name": "dev-blog",
+	"name": "chan9yu.dev",
 	"description": "프론트엔드 개발자 여찬규의 기술 블로그 저장소. pnpm 워크스페이스와 Turborepo로 앱과 설정 패키지를 묶는다.",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/chan9yu/dev-blog.git"
+		"url": "git+https://github.com/chan9yu/chan9yu.dev.git"
 	},
 	"license": "MIT",
 	"author": "chan9yu <dev.cgyeo@gmail.com>",
@@ -15,8 +15,8 @@
 		"pnpm": "12"
 	},
 	"scripts": {
-		"dev": "turbo run dev --filter=@dev-blog/blog",
-		"dev:portfolio": "turbo run dev --filter=@dev-blog/portfolio",
+		"dev": "turbo run dev --filter=@chan9yu/blog",
+		"dev:portfolio": "turbo run dev --filter=@chan9yu/portfolio",
 		"build": "turbo run build",
 		"type:check": "turbo run type:check",
 		"lint": "turbo run lint",

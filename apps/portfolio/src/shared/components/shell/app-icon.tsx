@@ -1,4 +1,4 @@
-import { tv } from "@dev-blog/ui";
+import { tv } from "@chan9yu/ui";
 
 import { ICON_ART } from "../../constants/app-icon";
 import type { AppIconName } from "../../types/app";

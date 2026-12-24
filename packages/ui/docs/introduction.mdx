@@ -2,7 +2,7 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 <Meta title="소개" />
 
-# @dev-blog/ui
+# @chan9yu/ui
 
 chan9yu.dev의 블로그와 포트폴리오, 잠금 화면이 함께 쓰는 디자인 시스템이다.<br />
 값의 원본은 피그마 파일의 디자인 시스템 페이지(`Foundations`, `Shared components` 보드)다.<br />
@@ -25,16 +25,16 @@ chan9yu.dev의 블로그와 포트폴리오, 잠금 화면이 함께 쓰는 디�
 
 ```css
 @import "tailwindcss";
-@import "@dev-blog/ui/styles.css";
+@import "@chan9yu/ui/styles.css";
 ```
 
 컴포넌트와 `cn`, `useColorScheme`은 패키지 이름으로 가져온다.
 
 ```tsx
-import { Button, cn, useColorScheme } from "@dev-blog/ui";
+import { Button, cn, useColorScheme } from "@chan9yu/ui";
 ```
 
-CSS를 쓸 수 없는 곳(OG 이미지, canvas)에서는 `@dev-blog/ui/tokens`의 값 객체를 쓴다.
+CSS를 쓸 수 없는 곳(OG 이미지, canvas)에서는 `@chan9yu/ui/tokens`의 값 객체를 쓴다.
 
 ## 쓰는 규칙
 

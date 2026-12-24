@@ -1,4 +1,4 @@
-import { tv } from "@dev-blog/ui";
+import { tv } from "@chan9yu/ui";
 
 import { usePresentation } from "../../../shared/hooks/use-presentation";
 import { VIEW_ICONS } from "../constants/project-view-tabs";

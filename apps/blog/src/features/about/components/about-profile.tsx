@@ -1,4 +1,4 @@
-import { cn } from "@dev-blog/ui";
+import { cn } from "@chan9yu/ui";
 import Image from "next/image";
 import type { PropsWithChildren } from "react";
 

@@ -1,6 +1,6 @@
 import { join } from "node:path";
 
-import { readMdxFile } from "@dev-blog/mdx/node";
+import { readMdxFile } from "@chan9yu/mdx/node";
 
 import { PostFrontmatterSchema } from "../../../shared/types/frontmatter.ts";
 import { POSTS_DIR } from "./paths.ts";

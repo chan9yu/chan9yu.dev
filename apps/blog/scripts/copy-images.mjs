@@ -1,7 +1,7 @@
 import { cpSync, mkdirSync, readdirSync, rmSync, statSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 
-import { listSlugs } from "@dev-blog/mdx/node";
+import { listSlugs } from "@chan9yu/mdx/node";
 
 const POSTS_DIR = join(process.cwd(), "..", "..", "contents", "blog", "posts");
 const PUBLIC_POSTS_DIR = join(process.cwd(), "public", "posts");

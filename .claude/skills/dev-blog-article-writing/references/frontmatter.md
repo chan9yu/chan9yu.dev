@@ -17,4 +17,4 @@
 1. 제목은 60자 이내인지, 설명은 120자에서 160자이고 첫 문단과 다른지 확인한다
 2. slug가 120자 이내이고 폴더 이름과 같은지 확인한다. 시리즈 접두어와 슬러그도 대조한다. seriesOrder는 기존 최댓값에 1을 더한다. 새 시리즈면 소개 파일의 두 필드도 확인한다
 3. 발행일과 썸네일 파일 유무, `private: true`를 확인한다
-4. 문장을 고칠 때마다 저장소 루트에서 `pnpm --filter @dev-blog/blog validate:seo`를 돌린다. 이 명령은 `contents/blog/posts/`를 검사하므로 작업 폴더의 초안은 직접 대조한다
+4. 문장을 고칠 때마다 저장소 루트에서 `pnpm --filter @chan9yu/blog validate:seo`를 돌린다. 이 명령은 `contents/blog/posts/`를 검사하므로 작업 폴더의 초안은 직접 대조한다

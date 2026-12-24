@@ -1,4 +1,4 @@
-import { tv } from "@dev-blog/ui";
+import { tv } from "@chan9yu/ui";
 
 import { INTRO_TEXT, MESSAGE_TEXTS } from "../constants/unlock-message";
 import type { LockMessage } from "../utils/unlock-form";

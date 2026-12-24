@@ -1,4 +1,4 @@
-import { cn } from "@dev-blog/ui";
+import { cn } from "@chan9yu/ui";
 import { useEffect, useState } from "react";
 
 import { isPixelCursorShown, isPixelLit, PIXEL_CELLS, PIXEL_LAST_STEP, PIXEL_STEP_MS } from "../utils/pixel-frames";

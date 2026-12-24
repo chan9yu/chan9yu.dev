@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@dev-blog/ui";
+import { cn } from "@chan9yu/ui";
 import { ArrowUp } from "lucide-react";
 import { useEffect, useState } from "react";
 

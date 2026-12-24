@@ -1,4 +1,4 @@
-import { cn, useClipboard } from "@dev-blog/ui";
+import { cn, useClipboard } from "@chan9yu/ui";
 import { Check, Copy } from "lucide-react";
 
 import { FEEDBACK_DURATION_MS, STATUS_MESSAGE } from "../constants/copy-email-button";

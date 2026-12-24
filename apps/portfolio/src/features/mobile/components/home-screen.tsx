@@ -1,4 +1,4 @@
-import { cn } from "@dev-blog/ui";
+import { cn } from "@chan9yu/ui";
 import { Search } from "lucide-react";
 import { Link } from "react-router";
 
