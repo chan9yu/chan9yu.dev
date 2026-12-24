@@ -32,12 +32,12 @@ props를 구성하는 타입은 `src/types/`, 상수는 `src/constants/`, 공용
 
 ## 진입점
 
-| 가져오는 곳                 | 들어 있는 것                                                                         |
-| --------------------------- | ------------------------------------------------------------------------------------ |
-| `@dev-blog/ui/styles.css`   | 토큰을 CSS 변수와 Tailwind 테마로 내보낸 스타일. 컴포넌트 클래스 탐지                |
-| `@dev-blog/ui/tokens`       | 토큰 값 객체. CSS를 쓸 수 없는 곳(OG 이미지, canvas, `element.animate`)에서 쓴다     |
-| `@dev-blog/ui`              | 공용 컴포넌트와 각 Props 타입, `cn`, `tv`, `useColorScheme`, `useClipboard`          |
-| `@dev-blog/ui/color-scheme` | 화면 모드 저장 키와 `<head>`에 넣는 첫 화면 스크립트. React와 DOM 타입 없이 불러온다 |
+| 가져오는 곳                 | 들어 있는 것                                                                                                                                           |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `@dev-blog/ui/styles.css`   | 토큰을 CSS 변수와 Tailwind 테마로 내보낸 스타일. 컴포넌트 클래스 탐지                                                                                  |
+| `@dev-blog/ui/tokens`       | 토큰 값 객체. CSS를 쓸 수 없는 곳(OG 이미지, canvas, `element.animate`)에서 쓴다                                                                       |
+| `@dev-blog/ui`              | 공용 컴포넌트와 각 Props 타입, `cn`, `tv`, `useColorScheme`, `useClipboard`. 타입 `ButtonKind`, `ButtonSize`, `InputSize`, `ColorScheme`, `CopyStatus` |
+| `@dev-blog/ui/color-scheme` | 화면 모드 저장 키와 `<head>`에 넣는 첫 화면 스크립트. React와 DOM 타입 없이 불러온다                                                                   |
 
 - 모달과 시트는 `Dialog`, `Drawer`를 쓴다.
   <br />
@@ -205,11 +205,11 @@ import Link from "next/link";
 
 - `variant`: `pill`(기본)과 `inset`.
   <br />
-  inset은 높이 58 하나이고 `label`이 칸 안의 이름표가 된다
+  inset은 높이 58 하나이고 `label`을 칸 안에 레이블로 보여 준다
 - `size`(pill만): `lg`(기본, 48), `md`(40), `sm`(32).
   <br />
   네이티브 `size` 속성은 받지 않는다
-- pill은 화면에 이름표가 없다.
+- pill은 화면에 보이는 레이블이 없다.
   <br />
   `aria-label`이나 `<label htmlFor>`로 이름을 준다
 - 입력 칸에 `:focus-visible`이 적용되면 오류 여부와 관계없이 테두리에서 2px 떨어진 곳에 2px 초점선을 그린다.

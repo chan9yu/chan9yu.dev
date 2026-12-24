@@ -95,4 +95,4 @@ Node 26은 TS 파일의 타입만 지우고 실행해서 두 가지를 지킨다
   앱의 tsc가 이 import를 받도록 공용 `tsconfig.strict.json`에 `allowImportingTsExtensions`를 켰다
 - enum처럼 타입만 지워서는 JS가 되지 않는 문법을 쓰지 않는다.
   <br />
-  패키지 tsconfig의 `erasableSyntaxOnly`가 막는다
+  공용 `tsconfig.node.json`의 `erasableSyntaxOnly`가 막는다

@@ -58,12 +58,14 @@ git submodule update --init --recursive
 
 블로그 앱에만 있는 스크립트는 `pnpm --filter @dev-blog/blog`를 앞에 붙여 돌립니다.
 
-| 스크립트       | 설명                                          |
-| -------------- | --------------------------------------------- |
-| `start`        | 빌드 결과 실행                                |
-| `build:strict` | frontmatter SEO 게이트 포함. 배포와 같은 조건 |
-| `test:e2e:ui`  | Playwright UI 모드                            |
-| `validate:seo` | 빌드 없이 frontmatter SEO 규칙만 검사         |
+| 스크립트        | 설명                                                  |
+| --------------- | ----------------------------------------------------- |
+| `start`         | 빌드 결과 실행                                        |
+| `build:strict`  | frontmatter SEO 검사 포함. 배포와 같은 조건           |
+| `test:e2e:ui`   | Playwright UI 모드                                    |
+| `validate:seo`  | 빌드 없이 frontmatter SEO 규칙만 검사                 |
+| `sync:external` | 외부 글 목록의 제목과 설명, 날짜를 원본에서 다시 읽기 |
+| `copy:images`   | 글의 이미지를 `public/posts`로 복사                   |
 
 ## 프로젝트 구조
 
@@ -81,9 +83,9 @@ git submodule update --init --recursive
 
 - 페이지와 레이아웃은 [서버 컴포넌트](https://nextjs.org/docs/app/getting-started/server-and-client-components)로 작성합니다. 클릭이나 브라우저 API가 필요한 컴포넌트에만 `"use client"`를 붙입니다.
 - 블로그의 `type:check`는 [`next typegen`](https://nextjs.org/docs/app/api-reference/cli/next#next-typegen-options)으로 라우트 타입을 만든 뒤 `tsc --noEmit`을 실행합니다. 페이지에는 `PageProps`, 레이아웃에는 `LayoutProps`, 라우트 핸들러에는 `RouteContext`를 씁니다. 경로에 맞춰 타입을 지정하고 `params`는 `await`로 읽습니다.
-- 글 본문과 [메타데이터](https://nextjs.org/docs/app/api-reference/functions/generate-metadata)가 같은 MDX 파일을 읽을 때는 두 함수가 모듈 최상위에서 정의한 `cache` 함수를 함께 씁니다. 한 요청에서 같은 글을 두 번 파싱하지 않도록 합니다.
-- 프로덕션 빌드에서는 [`compiler.defineServer`](https://nextjs.org/docs/architecture/nextjs-compiler#define-replacing-variables-during-build)로 공개 글 요약만 서버 코드에 넣습니다. 홈은 한 시간마다 인기 글을 갱신할 때 이 목록을 사용합니다. 원문과 비공개 글은 목록에 넣지 않습니다.
-- 목록의 첫 썸네일에는 `loading="eager"`를 지정합니다. 글 상세 화면처럼 본문을 읽기 전부터 불러올 이미지가 정해져 있다면 [`next/image`의 `preload`](https://nextjs.org/docs/app/api-reference/components/image#preload)를 씁니다. Next.js 16부터 `priority`는 사용을 권장하지 않습니다.
+- 페이지 컴포넌트와 [`generateMetadata`](https://nextjs.org/docs/app/api-reference/functions/generate-metadata)가 같은 MDX 파일을 읽을 때는 모듈 최상위에서 정의한 `cache` 함수를 함께 씁니다. 한 요청에서 같은 글을 두 번 파싱하지 않습니다.
+- 프로덕션 빌드에서는 [`compiler.defineServer`](https://nextjs.org/docs/architecture/nextjs-compiler#define-replacing-variables-during-build)로 공개 글 요약과 외부 글 목록만 서버 코드에 넣습니다. 홈은 한 시간마다 인기 글을 갱신할 때 이 목록을 사용합니다. 원문과 비공개 글은 목록에 넣지 않습니다.
+- 목록 앞쪽의 썸네일에는 `loading="eager"`를 지정합니다. 글 상세 화면처럼 본문을 읽기 전부터 불러올 이미지가 정해져 있다면 [`next/image`의 `preload`](https://nextjs.org/docs/app/api-reference/components/image#preload)를 씁니다. Next.js 16부터 `priority`는 사용을 권장하지 않습니다.
 - 타입만 가져올 때는 `import type`을 씁니다. 공통 설정에서 [`verbatimModuleSyntax`](https://www.typescriptlang.org/tsconfig/verbatimModuleSyntax.html)를 켰으므로 `type`을 붙이지 않은 import는 자바스크립트에도 남습니다.
 
 ## AI 협업 설정
