@@ -1,0 +1,58 @@
+{
+	"$schema": "https://json.schemastore.org/package.json",
+	"name": "@dev-blog/ui",
+	"version": "0.0.0",
+	"private": true,
+	"description": "블로그와 포트폴리오, 잠금 화면이 함께 쓰는 디자인 시스템. 파운데이션 토큰과 공용 컴포넌트",
+	"type": "module",
+	"sideEffects": [
+		"**/*.css"
+	],
+	"exports": {
+		".": "./src/index.ts",
+		"./tokens": "./src/tokens/index.ts",
+		"./styles.css": "./src/styles/index.css",
+		"./color-scheme": "./src/color-scheme/color-scheme.ts"
+	},
+	"scripts": {
+		"storybook": "storybook dev --port 3300 --exact-port",
+		"build:storybook": "storybook build",
+		"type:check": "tsc --noEmit",
+		"lint": "eslint .",
+		"test": "vitest run"
+	},
+	"dependencies": {
+		"motion": "^15.0.3",
+		"pretendard": "^1.3.9",
+		"tailwind-variants": "^4.1.0"
+	},
+	"devDependencies": {
+		"@dev-blog/eslint-config": "workspace:*",
+		"@dev-blog/typescript-config": "workspace:*",
+		"@storybook/addon-a11y": "^11.0.7",
+		"@storybook/addon-docs": "^11.0.7",
+		"@storybook/react-vite": "^11.0.7",
+		"@tailwindcss/vite": "^4.3.5",
+		"@testing-library/jest-dom": "^8.0.0",
+		"@testing-library/react": "^16.3.3",
+		"@testing-library/user-event": "^14.6.15",
+		"@types/node": "^26.6.12",
+		"@types/react": "^19.3.4",
+		"@types/react-dom": "^19.3.0",
+		"eslint": "^9.39.5",
+		"jiti": "^2.7.0",
+		"jsdom": "^31.3.0",
+		"lucide-react": "^1.94.0",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"storybook": "^11.0.7",
+		"tailwindcss": "^4.3.5",
+		"typescript": "^6.0.3",
+		"vite": "^8.4.4",
+		"vitest": "^5.1.2"
+	},
+	"peerDependencies": {
+		"react": "^19.3.1",
+		"tailwindcss": "^4.3.5"
+	}
+}

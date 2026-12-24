@@ -1,0 +1,43 @@
+{
+	"$schema": "https://json.schemastore.org/package.json",
+	"name": "@dev-blog/portfolio",
+	"version": "0.0.0",
+	"private": true,
+	"description": "개발자 여찬규의 포트폴리오. Vite로 빌드하는 React 앱",
+	"type": "module",
+	"scripts": {
+		"dev": "vite --port 3200 --strictPort",
+		"build": "vite build",
+		"preview": "vite preview --port 3200 --strictPort",
+		"type:check": "tsc -b",
+		"lint": "eslint ."
+	},
+	"dependencies": {
+		"@dev-blog/mdx": "workspace:*",
+		"@dev-blog/ui": "workspace:*",
+		"@fontsource/jetbrains-mono": "^5.3.1",
+		"lucide-react": "^1.94.0",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"react-router": "^8.5.5",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@dev-blog/eslint-config": "workspace:*",
+		"@dev-blog/typescript-config": "workspace:*",
+		"@mdx-js/rollup": "^3.1.1",
+		"@tailwindcss/vite": "^4.3.5",
+		"@types/mdx": "^2.0.14",
+		"@types/node": "^26.6.12",
+		"@types/react": "^19.3.4",
+		"@types/react-dom": "^19.3.0",
+		"@vitejs/plugin-react": "^6.3.1",
+		"eslint": "^9.39.5",
+		"jiti": "^2.7.0",
+		"remark-frontmatter": "^5.0.0",
+		"remark-mdx-frontmatter": "^6.0.0",
+		"tailwindcss": "^4.3.5",
+		"typescript": "^6.0.3",
+		"vite": "^8.4.4"
+	}
+}

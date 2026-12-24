@@ -1,0 +1,74 @@
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes card-reveal {
+	from {
+		opacity: 0;
+		transform: translateY(10px) scale(0.98);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+[data-view-swap] {
+	animation: fade-in var(--duration-exit) var(--ease-out);
+}
+
+[data-card-reveal] {
+	animation: card-reveal var(--duration-enter) var(--ease-enter) both;
+	animation-delay: calc(min(var(--card-index, 0), 8) * 30ms);
+}
+
+@keyframes link-hint-in {
+	to {
+		opacity: 0.45;
+	}
+}
+
+@keyframes link-hint-pulse {
+	50% {
+		opacity: 0.15;
+	}
+}
+
+[data-link-hint] {
+	position: absolute;
+	bottom: 0.3rem;
+	left: 50%;
+	width: 0.3em;
+	height: 0.3em;
+	translate: -50% 0;
+	border-radius: 9999px;
+	background: currentColor;
+	opacity: 0;
+	visibility: hidden;
+}
+
+[data-link-hint][data-pending] {
+	visibility: visible;
+	animation-name: link-hint-in, link-hint-pulse;
+	animation-duration: var(--duration-base), 1s;
+	animation-delay: 120ms, 120ms;
+	animation-timing-function: ease, ease-in-out;
+	animation-iteration-count: 1, 4;
+	animation-fill-mode: forwards, none;
+}
+
+@view-transition {
+	navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		animation: none !important;
+	}
+}

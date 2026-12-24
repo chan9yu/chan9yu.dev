@@ -1,0 +1,106 @@
+import { ImageResponse } from "next/og";
+
+import { CACHE_HEADERS, MARK_SIZE, MAX_TAG, MAX_TITLE } from "@/features/posts/constants/og-image";
+import { isAllowedThumbnailUrl, truncate } from "@/features/posts/utils/og-image";
+import { LOGO_MARK_WHITE_DATA_URI, OG_BACKGROUND_DATA_URI } from "@/shared/config/brand";
+import { loadPretendardFonts, PRETENDARD_FAMILY } from "@/shared/config/fonts";
+import { OG_IMAGE_SIZE, SITE_HOSTNAME, SITE_METADATA } from "@/shared/config/site";
+
+export const dynamic = "force-dynamic";
+
+export function GET(req: Request) {
+	const { searchParams, origin, hostname } = new URL(req.url);
+
+	const rawTitle = searchParams.get("title")?.trim();
+	const title = truncate(rawTitle || SITE_METADATA.name, MAX_TITLE);
+	const tagParam = searchParams.get("tag")?.trim();
+	const tag = tagParam ? truncate(tagParam, MAX_TAG) : null;
+	const thumbnail = searchParams.get("thumbnail");
+
+	if (thumbnail) {
+		if (thumbnail.startsWith("/") && !thumbnail.startsWith("//")) {
+			return new Response(null, {
+				status: 302,
+				headers: { ...CACHE_HEADERS, Location: `${origin}${thumbnail}` }
+			});
+		}
+
+		if (isAllowedThumbnailUrl(thumbnail, hostname)) {
+			return new Response(null, {
+				status: 302,
+				headers: { ...CACHE_HEADERS, Location: thumbnail }
+			});
+		}
+	}
+
+	return new ImageResponse(
+		<div
+			style={{
+				width: "100%",
+				height: "100%",
+				display: "flex",
+				flexDirection: "column",
+				alignItems: "flex-start",
+				justifyContent: "space-between",
+				backgroundImage: `url(${OG_BACKGROUND_DATA_URI})`,
+				backgroundSize: `${OG_IMAGE_SIZE.width}px ${OG_IMAGE_SIZE.height}px`,
+				color: "#f8fafc",
+				fontFamily: PRETENDARD_FAMILY,
+				padding: "72px 88px"
+			}}
+		>
+			<div
+				style={{
+					display: "flex",
+					alignItems: "center",
+					height: MARK_SIZE
+				}}
+			>
+				{tag ? (
+					<span
+						style={{
+							fontSize: 24,
+							fontWeight: 600,
+							letterSpacing: "0.04em",
+							color: "#818cf8",
+							textTransform: "uppercase"
+						}}
+					>
+						{`#${tag}`}
+					</span>
+				) : (
+					<img src={LOGO_MARK_WHITE_DATA_URI} alt="" width={MARK_SIZE} height={MARK_SIZE} />
+				)}
+			</div>
+
+			<div
+				style={{
+					display: "flex",
+					fontSize: 64,
+					fontWeight: 800,
+					lineHeight: 1.18,
+					letterSpacing: "-0.02em",
+					maxWidth: "92%",
+					color: "#f8fafc"
+				}}
+			>
+				{title}
+			</div>
+
+			<div
+				style={{
+					display: "flex",
+					fontSize: 22,
+					color: "#a1a1aa"
+				}}
+			>
+				{SITE_HOSTNAME}
+			</div>
+		</div>,
+		{
+			...OG_IMAGE_SIZE,
+			fonts: loadPretendardFonts(),
+			headers: CACHE_HEADERS
+		}
+	);
+}

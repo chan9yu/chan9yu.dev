@@ -1,0 +1,35 @@
+{
+	"$schema": "https://json.schemastore.org/package.json",
+	"name": "@dev-blog/portfolio-lock",
+	"version": "0.0.0",
+	"private": true,
+	"description": "포트폴리오 잠금 화면. 블로그가 잠금을 풀지 않은 요청에 내주는 Vite React 앱",
+	"type": "module",
+	"scripts": {
+		"dev": "vite --port 3201 --strictPort",
+		"build": "vite build",
+		"preview": "vite preview --port 3201 --strictPort",
+		"type:check": "tsc -b",
+		"lint": "eslint ."
+	},
+	"dependencies": {
+		"@dev-blog/ui": "workspace:*",
+		"lucide-react": "^1.94.0",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1"
+	},
+	"devDependencies": {
+		"@dev-blog/eslint-config": "workspace:*",
+		"@dev-blog/typescript-config": "workspace:*",
+		"@tailwindcss/vite": "^4.3.5",
+		"@types/node": "^26.6.12",
+		"@types/react": "^19.3.4",
+		"@types/react-dom": "^19.3.0",
+		"@vitejs/plugin-react": "^6.3.1",
+		"eslint": "^9.39.5",
+		"jiti": "^2.7.0",
+		"tailwindcss": "^4.3.5",
+		"typescript": "^6.0.3",
+		"vite": "^8.4.4"
+	}
+}

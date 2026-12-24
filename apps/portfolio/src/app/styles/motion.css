@@ -1,0 +1,58 @@
+@keyframes screen-enter {
+	from {
+		opacity: 0;
+		transform: translateX(1rem);
+	}
+}
+
+@keyframes screen-fade-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes screen-fade-out {
+	to {
+		opacity: 0;
+	}
+}
+
+::view-transition-new(.screen-enter) {
+	animation: screen-fade-in 100ms var(--ease-move) both;
+}
+
+::view-transition-old(.screen-exit) {
+	animation: screen-fade-out 100ms var(--ease-in) both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	::view-transition-new(.screen-enter) {
+		animation: screen-enter var(--duration-base) var(--ease-move) both;
+	}
+
+	::view-transition-old(.screen-exit) {
+		animation: screen-fade-out var(--duration-base) var(--ease-in) both;
+	}
+}
+
+@layer components {
+	@media (prefers-reduced-motion: no-preference) {
+		.dock-item > .dock-icon {
+			transform-origin: bottom;
+			transition: scale var(--duration-fast) var(--ease-move);
+		}
+
+		.dock-item:hover > .dock-icon {
+			scale: 1.15;
+		}
+
+		.dock-item:hover + .dock-item > .dock-icon,
+		.dock-item:has(+ .dock-item:hover) > .dock-icon {
+			scale: 1.06;
+		}
+
+		.dock-item:active > .dock-icon {
+			scale: 0.96;
+		}
+	}
+}

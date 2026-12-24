@@ -1,0 +1,15 @@
+@theme static {
+	--color-desktop-bg: #e9ebef;
+	--color-desktop-cell: #eef0f3;
+	--color-desktop-text: #14161c;
+	--color-desktop-text-dim: #5b6270;
+}
+
+@layer theme {
+	.dark {
+		--color-desktop-bg: #101216;
+		--color-desktop-cell: #171a20;
+		--color-desktop-text: #f1f2f5;
+		--color-desktop-text-dim: #a3a9b6;
+	}
+}

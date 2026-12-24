@@ -1,71 +1,49 @@
 # .agents
 
-에이전트가 읽는 본문을 둔다. 특정 도구에 매인 형식을 쓰지 않는다.
+## 원본과 생성물
 
-```
-.agents/
-  README.md            이 파일
-  rules/               룰 본문
-  scripts/             본문을 도구 디렉터리에 잇는 스크립트
-  skills/              스킬 본문
-.claude/
-  rules/               .agents/rules/*.md 로 가는 심볼릭 링크
-  skills/              .agents/skills/* 로 가는 심볼릭 링크
-  agents/              에이전트 정의. 도구마다 형식이 달라 링크하지 않는다
-  commands/            슬래시 커맨드. 마찬가지
-AGENTS.md              늘 지켜야 하는 것을 직접 적는다
-CLAUDE.md              AGENTS.md 로 가는 심볼릭 링크
-```
-
-`.claude/` 아래 `rules`와 `skills`에는 링크만 둔다. 본문을 직접 만들면 링크 스크립트가 실재 파일을 발견하고 멈춘다.
-
-루트 `AGENTS.md`가 어느 도구에서나 지켜야 하는 것을 담고 `CLAUDE.md`는 그리로 가는 심볼릭 링크다.
-
-## 도구마다 읽는 것이 다르다
-
-|                    | Claude Code                               | Codex                                              |
-| ------------------ | ----------------------------------------- | -------------------------------------------------- |
-| 진입 파일          | `CLAUDE.md`                               | `AGENTS.md`, `AGENTS.override.md`                  |
-| 탐색 범위          | 상위 디렉터리로 올라가며 모은다           | git 루트에서 현재 디렉터리까지, 디렉터리당 한 파일 |
-| 다른 파일 끌어오기 | `@경로` 표기로 펼친다                     | 하지 못한다                                        |
-| 룰 디렉터리        | `.claude/rules/**/*.md`를 자동으로 읽는다 | 없다                                               |
-
-여기서 두 가지가 나온다.
-
-Claude Code는 `AGENTS.md`를 읽지 않으므로 `CLAUDE.md`를 `AGENTS.md`로 가는 심볼릭 링크로 둔다. 심볼릭 링크에 관리자 권한이 필요한 Windows에서는 `@AGENTS.md` 한 줄을 적은 일반 파일로 대신할 수 있고, 그 방식에서는 아래에 Claude Code에만 필요한 내용을 덧붙일 수도 있다.
-
-Codex는 파일을 끌어와 펼치지 못한다. Codex에게 확실히 전달되는 것은 `AGENTS.md`에 직접 적힌 글자뿐이다. 어느 도구에서나 지켜야 하는 것은 짧게 줄여 `AGENTS.md`에 적고, 자세한 내용을 룰 본문에 둔다. 룰을 자동으로 읽지 않는 도구에서는 작업을 시작하기 전에 해당 룰 파일을 직접 열어 읽는다.
-
-## 룰
-
-룰 파일은 YAML 프론트매터로 시작한다.
-
-```yaml
----
-description: 브랜치 전략과 커밋 메시지 형식, 금지 패턴
----
-```
-
-`description`은 필수다. 한 줄 요약으로 무엇을 다루는 룰인지 적는다. 룰은 세션 시작 시 늘 로드된다.
-
-### 룰을 추가할 때
-
-`.agents/rules/{이름}.md`를 만들고 프론트매터에 `description`을 적는다. 그다음 링크를 만든다.
+`rules/`, `skills/`, `agents/`의 원본과 루트 `AGENTS.md`의 표식 밖만 직접 고친다.
+<br />
+`scripts/agents-sync.mjs`가 만든 도구별 파일과 규칙 목록도 원본과 함께 커밋한다.
 
 ```bash
-pnpm link:agents
+pnpm harness:sync    # 원본을 고친 뒤 돌려 생성물을 맞춘다
+pnpm harness:check   # 원본과 생성물이 같은지 본다. 커밋할 때 lefthook이 돌린다
 ```
 
-`.claude/rules/{이름}.md` 링크가 생기고, `.agents/rules/`에서 지운 룰의 링크는 사라진다. `prepare`에 붙어 있어 `pnpm install` 때도 함께 돈다.
+`pnpm install`의 `prepare`도 생성기를 실행한다.
+<br />
+`.claude/settings.json`, `.codex/README.md`, `.codex/config.toml`, `.mcp.json`은 직접 관리한다.
 
-늘 적용되는 룰을 추가했다면 `AGENTS.md`에도 한 줄 적는다. Codex는 링크를 따라가지 않는다.
+## 공통 지침을 정하는 기준
 
-## 스킬
+- 이 저장소에만 필요한 공통 지침은 루트 `AGENTS.md`에 적고 개별 규칙에는 `paths`로 적용 범위를 지정한다
+- lint와 포맷, 문서가 이미 정한 것은 다시 적지 않고 가리킨다
+- 에이전트 전용 훅을 두지 않는다.
+  <br />
+  반드시 통과해야 하는 검사는 lefthook에 있다
+- 스킬과 서브에이전트는 같은 설명을 두 번 하게 됐을 때 더한다
 
-스킬 본문은 `.agents/skills/{이름}/SKILL.md`에 만든다. 만든 뒤 링크 스크립트를 돌린다.
+## 도구마다 읽는 것
 
-프론트매터에 `name`과 `description`을 적는다. `description`은 어떤 요청에서 이 스킬을 꺼낼지 판단하는 근거이므로, 무엇을 하는 스킬인지와 함께 사용자가 쓸 만한 표현을 함께 적는다.
+|              | Claude Code                                        | Codex                                    |
+| ------------ | -------------------------------------------------- | ---------------------------------------- |
+| 진입 파일    | `CLAUDE.md`. `@AGENTS.md`로 `AGENTS.md`를 끌어온다 | `AGENTS.md`                              |
+| 규칙         | `.claude/rules/*.md`를 `paths`에 맞춰 읽는다       | `AGENTS.md`의 규칙 목록을 보고 직접 연다 |
+| 스킬         | `.claude/skills/<이름>/SKILL.md`                   | `.agents/skills/<이름>/SKILL.md`         |
+| 서브에이전트 | `.claude/agents/*.md`                              | `.codex/agents/*.toml`                   |
+| MCP 서버     | 루트 `.mcp.json`                                   | `.codex/config.toml`                     |
 
-룰과 달리 스킬은 늘 로드되지 않는다. 요청이 스킬 설명과 맞을 때만 붙는다. 여러 단계를 밟는 절차, 또는 작업 하나에서만 쓰는 지식은 룰이 아니라 스킬로 만든다.
+## 더하는 법
 
-어떤 스킬이 있고 언제 쓰는지는 루트 `AGENTS.md`의 하네스 절이 정본이다.
+- 규칙. `.agents/rules/<이름>.md`를 만들고 프론트매터에 `description`과 `paths`를 적는다.
+  <br />
+  `description`이 `AGENTS.md` 규칙 목록의 한 줄이 된다
+- 스킬. `.agents/skills/<이름>/SKILL.md`를 만들고 프론트매터에 `name`과 `description`을 적는다.
+  <br />
+  이름은 `dev-blog-`로 시작해 작업자가 가진 스킬과 겹치지 않게 한다
+- 서브에이전트. `.agents/agents/<이름>.md`를 만들고 프론트매터에 `name`과 `description`을 적는다.
+  <br />
+  `tools`는 Claude Code만 읽는다.
+  <br />
+  파일 이름을 `name`과 같게 둔다

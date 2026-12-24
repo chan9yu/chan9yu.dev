@@ -1,0 +1,24 @@
+:root {
+	--color-code-bg: var(--color-bg-subtle);
+	--color-code-border: var(--color-border-subtle);
+	--color-code-inline-bg: rgb(15 23 42 / 0.06);
+	--color-code-inline-fg: #be185d;
+
+	--container-content: 70rem;
+	--container-prose: 44rem;
+	--container-drawer: 85vw;
+
+	--sidebar-home: 236px;
+	--rail-tags: 196px;
+	--card-min: 240px;
+
+	--z-raised: 100;
+	--z-sticky: 200;
+	--z-floating: 300;
+	--z-toast: 400;
+}
+
+.dark {
+	--color-code-inline-bg: rgb(248 250 252 / 0.08);
+	--color-code-inline-fg: #f472b6;
+}

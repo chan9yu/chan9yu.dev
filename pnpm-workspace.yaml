@@ -1,4 +1,9 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+  - "tools/*"
 allowBuilds:
+  esbuild: false
   lefthook: true
   msw: true
   sharp: true

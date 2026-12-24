@@ -1,0 +1,6 @@
+{
+	"$schema": "https://json.schemastore.org/package.json",
+	"name": "@dev-blog/typescript-config",
+	"private": true,
+	"description": "워크스페이스가 함께 쓰는 TypeScript 설정"
+}

@@ -1,0 +1,8 @@
+@layer base {
+	body {
+		background-color: var(--color-desktop-bg);
+		color: var(--color-desktop-text);
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+}
