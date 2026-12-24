@@ -2,9 +2,10 @@ import { cn } from "@chan9yu/ui";
 import Image from "next/image";
 import type { PropsWithChildren } from "react";
 
-import { SOCIAL_ITEMS } from "@/shared/components/social-items";
 import { SocialLinks } from "@/shared/components/social-links";
 import { SITE_METADATA } from "@/shared/config/site";
+
+import { PROFILE_LINKS } from "../constants/profile-links";
 
 type AboutProfileProps = PropsWithChildren;
 
@@ -34,7 +35,7 @@ export function AboutProfile({ children }: AboutProfileProps) {
 				<div className="min-w-0">
 					<h2 className="mb-1.5 text-h3-sm text-text-primary">여찬규 (Chan9yu)</h2>
 					<p className="mb-3.5 text-small-md text-text-secondary">Frontend Engineer</p>
-					<SocialLinks items={SOCIAL_ITEMS} size="compact" />
+					<SocialLinks items={PROFILE_LINKS} size="compact" />
 				</div>
 			</div>
 
