@@ -10,21 +10,25 @@
 
 ## 컴포넌트 폴더
 
-`src/components/` 아래에 공개 컴포넌트마다 폴더를 하나씩 둔다.
+`src/components/` 아래에 공개 컴포넌트별로 폴더를 둔다. `DialogTitle`은 `Dialog`와 같은 폴더에 둔다.
 <br />
 구현과 스토리는 `button.tsx`, `button.stories.tsx`처럼 이름을 맞춘다.
 <br />
 실패하면 어떤 동작이 깨졌는지 설명할 수 있는 테스트만 `button.test.tsx`로 옆에 둔다.
 
-그 폴더에서만 쓰는 컴포넌트와 훅, 보조 함수는 `internal/`에 둔다.
+컴포넌트 파일에는 `tv` 변형 정의와 props 타입, 컴포넌트 하나만 둔다.
+<br />
+props를 구성하는 타입은 `src/types/`, 상수는 `src/constants/`, 공용 함수는 `src/utils/`에 둔다.
+<br />
+`useClipboard`는 `src/hooks/`에, 화면 모드 훅은 `src/color-scheme/`에 둔다.
+
+컴포넌트 하나만 쓰는 훅과 컨텍스트, 보조 함수와 하위 컴포넌트는 `internal/`에 둔다.
 <br />
 내부 파일은 직접 가져오고 `index.ts`를 만들지 않는다.
 <br />
-속성이나 상태에 따라 클래스가 달라지면 컴포넌트 파일 위쪽에서 `tv`로 변형을 정의한다.
+함께 바뀌는 요소는 `tv`의 `slots`로 묶는다.
 <br />
-함께 바뀌는 요소는 `slots`로 묶는다.
-<br />
-`src/utils/cn.ts`의 `tv`와 `cn`은 같은 토큰 병합 설정을 쓰고 앱에는 `cn`만 내보낸다.
+앱과 패키지는 `src/utils/cn.ts`에서 내보내는 `tv`와 `cn`으로 같은 토큰 병합 규칙을 적용한다.
 
 ## 진입점
 
@@ -32,31 +36,46 @@
 | --------------------------- | ------------------------------------------------------------------------------------ |
 | `@dev-blog/ui/styles.css`   | 토큰을 CSS 변수와 Tailwind 테마로 내보낸 스타일. 컴포넌트 클래스 탐지                |
 | `@dev-blog/ui/tokens`       | 토큰 값 객체. CSS를 쓸 수 없는 곳(OG 이미지, canvas, `element.animate`)에서 쓴다     |
-| `@dev-blog/ui`              | 공용 컴포넌트와 각 Props 타입, `cn`, `useColorScheme`                                |
+| `@dev-blog/ui`              | 공용 컴포넌트와 각 Props 타입, `cn`, `tv`, `useColorScheme`, `useClipboard`          |
 | `@dev-blog/ui/color-scheme` | 화면 모드 저장 키와 `<head>`에 넣는 첫 화면 스크립트. React와 DOM 타입 없이 불러온다 |
 
 - 모달과 시트는 `Dialog`, `Drawer`를 쓴다.
   <br />
-  네이티브 `dialog`의 `showModal()`에 Tab 가두기와 포커스 복귀, 스크롤 잠금, 바깥 드래그 처리를 더했다.
+  `showModal()`로 열면 내부에서 Tab 초점이 순환하고 배경 스크롤이 잠긴다. 패널 안에서 시작한 드래그를 밖에서 끝내도 닫히지 않는다.
   <br />
   패널 폭과 배치는 `panelClassName`으로 정한다.
+  - 제목은 `DialogTitle`로 적는다.
+    <br />
+    `Dialog`가 `aria-labelledby`로 제목을 대화상자 이름에 연결한다.
+    <br />
+    화면에 제목이 없으면 `className="sr-only"`를 준다.
+  - 닫힐 때 초점은 열었던 요소로 돌아간다.
+    <br />
+    다른 곳으로 보내려면 `finalFocusRef`에 그 요소를 가리키는 ref를 넘긴다(모바일 목차가 고른 제목으로 보낸다).
   - 양수 `tabindex`는 작은 값부터 같은 값은 문서 순서로 돌지만 기본 탭 순서를 권장한다.
     <br />
     이름과 소속 폼이 같은 라디오 그룹은 초점이 있는 항목, 선택한 항목, 첫 항목 순으로 하나만 순환 경계에 넣는다.
 - `Toast`는 `role="status"`로 결과를 알린다.
   <br />
   알림을 띄우는 쪽에서 표시 시간을 정한다.
+- `useClipboard(feedbackDurationMs)`가 반환하는 `copy(text)`를 호출하면 복사 결과에 따라 `status`가 `copied`나 `failed`로 바뀌고 지정한 시간 뒤 `idle`로 돌아온다.
+  <br />
+  다시 복사하면 시간을 처음부터 다시 센다.
 - `Tooltip`은 자식 요소 하나를 감싼다.
   <br />
-  마우스는 0.5초 뒤, 키보드 초점은 바로 열고 Esc로 닫는다.
+  포인터를 올리면 0.5초 뒤에, 키보드로 초점을 옮기면 바로 열린다.
+  <br />
+  Esc로 닫는다.
+  <br />
+  `src/components/tooltip/internal/use-tooltip-interaction.ts`가 입력과 타이머를 관리한다.
   <br />
   말풍선은 `popover="manual"`로 맨 위 층에 그리고 CSS 앵커 위치(`position-area`, `position-try-fallbacks: flip-block`)로 트리거 위나 아래 4px에 붙인다.
   <br />
   자식은 `style`과 `aria-describedby`를 받아 DOM 요소에 넘겨야 한다.
-- `ProgressBar`의 바탕 막대는 장식이다.
+- `Spinner`는 기본 크기가 `sm`이고 `shouldInheritColor`가 참이면 현재 글자색으로 회전하는 선을 그린다.
+- `ProgressBar`는 `value`(0에서 1)를 채움 막대와 `aria-valuenow`로 알린다.
   <br />
-  진행 정도는 채움 부분(바탕과 3:1 이상)과 `aria-valuenow`가 알리므로 바탕 막대는 3:1 대비 대상이 아니다(WCAG 1.4.11).
-- `ProgressBar`는 `value`(0에서 1)로 그린다.
+  채움 막대와 바탕의 대비는 3:1 이상이다. 장식인 바탕 막대에는 3:1 대비 기준을 적용하지 않는다(WCAG 1.4.11).
   <br />
   스크롤처럼 자주 바뀌는 값은 React 렌더 없이 ref로 요소의 CSS 변수 `--progress`와 `aria-valuenow`를 직접 갱신해도 된다.
   <br />
@@ -82,13 +101,9 @@
 <br />
 배포 빌드가 CSS를 줄이면서 `--duration-slow: 400ms`를 `.4s`로 바꿔 써서, `parseFloat`로 읽으면 0.4로 읽는다.
 
-어두운 화면은 조상 요소에 `dark` 클래스를 붙여 켠다.
-<br />
-색 변수가 바뀌고 `dark:` 변형도 같은 클래스를 따른다.
-
 ## 화면 모드
 
-`useColorScheme()`이 `<html>`의 `dark` 클래스를 읽고 바꾼다.
+`useColorScheme()`이 `<html>`의 `dark` 클래스를 읽고 바꾼다. 색 변수와 `dark:` 변형은 이 클래스를 따른다.
 <br />
 돌려주는 `colorScheme`은 `"light"`, `"dark"`이고 서버에서 그릴 때는 `null`이다.
 <br />
@@ -112,9 +127,7 @@
 - 첫 화면이 깜박이지 않게 `@dev-blog/ui/color-scheme`의 `colorSchemeScript`를 `<head>`에서 그리기 전에 실행한다.
   <br />
   Vite 앱은 `vite.config.ts`의 `transformIndexHtml`로 넣고, 블로그는 루트 레이아웃의 `<head>`에 `<script>`로 넣는다
-- `light` 클래스는 붙이지 않는다.
-  <br />
-  앱 CSS는 `.dark`만 본다
+- `light` 클래스는 붙이지 않는다
 
 본문 글꼴 `Pretendard Variable`은 이 CSS가 `pretendard` 패키지에서 불러온다.
 <br />
@@ -160,11 +173,11 @@
 - `type`을 주지 않으면 `button`이다.
   <br />
   폼을 제출하려면 `type="submit"`을 준다
-- `loading`과 `disabled`는 기본 버튼에서만 받는다.
+- `isLoading`과 `disabled`는 기본 버튼에서만 받는다.
   <br />
-  `loading` 중에는 `disabled` 대신 `aria-disabled`를 붙이고 누름과 제출만 막는다.
+  Next.js에서 `Button`에 `isLoading`을 주는 컴포넌트는 클라이언트 컴포넌트여야 한다.
   <br />
-  누른 버튼에 있던 키보드 초점이 사라지지 않게 하려는 것이다.
+  `isLoading`이 참이면 키보드 초점을 유지하도록 `aria-disabled`와 `aria-busy`를 붙이고 클릭과 제출을 막는다.
   <br />
   링크에서도 `kind`, `size`, `leadingIcon`을 쓸 수 있다
 
@@ -184,7 +197,7 @@ import Link from "next/link";
 	aria-label="비밀번호"
 	submitLabel="잠금 풀기"
 	submitIcon={<ArrowRight />}
-	invalid={failed}
+	isInvalid={isFailed}
 	errorMessage="다시 입력해 주세요."
 />
 <Input variant="inset" label="이메일" />
@@ -202,26 +215,21 @@ import Link from "next/link";
 - 입력 칸에 `:focus-visible`이 적용되면 오류 여부와 관계없이 테두리에서 2px 떨어진 곳에 2px 초점선을 그린다.
   <br />
   제출 버튼에 초점이 있으면 버튼에만 표시한다
-- `invalid`가 참이면 테두리가 오류 색이 되고 `aria-invalid`가 붙는다.
+- `isInvalid`가 참이면 테두리가 오류 색이 되고 `aria-invalid`가 붙는다.
   <br />
   `errorMessage`는 그때만 칸 아래에 나오고 입력 칸의 설명(`aria-describedby`)에 더해진다
-- `invalid`를 켤 때는 무엇이 왜 틀렸는지 글로 알린다.
+- 테두리와 제출 버튼의 클래스를 덮어쓰려면 `classNames={{ outline, submit }}`을 쓴다(pill만).
+  <br />
+  칸 안의 요소를 CSS 선택자로 골라 덮지 않는다
+- `isInvalid`를 켤 때는 무엇이 왜 틀렸는지 글로 알린다.
   <br />
   `errorMessage`를 주거나, 칸 밖에 둔 오류 문구를 `aria-describedby`로 잇는다(잠금 화면의 비밀번호 칸이 이 방식이다).
   <br />
   테두리 색만으로 오류를 알리지 않는다(WCAG 3.3.1)
-- `leadingIcon`: 앞 아이콘.
-  <br />
-  크기와 색은 칸이 정한다.
-  <br />
-  아이콘은 패키지에 없고 앱이 넣는다.
+- `leadingIcon`에는 앱이 앞 아이콘을 넘기고 입력 칸이 크기와 색을 정한다.
   <br />
   피그마 아이콘은 크기와 상관없이 선 굵기가 2px이라 Lucide라면 `nonScalingStroke`를 준다
-- `shortcut`: 단축키 표시(`⌘K`).
-  <br />
-  보조 기술에는 숨긴다.
-  <br />
-  단축키를 알리려면 `aria-keyshortcuts`를 함께 준다
+- `shortcut`은 단축키(`⌘K`)를 화면에만 표시한다. 보조 기술에도 알리려면 `aria-keyshortcuts`를 함께 준다
 - `submitLabel`과 `submitIcon`: 둘을 함께 주면 칸 끝에 제출 버튼을 둔다.
   <br />
   `submitLabel`이 버튼의 이름이 되고 버튼은 감싼 폼을 제출한다.
@@ -233,13 +241,9 @@ import Link from "next/link";
 
 ## 토큰을 고칠 때
 
-같은 값이 `src/tokens/`의 TS 파일과 `src/styles/theme.css`에 함께 있다.
+토큰을 바꾸면 `src/tokens/`의 TypeScript 파일과 `src/styles/theme.css`를 함께 고친다.
 <br />
-Tailwind 클래스는 `theme.css`를 읽고 `cn`과 `@dev-blog/ui/tokens`는 TS 파일을 읽는다.
-<br />
-토큰을 고치면 두 곳을 함께 고친다.
-<br />
-어긋나도 잡는 검사가 없다.
+Tailwind 클래스는 CSS를, `cn`과 `@dev-blog/ui/tokens`는 TypeScript 파일을 읽는다. 두 값이 일치하는지 자동으로 검사하지 않는다.
 
 ## Storybook
 
@@ -262,11 +266,9 @@ Storybook을 처음 열면 운영체제의 화면 모드를 따른다.
 <br />
 도구 막대에서 화면 모드를 바꾸면 사이드바와 도구 막대, 문서 페이지, 컴포넌트 미리보기가 함께 바뀐다.
 
-`.storybook/manager.ts`는 `setOptions`로 사이드바와 도구 막대의 테마를 바꾼다.
+`.storybook/manager.ts`와 `.storybook/themed-docs-container.tsx`는 `.storybook/theme.ts`의 `THEMES`를 쓴다.
 <br />
-`.storybook/color-scheme-global.ts`는 Storybook 채널에서 전역값 이벤트를 받아 미리보기의 `<html>`에 `dark` 클래스를 붙이거나 뗀다.
-<br />
-`.storybook/themed-docs-container.tsx`는 이 값을 구독해 문서에 같은 테마를 적용한다.
+관리자는 `setOptions`로 테마를 바꾸고 문서는 `.storybook/color-scheme-global.ts`가 미리보기의 `<html>`에 적용하는 화면 모드를 구독한다.
 
 이벤트 핸들러는 `fn()`으로 받아 Actions 패널에 남긴다.
 <br />

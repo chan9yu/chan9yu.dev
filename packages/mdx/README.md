@@ -1,23 +1,25 @@
 # @dev-blog/mdx
 
-블로그와 포트폴리오가 이 패키지로 MDX를 읽고 목차와 읽기 시간을 계산한다.
-
-글 스키마와 공개 여부, 정렬 순서는 각 앱이 정한다.
+블로그와 포트폴리오는 MDX의 frontmatter 검증과 remark 플러그인을 공유한다.
 <br />
+블로그는 이 패키지로 목차와 읽기 시간도 계산한다.
+
 블로그는 `apps/blog/src/shared/types/frontmatter.ts`에 스키마를 정의하고 `apps/blog/src/features/posts/server/`에서 공개 여부와 정렬 순서를 정한다.
 <br />
-포트폴리오는 `apps/portfolio/src/shared/lib/content.ts`에서 처리한다.
+포트폴리오는 기능별 `content/`에서 스키마와 읽을 파일을 정하고 `apps/portfolio/src/shared/lib/content.ts`에서 검증과 정렬을 맡는다.
 
 ## 쓰는 법
 
-Node에서 글을 읽고 예상 읽기 시간을 계산한다.
+`apps/blog`에서 `PostFrontmatterSchema`로 글을 읽고 예상 읽기 시간을 계산한다.
 
 ```ts
+import { PostFrontmatterSchema } from "./src/shared/types/frontmatter.ts";
 import { getReadingTimeMinutes } from "@dev-blog/mdx";
 import { listSlugs, readMdxFile } from "@dev-blog/mdx/node";
 
-for (const slug of listSlugs("contents/posts")) {
-	const { frontmatter, body } = readMdxFile(`contents/posts/${slug}/index.mdx`, PostSchema);
+const postsDir = "../../contents/posts";
+for (const slug of listSlugs(postsDir)) {
+	const { frontmatter, body } = readMdxFile(`${postsDir}/${slug}/index.mdx`, PostFrontmatterSchema);
 	const minutes = getReadingTimeMinutes(body);
 }
 ```
@@ -26,16 +28,13 @@ for (const slug of listSlugs("contents/posts")) {
 
 ```tsx
 import { extractToc, rehypePlugins, remarkPlugins } from "@dev-blog/mdx/plugins";
+import { MDXRemote } from "next-mdx-remote/rsc";
 
 const toc = extractToc(body);
 <MDXRemote source={body} options={{ mdxOptions: { remarkPlugins, rehypePlugins } }} />;
 ```
 
 ## 진입점
-
-브라우저에서는 `@dev-blog/mdx`만 가져온다.
-<br />
-파일 읽기에는 Node가 필요하고 플러그인은 빌드할 때나 서버에서 실행한다.
 
 | 가져오는 곳             | 들어 있는 것                                                   | 실행 환경   |
 | ----------------------- | -------------------------------------------------------------- | ----------- |
@@ -59,9 +58,9 @@ const toc = extractToc(body);
   틀리면 `source`와 어긋난 곳을 담아 예외를 일으킨다.
   <br />
   포트폴리오처럼 파일을 직접 읽지 않는 곳이 쓴다
-- `getReadingTimeMinutes(body)`: 코드 블록과 수식, 이미지를 뺀 글자 수를 분당 500자로 나눠 올림한다.
+- `getReadingTimeMinutes(body)`: 백틱 세 개나 물결표 세 개로 감싼 코드 블록과 수식, 이미지를 뺀다.
   <br />
-  최소 1분이다
+  남은 글자 수를 500으로 나눠 분 단위로 올림한다. 최소 1분이다
 - `extractToc(body)`: h1부터 h3까지를 `{ id, level, text }`로 뽑는다.
   <br />
   본문을 그릴 때와 같은 플러그인을 써서 rehype-slug가 붙인 id를 읽는다

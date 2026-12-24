@@ -33,27 +33,27 @@ chan9yu.dev는 한국어권 프론트엔드 엔지니어를 위해 혼자 쓰는
 
 ## 룰
 
-작업할 파일이 `.agents/rules/`의 `paths`와 일치하면 먼저 그 규칙을 읽는다. 도구가 자동으로 읽지 않으면 직접 연다.
+작업 전에 `.agents/rules/`에서 `paths`가 작업 파일과 일치하는 규칙을 읽는다. 도구가 읽지 않으면 직접 연다.
 
 <!-- agents-sync:rules:begin -->
 
 <!-- 이 표식 사이는 .agents/scripts/agents-sync.mjs가 .agents/rules의 description에서 만든다. 손으로 고치지 않는다 -->
 
-- `architecture.md`. 블로그의 라우트와 기능별 폴더, 공용 코드의 역할과 import 규칙
-- `comments.md`. 주석을 쓰는 네 경우(외부 제약, 호출 순서 가정, 우회 코드의 근거, 회귀를 막는 이유)와 쓰지 않는 주석, 지우면 동작이 깨지는 지시문 주석
-- `documentation.md`. 주제별 기준 문서와 작성 규칙, 미정인 내용을 다루는 법
-- `no-fallback.md`. 오류를 감싸 빈 값을 돌려주는 코드를 쓰지 않는다. 실패를 드러내거나 실패할 수 없는 설계로 바꾸고, 허용되는 축소 동작의 세 조건
-- `portfolio-architecture.md`. 포트폴리오 앱의 폴더와 import 방향, 잠금 화면 앱과 나누는 것. 새 파일을 어디에 둘지 정할 때
-- `seo.md`. 메타데이터와 JSON-LD, sitemap, RSS, OG 이미지, frontmatter 게이트를 코드에서 다룰 때 지키는 것. 운영 절차는 docs/release/SEO.md
-- `tailwind.md`. X-[value] 임의값을 쓰지 않는다. 값은 토큰과 @utility에서 온다. 임의값을 토큰이나 @utility로 옮기는 순서와 글자 크기 토큰의 함정
-- `testing.md`. 테스트 종류별 역할과 중복을 판단하는 기준, 삭제 전에 확인할 항목
-- `ui.md`. UI를 직접 만들 때 지킬 것. 토큰과 프리미티브, Dialog로 대화상자를 만드는 법, WCAG 2.2 AA로 확인할 것
+- `architecture.md`. 블로그 라우트와 기능별 폴더, 공용 코드의 역할과 import 방향을 정한다.
+- `comments.md`. 주석을 허용하는 네 경우와 지워서는 안 되는 도구 지시문을 구분한다.
+- `documentation.md`. 주제별 기준 문서를 찾고 미정인 내용을 저자에게 확인하는 방법을 정한다.
+- `no-fallback.md`. 실패를 정상값으로 감추지 않고 기능을 줄여 제공할 때 지킬 세 조건을 정한다.
+- `portfolio-architecture.md`. 포트폴리오와 잠금 앱에서 파일을 둘 곳과 import 방향, 두 앱이 공유할 항목을 정한다.
+- `seo.md`. 메타데이터와 JSON-LD, sitemap, RSS, OG 이미지, frontmatter를 구현하고 검증하는 기준을 정한다.
+- `tailwind.md`. 임의값 대신 토큰과 @utility를 쓰는 순서와 글자 스타일을 적용하는 법을 정한다.
+- `testing.md`. 테스트 종류별 역할과 중복을 판정하는 기준, 삭제 전에 확인할 항목을 정한다.
+- `ui.md`. 토큰과 프리미티브로 UI를 만들고 Dialog 동작과 WCAG 2.2 AA 기준을 확인하는 법을 정한다.
 
 <!-- agents-sync:rules:end -->
 
 ## 하네스
 
-[하네스 안내](.agents/README.md)에 따라 `.agents/` 원본만 고친 뒤 `pnpm harness:sync`를 돌린다.
+[하네스 안내](.agents/README.md)에 따라 규칙과 스킬, 에이전트는 `.agents/` 원본만 고친 뒤 `pnpm harness:sync`를 돌린다.
 
 - 스킬 `dev-blog-dev`. 기능을 만들거나 동작을 바꾸기 전에 읽는다
 - 서브에이전트 `dev-blog-reviewer`. 구현을 끝내고 커밋하기 전에 부르는 읽기 전용 리뷰어다
@@ -72,7 +72,7 @@ pnpm format          # Prettier로 고쳐 쓴다
 pnpm harness:sync    # .agents 원본으로 도구별 파일을 만든다
 ```
 
-루트에 없는 스크립트는 `pnpm --filter <패키지 이름> <스크립트>`로 돌린다. 배포와 같은 조건(frontmatter SEO 게이트 포함)의 블로그 빌드는 `pnpm --filter @dev-blog/blog build:strict`다. 태스크 이름은 `type:check`다. `typecheck`가 아니다.
+루트에 없는 스크립트는 `pnpm --filter <패키지 이름> <스크립트>`로 돌린다. 배포 때와 같은 기준으로 글을 검증하려면 `pnpm --filter @dev-blog/blog build:strict`를 돌린다. 블로그의 `type:check`는 `next typegen && tsc --noEmit`으로 라우트 타입부터 만든다.
 
 ## 기준 문서
 
