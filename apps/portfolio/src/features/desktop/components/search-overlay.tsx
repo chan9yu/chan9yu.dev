@@ -1,4 +1,4 @@
-import { cn } from "@dev-blog/ui";
+import { cn } from "@chan9yu/ui";
 import type { ComponentType, SyntheticEvent } from "react";
 import { useEffect, useRef } from "react";
 

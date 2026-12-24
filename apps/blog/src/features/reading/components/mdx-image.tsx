@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@dev-blog/ui";
+import { cn } from "@chan9yu/ui";
 import { type ComponentProps, type MouseEvent, useId } from "react";
 
 import { type LightboxImage } from "../context/lightbox-context";

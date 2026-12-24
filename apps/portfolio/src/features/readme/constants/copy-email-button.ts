@@ -1,4 +1,4 @@
-import type { CopyStatus } from "@dev-blog/ui";
+import type { CopyStatus } from "@chan9yu/ui";
 
 export const FEEDBACK_DURATION_MS = 2000;
 

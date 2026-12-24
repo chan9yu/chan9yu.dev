@@ -1,4 +1,4 @@
-import { cn } from "@dev-blog/ui";
+import { cn } from "@chan9yu/ui";
 
 import { Container } from "@/shared/components/container";
 import { APP_VERSION } from "@/shared/config/site";

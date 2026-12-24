@@ -1,4 +1,4 @@
-import { cn } from "@dev-blog/ui";
+import { cn } from "@chan9yu/ui";
 
 import { useTerminalPrompt } from "../hooks/use-terminal-prompt";
 

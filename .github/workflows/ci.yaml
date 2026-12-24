@@ -84,7 +84,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Install Chromium
-        run: pnpm --filter @dev-blog/blog exec playwright install --with-deps chromium
+        run: pnpm --filter @chan9yu/blog exec playwright install --with-deps chromium
 
       # webServer가 프로덕션 빌드를 만들고 띄운다. apps/blog/playwright.config.ts를 본다
       - name: Playwright

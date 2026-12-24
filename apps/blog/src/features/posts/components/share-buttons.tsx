@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Toast, useClipboard } from "@dev-blog/ui";
+import { Button, Toast, useClipboard } from "@chan9yu/ui";
 import { Check, Share2, X } from "lucide-react";
 
 import { TOAST_DURATION_MS, TOAST_MESSAGE } from "../constants/share-buttons";

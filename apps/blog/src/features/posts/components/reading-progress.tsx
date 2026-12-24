@@ -1,6 +1,6 @@
 "use client";
 
-import { ProgressBar } from "@dev-blog/ui";
+import { ProgressBar } from "@chan9yu/ui";
 import { useEffect, useRef } from "react";
 
 export function ReadingProgress() {

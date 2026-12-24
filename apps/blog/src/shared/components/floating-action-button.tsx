@@ -1,4 +1,4 @@
-import { cn } from "@dev-blog/ui";
+import { cn } from "@chan9yu/ui";
 import type { ComponentProps, ReactNode } from "react";
 
 type FloatingActionButtonProps = Omit<ComponentProps<"button">, "children" | "className" | "aria-label"> & {

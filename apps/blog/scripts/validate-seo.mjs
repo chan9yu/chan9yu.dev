@@ -1,7 +1,7 @@
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 
-import { listSlugs, readFrontmatter } from "@dev-blog/mdx/node";
+import { listSlugs, readFrontmatter } from "@chan9yu/mdx/node";
 
 import { SLUG_MAX_LENGTH, validateSlug } from "../src/shared/lib/slug.ts";
 

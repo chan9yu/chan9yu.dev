@@ -1,6 +1,6 @@
 "use client";
 
-import { IconButton, useColorScheme } from "@dev-blog/ui";
+import { IconButton, useColorScheme } from "@chan9yu/ui";
 import { Moon, Sun } from "lucide-react";
 
 export function ThemeSwitcher() {

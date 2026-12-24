@@ -1,4 +1,4 @@
-import { cn } from "@dev-blog/ui";
+import { cn } from "@chan9yu/ui";
 import { ArrowUpRight, Code, Link, Mail } from "lucide-react";
 import { Fragment } from "react";
 

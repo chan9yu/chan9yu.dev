@@ -1,4 +1,4 @@
-import { cn } from "@dev-blog/ui";
+import { cn } from "@chan9yu/ui";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 

@@ -1,7 +1,7 @@
 "use client";
 
-import type { TocItem } from "@dev-blog/mdx/plugins";
-import { DialogTitle, Drawer, IconButton } from "@dev-blog/ui";
+import type { TocItem } from "@chan9yu/mdx/plugins";
+import { DialogTitle, Drawer, IconButton } from "@chan9yu/ui";
 import { TextAlignStart, X } from "lucide-react";
 import { createPortal } from "react-dom";
 

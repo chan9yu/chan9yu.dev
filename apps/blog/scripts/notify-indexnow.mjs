@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { listSlugs, readFrontmatter } from "@dev-blog/mdx/node";
+import { listSlugs, readFrontmatter } from "@chan9yu/mdx/node";
 
 const POSTS_DIR = "../../contents/blog/posts";
 const PUBLIC_DIR = "public";

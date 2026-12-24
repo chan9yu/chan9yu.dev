@@ -1,4 +1,4 @@
-import { tv } from "@dev-blog/ui";
+import { tv } from "@chan9yu/ui";
 import { useId } from "react";
 
 import type { WidgetSlot } from "../../../shared/types/layout";

@@ -2,8 +2,8 @@
 
 import "@/shared/styles/globals.css";
 
-import { Button } from "@dev-blog/ui";
-import { colorSchemeScript } from "@dev-blog/ui/color-scheme";
+import { Button } from "@chan9yu/ui";
+import { colorSchemeScript } from "@chan9yu/ui/color-scheme";
 
 import { ErrorState } from "@/shared/components/error-state";
 

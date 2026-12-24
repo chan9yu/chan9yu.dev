@@ -1,6 +1,6 @@
 "use client";
 
-import { IconButton } from "@dev-blog/ui";
+import { IconButton } from "@chan9yu/ui";
 import { Search } from "lucide-react";
 import { useState } from "react";
 

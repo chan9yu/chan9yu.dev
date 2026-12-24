@@ -1,5 +1,5 @@
-import { getReadingTimeMinutes } from "@dev-blog/mdx";
-import { listSlugs } from "@dev-blog/mdx/node";
+import { getReadingTimeMinutes } from "@chan9yu/mdx";
+import { listSlugs } from "@chan9yu/mdx/node";
 
 import type { PostSummary } from "@/shared/types/post";
 

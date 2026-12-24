@@ -1,7 +1,7 @@
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 
-import { readMdxFile } from "@dev-blog/mdx/node";
+import { readMdxFile } from "@chan9yu/mdx/node";
 
 import { type SeriesMeta, SeriesMetaSchema } from "../types/series-meta";
 

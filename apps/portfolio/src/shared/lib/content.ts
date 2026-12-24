@@ -1,4 +1,4 @@
-import { parseFrontmatter } from "@dev-blog/mdx";
+import { parseFrontmatter } from "@chan9yu/mdx";
 import type { MDXContent } from "mdx/types";
 import * as z from "zod/mini";
 

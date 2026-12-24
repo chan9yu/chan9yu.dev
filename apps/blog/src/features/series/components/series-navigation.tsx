@@ -1,4 +1,4 @@
-import { Badge, cn } from "@dev-blog/ui";
+import { Badge, cn } from "@chan9yu/ui";
 import { Layers, List } from "lucide-react";
 import Link from "next/link";
 

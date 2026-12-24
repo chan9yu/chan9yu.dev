@@ -1,6 +1,6 @@
 "use client";
 
-import { Dialog, DialogTitle } from "@dev-blog/ui";
+import { Dialog, DialogTitle } from "@chan9yu/ui";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import Image from "next/image";
 import type { CSSProperties } from "react";

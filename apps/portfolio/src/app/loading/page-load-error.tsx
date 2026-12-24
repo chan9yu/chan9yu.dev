@@ -1,4 +1,4 @@
-import { Button } from "@dev-blog/ui";
+import { Button } from "@chan9yu/ui";
 
 export function PageLoadError() {
 	const handleReloadClick = () => {

@@ -1,6 +1,6 @@
 {
 	"$schema": "https://json.schemastore.org/package.json",
-	"name": "@dev-blog/eslint-config",
+	"name": "@chan9yu/eslint-config",
 	"private": true,
 	"description": "워크스페이스가 함께 쓰는 ESLint flat config",
 	"exports": {
@@ -28,7 +28,7 @@
 		"typescript-eslint": "^8.76.0"
 	},
 	"devDependencies": {
-		"@dev-blog/typescript-config": "workspace:*",
+		"@chan9yu/typescript-config": "workspace:*",
 		"@types/node": "^26.6.12",
 		"eslint": "^9.39.5",
 		"jiti": "^2.7.0",

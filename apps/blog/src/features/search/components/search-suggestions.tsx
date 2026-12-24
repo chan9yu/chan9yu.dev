@@ -1,6 +1,6 @@
 "use client";
 
-import { cn, Tag } from "@dev-blog/ui";
+import { cn, Tag } from "@chan9yu/ui";
 import { TrendingUp } from "lucide-react";
 import Link from "next/link";
 

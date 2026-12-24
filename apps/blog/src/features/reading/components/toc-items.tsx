@@ -1,5 +1,5 @@
-import type { TocItem } from "@dev-blog/mdx/plugins";
-import { cn, tv } from "@dev-blog/ui";
+import type { TocItem } from "@chan9yu/mdx/plugins";
+import { cn, tv } from "@chan9yu/ui";
 import type { MouseEvent } from "react";
 
 const tocLink = tv({

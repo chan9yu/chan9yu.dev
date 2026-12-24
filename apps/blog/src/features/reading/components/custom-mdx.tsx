@@ -1,4 +1,4 @@
-import { rehypePlugins, remarkPlugins } from "@dev-blog/mdx/plugins";
+import { rehypePlugins, remarkPlugins } from "@chan9yu/mdx/plugins";
 import { MDXRemote } from "next-mdx-remote/rsc";
 
 import { MDX_COMPONENTS } from "../constants/mdx-components";
