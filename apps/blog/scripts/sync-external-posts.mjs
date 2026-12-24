@@ -5,7 +5,7 @@ import { z } from "zod";
 
 import { ExternalPostSchema } from "../src/shared/types/frontmatter.ts";
 
-const EXTERNAL_POSTS_FILE = new URL("../../../contents/external-posts.json", import.meta.url);
+const EXTERNAL_POSTS_FILE = new URL("../../../contents/blog/external-posts.json", import.meta.url);
 const REQUEST_TIMEOUT_MS = 15_000;
 
 const ExternalPostInputsSchema = z.array(z.looseObject({ slug: z.string().min(1), url: z.httpUrl() }));

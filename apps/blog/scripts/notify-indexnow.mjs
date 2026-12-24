@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import { listSlugs, readFrontmatter } from "@dev-blog/mdx/node";
 
-const POSTS_DIR = "../../contents/posts";
+const POSTS_DIR = "../../contents/blog/posts";
 const PUBLIC_DIR = "public";
 const INDEXNOW_KEY = "6bac183b5f6519f851dec941bff4131bc5e72a4ecc691a83491f0e39b4a18182";
 const INDEXNOW_ENDPOINT = "https://searchadvisor.naver.com/indexnow";

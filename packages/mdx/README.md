@@ -17,7 +17,7 @@ import { PostFrontmatterSchema } from "./src/shared/types/frontmatter.ts";
 import { getReadingTimeMinutes } from "@dev-blog/mdx";
 import { listSlugs, readMdxFile } from "@dev-blog/mdx/node";
 
-const postsDir = "../../contents/posts";
+const postsDir = "../../contents/blog/posts";
 for (const slug of listSlugs(postsDir)) {
 	const { frontmatter, body } = readMdxFile(`${postsDir}/${slug}/index.mdx`, PostFrontmatterSchema);
 	const minutes = getReadingTimeMinutes(body);

@@ -174,7 +174,7 @@ Next.js 라우트에는 `metadata`, `generateStaticParams`처럼 Next.js가 읽�
 
 ## 콘텐츠 작성
 
-글은 `contents/posts/{slug}/index.mdx`에, 첨부 파일은 같은 폴더의 `images/`에 둡니다.
+글은 `contents/blog/posts/{slug}/index.mdx`에, 첨부 파일은 같은 폴더의 `images/`에 둡니다.
 
 frontmatter에는 `title`, `description`, `slug`, `date`를 반드시 적습니다.
 <br />
@@ -197,7 +197,7 @@ private: false # true면 공개 목록에서 제외
 ---
 ```
 
-시리즈에는 `series`와 `seriesOrder`를 함께 적고 `contents/series/{series}.md`에 제목과 설명을 씁니다. 태그와 시리즈 이름에는 한글을 써도 됩니다. 공백은 하이픈으로 바꾸고 특수문자는 빼세요. [발행 전 확인](docs/release/SEO.md#발행-전-확인)에 따라 글을 검사합니다.
+시리즈에는 `series`와 `seriesOrder`를 함께 적고 `contents/blog/series/{series}.md`에 제목과 설명을 씁니다. 태그와 시리즈 이름에는 한글을 써도 됩니다. 공백은 하이픈으로 바꾸고 특수문자는 빼세요. [발행 전 확인](docs/release/SEO.md#발행-전-확인)에 따라 글을 검사합니다.
 
 본문 제목은 `#`부터 씁니다. 블로그가 본문 제목을 한 단계씩 내려 `#`을 h2로 그리고, 페이지의 h1에는 frontmatter의 `title`을 씁니다. 목차에는 `#`부터 `###`까지 들어갑니다. 코드 블록에는 언어를 반드시 표시하고, 이미지에는 대체 텍스트를 넣습니다.
 

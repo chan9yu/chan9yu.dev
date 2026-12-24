@@ -5,8 +5,8 @@ import { listSlugs, readFrontmatter } from "@dev-blog/mdx/node";
 
 import { SLUG_MAX_LENGTH, validateSlug } from "../src/shared/lib/slug.ts";
 
-const POSTS_DIR = "../../contents/posts";
-const SERIES_DIR = "../../contents/series";
+const POSTS_DIR = "../../contents/blog/posts";
+const SERIES_DIR = "../../contents/blog/series";
 const TITLE_MAX_LENGTH = 60;
 const DESCRIPTION_MIN_LENGTH = 120;
 const DESCRIPTION_MAX_LENGTH = 160;

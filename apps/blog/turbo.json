@@ -11,14 +11,7 @@
 		},
 		"build": {
 			"dependsOn": ["^build", "copy:images"],
-			"inputs": [
-				"$TURBO_DEFAULT$",
-				".env*",
-				"$TURBO_ROOT$/contents/posts/**",
-				"$TURBO_ROOT$/contents/series/**",
-				"$TURBO_ROOT$/contents/about/**",
-				"$TURBO_ROOT$/contents/external-posts.json"
-			],
+			"inputs": ["$TURBO_DEFAULT$", ".env*", "$TURBO_ROOT$/contents/blog/**"],
 			"outputs": [".next/**", "!.next/cache/**", "!.next/dev/**", "next-env.d.ts"],
 			"env": [
 				"STRICT_FRONTMATTER",

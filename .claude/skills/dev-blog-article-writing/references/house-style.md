@@ -36,7 +36,7 @@
 
 라이브러리 명칭이나 버전 표기 안의 기호(`AES-256-CTR`)는 원문 그대로 둔다.
 
-이 표는 `contents/posts/`의 아티클 본문에만 적용된다. README와 CONTRIBUTING, 하네스 문서, 커밋 메시지는 `AGENTS.md`의 규칙을 따르고 거기서는 em dash도 쓰지 않는다.
+이 표는 `contents/blog/posts/`의 아티클 본문에만 적용된다. README와 CONTRIBUTING, 하네스 문서, 커밋 메시지는 `AGENTS.md`의 규칙을 따르고 거기서는 em dash도 쓰지 않는다.
 
 ## 3. 리듬
 

@@ -111,7 +111,7 @@ Next.js는 `dynamicParams` 같은 설정을 라우트 파일에서 직접 읽는
 | title       | 필수, 60자 이하                                                       |
 | description | 필수, 120자 이상 160자 이하                                           |
 | slug        | 필수, 120자 이하, 영문 소문자와 숫자, 하이픈만 허용, 폴더 이름과 일치 |
-| series 참조 | `contents/series/{이름}.md`가 있고 title과 description 필수           |
+| series 참조 | `contents/blog/series/{이름}.md`가 있고 title과 description 필수      |
 
 `src/shared/types/frontmatter.ts`는 `date`와 선택 필드 `updated`에 ISO 날짜나 시각을 받는다. 한 글에서 태그가 중복되면 검증에 실패한다. 외부 글은 `apps/blog/scripts/sync-external-posts.mjs`가 모든 항목을 `ExternalPostSchema`로 검증한 뒤 저장한다.
 

@@ -3,7 +3,7 @@ import { dirname, join, relative } from "node:path";
 
 import { listSlugs } from "@dev-blog/mdx/node";
 
-const POSTS_DIR = join(process.cwd(), "..", "..", "contents", "posts");
+const POSTS_DIR = join(process.cwd(), "..", "..", "contents", "blog", "posts");
 const PUBLIC_POSTS_DIR = join(process.cwd(), "public", "posts");
 
 function listFiles(directory) {
@@ -79,7 +79,7 @@ function removeOrphanedImageDirs(sourceSlugs) {
 
 function copyImages() {
 	if (!statSync(POSTS_DIR, { throwIfNoEntry: false })) {
-		console.log("[copy-images] contents/posts/ 폴더가 없어 건너뜁니다.");
+		console.log("[copy-images] contents/blog/posts/ 폴더가 없어 건너뜁니다.");
 		return;
 	}
 

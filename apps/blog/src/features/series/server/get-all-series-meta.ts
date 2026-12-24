@@ -5,7 +5,7 @@ import { readMdxFile } from "@dev-blog/mdx/node";
 
 import { type SeriesMeta, SeriesMetaSchema } from "../types/series-meta";
 
-const SERIES_DIR = join(process.cwd(), "..", "..", "contents", "series");
+const SERIES_DIR = join(process.cwd(), "..", "..", "contents", "blog", "series");
 
 export function getAllSeriesMeta() {
 	const files = readdirSync(SERIES_DIR, { withFileTypes: true })

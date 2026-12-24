@@ -57,7 +57,7 @@ chan9yu.dev는 한국어권 프론트엔드 엔지니어를 위해 혼자 쓰는
 
 - 스킬 `dev-blog-dev`. 기능을 만들거나 동작을 바꾸기 전에 읽는다
 - 서브에이전트 `dev-blog-reviewer`. 구현을 끝내고 커밋하기 전에 부르는 읽기 전용 리뷰어다
-- 스킬 `dev-blog-article-writing`. `contents/posts`의 글을 계획하고 쓰고 리뷰해 발행할 때 쓴다. 글쓰기 전용 에이전트는 이 스킬이 부른다
+- 스킬 `dev-blog-article-writing`. `contents/blog/posts`의 글을 계획하고 쓰고 리뷰해 발행할 때 쓴다. 글쓰기 전용 에이전트는 이 스킬이 부른다
 
 ## 명령
 
