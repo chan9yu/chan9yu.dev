@@ -2,6 +2,7 @@
 description: 임의값 대신 토큰과 @utility를 쓰는 순서와 글자 스타일을 적용하는 법을 정한다.
 paths:
   - "apps/**/*.{tsx,css}"
+  - "packages/ui/src/**/*.{tsx,css}"
 ---
 
 # Tailwind 클래스

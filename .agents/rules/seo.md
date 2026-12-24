@@ -4,6 +4,8 @@ paths:
   - "apps/blog/src/shared/seo/**"
   - "apps/blog/src/shared/config/**"
   - "apps/blog/src/shared/types/tag.ts"
+  - "apps/blog/src/shared/types/frontmatter.ts"
+  - "apps/blog/src/shared/lib/slug.ts"
   - "apps/blog/src/features/posts/server/**"
   - "apps/blog/src/app/**"
   - "apps/blog/scripts/**"
@@ -29,9 +31,9 @@ Next.js는 페이지가 `openGraph`나 `alternates`를 지정하면 상위 레�
 
 루트 레이아웃에서 다음 항목을 관리한다.
 
-- `robots.googleBot`에 `max-image-preview: large`와 `max-snippet: -1`, `max-video-preview: -1`을 지정한다.
-- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`과 `NEXT_PUBLIC_NAVER_SITE_VERIFICATION`에서 앞뒤 공백을 없앤 뒤 값이 없으면 소유 확인 태그를 만들지 않는다.
-- `themeColor`는 `src/app/layout.tsx`의 `viewport`에서 지정한다.
+- `robots.googleBot`에 `max-image-preview: large`와 `max-snippet: -1`, `max-video-preview: -1`을 지정한다
+- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`과 `NEXT_PUBLIC_NAVER_SITE_VERIFICATION`에서 앞뒤 공백을 없앤 뒤 값이 없으면 소유 확인 태그를 만들지 않는다
+- `themeColor`는 `src/app/layout.tsx`의 `viewport`에서 지정한다
 
 글이나 태그, 시리즈가 없으면 `NOT_FOUND_METADATA`를 반환한다. 404 페이지에 홈의 대표 주소와 공유 카드가 남지 않도록 `alternates.canonical`과 `openGraph`, `twitter`를 `null`로 지정한다. 비공개 글은 `noindex, nofollow`, 글이 한 편인 태그는 `noindex, follow`로 둔다.
 
@@ -41,7 +43,7 @@ Next.js는 페이지가 `openGraph`나 `alternates`를 지정하면 상위 레�
 
 Next.js는 `dynamicParams` 같은 설정을 라우트 파일에서 직접 읽는다. 다른 파일에서 다시 내보내면 빌드가 실패한다. 동적 라우트 파일에 `export const dynamicParams = false;`를 직접 선언한다.
 
-글과 태그, 시리즈 상세 및 최근 글 배지의 두 라우트에서 `generateStaticParams` 목록에 없는 주소가 404인지 빌드 결과로 확인한다. 운영 중에 `contents/`를 읽지 않도록 한다. 글 상세 목록에는 비공개 글도 넣어 직접 주소로 열면 200을 반환하게 한다.
+글과 태그, 시리즈 상세 페이지와 최근 글 배지 라우트 둘에서 `generateStaticParams` 목록에 없는 주소가 404인지 빌드 결과로 확인한다. 운영 중에 `contents/`를 읽지 않도록 한다. 비공개 글도 주소를 직접 열면 200을 반환하도록 글 상세 목록에 넣는다.
 
 ## JSON-LD
 
@@ -102,7 +104,7 @@ Next.js는 `dynamicParams` 같은 설정을 라우트 파일에서 직접 읽는
 
 위에는 로고 심볼이나 `#태그`, 가운데에는 제목, 아래에는 `chan9yu.dev`를 넣는다. 이미지 안에서 도메인이나 태그를 반복하지 않는다.
 
-## frontmatter 게이트
+## frontmatter 검사
 
 블로그의 `prebuild`가 `apps/blog/scripts/validate-seo.mjs`를 돌린다. 위반이 하나라도 있으면 빌드가 멈춘다.
 

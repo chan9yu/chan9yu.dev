@@ -3,6 +3,9 @@ description: 토큰과 프리미티브로 UI를 만들고 Dialog 동작과 WCAG 
 paths:
   - "apps/blog/src/**/*.tsx"
   - "apps/blog/src/shared/styles/**"
+  - "apps/portfolio/src/**/*.tsx"
+  - "apps/portfolio-lock/src/**/*.tsx"
+  - "packages/ui/src/**/*.tsx"
 ---
 
 # UI

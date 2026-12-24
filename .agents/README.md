@@ -7,7 +7,7 @@
 `scripts/agents-sync.mjs`가 만든 도구별 파일과 규칙 목록도 원본과 함께 커밋한다.
 
 ```bash
-pnpm harness:sync    # 원본을 고친 뒤. 생성물을 맞춘다
+pnpm harness:sync    # 원본을 고친 뒤 돌려 생성물을 맞춘다
 pnpm harness:check   # 원본과 생성물이 같은지 본다. 커밋할 때 lefthook이 돌린다
 ```
 

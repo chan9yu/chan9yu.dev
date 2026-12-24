@@ -81,10 +81,10 @@ assets/        import하는 그림
 
 ## 기능별 폴더
 
-`components`, `constants`, `hooks`, `services`, `stores`, `types`, `utils`, MDX를 읽는 `content` 가운데 쓰는 폴더만 만든다. 빈 폴더를 미리 만들지 않는다.
+`components`, `constants`, `hooks`, `services`, `types`, `utils`, MDX를 읽는 `content` 가운데 쓰는 폴더만 만든다. 빈 폴더를 미리 만들지 않는다.
 
 컴포넌트 파일에는 props 타입과 export 함수 컴포넌트 하나만 둔다. 그 파일에서만 쓰는 상수는 `constants`, 보조 함수는 `utils`, 다른 타입은 `types`로 옮긴다. 클래스 선택은 [Tailwind 규칙](tailwind.md#클래스를-쓰는-곳)을 따른다. 유틸 파일 하나만 쓰는 상수는 그 유틸 파일에 둔다.
 
-`services`에는 한 기능의 상태와 타이머, 입력 처리를 클래스로 묶어 둔다. 컴포넌트가 구독해 다시 그릴 상태를 가진 클래스는 `SnapshotService`를 상속하고, 컴포넌트는 `useSyncExternalStore`로 구독해 화면만 그린다. React가 `this` 없이 호출하므로 `subscribe`와 `getSnapshot`은 화살표 함수 속성으로 둔다. 컴포넌트가 직접 쓰는 클래스 이름은 `Service`로 끝낸다. `WallpaperService`처럼 구독할 상태가 없으면 상속하지 않는다. `JumpCanvas`처럼 서비스 안에서만 쓰는 클래스에는 `Service`를 붙이지 않는다.
+`services`에는 한 기능의 상태와 타이머, 입력 처리를 클래스로 묶어 둔다. 컴포넌트가 구독해 다시 그릴 상태를 가진 클래스는 `SnapshotService`를 상속하고, 컴포넌트는 `useSyncExternalStore`로 구독해 화면만 그린다. React가 `this` 없이 호출하므로 `subscribe`와 `getSnapshot`은 화살표 함수 속성으로 둔다. 컴포넌트가 직접 쓰는 클래스 이름은 `Service`로 끝낸다. `WallpaperService`처럼 구독할 상태가 없으면 상속하지 않는다. `JumpCanvas`처럼 서비스 안에서만 쓰는 클래스에는 `Service`를 붙이지 않는다. `LauncherLinks`처럼 상태와 타이머 없이 계산만 묶은 클래스는 `utils`에 둔다.
 
 터미널에서 `hooks/use-terminal-prompt.ts`는 명령 입력을, `TerminalService`는 명령 실행과 출력 목록을 맡는다. 명령은 `services/terminal-commands.ts`의 목록에 이름과 설명, 실행 함수를 한 항목으로 적으면 도움말과 바로 실행 버튼에도 함께 나온다. 게임은 `GameService`를 상속하고 게임 명령이 그 서비스를 만들어 출력에 담는다. 주소 이동과 창 닫기처럼 React 훅에서만 얻는 동작은 서비스가 무엇을 할지 돌려주고 컴포넌트가 실행한다.
