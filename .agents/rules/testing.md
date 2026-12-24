@@ -11,7 +11,7 @@ paths:
 
 테스트를 추가하기 전에 같은 동작을 확인하는 검사를 찾는다. 중복은 줄이고 종류별 비율은 정하지 않는다. 실패한 테스트 이름만 읽어도 어떤 동작이 잘못됐는지 알 수 있게 쓴다.
 
-`pnpm type:check`, `pnpm lint`, `pnpm --filter @dev-blog/blog validate:seo`가 잡는 오류는 다시 검사하지 않는다.
+`pnpm type:check`, `pnpm lint`, `pnpm --filter @chan9yu/blog validate:seo`가 잡는 오류는 다시 검사하지 않는다.
 
 블로그는 `apps/blog/e2e/`에 브라우저 테스트만 둔다. 단위와 통합 테스트는 `packages/mdx`와 `packages/ui`에 있다. 블로그의 공개 여부와 sitemap, RSS, 메타데이터, 조회수 API, 포트폴리오 잠금은 자동 테스트가 없으므로 고치면 빌드 결과나 개발 서버에서 직접 확인한다.
 

@@ -26,9 +26,9 @@ paths:
 
 ## 클래스를 쓰는 곳
 
-블로그와 포트폴리오, 잠금 앱에서 클래스를 고르는 표를 상수로 빼지 않는다. 값이 둘이면 `className`에서 조건으로 고르고 셋 이상이면 컴포넌트 파일 위쪽에 `@dev-blog/ui`의 `tv`로 정의한다.
+블로그와 포트폴리오, 잠금 앱에서 클래스를 고르는 표를 상수로 빼지 않는다. 값이 둘이면 `className`에서 조건으로 고르고 셋 이상이면 컴포넌트 파일 위쪽에 `@chan9yu/ui`의 `tv`로 정의한다.
 
-고정 클래스는 JSX의 `className`에 쓴다. 한 줄이 길면 `cn("배치와 크기", "면", "글자", "상태", "반응형")`처럼 역할별로 나누고 조건부 값을 뒤에 둔다. 앱에서는 `@dev-blog/ui`의 `cn`을 가져온다.
+고정 클래스는 JSX의 `className`에 쓴다. 한 줄이 길면 `cn("배치와 크기", "면", "글자", "상태", "반응형")`처럼 역할별로 나누고 조건부 값을 뒤에 둔다. 앱에서는 `@chan9yu/ui`의 `cn`을 가져온다.
 
 - `packages/ui`에서는 컴포넌트 파일 위쪽에 `src/utils/cn.ts`의 `tv`로 변형을 정의한다. 같이 바뀌는 요소는 `slots`로 묶는다. 긴 클래스는 배열로 나누고 외부 클래스는 `cn`으로 합친다
 - VS Code의 `tailwindCSS.classFunctions`와 Prettier의 `tailwindFunctions`에 `cn`과 `tv`를 등록한다. `tailwindStylesheet`는 앱별 스타일시트를 가리킨다

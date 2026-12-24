@@ -1,4 +1,4 @@
-# @dev-blog/mdx
+# @chan9yu/mdx
 
 블로그와 포트폴리오는 MDX의 frontmatter 검증과 remark 플러그인을 공유한다.
 <br />
@@ -14,8 +14,8 @@
 
 ```ts
 import { PostFrontmatterSchema } from "./src/shared/types/frontmatter.ts";
-import { getReadingTimeMinutes } from "@dev-blog/mdx";
-import { listSlugs, readMdxFile } from "@dev-blog/mdx/node";
+import { getReadingTimeMinutes } from "@chan9yu/mdx";
+import { listSlugs, readMdxFile } from "@chan9yu/mdx/node";
 
 const postsDir = "../../contents/blog/posts";
 for (const slug of listSlugs(postsDir)) {
@@ -27,7 +27,7 @@ for (const slug of listSlugs(postsDir)) {
 본문을 그리고 목차를 뽑는다.
 
 ```tsx
-import { extractToc, rehypePlugins, remarkPlugins } from "@dev-blog/mdx/plugins";
+import { extractToc, rehypePlugins, remarkPlugins } from "@chan9yu/mdx/plugins";
 import { MDXRemote } from "next-mdx-remote/rsc";
 
 const toc = extractToc(body);
@@ -36,11 +36,11 @@ const toc = extractToc(body);
 
 ## 진입점
 
-| 가져오는 곳             | 들어 있는 것                                                   | 실행 환경   |
-| ----------------------- | -------------------------------------------------------------- | ----------- |
-| `@dev-blog/mdx`         | `parseFrontmatter`, `getReadingTimeMinutes`                    | 어디서나    |
-| `@dev-blog/mdx/node`    | `readMdxFile`, `readFrontmatter`, `listSlugs`                  | Node        |
-| `@dev-blog/mdx/plugins` | `remarkPlugins`, `rehypePlugins`, `extractToc`, 타입 `TocItem` | 빌드와 서버 |
+| 가져오는 곳            | 들어 있는 것                                                   | 실행 환경   |
+| ---------------------- | -------------------------------------------------------------- | ----------- |
+| `@chan9yu/mdx`         | `parseFrontmatter`, `getReadingTimeMinutes`                    | 어디서나    |
+| `@chan9yu/mdx/node`    | `readMdxFile`, `readFrontmatter`, `listSlugs`                  | Node        |
+| `@chan9yu/mdx/plugins` | `remarkPlugins`, `rehypePlugins`, `extractToc`, 타입 `TocItem` | 빌드와 서버 |
 
 ## 함수
 

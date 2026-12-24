@@ -71,7 +71,7 @@ git push origin develop
 
 ## contents 서브모듈
 
-`contents`는 글 저장소 `chan9yu/dev-blog-archive`를 가리키는 서브모듈이다. 글을 발행하면 글 저장소에 먼저 푸시하고, 이 저장소에서는 서브모듈 포인터만 커밋한다. 포인터가 원격에 없는 커밋을 가리키면 CI와 Vercel이 서브모듈을 받지 못한다.
+`contents`는 글 저장소 `chan9yu/chan9yu.dev-contents`를 가리키는 서브모듈이다. 글을 발행하면 글 저장소에 먼저 푸시하고, 이 저장소에서는 서브모듈 포인터만 커밋한다. 포인터가 원격에 없는 커밋을 가리키면 CI와 Vercel이 서브모듈을 받지 못한다.
 
 ## 하지 않는 것
 

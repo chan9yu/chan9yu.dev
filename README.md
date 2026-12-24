@@ -4,7 +4,7 @@ Next.js 16 App Router와 MDX로 만든 개인 개발 블로그입니다.
 <br />
 글은 Git 서브모듈로 따로 관리하고, 콘텐츠 페이지는 빌드할 때 미리 만듭니다.
 
-[![Release](https://img.shields.io/github/v/release/chan9yu/dev-blog?logo=github&color=blue)](https://github.com/chan9yu/dev-blog/releases/latest)
+[![Release](https://img.shields.io/github/v/release/chan9yu/chan9yu.dev?logo=github&color=blue)](https://github.com/chan9yu/chan9yu.dev/releases/latest)
 [![Node.js](https://img.shields.io/badge/Node.js-26-green.svg)](https://nodejs.org/)
 [![pnpm](https://img.shields.io/badge/pnpm-12-orange?logo=pnpm&logoColor=white)](https://pnpm.io)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)

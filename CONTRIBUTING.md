@@ -21,11 +21,11 @@ corepack enable
 
 ## 시작하기
 
-글을 빌드하려면 비공개 저장소 `chan9yu/dev-blog-archive`를 읽을 권한이 필요합니다. 저장소를 복제할 때 `contents` 서브모듈도 함께 받습니다.
+글을 빌드하려면 비공개 저장소 `chan9yu/chan9yu.dev-contents`를 읽을 권한이 필요합니다. 저장소를 복제할 때 `contents` 서브모듈도 함께 받습니다.
 
 ```bash
-git clone --recurse-submodules https://github.com/chan9yu/dev-blog.git
-cd dev-blog
+git clone --recurse-submodules https://github.com/chan9yu/chan9yu.dev.git
+cd chan9yu.dev
 pnpm install
 pnpm dev
 ```
@@ -56,7 +56,7 @@ git submodule update --init --recursive
 | `pnpm check`         | 타입, lint, 포맷, 테스트, 빌드, 하네스 검사                      |
 | `pnpm harness:sync`  | `.agents/` 원본을 도구 폴더로 복사                               |
 
-블로그 앱에만 있는 스크립트는 `pnpm --filter @dev-blog/blog`를 앞에 붙여 돌립니다.
+블로그 앱에만 있는 스크립트는 `pnpm --filter @chan9yu/blog`를 앞에 붙여 돌립니다.
 
 | 스크립트        | 설명                                                  |
 | --------------- | ----------------------------------------------------- |
@@ -158,11 +158,11 @@ export function Property({ label, children }: PropertyProps) {
 
 Next.js 라우트에는 `metadata`, `generateStaticParams`처럼 Next.js가 읽는 export도 둡니다. `export default`는 프레임워크가 요구하는 라우트와 설정 파일, `.storybook/`에서만 씁니다.
 <br />
-`packages/ui` 컴포넌트는 props 타입도 내보냅니다. 앱에서는 공용 버튼과 `tv`를 `@dev-blog/ui`에서 가져옵니다.
+`packages/ui` 컴포넌트는 props 타입도 내보냅니다. 앱에서는 공용 버튼과 `tv`를 `@chan9yu/ui`에서 가져옵니다.
 <br />
 폴더 구성과 `tv` 사용법은 [UI 패키지](packages/ui/README.md#컴포넌트-폴더)를 따릅니다.
 
-세 앱과 `packages/ui`는 `@dev-blog/eslint-config/conventions`로 이름과 컴포넌트 선언을 검사합니다.
+세 앱과 `packages/ui`는 `@chan9yu/eslint-config/conventions`로 이름과 컴포넌트 선언을 검사합니다.
 <br />
 리뷰에서는 모듈 상수가 실제로 고정값인지, `on`과 `handle`을 구분했는지, 파일 이름과 내보내는 이름이 맞는지 확인합니다.
 
@@ -207,4 +207,4 @@ private: false # true면 공개 목록에서 제외
 
 로컬 설정은 `apps/blog/.env.example`을 보고 `apps/blog/.env.local`에 적습니다. 조회수에는 Upstash 변수 두 개가 필요합니다. 블로그에서 포트폴리오 잠금을 풀려면 `PORTFOLIO_PASSWORD`도 설정합니다. [환경 변수 목록](docs/release/RUNBOOK.md#환경-변수)에서 값이 없을 때의 동작을 확인하세요.
 
-화면만 볼 때는 환경 변수 없이 `pnpm dev:portfolio`를 실행합니다. 잠금 화면은 `pnpm --filter @dev-blog/portfolio-lock dev`로 실행하고 `localhost:3201/portfolio/_lock/`에서 확인합니다. 이 서버에는 비밀번호를 확인하는 라우트가 없습니다.
+화면만 볼 때는 환경 변수 없이 `pnpm dev:portfolio`를 실행합니다. 잠금 화면은 `pnpm --filter @chan9yu/portfolio-lock dev`로 실행하고 `localhost:3201/portfolio/_lock/`에서 확인합니다. 이 서버에는 비밀번호를 확인하는 라우트가 없습니다.

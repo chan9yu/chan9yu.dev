@@ -19,7 +19,7 @@ Vercel 대시보드에서 Root Directory를 `apps/blog`로 지정한다. Install
 
 알림은 빌드 직후에 보낸다. 새 배포를 도메인에 연결하기 전에 검색 엔진이 방문하면 404를 받을 수 있다. 로컬에서는 `apps/blog`에서 `node scripts/notify-indexnow.mjs`로 대상 글 수를 확인한다.
 
-SEO 규칙을 어기면 로컬 `pnpm build`도 실패한다. SEO 검사를 통과한 글이 스키마 검증에서 실패하면 로컬 일반 빌드는 경고를 남기고 그 글만 건너뛴다. 발행 전에는 저장소 루트에서 `pnpm --filter @dev-blog/blog build:strict`로 배포와 같은 기준을 적용한다.
+SEO 규칙을 어기면 로컬 `pnpm build`도 실패한다. SEO 검사를 통과한 글이 스키마 검증에서 실패하면 로컬 일반 빌드는 경고를 남기고 그 글만 건너뛴다. 발행 전에는 저장소 루트에서 `pnpm --filter @chan9yu/blog build:strict`로 배포와 같은 기준을 적용한다.
 
 ## 환경 변수
 
