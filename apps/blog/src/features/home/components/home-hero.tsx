@@ -1,4 +1,4 @@
-import { SOCIAL_ITEMS } from "@/shared/components/social-items";
+import { PORTFOLIO_ITEM, SOCIAL_ITEMS } from "@/shared/components/social-items";
 import { SocialLinks } from "@/shared/components/social-links";
 
 export function HomeHero() {
@@ -17,7 +17,7 @@ export function HomeHero() {
 			</p>
 
 			<div className="mt-6">
-				<SocialLinks items={SOCIAL_ITEMS} />
+				<SocialLinks items={[...SOCIAL_ITEMS, PORTFOLIO_ITEM]} />
 			</div>
 
 			<p className="mt-8 hidden text-small-md text-text-secondary lg:block">

@@ -6,6 +6,7 @@ type SocialLinksProps = {
 		label: string;
 		href: string;
 		icon: ReactNode;
+		shouldOpenInNewTab?: boolean;
 	}[];
 	size?: "default" | "compact";
 };
@@ -17,14 +18,15 @@ export function SocialLinks({ items, size = "default" }: SocialLinksProps) {
 		<ul className="flex flex-wrap gap-2">
 			{items.map((item) => {
 				const isExternal = /^https?:\/\//i.test(item.href);
+				const shouldOpenInNewTab = isExternal || item.shouldOpenInNewTab;
 
 				return (
 					<li key={item.href}>
 						<Button
 							as="a"
 							href={item.href}
-							target={isExternal ? "_blank" : undefined}
-							rel={isExternal ? "noopener noreferrer" : undefined}
+							target={shouldOpenInNewTab ? "_blank" : undefined}
+							rel={shouldOpenInNewTab ? "noopener noreferrer" : undefined}
 							kind="gray"
 							size={buttonSize}
 							leadingIcon={item.icon}
