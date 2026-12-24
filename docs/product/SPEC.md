@@ -27,23 +27,23 @@
 
 **frontmatter.** `src/shared/types/frontmatter.ts`의 Zod 스키마 `PostFrontmatterSchema`를 따른다.
 
-| 필드                | 필수 | 규칙                                          |
-| ------------------- | ---- | --------------------------------------------- |
-| title               | 필수 | 1자 이상, SEO 게이트에서 60자 이내            |
-| description         | 필수 | 이 블로그의 편집 기준은 120자에서 160자       |
-| slug                | 필수 | 영문 소문자와 숫자, 하이픈. 디렉토리명과 일치 |
-| date                | 필수 | ISO 8601                                      |
-| updated             | 선택 | 수정일. sitemap lastmod에 반영                |
-| private             | 선택 | 기본 false                                    |
-| tags                | 선택 | 기본 빈 배열. 한글 허용                       |
-| thumbnail           | 선택 | `/posts/{slug}/images/` 경로                  |
-| series, seriesOrder | 선택 | 함께 설정하거나 함께 생략                     |
+| 필드                | 필수 | 규칙                                                        |
+| ------------------- | ---- | ----------------------------------------------------------- |
+| title               | 필수 | 1자 이상, SEO 게이트에서 60자 이내                          |
+| description         | 필수 | 이 블로그의 편집 기준은 120자에서 160자                     |
+| slug                | 필수 | 영문 소문자와 숫자, 하이픈으로 120자 이내. 폴더 이름과 일치 |
+| date                | 필수 | ISO 8601 날짜 또는 날짜와 시각                              |
+| updated             | 선택 | date와 같은 형식의 수정일. sitemap lastmod에 반영           |
+| private             | 선택 | 기본 false                                                  |
+| tags                | 선택 | 기본 빈 배열. 한글 허용. 한 글 안에서 중복 금지             |
+| thumbnail           | 선택 | `/posts/{slug}/images/` 경로                                |
+| series, seriesOrder | 선택 | 함께 설정하거나 함께 생략                                   |
 
 **경계 조건.** `@`로 시작하는 디렉토리(`@template`)는 스캔에서 제외된다. SEO 검사를 통과해도 글을 읽을 때 스키마 오류가 날 수 있다. 로컬 일반 빌드는 경고를 남기고 그 글만 건너뛴다. 배포 빌드와 `build:strict`는 `STRICT_FRONTMATTER=1`을 설정해 오류가 나면 멈춘다.
 
 **데이터.** 빌드할 때 파일을 읽는다. 파일 읽기와 frontmatter 검증, 목차와 읽기 시간 계산, MDX 플러그인은 포트폴리오와 함께 쓰는 `packages/mdx`가 맡고, 공개 여부와 정렬은 블로그 `src/features/posts/server/`에서 정한다. 프로덕션 빌드에서 `next.config.ts`가 공개 글 요약을 서버 코드에 포함한다. `getPublicPosts()`는 이 목록을 읽고 개발 중에는 글 파일에서 목록을 만든다. React의 `cache`로 한 번의 렌더링에서 목록을 재사용한다. 홈을 재생성할 때도 `contents/`를 읽지 않는다.
 
-**외부 글.** 다른 곳에 먼저 올린 글은 본문을 옮기지 않고 `contents/external-posts.json`에 원본 주소로 등록한다. 저자가 `slug`와 `url`, `tags`를 적고 `pnpm --filter @dev-blog/blog sync:external`을 돌리면 스크립트가 원본 페이지의 `og:title`, `og:description`, `og:image`, `article:published_time`을 읽어 `title`, `description`, `thumbnail`, `date`를 채운다. 빌드는 네트워크를 쓰지 않고 이 파일만 읽는다. `ExternalPostSchema`에 맞지 않거나 slug가 블로그 글 폴더와 겹치면 빌드가 멈춘다.
+**외부 글.** 다른 곳에 먼저 올린 글은 본문을 옮기지 않고 `contents/external-posts.json`에 원본 주소로 등록한다. 저자가 `slug`와 `url`, `tags`를 적고 `pnpm --filter @dev-blog/blog sync:external`을 돌리면 스크립트가 원본 페이지의 `og:title`, `og:description`, `og:image`, `article:published_time`을 읽어 `title`, `description`, `thumbnail`, `date`를 채운다. 스크립트는 각 글을 `ExternalPostSchema`로 검증한 뒤 파일을 저장한다. 빌드는 원본 사이트에 접속하지 않고 이 파일을 다시 검증한다. 스키마에 맞지 않거나 외부 글끼리 slug가 겹치거나 블로그 글 폴더와 slug가 같으면 빌드가 멈춘다.
 
 외부 글은 글 목록과 홈 최근 글, 태그, 검색에 블로그 글과 날짜순으로 섞여 나오고 카드를 누르면 새 창에서 원본이 열린다. 읽기 시간 자리에는 원본 도메인을 보여 준다. 글 상세 페이지, 시리즈, RSS, 인기 글, 관련 글, 이전과 다음 글에는 들어가지 않는다. 시리즈는 원본 사이트가 관리해서 블로그는 외부 글을 시리즈로 묶지 않는다. `/posts/{slug}`로 들어오면 `next.config.ts`의 `redirects()`가 원본 주소로 308 이동시킨다. 항해 플러스 시리즈 페이지(`/series/항해-플러스-프론트엔드-6기`)도 velog 시리즈 페이지로 308 이동시킨다. 목록 화면은 `getListedPosts()`가 공개 글과 외부 글을 합친 목록을 쓰고, 외부 글 목록도 공개 글처럼 프로덕션 빌드에서 서버 코드에 포함한다.
 

@@ -1,6 +1,6 @@
 # 운영 안내서
 
-배포 순서와 장애 복구 방법을 정리한다. 기능별 동작은 [기능 명세](../product/SPEC.md)를 따른다.
+기능별 동작은 [기능 명세](../product/SPEC.md)를 따른다.
 
 ## 배포 파이프라인
 
@@ -8,20 +8,16 @@ Vercel이 프로덕션과 미리보기를 모두 만든다. 도메인은 `chan9y
 
 www와 http 주소는 Vercel 도메인 설정이 `https://chan9yu.dev`로 308 리다이렉트한다. 저장소 코드에는 없는 설정이라 프로젝트를 새로 만들거나 도메인을 옮길 때 대시보드에서 함께 옮겨야 한다.
 
-Vercel 프로젝트의 Root Directory는 `apps/blog`다. Install Command와 Build Command가 이 폴더에서 실행되고, 아래에 적은 `public/`과 `scripts/`도 이 폴더 안의 경로다. Root Directory는 저장소 코드에 없는 대시보드 설정이다.
-
-빌드는 네 단계로 이어진다.
+Vercel 대시보드에서 Root Directory를 `apps/blog`로 지정한다. Install Command와 Build Command는 이 폴더에서 실행한다. 아래의 `public/`과 `scripts/`도 이 폴더 기준이다.
 
 1. `pnpm install:vercel`이 저장소 루트의 `scripts/clone-contents.sh`를 불러 `.gitmodules`의 주소를 토큰이 붙은 형태로 바꿔 contents 서브모듈을 받고 워크스페이스 전체의 의존성을 설치한다
 2. `pnpm build:vercel`이 포트폴리오(`apps/portfolio`)와 잠금 화면(`apps/portfolio-lock`)을 빌드하고 `pnpm build:strict`를 실행한다
 3. `prebuild`가 글의 SEO 규칙을 검사하고 이미지를 `public/`으로 복사한다. 이어서 Next.js가 `STRICT_FRONTMATTER=1`로 블로그를 빌드하고 두 앱의 빌드 결과를 `/portfolio` 라우트 함수에 포함한다
-4. 빌드가 성공하면 `scripts/notify-indexnow.mjs`가 최근 7일 안에 발행하거나 고친 공개 글을 IndexNow로 알린다
+4. `scripts/notify-indexnow.mjs`가 최근 7일 안에 발행하거나 고친 공개 글을 찾는다. `VERCEL_ENV`가 `production`이고 대상 글이 있으면 홈과 글 목록, 대상 글 주소를 IndexNow에 보낸다
 
-IndexNow는 네이버와 빙이 받는다. 구글은 지원하지 않으므로 구글 색인은 sitemap과 서치 콘솔이 맡는다. 알림은 색인의 보조 수단이라 실패해도 종료 코드가 0이고 배포가 멈추지 않는다. 네이버가 안 받아도 sitemap을 보고 크롤러가 찾아온다. 성공과 실패 모두 `[indexnow]` 접두사를 달고 빌드 로그에 남으므로 색인이 안 걸리는 것 같으면 그 줄부터 본다.
+네이버와 빙은 IndexNow를 받는다. 구글 색인은 sitemap과 Search Console로 관리한다. 알림이 실패하면 빌드 로그에서 `[indexnow]`를 찾는다. 네트워크 오류와 HTTP 오류는 배포를 막지 않지만 키 파일이 잘못됐거나 글 날짜를 읽지 못하면 스크립트가 중단된다.
 
-알림은 빌드 직후에 보낸다. 새 배포가 도메인에 연결되기 전에 검색 엔진이 방문하면 새 글 주소에서 404를 받을 수 있다.
-
-`VERCEL_ENV`가 `production`일 때만 알림을 보낸다. 로컬에서는 `apps/blog`에서 `node scripts/notify-indexnow.mjs`로 대상 URL을 확인한다.
+알림은 빌드 직후에 보낸다. 새 배포를 도메인에 연결하기 전에 검색 엔진이 방문하면 404를 받을 수 있다. 로컬에서는 `apps/blog`에서 `node scripts/notify-indexnow.mjs`로 대상 글 수를 확인한다.
 
 SEO 규칙을 어기면 로컬 `pnpm build`도 실패한다. SEO 검사를 통과한 글이 스키마 검증에서 실패하면 로컬 일반 빌드는 경고를 남기고 그 글만 건너뛴다. 발행 전에는 저장소 루트에서 `pnpm --filter @dev-blog/blog build:strict`로 배포와 같은 기준을 적용한다.
 
@@ -42,16 +38,17 @@ SEO 규칙을 어기면 로컬 `pnpm build`도 실패한다. SEO 검사를 통�
 
 ## 포트폴리오 잠금
 
-`/portfolio` 아래 요청은 블로그의 `src/app/portfolio/[[...path]]/route.ts`가 모두 받는다. 쿠키가 없으면 잠금 화면(`apps/portfolio-lock/dist`)만 내주고, 비밀번호가 맞으면 쿠키를 설정해 포트폴리오(`apps/portfolio/dist`)를 내준다. 쿠키는 브라우저를 닫으면 사라진다.
+블로그의 `src/app/portfolio/[[...path]]/route.ts`가 `/portfolio` 요청을 받는다. 쿠키가 없으면 화면 요청에 잠금 화면(`apps/portfolio-lock/dist`)으로 응답한다. 비밀번호가 맞으면 세션 쿠키를 설정하고 잠금 앱이 페이지를 다시 열어 포트폴리오(`apps/portfolio/dist`)를 받는다.
 
 - 회사에 주는 링크는 `https://chan9yu.dev/portfolio?password=<비밀번호>`다. 잠금 화면이 주소에서 비밀번호를 지우고 직접 입력한 것과 같은 방법으로 확인한다
 - 비밀번호를 바꾸려면 Vercel에서 `PORTFOLIO_PASSWORD`를 고치고 다시 배포한다. 예전 링크와 이미 잠금을 푼 브라우저가 모두 다시 잠긴다
 - 같은 IP에서 5번 틀리면 10분 동안 맞는 비밀번호도 받지 않는다. 먼저 풀어야 하면 Upstash에서 `portfolio:unlock:failed:<IP>` 키를 지운다
+- 브라우저 콘솔의 `[portfolio-lock]` 경고로 네트워크 실패와 예상 밖의 HTTP 상태를 구분한다. `apps/portfolio-lock/src/utils/unlock.ts`는 비밀번호나 주소를 기록하지 않는다
 - `/portfolio`가 500이면 함수 로그를 본다. `[portfolio]`로 시작하는 줄은 환경 변수나 요청 헤더가 빠진 경우다. `portfolio-lock/dist/index.html`이나 `portfolio/dist/index.html`을 열지 못했다는 `ENOENT`면 배포 빌드에서 잠금 화면이나 포트폴리오 빌드가 빠진 것이다
 
 ## 보안 헤더
 
-`apps/blog/next.config.ts`의 `headers()`가 모든 응답에 Content-Security-Policy를 붙인다. 스크립트와 스타일, iframe은 블로그 자신과 giscus(`https://giscus.app`)만 허용하고 이미지는 블로그 자신과 `data:`, `blob:`만 허용한다. 정적 페이지를 유지하려고 nonce를 쓰지 않아 인라인 스크립트와 스타일은 `'unsafe-inline'`으로 허용한다.
+`apps/blog/next.config.ts`의 `headers()`가 모든 응답에 Content-Security-Policy를 붙인다. 배포 환경에서 스크립트와 스타일은 블로그와 giscus(`https://giscus.app`)에서, iframe은 giscus에서만 불러온다. 이미지는 블로그와 `data:`, `blob:`만 허용한다. 정적 페이지를 유지하려고 nonce를 쓰지 않아 인라인 스크립트와 스타일은 `'unsafe-inline'`으로 허용한다.
 
 다른 출처의 스크립트나 iframe, 이미지, 글꼴을 새로 쓰면 이 목록에 그 출처를 더해야 한다. 더하지 않으면 브라우저가 막고 콘솔에 CSP 위반만 남는다. 글 본문에 다른 사이트의 이미지를 직접 걸어도 같다. Vercel 미리보기 배포의 댓글 도구 모음(`vercel.live`)은 허용 목록에 없어 뜨지 않는다.
 
@@ -79,7 +76,7 @@ SEO 규칙을 어기면 로컬 `pnpm build`도 실패한다. SEO 검사를 통�
 
 최소한 홈과 포스트 상세, 포스트 목록 세 경로를 잰다. 포스트 상세는 이미지가 많은 글로 고른다.
 
-자주 나오는 회귀 신호는 셋이다. 목록 첫 카드의 썸네일을 `loading="eager"` 없이 지연 로딩하면 LCP가 늘어나고, 이미지에 크기를 예약하지 않으면 CLS가 튀고, 무거운 컴포넌트를 정적으로 가져오면 INP가 나빠진다.
+LCP가 늘면 목록 첫 썸네일에 `loading="eager"`가 있는지, CLS가 커지면 이미지 공간을 미리 확보했는지 확인한다. INP가 나빠지면 무거운 컴포넌트를 정적으로 가져오는지 살핀다.
 
 ### 기능
 
@@ -100,10 +97,10 @@ SEO 규칙을 어기면 로컬 `pnpm build`도 실패한다. SEO 검사를 통�
 
 ### 조회수가 안 보일 때
 
-조회수가 실패해도 페이지는 열린다. Redis가 없거나 Redis 호출이 실패하면 조회수가 0으로 보이고 인기 글이 최신순이 된다. `/api/views` 요청 자체가 실패하면 숫자 대신 대시가 뜬다. 급하지 않으므로 Redis 상태와 함수 로그를 확인한 뒤 고친다.
+조회수가 실패해도 페이지는 열린다. Redis가 없거나 Redis 호출이 실패하면 조회수가 0으로 보이고 인기 글이 최신순이 된다. `/api/views` 요청 자체가 실패하면 숫자 대신 대시가 뜬다. 긴급한 장애는 아니므로 Redis 상태와 함수 로그를 확인한 뒤 고친다.
 
 ### 페이지가 열리지 않을 때
 
-빌드 로그와 런타임 로그를 먼저 본다. 런타임에서 콘텐츠 파일을 읽으려다 실패하는 종류의 오류라면 v1.1.1과 같은 유형이다. 그때의 교훈은 오류를 감싸 빈 값을 돌려주지 말라는 것이다. 빈 값을 돌려주면 검색 색인이 오류 없이 비어 버린다. 콘텐츠를 런타임에 읽는 코드가 새로 들어왔는지 찾아 빌드 타임으로 옮긴다.
+빌드 로그와 런타임 로그를 확인한다. 런타임에 콘텐츠 파일을 읽다 실패했다면 파일을 읽는 코드를 빌드 단계로 옮긴다. 오류를 빈 값으로 바꾸면 검색 색인이 비어도 알아차리기 어렵다.
 
-되돌려야 하면 Vercel 대시보드에서 직전 배포를 프로덕션으로 승격한다. 코드를 되돌리는 것보다 빠르다.
+되돌려야 하면 Vercel 대시보드에서 직전 배포를 프로덕션으로 승격한다.

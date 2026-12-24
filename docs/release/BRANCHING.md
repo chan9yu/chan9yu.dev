@@ -52,7 +52,7 @@ Lefthook은 커밋할 파일에 따라 검사 명령을 고른다. 자바스크�
 
 ## 병합
 
-squash 병합을 쓰지 않는다. merge commit이나 rebase merge만 쓴다. `gh pr merge`에는 `--merge`나 `--rebase`를 붙인다.
+merge commit이나 rebase merge만 쓴다. `gh pr merge`에는 `--merge`나 `--rebase`를 붙인다.
 
 squash로 병합하면 개별 커밋 이력이 사라져 `git log`와 `git blame`으로 변경 이유를 추적하기 어렵다. 다음 PR에서 같은 충돌을 다시 풀어야 할 수도 있다.
 

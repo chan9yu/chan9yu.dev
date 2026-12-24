@@ -161,7 +161,7 @@ WCAG 2.2의 AA를 기준으로 삼는다. WCAG 3.0은 2030년 이후 완료 전�
 
 블로그의 디자인 토큰에 맞춰 컴포넌트를 직접 만든다. shadcn/ui와 Radix는 쓰지 않는다.
 
-의존성에 `radix-ui`와 `class-variance-authority`, `sonner`, `tw-animate-css`, `shadcn`이 없다. 공용 컴포넌트의 변형은 `tailwind-variants`의 `tv`로 정의하고 클래스 병합에는 `cn`을 쓴다.
+공용 컴포넌트의 변형은 `tailwind-variants`의 `tv`로 정의하고 클래스 병합에는 `cn`을 쓴다.
 
 ### 계층
 
@@ -177,35 +177,33 @@ WCAG 2.2의 AA를 기준으로 삼는다. WCAG 3.0은 2030년 이후 완료 전�
 
 앱이 함께 쓰는 부품은 `@dev-blog/ui`에서 가져온다. 블로그 안에서 여러 기능이 쓰는 부품은 `src/shared/components/`에, 포스트 기능에서만 쓰는 부품은 `src/features/posts/components/`에 둔다.
 
-| 위치        | 부품                                   | 쓰임                                                                                 |
-| ----------- | -------------------------------------- | ------------------------------------------------------------------------------------ |
-| 공용 패키지 | Button, IconButton                     | 동작을 실행한다. 버튼 모양의 링크는 Button에 as를 준다                               |
-| 공용 패키지 | Dialog, Drawer                         | 네이티브 dialog의 showModal 위에 초점 순환과 복원, 스크롤 잠금, 방향별 전환을 더한다 |
-| 공용 패키지 | Input                                  | 검색어나 비밀번호를 입력한다                                                         |
-| 공용 패키지 | Badge, Tag                             | 상태와 주제를 표시한다                                                               |
-| 공용 패키지 | ProgressBar, Spinner, Skeleton         | 진행률이나 로딩 상태를 표시한다                                                      |
-| 공용 패키지 | Toast, Tooltip                         | 동작 결과나 보충 설명을 알린다                                                       |
-| 블로그 공용 | TagChip                                | Tag로 주제를 표시한다                                                                |
-| 블로그 공용 | Container                              | 본문 폭과 여백을 정한다                                                              |
-| 레이아웃    | NavLink, NavigationHint, ThemeSwitcher | 현재 경로와 이동 상태를 표시하고 화면 모드를 바꾼다                                  |
-| 블로그 공용 | SidebarTitle, EmptyState               | 보조 영역 제목과 빈 화면을 그린다                                                    |
-| 블로그 공용 | FloatingActionButton                   | 목차 열기와 맨 위로 이동에 쓰는 버튼이다                                             |
-| 블로그 공용 | SocialLinks, ScrollToTop               | 소셜 링크와 맨 위로 이동하는 동작을 맡는다                                           |
-| 포스트      | SectionTitle                           | 최근 글과 관련 글의 절 제목을 그린다                                                 |
-| 포스트      | SegmentedControl, RailItem             | 글 목록의 보기 방식과 태그를 고른다                                                  |
+| 위치        | 부품                                   | 쓰임                                                                                          |
+| ----------- | -------------------------------------- | --------------------------------------------------------------------------------------------- |
+| 공용 패키지 | Button, IconButton                     | 동작을 실행한다. 버튼 모양의 링크는 Button에 as를 준다                                        |
+| 공용 패키지 | Dialog, Drawer, DialogTitle            | DialogTitle이 대화상자 이름을 연결한다. 초점 순환과 복원, 스크롤 잠금, 방향별 전환을 지원한다 |
+| 공용 패키지 | Input                                  | 검색어나 비밀번호를 입력한다                                                                  |
+| 공용 패키지 | Badge, Tag                             | 상태와 주제를 표시한다                                                                        |
+| 공용 패키지 | ProgressBar, Spinner, Skeleton         | 진행률이나 로딩 상태를 표시한다                                                               |
+| 공용 패키지 | Toast, Tooltip                         | 동작 결과나 보충 설명을 알린다                                                                |
+| 블로그 공용 | TagChip                                | Tag로 주제를 표시한다                                                                         |
+| 블로그 공용 | Container                              | 본문 폭과 여백을 정한다                                                                       |
+| 레이아웃    | NavLink, NavigationHint, ThemeSwitcher | 현재 경로와 이동 상태를 표시하고 화면 모드를 바꾼다                                           |
+| 블로그 공용 | SidebarTitle, EmptyState               | 보조 영역 제목과 빈 화면을 그린다                                                             |
+| 블로그 공용 | FloatingActionButton                   | 목차 열기와 맨 위로 이동에 쓰는 버튼이다                                                      |
+| 블로그 공용 | SocialLinks, ScrollToTop               | 소셜 링크와 맨 위로 이동하는 동작을 맡는다                                                    |
+| 포스트      | SectionTitle                           | 최근 글과 관련 글의 절 제목을 그린다                                                          |
+| 포스트      | SegmentedControl, RailItem             | 보기 방식은 `SegmentedControlOption`을 자식으로 넣어 고른다. RailItem은 태그를 고른다         |
 
 레이아웃 부품은 `src/features/layout/components/`에 둔다. 공용 부품의 속성과 예시는 [UI 패키지](../../packages/ui/README.md)에서 확인한다.
 
 ### 직접 만들 때 빠뜨리기 쉬운 것
 
-라이브러리가 대신 해주던 것의 목록이다. 대화상자 계열을 직접 만들 때 하나라도 빠뜨리면 키보드와 보조 기술 사용자가 그 대화상자를 쓰지 못한다.
-
-- 열리면 포커스를 안으로 옮기고 Tab이 밖으로 나가지 않게 가둔다
-- 닫으면 열기 전 눌렀던 버튼으로 포커스를 되돌린다
-- 대화상자 역할과 모달 의미를 보조 기술에 전달한다. 네이티브 dialog의 showModal이 이것을 맡고, 제목은 `aria-labelledby`로 연결한다
+- 대화상자를 열면 초점을 안으로 옮기고 Tab으로 내부를 순환한다
+- 닫으면 열었던 버튼으로 초점을 돌린다. 다른 요소로 보내려면 `finalFocusRef`를 준다
+- `showModal()`로 대화상자 역할과 모달 상태를 보조 기술에 알린다. `Dialog`는 `DialogTitle`을 `aria-labelledby`로 연결한다
 - ESC로 닫는다. 여러 겹이 열려 있으면 맨 위 하나만 닫힌다
 - 열려 있는 동안 뒤 배경이 스크롤되지 않게 한다. 잠글 때 스크롤바 폭만큼 여백을 보정해 화면이 튀지 않게 한다
-- 바깥 클릭으로 닫되 눌러서 안에서 시작한 드래그가 밖에서 끝난 경우는 닫지 않는다
+- 바깥을 클릭하면 닫는다. 안에서 시작한 드래그를 밖에서 끝내면 닫지 않는다
 - 뒤 배경의 요소를 보조 기술에서 감춘다
 
 공용 부품은 Vitest로 검사하고 블로그의 키보드 조작과 초점 이동은 Playwright로 확인한다.
