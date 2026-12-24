@@ -15,7 +15,7 @@ export function TagCard({ tag, slug, count }: TagCardProps) {
 		<Link
 			href={`/tags/${encodeURIComponent(slug)}`}
 			className={cn(
-				"flex min-h-21 flex-col gap-1.5 p-4",
+				"group flex min-h-21 flex-col gap-1.5 p-4",
 				"rounded-16 border border-border-subtle bg-bg-default",
 				"transition-colors hover:border-border-strong focus-visible:control-focus"
 			)}
@@ -23,7 +23,13 @@ export function TagCard({ tag, slug, count }: TagCardProps) {
 			<span className="flex items-center gap-2">
 				<Hash className="size-3.5 shrink-0 text-accent-default" aria-hidden />
 				<span className="min-w-0 truncate text-label-md text-text-primary">{formatLocalizedSlug(tag)}</span>
-				<ChevronRight className="ml-auto size-3.5 shrink-0 text-text-tertiary" aria-hidden />
+				<ChevronRight
+					className={cn(
+						"ml-auto size-3.5 shrink-0 text-text-tertiary",
+						"transition-transform motion-safe:group-hover:translate-x-1"
+					)}
+					aria-hidden
+				/>
 			</span>
 			<span className="text-caption-md text-text-tertiary tabular-nums">{count}개의 글</span>
 		</Link>
