@@ -216,6 +216,24 @@
 	outline-offset: 2px;
 }
 
+/* 버튼이 줄면 가장자리에서 누른 포인터가 버튼 밖에 놓여 뗄 때 click이 나지 않는다.
+   ::before로 누르는 영역을 줄기 전 크기만큼 되돌린다 */
+@utility control-press {
+	@media (prefers-reduced-motion: no-preference) {
+		position: relative;
+
+		&:active {
+			scale: 0.98;
+		}
+
+		&:active::before {
+			content: "";
+			position: absolute;
+			inset: -1.1%;
+		}
+	}
+}
+
 @utility control-focus-inset {
 	outline: 2px solid var(--color-focus-ring);
 	outline-offset: -2px;
