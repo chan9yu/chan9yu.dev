@@ -11,8 +11,7 @@ export function HomeHero() {
 			</h1>
 
 			<p className="max-w-160 text-lead-md text-text-primary">
-				사용자가 실제로 겪는 경험을 책임지는 개발자입니다.
-				<br />
+				사용자가 실제로 겪는 경험을 책임지는 개발자입니다. <br className="max-md:hidden" />
 				코드는 AI와 함께 쓰고, 무엇을 만들지와 화면이 쓰기 편한지는 직접 판단합니다.
 			</p>
 

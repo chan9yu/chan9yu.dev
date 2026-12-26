@@ -22,7 +22,14 @@ export function TagCard({ tag, slug, count }: TagCardProps) {
 		>
 			<span className="flex items-center gap-2">
 				<Hash className="size-3.5 shrink-0 text-accent-default" aria-hidden />
-				<span className="min-w-0 truncate text-label-md text-text-primary">{formatLocalizedSlug(tag)}</span>
+				<span
+					className={cn(
+						"min-w-0 truncate text-label-md text-text-primary",
+						"transition-colors group-hover:text-accent-default"
+					)}
+				>
+					{formatLocalizedSlug(tag)}
+				</span>
 				<ChevronRight
 					className={cn(
 						"ml-auto size-3.5 shrink-0 text-text-tertiary",

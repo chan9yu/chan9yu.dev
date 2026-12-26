@@ -14,7 +14,7 @@ export function PostNavigationLink({ direction, post }: PostNavigationLinkProps)
 		<Link
 			href={`/posts/${post.slug}`}
 			className={cn(
-				"flex flex-col gap-2 rounded-16 border border-border-subtle bg-bg-default p-4.5",
+				"group flex flex-col gap-2 rounded-16 border border-border-subtle bg-bg-default p-4.5",
 				"transition-colors hover:border-border-strong focus-visible:control-focus",
 				isNext && "items-end text-right"
 			)}
@@ -24,7 +24,14 @@ export function PostNavigationLink({ direction, post }: PostNavigationLinkProps)
 				{isNext ? "다음 글" : "이전 글"}
 				{isNext && <ArrowRight className="size-3.5" aria-hidden />}
 			</span>
-			<span className="line-clamp-2 text-label-md text-balance break-keep text-text-primary">{post.title}</span>
+			<span
+				className={cn(
+					"line-clamp-2 text-label-md text-balance break-keep text-text-primary",
+					"transition-colors group-hover:text-accent-default"
+				)}
+			>
+				{post.title}
+			</span>
 		</Link>
 	);
 }
