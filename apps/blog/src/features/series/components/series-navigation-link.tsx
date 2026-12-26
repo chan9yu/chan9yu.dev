@@ -35,7 +35,7 @@ export function SeriesNavigationLink({ direction, post }: SeriesNavigationLinkPr
 		<Link
 			href={`/posts/${post.slug}`}
 			className={cn(
-				"flex flex-1 flex-col gap-1 rounded-12 border border-border-subtle bg-bg-default p-3",
+				"group flex flex-1 flex-col gap-1 rounded-12 border border-border-subtle bg-bg-default p-3",
 				isNext && "items-end text-right",
 				"transition-colors hover:border-border-strong focus-visible:control-focus"
 			)}
@@ -45,7 +45,14 @@ export function SeriesNavigationLink({ direction, post }: SeriesNavigationLinkPr
 				{isNext ? "다음 글" : "이전 글"}
 				{isNext && <ArrowRight className="size-3" aria-hidden />}
 			</span>
-			<span className="line-clamp-1 text-label-md text-text-primary">{post.title}</span>
+			<span
+				className={cn(
+					"line-clamp-1 text-label-md text-text-primary",
+					"transition-colors group-hover:text-accent-default"
+				)}
+			>
+				{post.title}
+			</span>
 		</Link>
 	);
 }

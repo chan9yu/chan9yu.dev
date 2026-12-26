@@ -31,7 +31,14 @@ export function PostCard({ post, isEager = false }: PostCardProps) {
 				sizes="(max-width: 480px) 100vw, (max-width: 1024px) 50vw, 33vw"
 			/>
 			<div className="flex flex-1 flex-col gap-2 p-4.5">
-				<h3 className="line-clamp-2 text-body-strong text-pretty text-text-primary">{post.title}</h3>
+				<h3
+					className={cn(
+						"line-clamp-2 text-body-strong text-pretty text-text-primary",
+						"transition-colors group-hover:text-accent-default"
+					)}
+				>
+					{post.title}
+				</h3>
 				<time className="text-caption-md text-text-tertiary tabular-nums" dateTime={post.date}>
 					{formatDate(post.date)}
 				</time>

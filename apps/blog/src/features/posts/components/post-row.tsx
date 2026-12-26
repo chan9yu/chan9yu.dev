@@ -34,7 +34,14 @@ export function PostRow({ post, isEager = false }: PostRowProps) {
 			/>
 
 			<div className="flex min-w-0 flex-col gap-2">
-				<h3 className="line-clamp-2 text-body-strong text-pretty text-text-primary">{post.title}</h3>
+				<h3
+					className={cn(
+						"line-clamp-2 text-body-strong text-pretty text-text-primary",
+						"transition-colors group-hover:text-accent-default"
+					)}
+				>
+					{post.title}
+				</h3>
 				<time className="text-caption-md text-text-tertiary tabular-nums" dateTime={post.date}>
 					{formatDate(post.date)}
 				</time>
