@@ -1,4 +1,5 @@
 import { Button } from "@chan9yu/ui";
+import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -58,9 +59,13 @@ export default async function HomePage() {
 							title="최근 포스트"
 							titleId="recent-posts-title"
 							footer={
-								<div className="grid">
+								<div className="group grid">
 									<Button as={Link} href="/posts" kind="gray">
 										전체 포스트 보기
+										<ArrowRight
+											className="size-4.5 transition-transform duration-base motion-safe:group-hover:translate-x-1"
+											aria-hidden
+										/>
 									</Button>
 								</div>
 							}
