@@ -1,4 +1,4 @@
-import { Button } from "@chan9yu/ui";
+import { Button, cn } from "@chan9yu/ui";
 import type { ReactNode } from "react";
 
 type SocialLinksProps = {
@@ -21,22 +21,29 @@ export function SocialLinks({ items, size = "default" }: SocialLinksProps) {
 				const shouldOpenInNewTab = isExternal || item.shouldOpenInNewTab;
 
 				return (
-					<li key={item.href} className="group transition-transform duration-base motion-safe:hover:scale-105">
-						<Button
-							as="a"
-							href={item.href}
-							target={shouldOpenInNewTab ? "_blank" : undefined}
-							rel={shouldOpenInNewTab ? "noopener noreferrer" : undefined}
-							kind="gray"
-							size={buttonSize}
-							leadingIcon={
-								<span className="inline-flex transition-transform duration-base motion-safe:group-hover:rotate-12">
-									{item.icon}
-								</span>
-							}
+					<li key={item.href} className="group">
+						<div
+							className={cn(
+								"flex rounded-full transition duration-base group-hover:shadow-md",
+								"motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:scale-105"
+							)}
 						>
-							{item.label}
-						</Button>
+							<Button
+								as="a"
+								href={item.href}
+								target={shouldOpenInNewTab ? "_blank" : undefined}
+								rel={shouldOpenInNewTab ? "noopener noreferrer" : undefined}
+								kind="gray"
+								size={buttonSize}
+								leadingIcon={
+									<span className="inline-flex transition-transform duration-base motion-safe:group-hover:rotate-12">
+										{item.icon}
+									</span>
+								}
+							>
+								{item.label}
+							</Button>
+						</div>
 					</li>
 				);
 			})}

@@ -62,6 +62,23 @@
 	animation-fill-mode: forwards, none;
 }
 
+@keyframes scroll-border-in {
+	to {
+		border-color: var(--color-border-subtle);
+	}
+}
+
+@supports (animation-timeline: scroll()) {
+	@media (prefers-reduced-motion: no-preference) {
+		[data-scroll-border] {
+			border-color: transparent;
+			animation: scroll-border-in 1ms linear both;
+			animation-timeline: scroll(root block);
+			animation-range: 1px 80px;
+		}
+	}
+}
+
 @view-transition {
 	navigation: auto;
 }

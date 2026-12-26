@@ -43,7 +43,14 @@ export function SeriesPostRow({ order, slug, title, description, date, thumbnail
 					className="lg:aspect-auto lg:h-full"
 				/>
 				<div className="flex min-w-0 flex-col gap-1.5">
-					<h2 className="line-clamp-2 text-body-strong text-text-primary">{title}</h2>
+					<h2
+						className={cn(
+							"line-clamp-2 text-body-strong text-text-primary",
+							"transition-colors group-hover:text-accent-default"
+						)}
+					>
+						{title}
+					</h2>
 					<p className="line-clamp-2 text-small-md text-text-secondary">{description}</p>
 					<time
 						className="inline-flex items-center gap-1.5 pt-1 text-caption-md text-text-tertiary tabular-nums"

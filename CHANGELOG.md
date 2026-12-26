@@ -5,6 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.1] - 2026-12-26
+
+새 디자인으로 다시 만들면서 빠진 hover 움직임을 되살리고 포트폴리오와 Storybook으로 가는 버튼을 더했다. 일부는 2026-12-24에 버전을 올리지 않고 먼저 배포했다.
+
+### Added
+
+- 홈 인사말과 About 프로필에 Portfolio 버튼을 두었다. 새 창에서 `/portfolio`를 열고 잠금 화면이 비밀번호를 묻는다. 전에는 블로그 화면에 링크가 없어 주소를 아는 사람만 들어갈 수 있었다.
+- About 프로필과 소개 본문에 [Storybook](https://chan9yu.github.io/chan9yu.dev/) 링크를 두었다.
+
+### Changed
+
+- 홈의 저자 소개는 화면 폭 768px부터, 블로그 소개는 보이는 모든 폭에서 문장마다 줄을 바꾼다. 전에는 문장 가운데에서 줄이 넘어갔다.
+- Vercel의 빌드와 함수가 Node.js 26에서 돈다. 저장소는 1.4.0부터 26을 썼는데 Vercel 프로젝트 설정이 22로 남아 있었다.
+
+### Fixed
+
+- 1.4.0에서 빠진 hover 움직임을 되살렸다. 모션 줄이기를 켠 기기에서는 크기와 위치가 바뀌지 않는다.
+  - 소셜 버튼이 커지면서 위로 떠오르고 아이콘이 기운다.
+  - 인기 글과 인기 시리즈의 왼쪽에 화살표가 나타나고 글자가 오른쪽으로 움직인다.
+  - 포스트 카드와 포스트 행, 시리즈 상세 항목의 썸네일이 커지고 제목이 강조색으로 바뀐다. 이전 글과 다음 글, 시리즈 이동 카드도 제목이 강조색으로 바뀐다.
+  - 태그 카드의 태그 이름이 강조색으로 바뀌고 화살표가 움직인다. 홈의 "전체 포스트 보기"에도 움직이는 화살표가 있다.
+- 버튼을 누르는 동안 살짝 줄어든다. 공용 `Button`을 고쳐서 포트폴리오의 버튼도 같다.
+- 헤더 아래 구분선이 페이지 맨 위에서는 보이지 않고 스크롤하면 나타난다.
+
 ## [1.4.0] - 2026-12-24
 
 1.3.1 뒤로 버전을 올리지 않고 배포한 변경과 2026-12-24에 병합한 Turborepo 전환을 함께 기록한다. 저장소를 pnpm 워크스페이스로 바꿔 포트폴리오와 공용 패키지 둘을 더했고 블로그 화면을 새 디자인으로 다시 구현했다.
@@ -225,7 +249,8 @@ v1.3.0 전면 재작성과 그 위의 기술 SEO 개선, 문서 정비다.
 - 검색 노출을 위해 페이지마다 메타데이터와 구조화 데이터를 넣고 sitemap과 RSS, robots.txt를 자동으로 만든다. 공유 카드 이미지도 글마다 자동 생성한다.
 - 키보드만으로 전체를 쓸 수 있다. 본문 바로가기 링크와 초점 이동을 갖췄고 접근성 검사에서 심각한 문제가 없다.
 
-[Unreleased]: https://github.com/chan9yu/chan9yu.dev/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/chan9yu/chan9yu.dev/compare/v1.4.1...HEAD
+[1.4.1]: https://github.com/chan9yu/chan9yu.dev/releases/tag/v1.4.1
 [1.4.0]: https://github.com/chan9yu/chan9yu.dev/releases/tag/v1.4.0
 [1.3.1]: https://github.com/chan9yu/chan9yu.dev/releases/tag/v1.3.1
 [1.3.0]: https://github.com/chan9yu/chan9yu.dev/releases/tag/v1.3.0

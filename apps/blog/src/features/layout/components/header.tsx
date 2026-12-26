@@ -16,6 +16,7 @@ type HeaderProps = {
 export function Header({ searchSlot }: HeaderProps) {
 	return (
 		<header
+			data-scroll-border
 			className={cn(
 				"sticky top-0 z-sticky",
 				"border-b border-border-subtle bg-bg-default",

@@ -9,7 +9,7 @@ const button = tv({
 	slots: {
 		root: [
 			"inline-flex shrink-0 items-center justify-center rounded-full whitespace-nowrap",
-			"cursor-pointer transition-colors focus-visible:control-focus active:opacity-70",
+			"control-press cursor-pointer transition focus-visible:control-focus active:opacity-70",
 			"disabled:pointer-events-none disabled:opacity-35",
 			"aria-disabled:pointer-events-none aria-disabled:opacity-35"
 		],
