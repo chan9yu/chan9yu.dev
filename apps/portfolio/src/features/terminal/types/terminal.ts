@@ -37,6 +37,7 @@ type NavigateAction = {
 type HrefAction = {
 	kind: "href";
 	href: string;
+	newTab?: boolean;
 };
 
 type CloseAction = {

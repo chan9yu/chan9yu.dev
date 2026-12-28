@@ -37,7 +37,11 @@ export function Terminal({ documents }: TerminalProps) {
 				void navigate(action.to);
 				break;
 			case "href":
-				window.location.assign(action.href);
+				if (action.newTab) {
+					window.open(action.href, "_blank", "noreferrer");
+				} else {
+					window.location.assign(action.href);
+				}
 				break;
 			case "close":
 				appWindow.close();

@@ -1,7 +1,10 @@
 import { ReadmeWidget } from "../../features/readme/components/readme-widget";
+import { SideShortcuts } from "../../features/side-projects/components/side-shortcuts";
+import { FeaturedProjectList } from "../../features/work/components/featured-project-list";
 import { HomeWidgetProjectLinks } from "../../features/work/components/home-widget-project-links";
 import { ProductWidget } from "../../features/work/components/product-widget";
 import { REMOTE_VIEW, REMOTE_VS } from "../../features/work/content/products";
+import { resumeUrl } from "../../shared/lib/resume";
 import type { DesktopLayout, HomeLayout, Launcher } from "../../shared/types/layout";
 
 const LAUNCHERS = {
@@ -49,13 +52,12 @@ const LAUNCHERS = {
 		label: "블로그",
 		icon: "blog",
 		target: { kind: "external", href: "/", newTab: true }
-	},
-	resume: {
-		label: "이력서",
-		icon: "pdf",
-		target: { kind: "unavailable" }
 	}
 } as const satisfies Record<string, Launcher>;
+
+const resumeLinks: Launcher[] = resumeUrl
+	? [{ label: "이력서", icon: "pdf", target: { kind: "external", href: resumeUrl, newTab: true } }]
+	: [];
 
 export const desktopLayout: DesktopLayout = {
 	menuBar: [LAUNCHERS.work, LAUNCHERS.sideProjects, LAUNCHERS.posts, LAUNCHERS.about],
@@ -67,21 +69,34 @@ export const desktopLayout: DesktopLayout = {
 		{ label: "README.md", icon: "doc", target: { kind: "route", to: "/" } },
 		{ label: "RemoteVS", icon: "folder-remotevs", target: { kind: "route", to: "/work/remotevs" } },
 		{ label: "Remote View", icon: "folder-remote-view", target: { kind: "route", to: "/work/remote-view" } },
-		{ label: "이력서.pdf", icon: "pdf", target: { kind: "unavailable" } }
+		...resumeLinks.map((link) => ({ ...link, label: "이력서.pdf" }))
 	]
 };
 
-const HOME_APPS = [LAUNCHERS.sideProjects, LAUNCHERS.posts, LAUNCHERS.github, LAUNCHERS.linkedin, LAUNCHERS.blog];
-const HOME_DOCK = [LAUNCHERS.work, LAUNCHERS.about, LAUNCHERS.mail, LAUNCHERS.resume];
+const HOME_APPS = [LAUNCHERS.posts, LAUNCHERS.github, LAUNCHERS.linkedin, LAUNCHERS.blog];
+const HOME_DOCK = [LAUNCHERS.work, LAUNCHERS.about, LAUNCHERS.mail, ...resumeLinks];
 
 function createHomeLayout(readmeSize: "medium" | "large"): HomeLayout {
 	return {
+		shortcuts: readmeSize === "medium" && <SideShortcuts />,
 		widgets: [
 			{
 				id: "readme",
 				size: readmeSize,
 				label: "README",
-				content: <ReadmeWidget size={readmeSize} projects={<HomeWidgetProjectLinks />} />
+				content: (
+					<ReadmeWidget
+						size={readmeSize}
+						projects={
+							<>
+								<HomeWidgetProjectLinks />
+								<div className="mt-2 border-t border-border-subtle pt-2">
+									<SideShortcuts />
+								</div>
+							</>
+						}
+					/>
+				)
 			},
 			{ id: "remotevs", size: "small", label: "RemoteVS", content: <ProductWidget product={REMOTE_VS} /> },
 			{ id: "remote-view", size: "small", label: "Remote View", content: <ProductWidget product={REMOTE_VIEW} /> }
@@ -92,4 +107,14 @@ function createHomeLayout(readmeSize: "medium" | "large"): HomeLayout {
 }
 
 export const mobileHome = createHomeLayout("medium");
-export const tabletHome = createHomeLayout("large");
+export const tabletHome: HomeLayout = {
+	...createHomeLayout("large"),
+	apps: [LAUNCHERS.sideProjects, ...HOME_APPS],
+	previews: {
+		work: (
+			<div className="p-5 break-keep">
+				<FeaturedProjectList />
+			</div>
+		)
+	}
+};

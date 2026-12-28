@@ -18,11 +18,7 @@ type ExternalTarget = {
 	newTab: boolean;
 };
 
-type UnavailableTarget = {
-	kind: "unavailable";
-};
-
-export type LaunchTarget = RouteTarget | WindowTarget | ExternalTarget | UnavailableTarget;
+export type LaunchTarget = RouteTarget | WindowTarget | ExternalTarget;
 
 export type MenuItem = {
 	label: string;
@@ -50,6 +46,8 @@ export type DesktopLayout = {
 
 export type HomeLayout = {
 	widgets: readonly WidgetSlot[];
+	shortcuts: ReactNode;
+	previews?: Readonly<Record<string, ReactNode>>;
 	apps: readonly Launcher[];
 	dock: readonly Launcher[];
 };

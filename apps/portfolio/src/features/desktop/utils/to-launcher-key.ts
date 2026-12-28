@@ -7,7 +7,6 @@ export function toLauncherKey(launcher: Launcher) {
 		case "window":
 			return launcher.target.appId;
 		case "external":
-		case "unavailable":
 			return null;
 	}
 }

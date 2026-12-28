@@ -21,7 +21,7 @@ export function useDesktopShortcuts({
 	onCloseWindow
 }: DesktopShortcuts) {
 	const handleDocumentKeyDown = useEffectEvent((event: KeyboardEvent) => {
-		if (event.isComposing) {
+		if (event.isComposing || document.querySelector("[data-dialog][open]")) {
 			return;
 		}
 

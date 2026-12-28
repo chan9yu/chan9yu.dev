@@ -27,18 +27,22 @@ export function HomeScreen({ layout, formFactor, searchPath }: HomeScreenProps) 
 				<h1 className="sr-only">홈</h1>
 				<div
 					className={cn(
-						"grid justify-between",
-						isTablet ? "grid-home-tablet gap-y-6 px-12 pt-6" : "grid-home-mobile gap-y-4.5 px-6 pt-2.5"
+						"grid home-focus-margin auto-rows-max justify-between pb-2",
+						isTablet ? "grid-home-tablet gap-y-6 px-12 pt-6" : "grid-home-mobile gap-y-3 px-6 pt-2"
 					)}
 				>
 					{layout.widgets.map((slot) => (
 						<HomeWidget key={slot.id} slot={slot} />
 					))}
+					{layout.shortcuts && (
+						<div className="col-span-full rounded-16 bg-bg-default px-3 py-2">{layout.shortcuts}</div>
+					)}
 					{layout.apps.map((app) => (
 						<HomeApp key={app.label} app={app} iconSize={isTablet ? 64 : 60} />
 					))}
 				</div>
-				<div className="sticky bottom-0 mt-auto flex flex-col items-center pt-8">
+				<div className="sticky bottom-0 isolate mt-auto flex shrink-0 flex-col items-center bg-desktop-bg pt-2">
+					<div aria-hidden className="absolute inset-0 -z-10 bg-home-cells" />
 					<div className="flex w-full flex-col items-center gap-3 px-4">
 						<Link
 							to={searchPath}
@@ -55,7 +59,7 @@ export function HomeScreen({ layout, formFactor, searchPath }: HomeScreenProps) 
 							aria-label="독"
 							className={cn(
 								"flex rounded-32 border border-dock-edge bg-dock-glass py-3.5 shadow-dock backdrop-blur-md",
-								isTablet ? "gap-11 px-6.5" : "w-full justify-between px-7"
+								isTablet ? "gap-11 px-6.5" : "w-full justify-between px-5"
 							)}
 						>
 							{layout.dock.map((item) => (

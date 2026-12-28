@@ -55,11 +55,5 @@ export function LaunchControl({
 					{children}
 				</a>
 			);
-		case "unavailable":
-			return (
-				<button type="button" disabled aria-label={label} className={className}>
-					{children}
-				</button>
-			);
 	}
 }

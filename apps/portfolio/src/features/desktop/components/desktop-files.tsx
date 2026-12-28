@@ -20,10 +20,7 @@ export function DesktopFiles({ files, toRouteHref, onOpenWindow }: DesktopFilesP
 						target={file.target}
 						toRouteHref={toRouteHref}
 						onOpenWindow={onOpenWindow}
-						className={cn(
-							"group flex h-26.5 w-26 flex-col items-center gap-1.5",
-							"cursor-pointer outline-none disabled:cursor-default"
-						)}
+						className={cn("group flex h-26.5 w-26 flex-col items-center gap-1.5", "cursor-pointer outline-none")}
 					>
 						<span
 							data-file-icon={file.target.kind === "route" ? file.target.to : undefined}
@@ -34,12 +31,7 @@ export function DesktopFiles({ files, toRouteHref, onOpenWindow }: DesktopFilesP
 						>
 							<AppIcon name={file.icon} size={64} />
 						</span>
-						<span
-							className={cn(
-								"rounded-6 px-1.5 py-px text-center text-caption-md text-desktop-text",
-								file.target.kind !== "unavailable" && "group-hover:bg-bg-default"
-							)}
-						>
+						<span className="rounded-6 px-1.5 py-px text-center text-caption-md text-desktop-text group-hover:bg-bg-default">
 							{file.label}
 						</span>
 					</LaunchControl>

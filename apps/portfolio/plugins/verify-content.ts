@@ -15,6 +15,11 @@ export function verifyContent(createConfig: () => InlineConfig): Plugin {
 			for (const file of globSync("src/features/*/content/*.ts", { cwd: APP_ROOT })) {
 				await runnerImport(resolve(APP_ROOT, file), createConfig());
 			}
+			await runnerImport(resolve(APP_ROOT, "src/app/validation/verify-documents.tsx"), {
+				...createConfig(),
+				// 개발 모드로 변환한 MDX는 React 운영 빌드에 없는 jsxDEV를 호출한다
+				mode: "production"
+			});
 		}
 	};
 }

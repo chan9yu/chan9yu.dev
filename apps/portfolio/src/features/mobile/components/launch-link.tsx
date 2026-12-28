@@ -29,15 +29,7 @@ export function LaunchLink({ launch, label, className, children }: LaunchLinkPro
 					{children}
 				</a>
 			);
-		case "unavailable":
-			return (
-				<button type="button" disabled aria-label={label} className={className}>
-					{children}
-				</button>
-			);
 		case "window":
-			throw new Error(
-				`모바일 홈은 주소 없는 창(${launch.appId})을 열 수 없다. 홈 배치 목록은 route, external, unavailable만 쓴다`
-			);
+			throw new Error(`모바일 홈은 주소 없는 창(${launch.appId})을 열 수 없다. 홈 배치 목록은 route와 external만 쓴다`);
 	}
 }

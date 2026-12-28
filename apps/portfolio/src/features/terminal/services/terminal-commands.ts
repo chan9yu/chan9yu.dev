@@ -1,4 +1,5 @@
 import { profile } from "../../../shared/lib/profile";
+import { resumeUrl } from "../../../shared/lib/resume";
 import type { CommandAction, CommandResult, LineTone, TerminalDocument } from "../types/terminal";
 import { JumpGameService } from "./jump-game-service";
 import { SnakeGameService } from "./snake-game-service";
@@ -47,6 +48,19 @@ function openDocument(name: string, documents: readonly TerminalDocument[]): Com
 	};
 }
 
+function resumeCommands(href: string | undefined): TerminalCommand[] {
+	if (!href) {
+		return [];
+	}
+	return [
+		{
+			name: "resume",
+			description: "이력서 PDF 새 탭에서 열기",
+			run: () => ({ output: null, action: { kind: "href", href, newTab: true } })
+		}
+	];
+}
+
 export const TERMINAL_COMMANDS: readonly TerminalCommand[] = [
 	{
 		name: "help",
@@ -71,11 +85,7 @@ export const TERMINAL_COMMANDS: readonly TerminalCommand[] = [
 		isShortcut: true,
 		run: () => ({ output: { kind: "whoami" } })
 	},
-	{
-		name: "resume",
-		description: "이력서 PDF 받기",
-		run: () => createLineResult("dim", "resume: 이력서 PDF가 아직 없습니다")
-	},
+	...resumeCommands(resumeUrl),
 	{
 		name: "mail",
 		description: "메일 보내기",

@@ -31,7 +31,15 @@ export function MobileScreen({ apps, active, home, formFactor, isHome, listApp, 
 		};
 		const detail = listApp === active.app ? null : active;
 
-		return <SplitScreen list={list} detail={detail} params={active.params} searchPath={searchPath} />;
+		return (
+			<SplitScreen
+				preview={home.previews?.[listApp.id]}
+				list={list}
+				detail={detail}
+				params={active.params}
+				searchPath={searchPath}
+			/>
+		);
 	}
 
 	return <AppScreen active={active} back={back} searchPath={searchPath} />;
