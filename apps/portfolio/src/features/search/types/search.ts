@@ -14,6 +14,7 @@ export type SearchItem = {
 	group: string;
 	title: string;
 	detail?: string;
+	keywords?: string;
 	target: SearchTarget;
 };
 

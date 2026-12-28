@@ -6,7 +6,7 @@ import type { SearchItem } from "../types/search";
 import { groupResults } from "../utils/search-results";
 
 function matchesQuery(item: SearchItem, normalizedQuery: string) {
-	return [item.title, item.detail].join(" ").toLowerCase().includes(normalizedQuery);
+	return [item.title, item.detail, item.keywords].join(" ").toLowerCase().includes(normalizedQuery);
 }
 
 export function useSearchCombobox(items: readonly SearchItem[], isScreen: boolean) {
