@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+import { useMotionAllowed } from "../../../shared/hooks/use-motion-allowed";
 import type { ActiveApp, PortfolioApp } from "../../../shared/types/app";
 import { INTRO_STORAGE_KEY } from "../constants/desktop-shell";
 import type { CreateWindowSeed, WindowEntry } from "../types/window";
@@ -9,7 +10,6 @@ import { useDesktopSearch } from "./use-desktop-search";
 import { useDesktopShortcuts } from "./use-desktop-shortcuts";
 import { useDockPinned } from "./use-dock-pinned";
 import { useLaunchPoint } from "./use-launch-point";
-import { useMotionAllowed } from "./use-motion-allowed";
 import { usePendingFocus } from "./use-pending-focus";
 import { useViewport } from "./use-viewport";
 import { useWindowCommands } from "./use-window-commands";

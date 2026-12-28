@@ -2,7 +2,7 @@ import { useColorScheme } from "@chan9yu/ui";
 import type { PointerEvent } from "react";
 import { useEffect, useEffectEvent, useRef } from "react";
 
-import { useMotionAllowed } from "../hooks/use-motion-allowed";
+import { useMotionAllowed } from "../../../shared/hooks/use-motion-allowed";
 import { useViewport } from "../hooks/use-viewport";
 import { WallpaperService } from "../services/wallpaper-service";
 import { readPalette } from "../utils/wallpaper-palette";
