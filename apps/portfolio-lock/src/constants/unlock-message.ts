@@ -1,6 +1,7 @@
 import type { LockMessage } from "../utils/unlock-form";
 
-export const INTRO_TEXT = "이력 정보가 담겨 있어 비공개로 운영합니다.";
+export const INTRO_TEXT =
+	"이력 정보가 담겨 있어 비공개로 운영합니다. 지원서에 첨부한 링크를 열거나 전달받은 비밀번호를 입력해 주세요.";
 
 export const MESSAGE_TEXTS: Record<LockMessage, string> = {
 	wrong: "비밀번호가 맞지 않습니다. 다시 입력해 주세요.",
