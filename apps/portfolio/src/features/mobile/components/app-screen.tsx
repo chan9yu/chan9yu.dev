@@ -18,7 +18,7 @@ export function AppScreen({ active, back, searchPath }: AppScreenProps) {
 				<StatusBar />
 				{active.app.screenHeader !== "none" && <NavigationBar back={back} searchPath={searchPath} />}
 			</header>
-			<main className="flex-1">
+			<main data-print-page className="flex-1 screen-scroll-margin">
 				<ScreenContent app={active.app} title={active.title} params={active.params} />
 			</main>
 			<HomeIndicator />

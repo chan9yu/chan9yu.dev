@@ -1,4 +1,4 @@
-import { Box, Code, Gauge, Star, User } from "lucide-react";
+import { Box, Calendar, Code, Gauge, Percent, Star, User } from "lucide-react";
 
 import { Property } from "../../../shared/components/doc/property";
 import { PropertyList } from "../../../shared/components/doc/property-list";
@@ -44,9 +44,19 @@ export function DocProperties({ project }: DocPropertiesProps) {
 				<ProductTag slug={project.product} />
 				{writeup.productDetail}
 			</Property>
+			{writeup.period && (
+				<Property icon={Calendar} name="기간">
+					{writeup.period}
+				</Property>
+			)}
 			<Property icon={User} name="역할">
 				{writeup.role}
 			</Property>
+			{writeup.contribution && (
+				<Property icon={Percent} name="기여 범위">
+					{writeup.contribution}
+				</Property>
+			)}
 			<Property icon={Code} name="기술">
 				{writeup.stack.map((skill) => (
 					<Tag key={skill} tone="gray">

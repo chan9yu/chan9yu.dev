@@ -1,8 +1,17 @@
+import type { Location } from "react-router";
 import { createPath } from "react-router";
 
 import { getApp, requireAppPath, requireAppTitle } from "../../../shared/lib/app-registry";
 import type { AppParams, PortfolioApp } from "../../../shared/types/app";
 import { HOME_LABEL, HOME_PATH } from "../constants/navigation";
+
+// 주소를 직접 열면 라우터가 같은 default 키를 써서 이전 방문의 스크롤 위치가 절 이동을 덮어쓴다
+export function getScrollKey(location: Location) {
+	if (location.key !== "default") {
+		return location.key;
+	}
+	return location.hash ? String(performance.timeOrigin) : location.pathname + location.search;
+}
 
 export function toBackTarget(apps: readonly PortfolioApp[], app: PortfolioApp, params: AppParams, search: string) {
 	if (app.parent === undefined) {

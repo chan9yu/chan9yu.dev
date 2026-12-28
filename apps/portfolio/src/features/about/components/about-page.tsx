@@ -1,6 +1,5 @@
 import { cn } from "@chan9yu/ui";
 import { ArrowUpRight, Code, Link, Mail } from "lucide-react";
-import { Fragment } from "react";
 
 import { DocFrame } from "../../../shared/components/doc/doc-frame";
 import { DocSection } from "../../../shared/components/doc/doc-section";
@@ -15,15 +14,7 @@ import { MilestoneList } from "./milestone-list";
 export function AboutPage() {
 	return (
 		<DocFrame measure="narrow">
-			<PageHeader
-				icon="about"
-				title={profile.name}
-				summary={
-					<blockquote className="border-l-3 border-text-primary py-0.5 pl-4.5 text-body-md text-text-primary">
-						<about.WorkingStyle components={{ p: Fragment }} />
-					</blockquote>
-				}
-			>
+			<PageHeader icon="about" title={profile.name}>
 				<p className="pt-1.5 text-body-md text-text-secondary">{profile.role}</p>
 				<PropertyList>
 					<Property icon={Code} name="기술">
@@ -52,6 +43,9 @@ export function AboutPage() {
 					</Property>
 				</PropertyList>
 			</PageHeader>
+			<DocSection title="일하는 방식">
+				<about.WorkingStyle />
+			</DocSection>
 			{about.timeline.map((section) => (
 				<DocSection key={section.title} title={section.title}>
 					<MilestoneList milestones={section.items} />

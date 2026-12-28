@@ -12,8 +12,8 @@ const projectViewTab = tv({
 	],
 	variants: {
 		isScreen: {
-			true: "h-8 min-w-0 flex-1 justify-center rounded-8 text-caption-md",
-			false: "gap-1.5 border-b-2 px-2.5 text-label-md"
+			true: "min-h-8 min-w-0 flex-1 justify-center rounded-8 text-caption-md whitespace-normal",
+			false: "min-h-7 gap-1.5 border-b-2 px-2.5 text-label-md"
 		},
 		isSelected: {
 			true: "text-text-primary",

@@ -1,6 +1,7 @@
 import { useId } from "react";
 
 import { DocFrame } from "../../../shared/components/doc/doc-frame";
+import { Gallery } from "../../../shared/components/doc/gallery";
 import { PageHeader } from "../../../shared/components/doc/page-header";
 import { usePresentation } from "../../../shared/hooks/use-presentation";
 import type { Product } from "../content/products";
@@ -14,7 +15,6 @@ import { ProductIntro } from "./product-intro";
 import { ProductProjects } from "./product-projects";
 import { ProductProperties } from "./product-properties";
 import { ProductStory } from "./product-story";
-import { ScreenshotGallery } from "./screenshot-gallery";
 
 type ProductPageProps = {
 	product: Product;
@@ -30,11 +30,20 @@ export function ProductPage({ product }: ProductPageProps) {
 			title: product.story.title,
 			content: <ProductStory milestones={product.story.milestones} />
 		},
-		{
-			id: "screens",
-			title: "서비스 화면",
-			content: <ScreenshotGallery screens={product.screens} />
-		},
+		...(product.screens.length
+			? [
+					{
+						id: "screens",
+						title: "서비스 화면",
+						content: (
+							<Gallery
+								kind="screen"
+								items={product.screens.map(({ image, caption }) => ({ src: image, alt: "", caption }))}
+							/>
+						)
+					}
+				]
+			: []),
 		{
 			id: "projects",
 			title: "프로젝트",

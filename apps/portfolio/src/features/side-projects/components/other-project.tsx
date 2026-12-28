@@ -1,8 +1,10 @@
 import { cn } from "@chan9yu/ui";
-import { ArrowUpRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
+import { Link } from "react-router";
 
 import { Tag } from "../../../shared/components/doc/tag";
 import type { SideProject } from "../content/side-projects";
+import { ProjectScreenshots } from "./project-screenshots";
 
 type OtherProjectProps = {
 	project: SideProject;
@@ -11,36 +13,30 @@ type OtherProjectProps = {
 
 export function OtherProject({ project, isScreen }: OtherProjectProps) {
 	return (
-		<article
+		<section
 			className={cn(
 				"flex flex-col gap-1.5",
 				isScreen ? "rounded-24 bg-bg-default p-5" : "border-t border-border-subtle py-4"
 			)}
 		>
-			<div className="flex items-center justify-between gap-3">
-				<h3 className="shrink-0 type-body-strong text-text-primary">{project.name}</h3>
-				<a
-					href={project.link.href}
-					target="_blank"
-					rel="noreferrer"
-					className={cn(
-						"flex min-w-0 items-center gap-0.5 rounded-6",
-						"text-small-md text-text-secondary",
-						"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
-					)}
+			<h3>
+				<Link
+					to={project.path}
+					className="flex items-center justify-between gap-3 type-body-strong text-text-primary focus-visible:control-focus"
 				>
-					<span className="truncate underline">{project.link.label}</span>
-					<ArrowUpRight aria-hidden className="shrink-0" size={14} nonScalingStroke />
-				</a>
-			</div>
+					{project.name}
+					<ChevronRight size={16} aria-hidden />
+				</Link>
+			</h3>
 			<p className="text-small-md text-text-secondary">{project.description}</p>
 			<div className="flex flex-wrap gap-1.5 pt-1">
-				{project.tags.map((tag) => (
+				{project.stack.map((tag) => (
 					<Tag key={tag} tone="gray">
 						{tag}
 					</Tag>
 				))}
 			</div>
-		</article>
+			<ProjectScreenshots project={project} />
+		</section>
 	);
 }

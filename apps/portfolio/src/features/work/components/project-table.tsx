@@ -3,7 +3,7 @@ import { FileText, Gauge, Star, Tag as TagIcon, Type } from "lucide-react";
 import { Link } from "react-router";
 
 import type { Project } from "../content/projects";
-import { toProjectFileName, toProjectPath } from "../content/projects";
+import { toProjectFileName } from "../content/projects";
 import { ColumnHead } from "./column-head";
 import { ProductTag } from "./product-tag";
 
@@ -35,7 +35,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
 					<tr key={project.slug} className="relative h-9.5 border-b border-border-subtle">
 						<td className="px-2">
 							<Link
-								to={toProjectPath(project)}
+								to={project.path}
 								className={cn(
 									"flex items-center gap-2",
 									"text-label-md whitespace-nowrap text-text-primary",
@@ -53,7 +53,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
 								<span className="truncate">{toProjectFileName(project)}</span>
 							</Link>
 						</td>
-						<td className="truncate px-2 text-small-md text-text-secondary">{project.result}</td>
+						<td className="px-2 py-1 text-small-md wrap-anywhere text-text-secondary">{project.result}</td>
 						<td className="px-2">
 							<ProductTag slug={project.product} />
 						</td>

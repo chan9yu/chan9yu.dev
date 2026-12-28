@@ -1,4 +1,3 @@
-import { toProjectPath } from "../content/projects";
 import type { ReadmeProject } from "../utils/readme-project";
 import { PageLink } from "./page-link";
 
@@ -11,7 +10,7 @@ export function ReadmeLinks({ projects }: ReadmeLinksProps) {
 		<ul>
 			{projects.map((project) => (
 				<li key={project.slug}>
-					<PageLink to={toProjectPath(project)}>{project.readmeLine}</PageLink>
+					<PageLink to={project.path}>{project.readmeLine}</PageLink>
 				</li>
 			))}
 		</ul>

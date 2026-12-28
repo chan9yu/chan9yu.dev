@@ -1,24 +1,24 @@
-import type { MDXContent } from "mdx/types";
 import * as z from "zod/mini";
 
-import type { MdxModule } from "../../../shared/lib/content";
 import { parseEntries, sortByOrder } from "../../../shared/lib/content";
+import type { ProjectDocument, ProjectModule } from "../../../shared/types/project-document";
 import type { ProductSlug } from "./products";
 import { PRODUCT_SLUGS } from "./products";
 
-export type SectionHeading = {
-	id: string;
-	title: string;
-};
+const topicSchema = z.enum(["realtime", "performance", "workflow"]);
 
-type ProjectModule = MdxModule & {
-	sections: readonly SectionHeading[];
-};
+export const PROJECT_TOPICS = {
+	realtime: "실시간 통신과 미디어",
+	performance: "성능과 데이터",
+	workflow: "개발 환경과 협업"
+} satisfies Record<z.output<typeof topicSchema>, string>;
 
 const projectSchema = z.strictObject({
 	name: z.string(),
 	order: z.int(),
 	product: z.enum(PRODUCT_SLUGS),
+	topic: topicSchema,
+	keywords: z.optional(z.array(z.string().check(z.regex(/\S/)))),
 	result: z.string(),
 	featured: z.boolean(),
 	headline: z.optional(z.string()),
@@ -28,6 +28,8 @@ const projectSchema = z.strictObject({
 		z.strictObject({
 			productDetail: z.string(),
 			role: z.string(),
+			period: z.optional(z.string()),
+			contribution: z.optional(z.string()),
 			stack: z.array(z.string()),
 			measures: z.array(z.string()),
 			summary: z.string()
@@ -35,11 +37,7 @@ const projectSchema = z.strictObject({
 	)
 });
 
-export type Project = z.output<typeof projectSchema> & {
-	slug: string;
-	Body: MDXContent;
-	sections: readonly SectionHeading[];
-};
+export type Project = z.output<typeof projectSchema> & ProjectDocument;
 
 const entries = parseEntries(
 	import.meta.glob<ProjectModule>(
@@ -52,6 +50,8 @@ const entries = parseEntries(
 export const PROJECTS: readonly Project[] = sortByOrder(entries).map(({ slug, frontmatter, module }) => ({
 	...frontmatter,
 	slug,
+	folder: `projects/${slug}`,
+	path: `/work/${frontmatter.product}/${slug}`,
 	Body: module.default,
 	sections: module.sections
 }));
@@ -61,16 +61,8 @@ export const PROJECTS_BY_PRODUCT: Record<ProductSlug, readonly Project[]> = {
 	"remote-view": PROJECTS.filter((project) => project.product === "remote-view")
 };
 
-export function toProjectPath(project: Project) {
-	return `/work/${project.product}/${project.slug}`;
-}
-
 export function toProjectFileName(project: Project) {
 	return `${project.name}.md`;
-}
-
-export function toProjectDocTitle(project: Project) {
-	return project.headline ?? project.name;
 }
 
 export function findProject(product: string | undefined, slug: string | undefined) {

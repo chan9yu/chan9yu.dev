@@ -6,3 +6,61 @@
 		-moz-osx-font-smoothing: grayscale;
 	}
 }
+
+@media print {
+	:root {
+		color-scheme: light;
+		--color-bg-default: theme(--color-bg-default);
+		--color-bg-subtle: theme(--color-bg-subtle);
+		--color-bg-muted: theme(--color-bg-muted);
+		--color-bg-inverse: theme(--color-bg-inverse);
+		--color-text-primary: theme(--color-text-primary);
+		--color-text-secondary: theme(--color-text-secondary);
+		--color-text-tertiary: theme(--color-text-tertiary);
+		--color-text-inverse: theme(--color-text-inverse);
+		--color-border-subtle: theme(--color-border-subtle);
+		--color-border-default: theme(--color-border-default);
+		--color-border-strong: theme(--color-border-strong);
+		--color-border-control: theme(--color-border-control);
+		--color-accent-default: theme(--color-accent-default);
+		--color-accent-hover: theme(--color-accent-hover);
+		--color-accent-subtle: theme(--color-accent-subtle);
+		--color-accent-subtle-hover: theme(--color-accent-subtle-hover);
+		--color-accent-foreground: theme(--color-accent-foreground);
+		--color-success: theme(--color-success);
+		--color-warning: theme(--color-warning);
+		--color-danger: theme(--color-danger);
+		--color-data-before: theme(--color-data-before);
+		--color-data-before-soft: theme(--color-data-before-soft);
+	}
+	body {
+		background: var(--color-bg-default);
+		color: var(--color-text-primary);
+	}
+
+	#root:has([data-print-page]) {
+		display: block;
+		height: auto;
+		overflow: visible;
+	}
+	#root :has([data-print-page]) {
+		display: contents;
+	}
+	#root :has([data-print-page]) > :not([data-print-page], :has([data-print-page])) {
+		display: none;
+	}
+	[data-print-page] {
+		display: block;
+		overflow: visible;
+	}
+	[data-print-page] pre {
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+	[data-print-page] :is(figure, tr) {
+		break-inside: avoid;
+	}
+	[data-print-page] :is(h1, h2, h3) {
+		break-after: avoid;
+	}
+}

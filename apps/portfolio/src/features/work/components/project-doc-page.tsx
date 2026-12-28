@@ -1,24 +1,25 @@
-import { useId, useMemo } from "react";
+import type { PropsWithChildren } from "react";
+import { useId } from "react";
 
 import { DocFrame } from "../../../shared/components/doc/doc-frame";
 import { PageHeader } from "../../../shared/components/doc/page-header";
-import type { Project } from "../content/projects";
-import { PROJECTS, toProjectDocTitle } from "../content/projects";
+import type { ProjectDocument } from "../../../shared/types/project-document";
 import { useScrollToHashSection } from "../hooks/use-scroll-to-hash-section";
 import { Callout } from "./callout";
-import { createBodyComponents } from "./create-body-components";
 import { DocNeighbors } from "./doc-neighbors";
 import { DocOutline } from "./doc-outline";
-import { DocProperties } from "./doc-properties";
+import { ProjectBody } from "./project-body";
 
-type ProjectDocPageProps = {
-	project: Project;
-};
+type ProjectDocPageProps = PropsWithChildren<{
+	project: ProjectDocument;
+	projects: readonly ProjectDocument[];
+	summary: string | undefined;
+}>;
 
-export function ProjectDocPage({ project }: ProjectDocPageProps) {
+export function ProjectDocPage({ project, projects, summary, children }: ProjectDocPageProps) {
 	const idPrefix = useId();
-	const bodyComponents = useMemo(() => createBodyComponents(idPrefix), [idPrefix]);
-	const index = PROJECTS.indexOf(project);
+
+	const index = projects.indexOf(project);
 
 	useScrollToHashSection(idPrefix, project.sections);
 
@@ -27,15 +28,17 @@ export function ProjectDocPage({ project }: ProjectDocPageProps) {
 			measure="wide"
 			aside={project.sections.length > 0 && <DocOutline idPrefix={idPrefix} sections={project.sections} />}
 		>
-			<PageHeader
-				icon="doc"
-				title={toProjectDocTitle(project)}
-				summary={project.writeup && <Callout>{project.writeup.summary}</Callout>}
-			>
-				<DocProperties project={project} />
+			<PageHeader icon="doc" title={project.headline ?? project.name} summary={summary && <Callout>{summary}</Callout>}>
+				{children}
 			</PageHeader>
-			<project.Body components={bodyComponents} />
-			<DocNeighbors previous={PROJECTS[index - 1]} next={PROJECTS[index + 1]} />
+			{project.sections.length ? (
+				<ProjectBody project={project} idPrefix={idPrefix} />
+			) : (
+				<div className="pt-4">
+					<Callout>본문은 준비 중입니다.</Callout>
+				</div>
+			)}
+			<DocNeighbors previous={projects[index - 1]} next={projects[index + 1]} />
 		</DocFrame>
 	);
 }

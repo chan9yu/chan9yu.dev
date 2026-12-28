@@ -1,10 +1,16 @@
-import { PRODUCTS, toProductPath } from "./products";
-import { PROJECTS, toProjectFileName, toProjectPath } from "./projects";
+import { PRODUCT_BY_SLUG, PRODUCTS, toProductPath } from "./products";
+import { PROJECT_TOPICS, PROJECTS, toProjectFileName } from "./projects";
 
 export const projectSearchEntries = PROJECTS.map((project) => ({
 	title: toProjectFileName(project),
 	detail: project.result,
-	to: toProjectPath(project)
+	keywords: [
+		PRODUCT_BY_SLUG[project.product].name,
+		PROJECT_TOPICS[project.topic],
+		project.headline,
+		...(project.keywords ?? [])
+	].join(" "),
+	to: project.path
 }));
 
 export const productSearchEntries = PRODUCTS.map((product) => ({

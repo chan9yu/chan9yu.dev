@@ -16,7 +16,7 @@ export function DocSection({ id, title, children }: DocSectionProps) {
 			id={id}
 			tabIndex={id === undefined ? undefined : -1}
 			className={cn(
-				"flex flex-col gap-2.5",
+				"flex section-scroll-margin flex-col gap-2.5",
 				"text-body-md text-text-primary outline-none",
 				isScreen ? "rounded-24 bg-bg-default p-5" : "pt-9"
 			)}

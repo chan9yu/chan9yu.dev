@@ -1,3 +1,4 @@
+import { findSideProject } from "../../features/side-projects/content/side-projects";
 import { findProduct } from "../../features/work/content/products";
 import { findProject, toProjectFileName } from "../../features/work/content/projects";
 import type { PortfolioApp } from "../../shared/types/app";
@@ -59,6 +60,18 @@ export const portfolioApps: readonly PortfolioApp[] = [
 			import("../../features/side-projects/components/side-projects-page").then((module) => module.SideProjectsPage)
 		),
 		screenHeader: "large-title"
+	},
+	{
+		id: "side-project-doc",
+		path: "/side/:project",
+		getTitle: ({ project }) => {
+			const entry = findSideProject(project);
+			return entry ? `${entry.name}.md` : null;
+		},
+		desktop: { kind: "window", width: 1080, height: 620, x: 116, y: 52 },
+		Content: lazyPage(() => import("../routes/side-project-content").then((module) => module.SideProjectContent)),
+		parent: "side-projects",
+		shouldSplitOnTablet: true
 	},
 	{
 		id: "posts",

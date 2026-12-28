@@ -107,6 +107,11 @@ export function remarkSectionOutline() {
 			}));
 
 		const ids = sections.map((section) => section.id);
+		for (const id of ids) {
+			if (!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(id)) {
+				file.fail(`<Section id="${id}">의 id는 영문 소문자로 시작하고 단어는 하이픈으로 잇는다`);
+			}
+		}
 		const duplicate = ids.find((id, index) => ids.indexOf(id) !== index);
 		if (duplicate !== undefined) {
 			file.fail(`<Section id="${duplicate}">가 둘 이상이다`);

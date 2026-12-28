@@ -4,7 +4,7 @@ import { Link } from "react-router";
 
 import { usePresentation } from "../../../shared/hooks/use-presentation";
 import type { Project } from "../content/projects";
-import { toProjectFileName, toProjectPath } from "../content/projects";
+import { toProjectFileName } from "../content/projects";
 import { DocTable } from "./doc-table";
 import { ProjectRows } from "./project-rows";
 
@@ -22,7 +22,7 @@ export function ProductProjects({ projects }: ProductProjectsProps) {
 			columns={["이름", "결과"]}
 			rows={projects.map((project) => [
 				<Link
-					to={toProjectPath(project)}
+					to={project.path}
 					className={cn("inline-flex items-center gap-2", "rounded-6 text-label-md focus-visible:control-focus")}
 				>
 					<FileText aria-hidden className="shrink-0 text-text-tertiary" size={16} nonScalingStroke strokeWidth={1.6} />

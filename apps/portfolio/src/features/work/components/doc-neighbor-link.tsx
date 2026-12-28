@@ -3,11 +3,10 @@ import { Link } from "react-router";
 
 import { useAppAddress } from "../../../shared/hooks/use-app-address";
 import { usePresentation } from "../../../shared/hooks/use-presentation";
-import type { Project } from "../content/projects";
-import { toProjectDocTitle, toProjectPath } from "../content/projects";
+import type { ProjectDocument } from "../../../shared/types/project-document";
 
 type DocNeighborLinkProps = {
-	project: Project;
+	project: ProjectDocument;
 	label: string;
 	className: string;
 };
@@ -18,7 +17,7 @@ export function DocNeighborLink({ project, label, className }: DocNeighborLinkPr
 
 	return (
 		<Link
-			to={{ pathname: toProjectPath(project), search: isScreen ? search : "" }}
+			to={{ pathname: project.path, search: isScreen ? search : "" }}
 			className={cn(
 				"flex flex-col gap-1 break-keep",
 				"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
@@ -27,7 +26,7 @@ export function DocNeighborLink({ project, label, className }: DocNeighborLinkPr
 			)}
 		>
 			<span className="text-caption-md text-text-tertiary">{label}</span>
-			<span className="text-label-md text-text-primary">{toProjectDocTitle(project)}</span>
+			<span className="text-label-md text-text-primary">{project.headline ?? project.name}</span>
 		</Link>
 	);
 }

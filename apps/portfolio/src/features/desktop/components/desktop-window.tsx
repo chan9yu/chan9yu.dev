@@ -195,7 +195,9 @@ export function DesktopWindow({
 					onPointerMove={drag.handlePointerMove}
 					onPointerEnd={drag.handlePointerEnd}
 				/>
-				<div className="min-h-0 flex-1 overflow-auto">{content}</div>
+				<div data-doc-scroll data-print-page={isFront || undefined} className="min-h-0 flex-1 overflow-auto">
+					{content}
+				</div>
 			</div>
 		</section>
 	);

@@ -3,6 +3,7 @@ import * as z from "zod/mini";
 
 import type { MdxModule } from "../../../shared/lib/content";
 import { parseEntries, sortByOrder } from "../../../shared/lib/content";
+import { documentMedia } from "../../../shared/lib/document-media";
 
 export const PRODUCT_SLUGS = ["remotevs", "remote-view"] as const;
 
@@ -27,7 +28,10 @@ const productSchema = z.strictObject({
 		title: z.string(),
 		milestones: z.array(z.strictObject({ key: z.string(), text: z.string() }))
 	}),
-	screens: z.array(z.string()),
+	demos: z.optional(
+		z.array(z.strictObject({ title: z.string(), video: z.string(), poster: z.string(), caption: z.string() }))
+	),
+	screens: z.array(z.strictObject({ image: z.string(), caption: z.string() })),
 	news: z.array(z.strictObject({ href: z.url(), title: z.string(), source: z.string(), date: z.string() }))
 });
 
@@ -58,9 +62,17 @@ const entries = parseEntries(
 
 export const PRODUCTS: readonly Product[] = sortByOrder(entries).map(({ slug, frontmatter, module }) => {
 	const productSlug = toProductSlug(slug);
+	const media = documentMedia(`products/${slug}`);
 
 	return {
 		...frontmatter,
+		demos: frontmatter.demos?.map(({ title, video, poster, caption }) => ({
+			title,
+			video: media.video(video),
+			poster: media.image(poster),
+			caption
+		})),
+		screens: frontmatter.screens.map(({ image, caption }) => ({ image: media.image(image), caption })),
 		slug: productSlug,
 		icon: PRODUCT_ICONS[productSlug],
 		Intro: module.default

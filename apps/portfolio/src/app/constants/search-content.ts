@@ -1,7 +1,7 @@
 import { posts } from "../../features/posts/content/posts";
 import { readmeSearchEntry } from "../../features/readme/content/readme";
 import type { SearchItem, SearchMoreLink } from "../../features/search/types/search";
-import { featuredProject, otherProjects } from "../../features/side-projects/content/side-projects";
+import { SIDE_PROJECTS } from "../../features/side-projects/content/side-projects";
 import { productSearchEntries, projectSearchEntries } from "../../features/work/content/search-entries";
 import { profile } from "../../shared/lib/profile";
 
@@ -12,8 +12,9 @@ function toRoute(to: string) {
 	} as const;
 }
 
-const PROJECT_ITEMS: SearchItem[] = projectSearchEntries.map(({ title, detail, to }) => ({
+const PROJECT_ITEMS: SearchItem[] = projectSearchEntries.map(({ title, detail, keywords, to }) => ({
 	group: "프로젝트",
+	keywords,
 	title,
 	detail,
 	target: toRoute(to)
@@ -29,11 +30,12 @@ const POST_ITEMS: SearchItem[] = posts.map((post) => ({
 	}
 }));
 
-const SIDE_PROJECT_ITEMS: SearchItem[] = [featuredProject, ...otherProjects].map((project) => ({
+const SIDE_PROJECT_ITEMS: SearchItem[] = SIDE_PROJECTS.map((project) => ({
 	group: "사이드 프로젝트",
 	title: project.name,
 	detail: project.description,
-	target: toRoute("/side")
+	keywords: [project.headline, ...(project.keywords ?? [])].join(" "),
+	target: toRoute(project.path)
 }));
 
 const PAGE_ITEMS: SearchItem[] = [

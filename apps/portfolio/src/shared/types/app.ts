@@ -1,7 +1,16 @@
 import type { ComponentType } from "react";
 
 export type AppId =
-	"readme" | "work" | "product" | "project-doc" | "about" | "side-projects" | "posts" | "search" | "terminal";
+	| "readme"
+	| "work"
+	| "product"
+	| "project-doc"
+	| "about"
+	| "side-projects"
+	| "side-project-doc"
+	| "posts"
+	| "search"
+	| "terminal";
 
 export type AppIconName =
 	| "folder-rsupport"

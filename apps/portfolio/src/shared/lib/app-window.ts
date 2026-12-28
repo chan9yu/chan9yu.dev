@@ -8,6 +8,7 @@ export type WindowAddressChange = {
 type AppAddress = {
 	search: string;
 	hash: string;
+	shouldRestoreScroll?: boolean;
 	replaceAddress: (change: WindowAddressChange) => void;
 };
 
