@@ -27,6 +27,7 @@ src/shared/    여러 기능이 함께 쓰는 코드. components, constants, hoo
 main.tsx       CSS를 읽고 라우터를 그린다
 config/        어떤 앱을 어디에 띄울지. portfolio-apps.ts는 앱마다 주소와 제목, 창 크기, 내용 컴포넌트를 등록하고 layouts.tsx는 메뉴 막대와 독, 홈 화면 배치와 위젯을 정한다
 routes/        주소와 그 주소가 그리는 컴포넌트. router.tsx(라우트 표), 루트 portfolio-root.tsx, 여러 기능을 조합하는 창의 내용
+validation/    빌드할 때 프로젝트와 사이드 프로젝트의 본문을 렌더링해 검증한다
 loading/       처음 열 때 불러오는 페이지(lazy-page.tsx)와 그동안의 로딩, 오류 화면
 styles/        CSS. index.css가 Tailwind와 ui를 읽고 나머지를 차례로 읽는다
 constants/     여러 기능의 내용을 모아 만든 목록. 검색 항목과 터미널의 문서 목록
@@ -40,7 +41,7 @@ constants/     여러 기능의 내용을 모아 만든 목록. 검색 항목과
 | `features/<이름>` | 같은 기능, `shared`  |
 | `app`             | `features`, `shared` |
 
-표에서 허용한 구현 파일만 직접 가져온다. 배럴은 쓰지 않는다. 한 페이지로 끝나는 창은 `app/config/portfolio-apps.ts`에 등록한다. 기능을 조합하거나 주소에 맞는 본문을 찾는 창은 `app/routes/`에 둔다. README 창은 `readme`의 소개와 `work`의 프로젝트 목록을 합친다. 검색 창은 각 기능에서 목록을 모아 `search`에 넘긴다.
+표에서 허용한 구현 파일만 직접 가져온다. 배럴은 쓰지 않는다. 한 페이지로 끝나는 창은 `app/config/portfolio-apps.ts`에 등록한다. 기능을 조합하거나 주소에 맞는 본문을 찾는 창은 `app/routes/`에 둔다. README 창은 `readme`의 소개와 `work`의 프로젝트 목록, `side-projects`의 링크를 합친다. 검색 창은 각 기능에서 목록을 모아 `search`에 넘긴다.
 
 셸은 주소에 맞춰 창을 연다. 터미널의 `open`도 주소만 바꾼다.
 
@@ -76,6 +77,8 @@ assets/        import하는 그림
 경력, 학력, 수치, 제품과 프로젝트 설명은 비공개 서브모듈의 `contents/portfolio/`에 MDX로 쓴다. 공개 저장소에는 메뉴와 버튼 이름 같은 화면 문구만 둔다. 필드와 구조는 `contents/README.md`를 따른다.
 
 기능별 `content/`에서 `import.meta.glob`으로 문서를 읽는다. `shared/lib/content.ts`는 `@chan9yu/mdx`의 `parseFrontmatter`와 `zod/mini`로 검증한다. 공용 프로필은 `shared/lib/profile.ts`에서 한 번만 읽는다. 빌드가 `features/*/content/*.ts`를 실행할 때 프로필도 검증하며 오류가 있으면 빌드를 멈춘다.
+
+`shared/lib/document-media.ts`는 문서 폴더의 `images/`와 `videos/`를 읽고 문서 기준 상대 경로를 파일 주소로 바꾼다. 빌드할 때 `plugins/verify-content.ts`가 `src/app/validation/verify-documents.tsx`를 실행해 본문을 렌더링한다. 본문이 가리키는 그림이나 영상이 없으면 빌드를 멈춘다.
 
 `vite.config.ts`는 `@chan9yu/mdx/plugins`의 remark 플러그인으로 블로그와 같은 GFM과 줄바꿈 규칙을 적용한다. 프로젝트 문서의 `<Section>` 검사처럼 포트폴리오 전용 규칙은 이 앱의 `plugins/`에 둔다. `vite.config.ts`에서 가져올 때는 경로에 `.js` 확장자를 붙인다.
 
